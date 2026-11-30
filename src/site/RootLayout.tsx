@@ -56,6 +56,9 @@ export function RootLayout({ lang, children }: { lang: Lang; children: React.Rea
         <script dangerouslySetInnerHTML={{ __html: JS_FLAG }} />
         {ANALYTICS_ON && <script async src="/cw.js" data-site={ANALYTICS_SITE_KEY} />}
         <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+        {/* 百度：声明页面同时适配 PC 与移动端；360 浏览器：按极速模式（webkit）渲染 */}
+        <meta name="applicable-device" content="pc,mobile" />
+        <meta name="renderer" content="webkit" />
       </head>
       <body>
         <SiteShell lang={lang}>{children}</SiteShell>

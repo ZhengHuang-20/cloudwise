@@ -19,7 +19,7 @@ const C = {
   accentSoft: '#e6f7ef',
   link: '#00774f',
   brand: '#01c886',
-  success: '#177a35',
+  success: '#136b2e',
   warning: '#a35300',
   danger: '#c42a24',
 };

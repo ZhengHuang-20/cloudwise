@@ -1,9 +1,9 @@
 import type { CourseEn } from './types';
 
 export const courseC: CourseEn = {
-  title: 'GEO——Get AI to name you in its answers',
+  title: 'GEO training——Get AI to name you in its answers',
   subtitle:
-    'ChinGEO flagship course: how AI picks suppliers, how to measure your position inside AI, and how to keep improving through a six-step closed loop.',
+    'GEO training course: how AI picks suppliers, how to measure your position inside AI, and how to keep improving through a six-step loop.',
   targetAudience: 'Export decision-makers, marketing directors, heads of export sales',
   relatedService: 'Export GEO',
   heroCase: 'Aikang Medical: 91 content items planned for the year and an AI recommendation score of 95',

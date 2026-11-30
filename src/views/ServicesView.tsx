@@ -6,14 +6,16 @@ import { PageHeader } from '../components/ui/PageHeader';
 import { SERVICE_IDENTITY } from '../components/ui/serviceIdentity';
 import { FdeBuildLayers } from '../components/FdeBuildLayers';
 import { SERVICE_COUNT_CN, SERVICE_COUNT_EN, SHOW_FDE } from '../lib/features';
-import { courseSlug } from '../site/links';
+import { courseSlug, solutionSlug } from '../site/links';
 import { useLang } from '../context/LanguageContext';
 import { SERVICES as SUBSYSTEMS } from '../data/servicesData';
+import { solutionList } from '../data/caseStudiesData';
 import { useSite } from '../site/SiteContext';
 
 
 export const ServicesView: React.FC = () => {
   const { t, tb, lang, path } = useLang();
+  const solutions = solutionList(lang);
   const { goToConfigurator } = useSite();
   const onGoToConfigurator = (combo: string) => goToConfigurator({ packageType: combo });
 
@@ -129,6 +131,35 @@ export const ServicesView: React.FC = () => {
             </article>
           );
         })}
+
+        {/* 按行业看方案 */}
+        <section aria-labelledby="industries-title" className="pt-[clamp(3.5rem,2rem+4vw,6rem)]">
+          <h2 id="industries-title" className="text-headline text-center">
+            {t('按行业看方案', 'Industry plans')}
+          </h2>
+          <p className="mx-auto mt-5 max-w-2xl text-center text-intro text-label-secondary">
+            {t(
+              '不同行业的买家问 AI 的问题、要核对的证据差别很大。行业方案页写清这类企业该准备哪些可核验的资料，以及我们怎么做。',
+              'Buyers in different industries ask AI different questions and check different evidence. The industry plans set out what verifiable material companies should prepare and how we work.'
+            )}
+          </p>
+          <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {solutions.map((sol) => (
+              <Link
+                key={sol.id}
+                href={path(`/solutions/${solutionSlug(sol.id)}`)}
+                className="tile interactive group flex flex-col items-start"
+              >
+                <h3 className="text-title-3">{sol.name}</h3>
+                <p className="mt-2 flex-1 text-body text-label-secondary">{sol.description}</p>
+                <span className="link mt-4 text-body">
+                  {t('查看行业方案', 'View the plan')}
+                  <ChevronRight className="transition-transform duration-200 group-hover:translate-x-0.5" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
 
         {/* 收尾：引导到组合配置 */}
         <section className="pt-[clamp(3.5rem,2rem+4vw,6rem)] text-center">

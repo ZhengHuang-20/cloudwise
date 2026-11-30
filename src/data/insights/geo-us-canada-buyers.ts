@@ -5,7 +5,7 @@ export const geoUsCanadaBuyers: Insight = {
   topic: 'geo',
   author: 'founder',
   publishedAt: '2026-11-20',
-  updatedAt: '2026-11-20',
+  updatedAt: '2026-11-29',
   keywords: {
     zh: ['面向美国采购商 GEO', '加拿大采购商', '北美市场 AI 搜索', '出口北美认证', '魁北克法语网站'],
     en: ['GEO for US buyers', 'GEO for Canadian buyers', 'exporting to North America website', 'Quebec French website requirement'],
@@ -13,6 +13,7 @@ export const geoUsCanadaBuyers: Insight = {
   relatedServices: ['geo', 'seo-website'],
   relatedTerms: ['term-geo', 'term-hreflang', 'term-entity'],
   relatedLessons: ['lesson-c-1-1', 'lesson-c-3-1'],
+  relatedSolutions: ['manufacturing', 'solar-pv'],
   zh: {
     title: '2026 年面向美国、加拿大采购商做 GEO，要注意什么？',
     description:
@@ -51,7 +52,7 @@ export const geoUsCanadaBuyers: Insight = {
 ## 语言、单位与魁北克的法语
 
 - **英文**：用美式拼写；规格同时标注英制与公制（如 inch、lb、psi、°F），电气参数按北美的电压与频率（60 Hz）标注。
-- **魁北克与法语**：魁北克的《法语宪章》经 2022 年起生效的 96 号法案修订后，明确涵盖网站、社交媒体页面等数字媒介。公益机构 Éducaloi 的[说明](https://educaloi.qc.ca/en/understanding-the-law/language-legislation-does-your-website-comply)指出，面向魁北克经营的企业，网站要有法语版本，除非属于例外。对于在魁北克没有机构的外国企业怎么适用，各方说法不一，法语监管机构（OQLF）主要依投诉处理。所以：**如果魁北克是你的目标市场，法语版本值得认真评估，并请当地律师确认适用情况**；做法语版时用 hreflang 标注 fr-CA，见 [hreflang](/glossary/hreflang)。
+- **魁北克与法语**：魁北克的《法语宪章》（C-11，[官方文本](https://www.legisquebec.gouv.qc.ca/en/document/cs/C-11)）经 2022 年起生效的 96 号法案修订后，涵盖网站、社交媒体页面等数字媒介；在魁北克经营的企业，网站上的商业广告须提供法语版本，除非属于法规例外。对于在魁北克没有机构的外国企业怎么适用，各方说法不一，法语监管机构（OQLF）主要依投诉处理。所以：**如果魁北克是你的目标市场，法语版本值得认真评估，并请当地律师确认适用情况**；做法语版时用 hreflang 标注 fr-CA，见 [hreflang](/glossary/hreflang)。
 
 ## 采购商关心的四件事
 
@@ -129,7 +130,7 @@ Two practical points. First, **write the standard numbers out** (UL, ASTM or ANS
 ## Language, units and French in Quebec
 
 - **English**: use American spelling; give specifications in both imperial and metric units (inch, lb, psi, °F), and state electrical parameters for North American voltage and 60 Hz frequency.
-- **Quebec and French**: Quebec’s Charter of the French Language, as amended by Bill 96 from 2022, explicitly covers websites, social media pages and similar digital media. The non-profit Éducaloi’s [guidance](https://educaloi.qc.ca/en/understanding-the-law/language-legislation-does-your-website-comply) says businesses operating in Quebec must have their websites available in French unless an exception applies. How this applies to a foreign company with no establishment in Quebec is described differently by different sources, and the French-language office (OQLF) acts mainly on complaints. So: **if Quebec is a target market, a French version deserves serious evaluation, and you should confirm the position with a local lawyer.** If you build one, mark it fr-CA with hreflang; see [hreflang](/glossary/hreflang).
+- **Quebec and French**: Quebec’s Charter of the French Language (C-11, [official text](https://www.legisquebec.gouv.qc.ca/en/document/cs/C-11)), as amended by Bill 96 from 2022, covers websites, social media pages and similar digital media; businesses operating in Quebec must provide commercial advertising on their websites in French unless a regulatory exception applies. How this applies to a foreign company with no establishment in Quebec is described differently by different sources, and the French-language office (OQLF) acts mainly on complaints. So: **if Quebec is a target market, a French version deserves serious evaluation, and you should confirm the position with a local lawyer.** If you build one, mark it fr-CA with hreflang; see [hreflang](/glossary/hreflang).
 
 ## Four things buyers care about
 

@@ -27,6 +27,7 @@ export interface InsightPage {
   relatedServices: string[];
   relatedTerms: string[];
   relatedLessons: string[];
+  relatedSolutions: string[];
   content: InsightContent;
   more: InsightSummary[];
 }
@@ -68,6 +69,7 @@ export function pageData(route: Route, lang: Lang): PageData {
           relatedServices: item.relatedServices,
           relatedTerms: item.relatedTerms,
           relatedLessons: item.relatedLessons,
+          relatedSolutions: item.relatedSolutions ?? [],
           content: item[lang],
           more: moreInsights(item.slug).map((other) => summary(other, lang)),
         },

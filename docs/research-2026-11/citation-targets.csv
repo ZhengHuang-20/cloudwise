@@ -1,0 +1,74 @@
+优先级,类别,平台/媒体/目录,URL,类型,获取方式,成本,影响,难度/周期,证据/说明
+A,英文目录/榜单,Clutch GEO 分类页,https://clutch.co/seo-firms/generative-engine-optimization,目录/榜单,免费创建公司档案 + 付费推广位（可选）,低-中,高,中/1-2 周,专业服务领域 80.9% 的 AI 引用来自第三方榜单（Wix/SEL）；"best agency" 类查询的核心候选；注意自宣榜单有 69% 引用不带推荐（Lily Ray）
+A,英文目录/榜单,DesignRush AI/GEO 榜单,https://www.designrush.com/agency/digital-agencies/ai-digital-services,目录/榜单,免费 listing 申请 + 付费推广,低-中,高,中/1-2 周,DesignRush 每年发布 "best GEO agencies" 榜单并被媒体转载
+A,英文目录/榜单,GoodFirms,https://www.goodfirms.co/,目录,免费创建公司档案,免费,中,低/1 周,英文 B2B 服务商目录，常出现在 agency 类检索结果
+A,英文目录/榜单,Sortlist,https://www.sortlist.com/,目录,注册并完善公司档案,免费,中,低/1 周,欧洲/全球 B2B agency 匹配目录
+A,英文实体档案,Crunchbase,https://www.crunchbase.com/,实体档案,创建/认领公司页,免费-低,中,低/1 天,实体一致性与 sameAs 来源；AI 与知识图谱常用企业档案
+A,英文实体档案,Wikidata,https://www.wikidata.org/wiki/Special:NewItem,实体档案,按来源建立实体（需可靠第三方来源）,免费,中,中/1-2 周,Wikipedia 系实体数据；Google Knowledge Graph 与多引擎结构化事实来源之一（vendor 观点，需谨慎表述）
+A,英文实体档案,Wikipedia（长期）,https://en.wikipedia.org/wiki/Wikipedia:Notability,百科,满足独立关注度后由第三方创建；禁止自建/付费编辑,免费,中-高,高/6 月+,ChatGPT 最大机构来源（机构引用 15.3%，主要 Wikipedia）；Wiki 在 AI Mode 引用占 28.9%
+A,英文视频/社交,YouTube,https://www.youtube.com/,视频,公司频道 + 3-5 个演示/讲解视频（中英字幕）,低,高,中/2-6 周,AI Overviews 最常被引来源；2007 品牌研究 YouTube 提及 3.19x（相关性）
+A,英文视频/社交,LinkedIn 公司页,https://www.linkedin.com/company/,社交,B2B 决策者触达；创始人/团队持续发内容,免费-低,中-高,中/持续,站外提及与实体一致性；Meltwater 研究称 LinkedIn 是 AI 答案第二大来源之一（专业类查询）
+A,英文社区,Reddit,https://www.reddit.com/,社区,在 r/solar、r/energy、r/manufacturing、r/AskEngineers、r/importexport 等真实参与，不硬广,免费,中,中/持续,Perplexity 社交引用 19.4%；ChatGPT 对 Reddit 多检索少引用；Bing 禁止人工社交推广
+A,英文社区,Quora,https://www.quora.com/,问答,回答 "best GEO agency" / "China sourcing" 类问题,免费,中,中/持续,Quora 在 AI Mode 的引用是 AIO 的 3.5 倍
+A,英文专家引语,Qwoted,https://www.qwoted.com/,媒体引语,注册专家资料，响应记者请求,免费-低,中-高,低/每周 30 分钟,获取行业媒体引语与署名，形成可被引用的第三方提及
+A,英文专家引语,Help a B2B Writer,https://helpab2bwriter.com/,媒体引语,订阅 B2B 记者选题邮件并投稿,免费,中-高,低/每周,专注 B2B 媒体，质量高于泛 PR 平台
+A,英文专家引语,Featured,https://featured.com/,媒体引语,专家资料 + 记者问答,免费-低,中,低/每周,与 Qwoted 类似的专家引语渠道
+A,英文新闻稿,EIN Presswire,https://www.einpresswire.com/,新闻稿,按篇付费分发（低成本档）,低,中,低/按需,融资/产品/报告/合作类新闻；提升新鲜度与第三方提及
+A,英文新闻稿,PR Newswire / 美通社,https://www.prnewswire.com/,新闻稿,按篇付费,中-高,中,低/按需,重大新闻使用；与 EIN 形成梯度
+A,英文行业媒体,pv magazine,https://www.pv-magazine.com/,行业媒体（光伏）,投稿/专家评论/案例报道,免费-中,高,中/1-3 月,制造业媒体引用占 29%；光伏买家与 AI 检索的高权重来源
+A,英文行业媒体,ESS News,https://www.ess-news.com/,行业媒体（储能）,投稿/专家评论/案例,免费-中,高,中/1-3 月,储能出海核心媒体
+A,英文行业媒体,Energy-Storage.news,https://www.energy-storage.news/,行业媒体（储能）,投稿/专家评论/案例,免费-中,高,中/1-3 月,储能行业权威媒体
+A,英文行业媒体,I-Connect007 / PCB007,https://www.iconnect007.com/,行业媒体（PCB）,投稿/技术文章,免费-中,中-高,中/1-3 月,PCB/电子制造垂直媒体
+A,英文行业媒体,Medical Device Network,https://www.medicaldevice-network.com/,行业媒体（医疗）,投稿/专家评论,免费-中,中-高,中/1-3 月,医疗器械出海垂直媒体
+A,英文协会/展会,中国光伏行业协会（CPIA）,https://www.chinapv.org.cn/,协会,会员/活动/白皮书合作,中,高,中/3-6 月,协会背书与行业数据来源；AI 引用偏好机构类来源
+A,英文协会/展会,中关村储能产业技术联盟（CNESA）,https://www.cnesa.org/,协会,会员/活动/白皮书合作,中,高,中/3-6 月,储能行业权威机构
+A,英文协会/展会,SNEC,https://www.snec.org.cn/,展会,参展/演讲/白皮书,中-高,高,中/按展期,全球最大光伏展之一；展会报道与协会内容易被媒体引用
+A,英文协会/展会,Intersolar Europe,https://www.intersolar.de/,展会,参展/演讲,高,高,中/按展期,欧洲光伏储能核心展
+A,英文协会/展会,RE+,https://www.re-plus.com/,展会,参展/演讲,高,高,中/按展期,北美可再生能源展
+A,英文协会/展会,广交会（Canton Fair）,https://www.cantonfair.org.cn/,展会,参展/媒体,中-高,中,中/按展期,中国制造出海买家与媒体关注点
+A,英文B2B市场,Alibaba.com,https://www.alibaba.com/,B2B 市场,企业店铺/认证,中,中,中/1-3 月,买家搜索与 AI 检索的候选来源；品牌实体一致性
+A,英文B2B市场,Made-in-China,https://www.made-in-china.com/,B2B 市场,企业店铺/认证,中,中,中/1-3 月,制造业买家常用目录
+A,英文B2B市场,Global Sources,https://www.globalsources.com/,B2B 市场,企业店铺/认证,中,中,中/1-3 月,外贸买家目录
+A,中文平台,知乎机构号,https://www.zhihu.com/organization,内容平台,认证机构号 + 15 个高意图回答 + 8 篇专栏,免费,高,中/1-3 月,DeepSeek 与知乎官方内容合作，引用标注知乎来源并可跳转原文
+A,中文平台,知乎回答/专栏,https://www.zhihu.com/,内容平台,专业回答（制造业出海 GEO/如何选服务商/技术拆解）,免费,高,中/持续,DeepSeek 首选中文来源之一；Kimi 也常引知乎（第三方实测）
+A,中文平台,微信公众号,https://mp.weixin.qq.com/,内容平台,8-12 篇深度文章（案例/方法论/报告解读）,免费,高,中/1-3 月,腾讯元宝接入微信公众号内容源；Kimi 常引公众号（第三方实测）
+A,中文平台,微信视频号,https://channels.weixin.qq.com/,视频,短视频/直播同步公众号内容,免费,中,中/持续,元宝内容生态；视频是多模态引用来源
+A,中文平台,头条号,https://mp.toutiao.com/,内容平台,图文/问答/微头条,免费,高,中/持续,豆包/头条搜索依赖字节生态（第三方实测：豆包 TOP5 信源 3 个来自字节系）
+A,中文平台,抖音企业号,https://www.douyin.com/,视频,15-60 秒干货视频,免费,高,中/持续,豆包/抖音搜索来源；第三方实测豆包引用含抖音内容
+A,中文平台,CSDN 企业号/专栏,https://www.csdn.net/,技术社区,6-10 篇技术拆解（爬虫/结构化/监测脚本）,免费,中-高,低-中/持续,豆包/DeepSeek 技术社区来源（第三方实测 CSDN 在豆包引用中占比高）
+A,中文平台,搜狐号,https://mp.sohu.com/,内容平台,同步分发,免费,中,低/持续,DeepSeek 偏好搜狐（新榜/腾讯云实测，样本有限）
+A,中文平台,网易号,https://mp.163.com/,内容平台,同步分发,免费,中,低/持续,DeepSeek 偏好网易（第三方实测）
+A,中文平台,百家号,https://baijiahao.baidu.com/,内容平台,同步分发,免费,中,低/持续,百度生态；文心/百度 AI 搜索候选来源
+A,中文平台,36氪,https://36kr.com/,商业媒体,投稿/专家观点/企服点评,免费-中,中-高,中/1-3 月,Kimi 偏好商业媒体（第三方实测）
+A,中文平台,虎嗅,https://www.huxiu.com/,商业媒体,投稿/专家观点,免费-中,中,中/1-3 月,Kimi 偏好商业媒体（第三方实测）
+A,中文平台,界面新闻,https://www.jiemian.com/,商业媒体,投稿/专家观点,免费-中,中,中/1-3 月,Kimi 偏好商业媒体（第三方实测）
+A,中文平台,B 站,https://www.bilibili.com/,视频,10 分钟深度讲解/测评,免费,中,中/持续,B 站内容常被中文 AI 引用（视频来源）；适合技术讲解
+A,中文平台,小红书,https://www.xiaohongshu.com/,内容平台,图文/短视频（出海获客/选型）,免费,低-中,低/持续,部分中文 AI 引用小红书内容（第三方观察，优先级低）
+A,中文实体/百科,百度百科,https://baike.baidu.com/,百科,按可核验资料创建/完善词条,免费,中-高,中/1-3 月,百度生态实体来源；需真实资料与来源
+A,中文实体/百科,搜狗百科,https://baike.sogou.com/,百科,按可核验资料创建/完善词条,免费,中,中/1-3 月,搜狗/元宝生态实体来源
+A,中文实体/百科,企查查,https://www.qcc.com/,企业信息,认领/完善企业信息,免费-低,中,低/1 天,中文 AI 可能引用工商/企业信息（OpenGEO 实测豆包引用工商信息）
+A,中文实体/百科,天眼查,https://www.tianyancha.com/,企业信息,认领/完善企业信息,免费-低,中,低/1 天,同上
+A,搜索引擎入口,百度搜索资源平台,https://ziyuan.baidu.com/,站长平台,验证站点 + 提交 sitemap/URL,免费,高,低/1 天,百度 AI 搜索/文心索引基础
+A,搜索引擎入口,搜狗站长平台,https://zhanzhang.sogou.com/,站长平台,验证站点 + 提交 sitemap,免费,高,低/1 天,元宝部分联网来源依赖搜狗索引（第三方推断）
+A,搜索引擎入口,头条搜索站长平台,https://zhanzhang.toutiao.com/,站长平台,验证站点 + 提交 sitemap/站点属性,免费,高,低/1 天,豆包/头条/抖音搜索索引入口
+A,搜索引擎入口,Google Search Console,https://search.google.com/search-console,站长平台,验证 + sitemap + 生成式 AI 效果报告,免费,高,低/1 天,AI Overviews/AI Mode 展示量数据来源
+A,搜索引擎入口,Bing Webmaster Tools,https://www.bing.com/webmasters,站长平台,验证 + sitemap + IndexNow + AI Performance,免费,高,低/1 天,Copilot/Bing AI 引用数据来源；Bing 收录是 Copilot grounding 前提
+A,搜索引擎入口,IndexNow,https://www.indexnow.org/,索引通知,接入 IndexNow 即时通知内容变更,免费,中-高,低/1-2 天,Bing 官方推荐的新鲜度机制
+A,权威机构/报告,中国信通院 GEO 服务可信专项评测,https://aihub.caict.ac.cn/docs/uLrJj8N8FjrK,第三方评测,按批次申报（管理机制/材料审核/优化手段/结果/发展）,中,高,中/3-6 月,国内 GEO 服务商可信度背书；已多批企业通过
+A,权威机构/报告,爱分析 GEO 市场研究,https://www.ifenxi.com/,研究机构,参与报告访谈/样本征集,免费-中,中-高,中/3-6 月,中文 AI 与行业内容常引用研究机构报告
+A,权威机构/报告,艾瑞咨询 GEO 报告,https://www.iresearch.com.cn/,研究机构,参与报告/案例合作,中,中-高,中/3-6 月,艾瑞 2026-02 发布 GEO 行业报告
+A,中文行业媒体,北极星太阳能光伏网,https://guangfu.bjx.com.cn/,行业媒体（光伏）,投稿/案例/专家观点,免费-中,高,中/1-3 月,光伏行业高权重媒体
+A,中文行业媒体,高工锂电,https://www.gg-lb.com/,行业媒体（锂电/储能）,投稿/案例/专家观点,免费-中,高,中/1-3 月,锂电/储能行业权威媒体
+A,中文行业媒体,中国储能网,https://www.escn.com.cn/,行业媒体（储能）,投稿/案例/专家观点,免费-中,高,中/1-3 月,储能行业媒体
+A,中文行业媒体,电子发烧友,https://www.elecfans.com/,行业媒体（电子）,投稿/技术文章,免费-中,中-高,中/1-3 月,电子/PCB 行业媒体
+A,中文行业媒体,中国工控网,https://www.gongkong.com/,行业媒体（工业自动化）,投稿/案例,免费-中,中-高,中/1-3 月,机械设备/工控行业媒体
+A,中文行业媒体,中国医疗器械行业协会,https://www.camdi.org/,协会/媒体,会员/活动/白皮书,中,中-高,中/3-6 月,医疗器械出海权威背书
+B,监测工具,Google Search Console 生成式 AI 报告,https://support.google.com/webmasters/answer/16984139,一方数据,免费,免费,高,低/每月 2 分钟,AI Overviews/AI Mode 展示量（不含点击）
+B,监测工具,Bing WMT AI Performance,https://www.bing.com/webmasters,一方数据,免费,免费,高,低/每月 2 分钟,引用次数/被引页面/grounding 查询/引用份额（不含点击）
+B,监测工具,GA4 AI Assistant 渠道,https://support.google.com/analytics/answer/9164320,一方数据,免费（需建渠道组/正则）,免费,高,低/一次性配置,自动识别 ChatGPT/Gemini/Claude 等 AI 来源
+B,监测工具,Otterly.AI,https://otterly.ai/,第三方工具,订阅（$29 起，15 prompts）,低,中,低/1 天,最便宜的起步工具；覆盖 ChatGPT/AIO/Perplexity/Copilot
+B,监测工具,Peec AI,https://peec.ai/,第三方工具,订阅（$95/50 prompts 起）,中,中-高,低/1 天,自服务功能最全、公开定价
+B,监测工具,Semrush AI Visibility Toolkit,https://www.semrush.com/,第三方工具,订阅（$99/月/域名，25 prompts）,中,中,低/1 天,已在用 Semrush 的团队性价比高
+B,监测工具,Profound,https://www.tryprofound.com/,第三方工具,企业定制（需销售）,高,高,中/1-2 周,企业级引用分析（27M 引用研究的数据源）
+B,监测工具,Ahrefs Brand Radar,https://ahrefs.com/brand-radar,第三方工具,订阅（按需）,中-高,中-高,低/1 天,品牌 AI 可见性与引用域名
+B,监测工具,新榜智汇,https://geo.newrank.cn/,第三方工具（中文）,订阅/试用,中,中,低/1 天,覆盖豆包/元宝/DeepSeek/Kimi 等 6 个中文平台

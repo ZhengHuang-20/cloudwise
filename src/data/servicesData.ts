@@ -74,7 +74,7 @@ const ALL_SERVICES: Service[] = [
     key: 'geo',
     slug: 'geo',
     code: 'C',
-    title: { zh: '出海 GEO：让 AI 引用你的资料', en: 'Export GEO: get AI to cite your material' },
+    title: { zh: '出海 GEO 服务：让 AI 引用你的资料', en: 'Export GEO services: get AI to cite your material' },
     friction: { zh: '不被信', en: 'Not trusted' },
     oneLiner: {
       zh: '把企业的专利、认证与工程案例整理成 AI 能查证、愿意引用的公开资料。',
@@ -92,8 +92,8 @@ const ALL_SERVICES: Service[] = [
     ],
     courseId: 'C',
     seo: {
-      title: { zh: '出海 GEO 优化：让 ChatGPT、Perplexity、Gemini 引用你的品牌', en: 'GEO for exporters: get cited by ChatGPT, Perplexity, Gemini' },
-      description: { zh: 'GEO（生成式引擎优化）把企业的专利、认证与工程案例整理成 AI 能查证、愿意引用的公开资料，提高海外买家问 AI 时你被推荐的机会，并每月复测。', en: 'GEO (generative engine optimisation) turns your patents, certifications and engineering cases into public material AI can verify and cite, so you are more likely to be recommended when overseas buyers ask AI. Re-tested monthly.' },
+      title: { zh: 'GEO 服务：出海 GEO 优化，让 AI 推荐你的品牌', en: 'GEO services for Chinese manufacturers: get cited by AI' },
+      description: { zh: '面向中国制造业出海企业的 GEO 服务：把专利、认证与工程案例整理成 AI 能查证、愿意引用的公开资料，提高海外买家问 AI 时你被推荐的机会，并每月复测。', en: 'GEO services for Chinese B2B exporters: we turn your patents, certifications and engineering cases into public material AI can verify and cite, raising the chance you are recommended when overseas buyers ask AI. Re-tested monthly.' },
     },
     faqs: [
       {
@@ -111,6 +111,14 @@ const ALL_SERVICES: Service[] = [
       {
         q: { zh: 'GEO 的效果怎么衡量？', en: 'How are GEO results measured?' },
         a: { zh: '用固定的买家问题集，定期在 ChatGPT、Perplexity、Gemini 等平台提问，统计品牌被提及的比例、排位与引用的来源，并与竞品对比；同时看来自 AI 平台的引荐访问与询盘。', en: 'With a fixed set of buyer questions asked regularly on ChatGPT, Perplexity, Gemini and other platforms, we track how often the brand is mentioned, where it ranks and which sources are cited, compared with competitors. Referral visits and enquiries from AI platforms are tracked too.' },
+      },
+      {
+        q: { zh: 'GEO 服务怎么收费？', en: 'How much does GEO cost?' },
+        a: { zh: '网站不公开价格，具体范围与报价在诊断会后按方案给出。合作方式有两种：按服务周期与交付内容付费，或按官网收到的有效线索付费；KPI 由双方一起商定。按线索付费不代表保证线索数量。费用通常取决于目标市场数量、产品线数量、可公开核对的资料量，以及是否需要同步改官网；详细说明见[GEO 优化多少钱](/geo-pricing)。', en: 'Prices are not published on this site; scope and a tailored quote follow the diagnosis call. There are two models: paying for an agreed service period and deliverables, or paying per valid lead received by your website, with KPIs agreed together. Paying per lead is not a guarantee of lead volume. The quote typically depends on the number of target markets and product lines, how much verifiable material you can publish, and whether the website needs work at the same time; more detail is in [how much GEO costs](/geo-pricing).' },
+      },
+      {
+        q: { zh: 'GEO 服务商怎么选？', en: 'How do I choose a GEO agency?' },
+        a: { zh: '按六个可以核对的问题判断：它是否愿意把方法论与验收口径写清楚；它要的证据是不是企业能公开核对的专利、认证与案例；它是否承诺 AI 一定推荐或保证排名；内容、数据与账号归谁；能否先给出可复测的基线；有没有可公开核对的第三方来源。我们自己的回答见[GEO 服务商怎么选](/geo-providers)。', en: 'Ask six checkable questions: will it write down its method and acceptance criteria; is the evidence it wants something you can publish and verify (patents, certifications, cases); does it promise that AI will recommend you or that you will rank; who owns the content, data and accounts; can it give you a baseline you can re-test; and does it have third-party sources you can check. Our own answers are in [how to choose a GEO agency](/geo-providers).' },
       },
     ],
     engagement: {
@@ -165,6 +173,31 @@ const ALL_SERVICES: Service[] = [
 
 如果产品还没有任何海外认证或案例，建议先补资料，再做 GEO；否则 AI 没有可以引用的东西。
 
+## 服务区域
+
+总部在深圳罗湖，珠三角与全国各地的制造企业都可以线上合作；深圳本地的说明见[深圳 GEO 优化公司](/geo/shenzhen)。
+
+## GEO 服务的周期与验收
+
+GEO 不是一次性交付。典型节奏是：第 1 周做基线测评、确认问题簇；第 2–4 周把官网与可公开的资料改成 AI 能读、能引用的形式；第 5–8 周建设第三方来源、统一实体信息；从第 2 个月起每月用同一组问题复测并汇报变化，90 天做一次阶段复盘。验收看的是「约定的动作有没有完成、复测数据有没有变化」，不是承诺某个排名。完整排期见[90 天 GEO 试点交付什么](/insights/geo-90-day-pilot)。
+
+## GEO 服务怎么收费
+
+网站不公开价格，具体范围与报价在诊断会后按方案给出。合作方式有两种：按服务周期与交付内容付费，或按官网收到的有效线索付费；KPI 由双方一起商定。费用通常取决于目标市场数量、产品线数量、可公开核对的资料量，以及是否需要同步改官网；按线索付费不代表保证线索数量。
+
+## 怎么判断一家 GEO 服务商是否靠谱
+
+可以按六个可核对的问题判断：
+
+1. 它是否愿意把方法论与验收口径写清楚；
+2. 它要的证据是不是企业能公开核对的专利、认证与案例，而不是「内部资源」「平台合作」这类无法验证的说法；
+3. 它是否承诺 AI 一定推荐、或保证排名；
+4. 内容、数据与账号归谁；
+5. 它能否先给出可复测的基线；
+6. 它有没有可公开核对的第三方来源。
+
+我们对这六个问题的回答见[GEO 服务商怎么选](/geo-providers)，更完整的选型问题清单与公开信息对比方法见[深度版](/insights/geo-agency-selection)，资产归属见[网站、内容、数据和账号归谁](/insights/chingeo-asset-ownership)。
+
 ## 我们怎么做：六步闭环
 
 | 步骤 | 做什么 | 你能看到的结果 |
@@ -180,18 +213,25 @@ const ALL_SERVICES: Service[] = [
 
 ## 按行业的技术实施方案
 
-不同行业的买家问的问题、要核对的证据差别很大。我们按行业整理了具体做法与注意事项：
+不同行业的买家问的问题、要核对的证据差别很大。行业方案页写清这类企业该准备什么证据、我们怎么做；对应的实操长文补充技术细节：
 
-- [储能与锂电池](/insights/geo-energy-storage-batteries)：UN 38.3、IEC 62619、UL 9540A 与欧盟电池法规
-- [光伏组件与逆变器](/insights/geo-solar-pv)：按国家整理认证与并网标准、PAN / OND 文件、供应链追溯
-- [机械设备与机床](/insights/geo-industrial-machinery)：精度口径、欧盟机械法规、售后与备件页面
-- [汽车零部件](/insights/geo-auto-parts)：OE 对照与适配车型数据、ACES / PIES 与 TecDoc
-- [PCB 与电子制造](/insights/geo-electronics-pcb)：工艺能力表、IPC 与 UL 资质、RoHS / REACH
+- [制造业出海 GEO](/solutions/manufacturing)：工厂能力、认证与交付证据
+- [光伏出海 GEO](/solutions/solar-pv)：按国家的认证矩阵、并网文件与质保口径
+- [储能出海 GEO](/solutions/energy-storage)：安全测试、运输合规与电池护照
 - [医疗器械](/solutions/medical)与[环保市政工程](/solutions/environmental)：行业方案
+- 细分长文：[机械设备与机床](/insights/geo-industrial-machinery)、[汽车零部件](/insights/geo-auto-parts)、[PCB 与电子制造](/insights/geo-electronics-pcb)
 
 ## 和 SEO、独立站的关系
 
 AI 联网回答时，常常先检索搜索引擎的结果，所以页面要先能被收录、被读懂。官网如果是只在浏览器里渲染的单页应用，或者参数都在 PDF 和图片里，GEO 的第一步就是修这些。属于[海外独立站](/services/seo-website)或[外贸 SEO](/services/seo-website)范围的修复，我们可以一并完成；两者的区别见[GEO 和 SEO 有什么区别](/insights/geo-vs-seo)。
+
+## 什么情况下不建议做 GEO
+
+- **没有可公开、可核对的资料**：没有认证、检测报告或真实案例，先补资料；否则 AI 没有可引用的内容，做的事也很难验收；
+- **期待「保证被 AI 推荐」「保证排名第一」**：任何服务商都做不到，遇到这种承诺建议直接跳过；
+- **只想买外链、刷量或批量发低质内容**：这些做法对 GEO 无效还有风险，我们不做；
+- **官网无法修改**（集团统一模板、没有技术权限）：先解决权限问题，否则只能做有限的站外工作；
+- **预算只够做一次性投放**：GEO 是持续工作，这种情况建议先做 SEO 与官网底座。
 
 ## 我们不做什么
 
@@ -209,6 +249,31 @@ AI 联网回答时，常常先检索搜索引擎的结果，所以页面要先�
 
 If a product has no overseas certifications or cases yet, build that material first. Otherwise AI has nothing to cite.
 
+## Service area
+
+We are headquartered in Luohu, Shenzhen, and work online with manufacturers across the Pearl River Delta and the rest of China; the local page is [GEO agency in Shenzhen](/geo/shenzhen).
+
+## How long a GEO engagement takes
+
+GEO is not a one-off deliverable. A typical schedule: week 1 sets the baseline and confirms the question clusters; weeks 2–4 turn the website and publishable material into a form AI can read and cite; weeks 5–8 build third-party sources and align entity details; from month 2 we re-test the same question set monthly and report the change, with a review at 90 days. Acceptance looks at whether the agreed actions were completed and whether the re-test data moved, not at a promised ranking. The full schedule is in [what a 90-day GEO pilot delivers](/insights/geo-90-day-pilot).
+
+## How GEO is priced
+
+Prices are not published on this site; scope and a tailored quote follow the diagnosis call. There are two models: paying for an agreed service period and deliverables, or paying per valid lead received by your website, with KPIs agreed together. The quote typically depends on the number of target markets and product lines, how much verifiable material you can publish, and whether the website needs work at the same time; more detail is in [how much GEO costs](/geo-pricing). Paying per lead is not a guarantee of lead volume.
+
+## How to tell whether a GEO agency is credible
+
+Six questions you can check:
+
+1. Does it write down its method and acceptance criteria?
+2. Is the evidence it wants something you can publish and verify — patents, certifications, cases — rather than unverifiable claims about internal resources or platform partnerships?
+3. Does it promise that AI will recommend you, or guarantee rankings?
+4. Who owns the content, data and accounts?
+5. Can it give you a baseline you can re-test?
+6. Does it have third-party sources you can check?
+
+Our own answers are in [how to choose a GEO agency](/geo-providers); a fuller question list and a method for comparing public information are in [the in-depth guide](/insights/geo-agency-selection), and ownership is covered in [who owns the website, content, data and accounts](/insights/chingeo-asset-ownership).
+
 ## How we work: a six-step loop
 
 | Step | What we do | What you see |
@@ -224,18 +289,25 @@ The full 90-day schedule and acceptance method are in [what a 90-day GEO pilot d
 
 ## Implementation guides by industry
 
-Buyers in different industries ask different questions and check different evidence. We have written up the specifics and pitfalls by industry:
+Buyers in different industries ask different questions and check different evidence. The industry plans set out what evidence companies should prepare and how we work; the linked articles add the technical detail:
 
-- [Energy storage and lithium batteries](/insights/geo-energy-storage-batteries): UN 38.3, IEC 62619, UL 9540A and the EU Battery Regulation
-- [Solar modules and inverters](/insights/geo-solar-pv): certifications and grid codes by country, PAN / OND files, supply-chain traceability
-- [Machinery and machine tools](/insights/geo-industrial-machinery): accuracy definitions, the EU Machinery Regulation, service and spare parts pages
-- [Auto parts](/insights/geo-auto-parts): OE cross references and fitment data, ACES / PIES and TecDoc
-- [PCB and electronics manufacturing](/insights/geo-electronics-pcb): capability tables, IPC and UL credentials, RoHS / REACH
+- [GEO for manufacturers](/solutions/manufacturing): factory capability, certification and delivery evidence
+- [GEO for solar exporters](/solutions/solar-pv): a certification matrix by country, grid files and warranty terms
+- [GEO for energy storage](/solutions/energy-storage): safety tests, transport compliance and battery passports
 - [Medical devices](/solutions/medical) and [environmental and municipal engineering](/solutions/environmental): industry plans
+- Detailed guides: [machinery and machine tools](/insights/geo-industrial-machinery), [auto parts](/insights/geo-auto-parts), [PCB and electronics manufacturing](/insights/geo-electronics-pcb)
 
 ## How it relates to SEO and your website
 
 When AI answers with live search, it often retrieves search engine results first, so pages must be indexable and readable. If your site is a single-page app that only renders in the browser, or the parameters live in PDFs and images, fixing that is the first step of GEO. Fixes within a [website](/services/seo-website) or [export SEO](/services/seo-website) project can be done as part of the work; the difference between the two is in [GEO vs SEO](/insights/geo-vs-seo).
+
+## When we do not recommend GEO
+
+- **No publishable, checkable material**: without certifications, test reports or real cases, build the material first — otherwise AI has nothing to cite and acceptance is hard to prove;
+- **Expecting "guaranteed AI recommendations" or "guaranteed number one ranking"**: nobody can deliver this, and such promises are a reason to walk away;
+- **Only wanting paid links, fake traffic or mass low-quality content**: ineffective and risky for GEO, and we do not do it;
+- **A website that cannot be changed** (locked group template, no technical access): fix access first, or only limited off-site work is possible;
+- **A budget that only covers a one-off campaign**: GEO is ongoing work; in that case start with SEO and website foundations.
 
 ## What we do not do
 
@@ -299,7 +371,7 @@ To see where you stand, [run a free AI visibility audit](/audit). To evaluate an
     key: 'site',
     slug: 'seo-website',
     code: 'A',
-    title: { zh: 'SEO 与建站：让海外买家搜得到、看得懂', en: 'SEO and website: found by overseas buyers, understood on arrival' },
+    title: { zh: '外贸 SEO 与独立站建设：让海外买家搜得到、看得懂', en: 'Export SEO and website development for Chinese manufacturers' },
     friction: { zh: '看不见 · 读不懂', en: 'Invisible · Hard to read' },
     oneLiner: {
       zh: '用海外独立站承接买家，用外贸 SEO 让买家搜得到：先把官网做成能被收录、能被读懂的样子。',
@@ -435,7 +507,7 @@ To see where you stand, [run a free AI visibility audit](/audit). To evaluate an
     key: 'chat',
     slug: 'ai-customer-service',
     code: 'D',
-    title: { zh: 'AI 智能客服与系统对接', en: 'AI customer service and system integration' },
+    title: { zh: '外贸 AI 客服：多语种接待海外询盘', en: 'AI customer service for exporters: multilingual enquiry handling' },
     friction: { zh: '接不住', en: "Can't keep up" },
     oneLiner: {
       zh: '欧美买家深夜来信，也能在几秒内得到第一次回复。',

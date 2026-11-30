@@ -20,6 +20,19 @@ import { howAiPicksSuppliers } from './how-ai-picks-suppliers';
 import { howToMeasureGeoResults } from './how-to-measure-geo-results';
 import { inquiryAiAutoReply } from './inquiry-ai-auto-reply';
 import { llmsTxtGuide } from './llms-txt-guide';
+import { exportGeoGuide } from './export-geo-guide';
+import { aiSearchOptimizationGuide } from './ai-search-optimization-guide';
+import { exportWebsiteNoInquiry } from './export-website-no-inquiry';
+import { aiBuyerQuestions } from './ai-buyer-questions';
+import { aiAnswerAccuracy } from './ai-answer-accuracy';
+import { aiCrawlerLogs } from './ai-crawler-logs';
+import { multilingualGeo } from './multilingual-geo';
+import { geoMonthlyReport } from './geo-monthly-report';
+import { geoServiceContract } from './geo-service-contract';
+import { exportSitePromotionBudget } from './export-site-promotion-budget';
+import { packagingHardwareGeo } from './packaging-hardware-geo';
+import { appliancesFurnitureGeo } from './appliances-furniture-geo';
+import { geoAnnualChecklist } from './geo-annual-checklist';
 
 export type { Insight, InsightContent, InsightTopic } from './types';
 
@@ -48,6 +61,19 @@ const ALL_INSIGHTS: Insight[] = [
   howToMeasureGeoResults,
   inquiryAiAutoReply,
   llmsTxtGuide,
+  exportGeoGuide,
+  aiSearchOptimizationGuide,
+  exportWebsiteNoInquiry,
+  aiBuyerQuestions,
+  aiAnswerAccuracy,
+  aiCrawlerLogs,
+  multilingualGeo,
+  geoMonthlyReport,
+  geoServiceContract,
+  exportSitePromotionBudget,
+  packagingHardwareGeo,
+  appliancesFurnitureGeo,
+  geoAnnualChecklist,
 ];
 
 export const INSIGHTS: Insight[] = ALL_INSIGHTS.filter((item) => SHOW_FDE || item.topic !== 'fde').sort(

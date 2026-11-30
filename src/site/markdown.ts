@@ -12,6 +12,9 @@ import { AUTHORS } from '../data/authors';
 import { glossaryList } from '../data/glossaryData';
 import { HOME_FAQS } from '../data/homeFaqs';
 import { INSIGHTS } from '../data/insights';
+import { PROVIDERS_PAGE } from '../data/providersData';
+import { PRICING_PAGE } from '../data/pricingData';
+import { findCity } from '../data/citiesData';
 import { SERVICES, type Engagement, type Proof } from '../data/servicesData';
 import { BILIBILI_VIDEOS, BRAND, COMPANY, DISAMBIGUATION, OFFICIAL_ACCOUNTS, SITE_URL, TAGLINE, absoluteUrl } from '../lib/site';
 import { routeMeta } from './meta';
@@ -64,7 +67,7 @@ export const absolutizeLinks = (markdown: string, lang: Lang) =>
   markdown.replace(/\]\((\/[^)\s]*)\)/g, (_, path: string) => `](${/\.[a-z0-9]+$/i.test(path) ? absoluteUrl(path) : link(path, lang)})`);
 
 const faqLines = (items: { q: string; a: string }[], lang: Lang) =>
-  items.length ? ['', `## ${lang === 'en' ? 'Frequently asked questions' : '常见问题'}`, ...items.flatMap((f) => ['', `### ${f.q}`, '', f.a])] : [];
+  items.length ? ['', `## ${lang === 'en' ? 'Frequently asked questions' : '常见问题'}`, ...items.flatMap((f) => ['', `### ${f.q}`, '', absolutizeLinks(f.a, lang)])] : [];
 
 const bullets = (items: string[]) => items.map((item) => `- ${item}`);
 
@@ -223,11 +226,22 @@ function body(route: Route, lang: Lang): string[] {
         ...bullets(c.reusableExperience),
       ];
     }
+    case 'solutions':
+      return [
+        ...solutionList(lang).flatMap((s) => [
+          `### ${s.name}`,
+          '',
+          s.description,
+          `页面：${absoluteUrl(localizePath(`/solutions/${solutionSlug(s.id)}`, lang))}`,
+          '',
+        ]),
+      ];
     case 'solution': {
       const id = findSolution(route.slug)!.id;
       const s = solutionList(lang).find((item) => item.id === id)!;
       return [
         s.description,
+        ...(s.guide ? ['', absolutizeLinks(s.guide, lang)] : []),
         '',
         `## ${t('海外决策者各自关注什么', 'What each overseas decision-maker looks for')}`,
         ...s.overseasDecisionMakers.flatMap((d) => ['', `### ${d.role}`, ...bullets(d.focusPoints)]),
@@ -240,6 +254,7 @@ function body(route: Route, lang: Lang): string[] {
         '',
         `## ${t('合规提示', 'Compliance notes')}`,
         ...bullets(s.complianceNotes),
+        ...(s.faqs?.length ? faqLines(s.faqs, lang) : []),
       ];
     }
     case 'academy':
@@ -325,6 +340,29 @@ function body(route: Route, lang: Lang): string[] {
         ...(term.relatedLessonId ? ['', `${t('相关课程', 'Related lesson')}: ${link(lessonPath(term.relatedLessonId), lang)}`] : []),
       ];
     }
+    case 'city': {
+      const city = findCity(route.slug)!;
+      return [
+        pick(city.intro, lang),
+        '',
+        absolutizeLinks(pick(city.guide, lang), lang),
+        ...faqLines(city.faqs.map((f) => ({ q: pick(f.q, lang), a: pick(f.a, lang) })), lang),
+      ];
+    }
+    case 'pricing':
+      return [
+        pick(PRICING_PAGE.intro, lang),
+        '',
+        absolutizeLinks(pick(PRICING_PAGE.guide, lang), lang),
+        ...faqLines(PRICING_PAGE.faqs.map((f) => ({ q: pick(f.q, lang), a: pick(f.a, lang) })), lang),
+      ];
+    case 'providers':
+      return [
+        pick(PROVIDERS_PAGE.intro, lang),
+        '',
+        absolutizeLinks(pick(PROVIDERS_PAGE.guide, lang), lang),
+        ...faqLines(PROVIDERS_PAGE.faqs.map((f) => ({ q: pick(f.q, lang), a: pick(f.a, lang) })), lang),
+      ];
     case 'audit': {
       const method = findInsight('ai-visibility-audit-methodology');
       return [

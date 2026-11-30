@@ -13,6 +13,7 @@ export const googleAiOverviewsB2b: Insight = {
   relatedServices: ['seo-website', 'geo'],
   relatedTerms: ['term-ai-overviews', 'term-zero-click', 'term-aeo', 'term-eeat', 'term-structured-data'],
   relatedLessons: ['lesson-b-1-3', 'lesson-c-1-1'],
+  relatedSolutions: ['manufacturing'],
   zh: {
     title: '2026 年 Google AI 概览引用哪些网页？B2B 制造商怎么应对',
     seoTitle: '2026 年 Google AI 概览引用哪些网页？',

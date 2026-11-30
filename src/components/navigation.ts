@@ -9,6 +9,9 @@ export type TabId =
   | 'home'
   | 'services'
   | 'cases'
+  | 'solutions'
+  | 'providers'
+  | 'pricing'
   | 'academy'
   | 'insights'
   | 'glossary'
@@ -91,6 +94,27 @@ export const NAV_SERVICES: NavService[] = [
 ];
 
 const ITEM = {
+  solutions: {
+    id: 'solutions',
+    href: '/solutions',
+    label: { zh: '行业', en: 'Industries' },
+    fullLabel: { zh: '行业方案', en: 'Industry plans' },
+    desc: { zh: '8 个行业的出海 GEO 方案', en: 'GEO plans for eight industries' },
+  },
+  providers: {
+    id: 'providers',
+    href: '/geo-providers',
+    label: { zh: '选型', en: 'How to choose' },
+    fullLabel: { zh: 'GEO 服务商怎么选', en: 'How to choose a GEO agency' },
+    desc: { zh: '6 条可核验的判断标准', en: 'Six checkable criteria' },
+  },
+  pricing: {
+    id: 'pricing',
+    href: '/geo-pricing',
+    label: { zh: '费用', en: 'Cost' },
+    fullLabel: { zh: 'GEO 费用与合作方式', en: 'GEO cost and how we work' },
+    desc: { zh: '费用构成、两种合作方式与验收', en: 'What drives cost, two models and acceptance' },
+  },
   cases: {
     id: 'cases',
     href: '/cases',
@@ -146,7 +170,7 @@ const ITEM = {
 export const NAV_PRIMARY: NavItem[] = [ITEM.cases, ITEM.audit];
 
 /** 顶部导航「更多」菜单：学习与规划类入口，不占核心导航位置 */
-export const NAV_MORE: NavItem[] = [ITEM.academy, ITEM.insights, ITEM.glossary, ITEM.configurator, ITEM['deal-room']];
+export const NAV_MORE: NavItem[] = [ITEM.solutions, ITEM.providers, ITEM.pricing, ITEM.academy, ITEM.insights, ITEM.glossary, ITEM.configurator, ITEM['deal-room']];
 
 /** 页脚与移动端菜单的分组 */
 export const NAV_GROUPS: NavGroup[] = [
@@ -157,7 +181,10 @@ export const NAV_GROUPS: NavGroup[] = [
 
 export const NAV_ITEMS: NavItem[] = NAV_GROUPS.flatMap((group) => group.items);
 
-/** 只在页脚出现的页面 */
+/** 只在页脚出现的页面（全站内链，帮助商业页与区域页获得入口） */
 export const FOOTER_EXTRA: { href: string; label: Bi }[] = [
+  { href: '/geo-providers', label: { zh: 'GEO 服务商怎么选', en: 'How to choose a GEO agency' } },
+  { href: '/geo-pricing', label: { zh: 'GEO 费用说明', en: 'GEO cost' } },
+  { href: '/geo/shenzhen', label: { zh: '深圳 GEO 优化', en: 'GEO in Shenzhen' } },
   { href: '/about', label: { zh: '关于我们', en: 'About us' } },
 ];

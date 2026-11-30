@@ -8,6 +8,9 @@ import { courseList } from '../data/coursesData';
 import { glossaryList } from '../data/glossaryData';
 import { COURSE_COUNT_CN, COURSE_COUNT_EN, SERVICE_COUNT_CN, SERVICE_COUNT_EN, SHOW_FDE } from '../lib/features';
 import { BRAND } from '../lib/site';
+import { PROVIDERS_PAGE } from '../data/providersData';
+import { PRICING_PAGE } from '../data/pricingData';
+import { findCity } from '../data/citiesData';
 import { findCase, findCourse, findInsight, findLesson, findService, findSolution, findTerm, routePath, type Route } from './routes';
 
 /**
@@ -15,8 +18,34 @@ import { findCase, findCourse, findInsight, findLesson, findService, findSolutio
  * 只在英文页生效：登记后会排在候选第一位，只要「短标题 + " - ChinGEO"」放得下 60 字符就直接采用；
  * 不影响 H1、描述、JSON-LD 与 llms.txt。新增页面时若完整标题超长，在这里补一条。
  */
+/** 课程页的手工 SEO 标题与描述（按课程 slug）。只影响 <title> 与描述，不改 H1、JSON-LD 与页面正文 */
+const COURSE_SEO: Record<string, { zh: { title: string; description: string }; en: { title: string; description: string } }> = {
+  geo: {
+    zh: {
+      title: 'GEO 优化培训：让 AI 在答案里说出你的名字',
+      description:
+        'GEO 优化培训课程：从 AI 如何挑选供应商、怎么测品牌在 AI 里的位置，到六步闭环落地与自测方法，共 36 节课，适合出海企业决策者、市场总监与外贸负责人。',
+    },
+    en: {
+      title: 'GEO training course: get AI to name you in answers',
+      description:
+        'A GEO training course: how AI picks suppliers, how to measure your position inside AI, and how to run the six-step loop, with 36 lessons for export decision-makers.',
+    },
+  },
+};
+
 const EN_SHORT_TITLES: Record<string, string> = {
+  '/services/geo': 'GEO services for Chinese manufacturers',
+  '/services/seo-website': 'Export SEO and B2B website development',
+  '/services/ai-customer-service': 'AI customer service for exporters',
+  '/audit': 'Free AI visibility audit and checker',
   '/solutions/environmental': 'Environmental tech export plan',
+  '/solutions/manufacturing': 'GEO for Chinese manufacturers and factories',
+  '/solutions/solar-pv': 'GEO for solar manufacturers and exporters',
+  '/solutions/energy-storage': 'GEO for energy storage and battery exporters',
+  '/solutions/machinery': 'GEO for machinery and machine tool exporters',
+  '/solutions/auto-parts': 'GEO for auto parts and aftermarket suppliers',
+  '/solutions/pcb-electronics': 'GEO for PCB and electronics manufacturers',
   '/academy/ai-customer-service': 'Export Academy: AI customer service course',
   '/academy/website/a-1-1': 'Independent site vs platform store',
   '/academy/website/a-7-4': 'Aikang case: one week of dashboard data',
@@ -104,16 +133,27 @@ function baseMeta(route: Route, lang: Lang): PageMeta {
         description: clip(`${c.results.directOutcome}${t('目标市场：', ' Target market: ')}${c.targetMarket}${t('。', '.')}`, max),
       };
     }
+    case 'solutions':
+      return {
+        title: t('8 个行业方案：制造业出海 GEO', 'Industry plans: GEO for eight manufacturing sectors'),
+        shortTitles: [t('行业方案：制造业出海 GEO', 'Industry plans: GEO by sector')],
+        description: t(
+          '按行业组织的出海 GEO 方案：制造业、光伏、储能、机械设备、汽车零部件、PCB 电子、医疗器械与环保市政工程。写清这类企业该准备哪些可核验的资料、我们怎么做。',
+          'GEO industry plans for manufacturing, solar, storage, machinery, auto parts, PCB, medical devices and environmental engineering: what to prepare and how we work.'
+        ),
+      };
     case 'solution': {
       const id = findSolution(route.slug)!.id;
       const s = solutionList(lang).find((item) => item.id === id)!;
       const roles = s.overseasDecisionMakers.map((d) => d.role).join(t('、', ', '));
       return {
-        title: s.name,
-        description: clip(
-          t(`${s.description}写清${roles}各自关注什么、海外买家常问的问题与推荐的内容形式。`, `${s.description} What ${roles} each look for, the questions overseas buyers ask, and the content formats that answer them.`),
-          max
-        ),
+        title: s.seo?.title ?? s.name,
+        description:
+          s.seo?.description ??
+          clip(
+            t(`${s.description}写清${roles}各自关注什么、海外买家常问的问题与推荐的内容形式。`, `${s.description} What ${roles} each look for, the questions overseas buyers ask, and the content formats that answer them.`),
+            max
+          ),
       };
     }
     case 'academy':
@@ -129,10 +169,11 @@ function baseMeta(route: Route, lang: Lang): PageMeta {
       const id = findCourse(route.slug)!.id;
       const c = courseList(lang).find((item) => item.id === id)!;
       const [short, tagline] = c.title.split('——');
+      const override = COURSE_SEO[route.slug]?.[lang];
       return {
-        title: `${courseLabel(short, lang)}${t('：', ': ')}${tagline ?? short}`,
+        title: override?.title ?? `${courseLabel(short, lang)}${t('：', ': ')}${tagline ?? short}`,
         shortTitles: [t(`${courseLabel(short, lang)}｜出海学院`, `Export Academy: ${courseLabel(short, lang)}`)],
-        description: clip(`${c.subtitle}${t(`共 ${c.totalLessons} 节课，适合${c.targetAudience}。`, ` ${c.totalLessons} lessons for ${c.targetAudience}.`)}`, max),
+        description: override?.description ?? clip(`${c.subtitle}${t(`共 ${c.totalLessons} 节课，适合${c.targetAudience}。`, ` ${c.totalLessons} lessons for ${c.targetAudience}.`)}`, max),
       };
     }
     case 'lesson': {
@@ -183,13 +224,27 @@ function baseMeta(route: Route, lang: Lang): PageMeta {
       const short = first === term.questionTitle ? [] : [`${first}${t('？', '?')}`];
       return { title: term.questionTitle, shortTitles: short, description: clip(term.oneLineDefinition, max) };
     }
+    case 'city': {
+      const city = findCity(route.slug)!;
+      return { title: pick(city.seo.title, lang), description: pick(city.seo.description, lang) };
+    }
+    case 'pricing':
+      return {
+        title: pick(PRICING_PAGE.seo.title, lang),
+        description: pick(PRICING_PAGE.seo.description, lang),
+      };
+    case 'providers':
+      return {
+        title: pick(PROVIDERS_PAGE.seo.title, lang),
+        description: pick(PROVIDERS_PAGE.seo.description, lang),
+      };
     case 'audit':
       return {
-        title: t('免费 AI 可见性测评：ChatGPT、Perplexity、Gemini 会推荐你的品牌吗？', 'Free AI visibility audit: do ChatGPT, Perplexity and Gemini recommend your brand?'),
-        shortTitles: [t('免费 AI 可见性测评：AI 会推荐你的品牌吗？', 'Free AI visibility audit: does ChatGPT recommend your brand?')],
+        title: t('免费 AI 可见性检测：ChatGPT、Perplexity、Gemini 会推荐你的品牌吗？', 'Free AI visibility audit: do ChatGPT, Perplexity and Gemini recommend your brand?'),
+        shortTitles: [t('免费 AI 可见性检测：AI 会推荐你的品牌吗？', 'Free AI visibility audit and checker: does ChatGPT recommend you?')],
         description: t(
-          '输入官网或品牌名，以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，统计品牌被提及与被引用的情况，并检查官网能否被 AI 读取。免费。',
-          'Enter your website or brand. We ask ChatGPT, Perplexity and Gemini as an overseas buyer would, then score mentions, citations and site readability. Free.'
+          '免费 AI 可见性检测：输入官网或品牌名，以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，统计品牌被提及与被引用的情况，并检查官网能否被 AI 读取，可作为 AI 搜索可见性监测的基线。',
+          'Free AI visibility check: enter a website or brand. We ask ChatGPT, Perplexity and Gemini buyer-style questions, then score mentions, citations and site readability.'
         ),
       };
     case 'about':

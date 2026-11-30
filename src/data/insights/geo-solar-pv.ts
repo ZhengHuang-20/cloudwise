@@ -13,6 +13,7 @@ export const geoSolarPv: Insight = {
   relatedServices: ['geo', 'seo-website'],
   relatedTerms: ['term-structured-data', 'term-entity', 'term-hreflang'],
   relatedLessons: ['lesson-c-3-1', 'lesson-c-1-2'],
+  relatedSolutions: ['solar-pv'],
   zh: {
     title: '光伏组件与逆变器企业怎么做 GEO？2026 年技术实现与注意事项',
     seoTitle: '光伏组件与逆变器企业 GEO 指南（2026）',

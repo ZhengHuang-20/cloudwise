@@ -11,6 +11,9 @@ import { glossaryList } from '../data/glossaryData';
 import { SERVICES } from '../data/servicesData';
 import { INSIGHTS, INSIGHT_TOPIC_LABEL } from '../data/insights';
 import { HOME_FAQS } from '../data/homeFaqs';
+import { PROVIDERS_PAGE } from '../data/providersData';
+import { PRICING_PAGE } from '../data/pricingData';
+import { findCity } from '../data/citiesData';
 import { SHOW_FDE } from '../lib/features';
 import { VIDEO_META, videoPoster } from '../data/videoMeta';
 import { CONTACTS } from '../data/contactsData';
@@ -135,8 +138,20 @@ function crumbs(route: Route, lang: Lang): { name: string; path: string }[] {
     case 'service':
       return [home, { name: t('服务', 'Services'), path: '/services' }, here];
     case 'case':
-    case 'solution':
       return [home, { name: t('案例', 'Cases'), path: '/cases' }, here];
+    case 'solutions':
+      return [home, { name: t('服务', 'Services'), path: '/services' }, here];
+    case 'solution':
+      return [
+        home,
+        { name: t('服务', 'Services'), path: '/services' },
+        { name: t('行业方案', 'Industry plans'), path: '/solutions' },
+        here,
+      ];
+    case 'providers':
+    case 'pricing':
+    case 'city':
+      return [home, { name: t('服务', 'Services'), path: '/services' }, here];
     case 'course':
       return [home, { name: t('出海学院', 'Export Academy'), path: '/academy' }, here];
     case 'lesson': {
@@ -248,6 +263,19 @@ function mainEntities(route: Route, lang: Lang, pageUrl: string): Json[] {
         },
       ];
     }
+    case 'solutions':
+      return [
+        {
+          '@type': 'ItemList',
+          '@id': `${pageUrl}#plans`,
+          itemListElement: solutionList(lang).map((s, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            url: url(`/solutions/${solutionSlug(s.id)}`, lang),
+            name: s.name,
+          })),
+        },
+      ];
     case 'solution': {
       const id = findSolution(route.slug)!.id;
       const s = solutionList(lang).find((item) => item.id === id)!;
@@ -265,6 +293,7 @@ function mainEntities(route: Route, lang: Lang, pageUrl: string): Json[] {
           inLanguage: inLanguage(lang),
           mainEntityOfPage: pageUrl,
         },
+        ...(s.faqs?.length ? [faqPage(pageUrl, s.faqs)] : []),
       ];
     }
     case 'academy':
@@ -450,6 +479,25 @@ function mainEntities(route: Route, lang: Lang, pageUrl: string): Json[] {
     case 'about':
       // 创始人：只用关于页上已经写明的事实（姓名、职务、简介）
       return [person('founder', lang)];
+    case 'providers':
+      return [faqPage(pageUrl, PROVIDERS_PAGE.faqs.map((f) => ({ q: pick(f.q, lang), a: pick(f.a, lang) })))];
+    case 'pricing':
+      return [faqPage(pageUrl, PRICING_PAGE.faqs.map((f) => ({ q: pick(f.q, lang), a: pick(f.a, lang) })))];
+    case 'city': {
+      const city = findCity(route.slug)!;
+      return [
+        {
+          '@type': 'Service',
+          '@id': `${pageUrl}#service`,
+          name: pick(city.h1, lang),
+          serviceType: 'GEO services',
+          provider: orgRef,
+          areaServed: { '@type': 'City', name: pick(city.city, lang) },
+          url: pageUrl,
+        },
+        faqPage(pageUrl, city.faqs.map((f) => ({ q: pick(f.q, lang), a: pick(f.a, lang) }))),
+      ];
+    }
     case 'audit': {
       const method = findInsight('ai-visibility-audit-methodology');
       return [
@@ -474,6 +522,7 @@ function mainEntities(route: Route, lang: Lang, pageUrl: string): Json[] {
 
 const PAGE_TYPE: Partial<Record<Route['kind'], string>> = {
   about: 'AboutPage',
+  solutions: 'CollectionPage',
   services: 'CollectionPage',
   cases: 'CollectionPage',
   academy: 'CollectionPage',

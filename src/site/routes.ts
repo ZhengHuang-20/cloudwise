@@ -10,6 +10,7 @@ import { CASE_STUDIES, INDUSTRY_SOLUTIONS } from '../data/caseStudiesData';
 import { COURSES } from '../data/coursesData';
 import { GLOSSARY_TERMS } from '../data/glossaryData';
 import { INSIGHTS } from '../data/insights';
+import { CITIES, findCity } from '../data/citiesData';
 import { PAGE_UPDATED, type PageGroup } from '../lib/site';
 import {
   CONSOLE_SECTIONS,
@@ -46,7 +47,14 @@ export function resolveRoute(segments: string[] = []): Route | null {
       if (!b) return { kind: 'cases' };
       return c ? null : exists(findCase(b), { kind: 'case', slug: b });
     case 'solutions':
-      return !b || c ? null : exists(findSolution(b), { kind: 'solution', slug: b });
+      if (!b) return { kind: 'solutions' };
+      return c ? null : exists(findSolution(b), { kind: 'solution', slug: b });
+    case 'geo-providers':
+      return b ? null : { kind: 'providers' };
+    case 'geo-pricing':
+      return b ? null : { kind: 'pricing' };
+    case 'geo':
+      return !b || c ? null : exists(findCity(b), { kind: 'city', slug: b });
     case 'academy':
       if (!b) return { kind: 'academy' };
       if (!c) return exists(findCourse(b), { kind: 'course', slug: b });
@@ -79,7 +87,11 @@ const PAGE_GROUP: Record<Exclude<Route['kind'], 'insight'>, PageGroup> = {
   service: 'services',
   cases: 'cases',
   case: 'cases',
+  solutions: 'cases',
   solution: 'cases',
+  providers: 'providers',
+  pricing: 'pricing',
+  city: 'cities',
   academy: 'academy',
   course: 'academy',
   lesson: 'academy',
@@ -114,7 +126,11 @@ export function allRoutes(): Route[] {
     ...SERVICES.map((s) => ({ kind: 'service' as const, slug: s.slug })),
     { kind: 'cases' },
     ...CASE_STUDIES.map((c) => ({ kind: 'case' as const, slug: caseSlug(c.id) })),
+    { kind: 'solutions' },
     ...INDUSTRY_SOLUTIONS.map((s) => ({ kind: 'solution' as const, slug: solutionSlug(s.id) })),
+    { kind: 'providers' },
+    { kind: 'pricing' },
+    ...CITIES.map((c) => ({ kind: 'city' as const, slug: c.slug })),
     { kind: 'academy' },
     ...COURSES.map((c) => ({ kind: 'course' as const, slug: courseSlug(c.code) })),
     ...COURSES.flatMap((c) =>

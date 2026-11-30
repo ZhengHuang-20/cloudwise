@@ -13,6 +13,7 @@ export const geoIndustrialMachinery: Insight = {
   relatedServices: ['geo', 'seo-website', 'ai-customer-service'],
   relatedTerms: ['term-structured-data', 'term-entity', 'term-eeat'],
   relatedLessons: ['lesson-c-3-1', 'lesson-a-1-2'],
+  relatedSolutions: ['machinery'],
   zh: {
     title: '机械设备与机床企业怎么做 GEO？2026 年技术实现与注意事项',
     seoTitle: '机械设备与机床企业 GEO 指南（2026）',

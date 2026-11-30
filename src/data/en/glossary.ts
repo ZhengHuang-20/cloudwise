@@ -198,4 +198,37 @@ export const GLOSSARY_EN: Record<string, GlossaryEn> = {
     ],
     relatedTerms: ['AI crawlers', 'hreflang', 'Structured data'],
   },
+  'term-ai-visibility': {
+    term: 'AI visibility',
+    questionTitle: 'What is AI visibility, and how do you measure a brand’s position in AI answers?',
+    oneLineDefinition:
+      'AI visibility is how often a brand is mentioned, cited and recommended in AI answers. It is measured by asking a fixed set of buyer questions on the main AI platforms repeatedly and recording mention rate, cited sources and position, then comparing month over month.',
+    detailedExplanation:
+      'AI visibility is not a single ranking. It has three layers: mentioned (the brand name appears in the answer), cited (the answer lists your site or a third-party page as a source), and recommended (you make the shortlist). Each is harder than the last and is measured differently. The usual method is to prepare questions buyers actually ask AI (for example "which Chinese suppliers make X", "is this certificate valid", "typical lead time and MOQ"), ask each several times on ChatGPT, Perplexity and Gemini, and record whether you were mentioned, which URL was cited, and which competitors were recommended. AI answers are non-deterministic, so a single run is not a conclusion; re-test the same question set monthly and watch the rate and trend. Visibility also depends on target market, language and phrasing, so question sets should be designed per market and product line.',
+    realWorldExample:
+      'The free AI visibility audit on this site asks a fixed set of procurement questions on each platform, reports mention rate, cited sources and a total score, and checks whether AI can read the site; it also lists the competitors most often recommended, as a baseline.',
+    commonPitfalls: [
+      'Treating the result of one prompt as "AI recommends us". AI answers vary; sample several times and look at the rate.',
+      'Counting only whether the brand name appears, without recording cited sources — being mentioned is not being cited, still less being recommended.',
+      'Asking only in Chinese or only in English. Results differ by the market and language of the buyer asking.',
+    ],
+    relatedTerms: ['GEO (Generative Engine Optimisation)', 'AI Overviews (Google)', 'Citation'],
+  },
+  'term-citation': {
+    term: 'Citation',
+    questionTitle: 'What is an AI citation, and why does it matter more than being mentioned?',
+    oneLineDefinition:
+      'An AI citation is an AI answer listing a page as a source. Being cited lets readers open and check the material, and passes authority and traffic back to that page, so it is more valuable than a passing mention.',
+    detailedExplanation:
+      'When AI answers with live search it retrieves pages, extracts passages and lists some of them as sources. Being cited usually needs three things: the page can be retrieved (indexing and crawling work), the content answers the question directly (a conclusion up front, tables and numbers), and the source looks credible (author, organisation, checkable third-party citations). Citations and recommendations are different: a citation means your content was used as material, while a recommendation means you made the shortlist, which depends more on third-party consensus (directories, media, reviews, customers). To raise the chance of being cited, build one page per question and make every number and conclusion checkable.',
+    realWorldExample:
+      'When AI answers "how do I choose a GEO agency" and cites this site’s selection page, readers can open it and check the six criteria; checkable material like this is easier to cite than self-descriptive marketing.',
+    commonPitfalls: [
+      'Assuming being mentioned means being cited. A brand name without a source link cannot be checked.',
+      'Putting content only in images or PDFs, which AI cannot read and therefore will not cite.',
+      'Chasing "appearing in AI answers" without checking which page is cited — citing the wrong or an outdated page misleads readers too.',
+    ],
+    relatedTerms: ['AI visibility', 'GEO (Generative Engine Optimisation)', 'Structured data (Schema / JSON-LD)'],
+  },
 };
+

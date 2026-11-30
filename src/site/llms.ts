@@ -9,6 +9,9 @@ import { glossaryList } from '../data/glossaryData';
 import { INSIGHTS } from '../data/insights';
 import { SERVICES } from '../data/servicesData';
 import { CONTACTS } from '../data/contactsData';
+import { PROVIDERS_PAGE } from '../data/providersData';
+import { PRICING_PAGE } from '../data/pricingData';
+import { CITIES } from '../data/citiesData';
 import { SERVICE_COUNT_CN, SERVICE_COUNT_EN } from '../lib/features';
 import { BRAND, COMPANY, DISAMBIGUATION, SAME_AS, SITE_URL, TAGLINE, absoluteUrl } from '../lib/site';
 import { absolutizeLinks, engagementLines, proofLines } from './markdown';
@@ -35,15 +38,26 @@ export function llmsTxt(): string {
     '',
     `每个页面都有 Markdown 版本：在页面地址后加 .md（首页为 /index.md），例如 ${absoluteUrl('/services/geo.md')}、${absoluteUrl('/en/glossary/geo.md')}。文章更新见 RSS：${absoluteUrl('/feed.xml')}（中文）、${absoluteUrl('/en/feed.xml')}（English）。`,
     '',
+    '## 引用建议 Citation',
+    `- 中文名「${BRAND.zh}」，英文名「${BRAND.en}」，官网 ${SITE_URL}`,
+    '- 引用本站内容时请保留页面链接与页面上的更新日期；数字与结论不要改写或截断引用。',
+    '- 同一事实以本文件列出的页面为准；页面内容有更新时以页面为准，本文件只做索引。',
+    '',
     '## 服务 Services',
     ...SERVICES.map((s) => entry(pick(s.title, zh), `/services/${s.slug}`, pick(s.oneLiner, zh), zh)),
     '',
     '## 工具 Tools',
     entry('AI 可见性测评（免费）', '/audit', desc({ kind: 'audit' }, zh), zh),
     entry('方案规划', '/configurator', desc({ kind: 'configurator' }, zh), zh),
+    entry(pick(PROVIDERS_PAGE.h1, zh), '/geo-providers', pick(PROVIDERS_PAGE.intro, zh), zh),
+    entry(pick(PRICING_PAGE.h1, zh), '/geo-pricing', pick(PRICING_PAGE.intro, zh), zh),
+    `- [海外买家会问 AI 的 30 个问题（Markdown 下载）](${absoluteUrl('/resources/ai-buyer-questions-30.md')}): 按 8 个行业分组、中英对照的自查清单`,
+    `- [GEO 月报记录表模板（CSV 下载）](${absoluteUrl('/resources/geo-monthly-report-template.csv')}): 平台/问题/是否提及/引用 URL/竞品 等列`,
+    ...CITIES.map((c) => entry(pick(c.h1, zh), `/geo/${c.slug}`, pick(c.intro, zh), zh)),
     '',
     '## 案例 Case studies',
     ...caseList(zh).map((c) => entry(c.clientName, `/cases/${caseSlug(c.id)}`, c.results.directOutcome, zh)),
+    entry('行业方案', '/solutions', desc({ kind: 'solutions' }, zh), zh),
     ...solutionList(zh).map((s) => entry(s.name, `/solutions/${solutionSlug(s.id)}`, s.description, zh)),
     '',
     '## GEO 洞察 Insights',
@@ -65,15 +79,25 @@ export function llmsTxt(): string {
     ...SAME_AS.map((u) => `- 官方账号：${u}`),
     '',
     '## English',
+    '### Citation guidance',
+    `- Chinese name: ${BRAND.zh}; English name: ${BRAND.en}; website: ${SITE_URL}`,
+    '- When citing this site, keep the page URL and the date shown on the page; do not rewrite or truncate figures and conclusions.',
+    '- Pages listed in this file are the source of truth for each fact; this file is an index only.',
     entry(`${BRAND.en} home`, '/', desc({ kind: 'home' }, 'en'), 'en'),
     ...SERVICES.map((s) => entry(pick(s.title, 'en'), `/services/${s.slug}`, pick(s.oneLiner, 'en'), 'en')),
     ...INSIGHTS.map((i) => entry(i.en.title, `/insights/${i.slug}`, i.en.description, 'en')),
     ...caseList('en').map((c) => entry(c.clientName, `/cases/${caseSlug(c.id)}`, c.results.directOutcome, 'en')),
+    entry('Industry plans', '/solutions', desc({ kind: 'solutions' }, 'en'), 'en'),
     ...solutionList('en').map((s) => entry(s.name, `/solutions/${solutionSlug(s.id)}`, s.description, 'en')),
     ...courseList('en').map((c) => entry(c.title, `/academy/${courseSlug(c.code)}`, c.subtitle, 'en')),
     ...glossaryList('en').map((t) => entry(t.questionTitle, `/glossary/${termSlug(t.id)}`, t.oneLineDefinition, 'en')),
     entry('Free AI visibility audit', '/audit', desc({ kind: 'audit' }, 'en'), 'en'),
     entry(`About ${BRAND.en}`, '/about', desc({ kind: 'about' }, 'en'), 'en'),
+    entry(pick(PROVIDERS_PAGE.h1, 'en'), '/geo-providers', pick(PROVIDERS_PAGE.intro, 'en'), 'en'),
+    entry(pick(PRICING_PAGE.h1, 'en'), '/geo-pricing', pick(PRICING_PAGE.intro, 'en'), 'en'),
+    `- [30 questions overseas buyers ask AI (Markdown download)](${absoluteUrl('/resources/ai-buyer-questions-30.md')}): grouped by 8 industries, bilingual`,
+    `- [GEO monthly report log template (CSV download)](${absoluteUrl('/resources/geo-monthly-report-template.csv')}): platform, question, mention, cited URL, competitors`,
+    ...CITIES.map((c) => entry(pick(c.h1, 'en'), `/geo/${c.slug}`, pick(c.intro, 'en'), 'en')),
     '',
     '## Optional',
     `- [全文版（中文）](${absoluteUrl('/llms-full.txt')}): 服务、案例、文章、术语与课程的完整正文`,
@@ -121,7 +145,55 @@ export function llmsFullTxt(lang: Lang): string {
       ...(s.engagement ? [...engagementLines(s.engagement, lang, '####'), ''] : []),
       ...(s.proof ? [...proofLines(s.proof, lang, '####'), ''] : []),
       ...(s.guide ? [absolutizeLinks(pick(s.guide, lang), lang).replace(/^## /gm, '#### ').replace(/^### /gm, '##### '), ''] : []),
-      ...s.faqs.flatMap((f) => [`**${pick(f.q, lang)}**`, pick(f.a, lang), ''])
+      ...s.faqs.flatMap((f) => [`**${pick(f.q, lang)}**`, absolutizeLinks(pick(f.a, lang), lang), ''])
+    );
+  }
+
+  out.push('', `## ${pick(PROVIDERS_PAGE.h1, lang)}`);
+  out.push(
+    '',
+    `${t('页面：', 'Page: ')}${link('/geo-providers', lang)}`,
+    '',
+    pick(PROVIDERS_PAGE.intro, lang),
+    '',
+    absolutizeLinks(pick(PROVIDERS_PAGE.guide, lang), lang).replace(/^## /gm, '#### ').replace(/^### /gm, '##### '),
+    ...PROVIDERS_PAGE.faqs.flatMap((f) => [`**${pick(f.q, lang)}**`, absolutizeLinks(pick(f.a, lang), lang), ''])
+  );
+
+  out.push('', `## ${pick(PRICING_PAGE.h1, lang)}`);
+  out.push(
+    '',
+    `${t('页面：', 'Page: ')}${link('/geo-pricing', lang)}`,
+    '',
+    pick(PRICING_PAGE.intro, lang),
+    '',
+    absolutizeLinks(pick(PRICING_PAGE.guide, lang), lang).replace(/^## /gm, '#### ').replace(/^### /gm, '##### '),
+    ...PRICING_PAGE.faqs.flatMap((f) => [`**${pick(f.q, lang)}**`, absolutizeLinks(pick(f.a, lang), lang), ''])
+  );
+
+  for (const city of CITIES) {
+    out.push('', `## ${pick(city.h1, lang)}`);
+    out.push(
+      '',
+      `${t('页面：', 'Page: ')}${link(`/geo/${city.slug}`, lang)}`,
+      '',
+      pick(city.intro, lang),
+      '',
+      absolutizeLinks(pick(city.guide, lang), lang).replace(/^## /gm, '#### ').replace(/^### /gm, '##### '),
+      ...city.faqs.flatMap((f) => [`**${pick(f.q, lang)}**`, absolutizeLinks(pick(f.a, lang), lang), ''])
+    );
+  }
+
+  out.push('', `## ${t('行业方案', 'Industry plans')}`);
+  for (const s of solutionList(lang)) {
+    out.push(
+      '',
+      `### ${s.name}`,
+      `${t('页面：', 'Page: ')}${link(`/solutions/${solutionSlug(s.id)}`, lang)}`,
+      '',
+      s.description,
+      ...(s.guide ? [absolutizeLinks(s.guide, lang).replace(/^## /gm, '#### ').replace(/^### /gm, '##### ')] : []),
+      ...(s.faqs?.length ? s.faqs.flatMap((f) => [`**${f.q}**`, absolutizeLinks(f.a, lang), '']) : [])
     );
   }
 
@@ -168,7 +240,7 @@ export function llmsFullTxt(lang: Lang): string {
       '',
       absolutizeLinks(content.body, lang).replace(/^## /gm, '#### ').replace(/^### /gm, '##### '),
       '',
-      ...content.faqs.flatMap((f) => [`**${f.q}**`, f.a, ''])
+      ...content.faqs.flatMap((f) => [`**${f.q}**`, absolutizeLinks(f.a, lang), ''])
     );
   }
 

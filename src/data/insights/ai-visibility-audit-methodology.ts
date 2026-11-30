@@ -11,8 +11,9 @@ export const aiVisibilityAuditMethodology: Insight = {
     en: ['AI visibility audit', 'GEO audit methodology', 'how to measure brand visibility in ChatGPT'],
   },
   relatedServices: ['geo', 'seo-website'],
-  relatedTerms: ['term-geo', 'term-ai-crawlers'],
+  relatedTerms: ['term-geo', 'term-ai-crawlers', 'term-ai-visibility'],
   relatedLessons: ['lesson-c-10-2', 'lesson-c-3-1'],
+  relatedSolutions: ['manufacturing'],
   zh: {
     title: 'AI 可见性测评怎么做？2026 版测评方法、评分口径与局限',
     seoTitle: 'AI 可见性测评怎么做？2026 版方法与评分口径',

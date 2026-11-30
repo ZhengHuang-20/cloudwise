@@ -13,6 +13,7 @@ export const b2bWebsitePlatformChoice: Insight = {
   relatedServices: ['seo-website', 'ai-customer-service'],
   relatedTerms: ['term-core-web-vitals', 'term-structured-data', 'term-hreflang', 'term-ai-crawlers'],
   relatedLessons: ['lesson-a-1-1', 'lesson-a-1-2', 'lesson-d-1-2'],
+  relatedSolutions: ['manufacturing'],
   zh: {
     title: '2026 年外贸独立站什么时候需要 Next.js 定制开发？',
     description:

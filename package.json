@@ -14,7 +14,9 @@
     "seo:audit": "tsx scripts/seo-audit.ts",
     "seo:audit:live": "tsx scripts/seo-audit.ts --live",
     "seo:audit:gsc": "tsx scripts/seo-audit.ts --gsc",
-    "seo:audit:full": "tsx scripts/seo-audit.ts --live --gsc"
+    "seo:audit:full": "tsx scripts/seo-audit.ts --live --gsc",
+    "seo:qa": "tsx scripts/seo-qa.ts",
+    "monitor:stats": "tsx scripts/monitor-stats.ts"
   },
   "dependencies": {
     "@node-rs/argon2": "^2.0.2",

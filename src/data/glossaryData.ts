@@ -224,6 +224,42 @@ const ALL_GLOSSARY_TERMS: GlossaryTerm[] = [
     ],
     relatedTerms: ['AI 爬虫', 'hreflang', '结构化数据'],
     schemaType: 'DefinedTerm'
+  }  ,
+  {
+    id: 'term-ai-visibility',
+    term: 'AI 可见性（AI Visibility）',
+    englishTerm: 'AI Visibility',
+    category: 'SEO/GEO',
+    questionTitle: '什么是 AI 可见性？怎么衡量品牌在 AI 回答里的位置？',
+    oneLineDefinition: 'AI 可见性指品牌在 AI 回答里被提到、被引用和被推荐的多少。衡量方式是用固定的买家问题在主流 AI 平台反复提问，记录提及率、引用来源与排位，并按月对比。',
+    detailedExplanation: `AI 可见性不是单一排名，而是三个层次：被提到（回答里出现品牌名）、被引用（回答把官网或第三方页面列为来源）、被推荐（进入候选名单）。三者难度依次上升，衡量的方式也不同。常用的做法是准备一组买家真正会问的问题（例如「某类中国供应商有哪些」「某认证是否有效」「交期与 MOQ」），在 ChatGPT、Perplexity、Gemini 等平台各问多次，记录每次是否提及、引用了哪个 URL、推荐了哪些竞品。AI 回答具有随机性，单次结果不能当作结论，要按月用同一组问题复测，看比例与趋势。AI 可见性会受目标市场、语言和提问方式影响，因此问题集要按市场与产品线分别设计。`,
+    realWorldExample: '本站的免费 AI 可见性检测会用固定的采购问题向各平台提问，输出提及率、引用来源与总分，并检查官网能否被 AI 读取；报告同时列出被推荐最多的竞品，作为基线。',
+    commonPitfalls: [
+      '把一次提问的结果当成「AI 推荐了我们」。AI 回答有随机性，需要多次采样看比例。',
+      '只统计品牌名有没有出现，不记录引用来源——有提及不等于有引用，更不等于被推荐。',
+      '只问中文或只问英文。买家在哪个市场、用什么语言提问，结果会不一样。'
+    ],
+    relatedTerms: ['GEO (生成式引擎优化)', 'AI Overviews', '引用来源'],
+    relatedLessonId: 'lesson-c-1-1',
+    schemaType: 'DefinedTerm'
+  },
+  {
+    id: 'term-citation',
+    term: '引用来源（Citation）',
+    englishTerm: 'Citation',
+    category: 'SEO/GEO',
+    questionTitle: '什么是 AI 引用（Citation）？为什么它比被提到更重要？',
+    oneLineDefinition: 'AI 引用是 AI 在回答里把某个网页列为信息来源。被引用意味着读者可以点开核对，也会把权重与流量带回该页面，所以比只被提到更有价值。',
+    detailedExplanation: `AI 在联网回答时会检索网页、抽取段落，再把其中一部分作为「来源」列出。被引用通常需要三个条件：页面能被检索到（索引与抓取正常）、内容能直接回答问题（段首有结论、有表格与数字）、来源本身可信（作者、机构、可核对的第三方引用）。引用与推荐不是一回事：被引用说明你的内容被当作资料使用，被推荐才说明你进入候选名单；后者更多取决于站外的第三方共识（目录、媒体、评价、客户）。想提高被引用的机会，优先做「一个页面回答一个问题」的内容，并让数字与结论都能被核对。`,
+    realWorldExample: '当 AI 回答「GEO 服务商怎么选」时，如果引用了本站的选型页，读者可以点开核对 6 条标准；这类可核对的内容比自述式的宣传更容易被列为来源。',
+    commonPitfalls: [
+      '以为被提到就等于被引用。回答里出现品牌名但没有来源链接时，读者无法核对。',
+      '把内容做成图片或 PDF，AI 读不到，自然也不会引用。',
+      '只追求「进入 AI 回答」，不检查被引用的页面是否正确——引用错页或引用旧页也会带来误导。'
+    ],
+    relatedTerms: ['AI 可见性', 'GEO (生成式引擎优化)', '结构化数据'],
+    relatedLessonId: 'lesson-c-3-1',
+    schemaType: 'DefinedTerm'
   }
 ];
 

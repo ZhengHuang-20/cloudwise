@@ -12,6 +12,10 @@ import { ServiceDetailView } from '../views/ServiceDetailView';
 import { CasesView } from '../views/CasesView';
 import { CaseDetailView } from '../views/CaseDetailView';
 import { SolutionDetailView } from '../views/SolutionDetailView';
+import { SolutionsView } from '../views/SolutionsView';
+import { ProvidersView } from '../views/ProvidersView';
+import { PricingView } from '../views/PricingView';
+import { CityView } from '../views/CityView';
 import { AcademyView } from '../views/AcademyView';
 import { CourseView } from '../views/CourseView';
 import { LessonView } from '../views/LessonView';
@@ -47,8 +51,16 @@ export function RouteView({ route, data }: { route: Route; data: PageData }) {
       return <CasesView />;
     case 'case':
       return <CaseDetailView slug={route.slug} />;
+    case 'solutions':
+      return <SolutionsView />;
     case 'solution':
       return <SolutionDetailView slug={route.slug} />;
+    case 'providers':
+      return <ProvidersView />;
+    case 'pricing':
+      return <PricingView />;
+    case 'city':
+      return <CityView slug={route.slug} />;
     case 'academy':
       return <AcademyView />;
     case 'course':

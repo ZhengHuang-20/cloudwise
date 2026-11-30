@@ -4,6 +4,8 @@ import { Check, ChevronRight } from 'lucide-react';
 import { caseList, solutionList } from '../data/caseStudiesData';
 import { useLang } from '../context/LanguageContext';
 import { PageHeader } from '../components/ui/PageHeader';
+import { FaqList } from '../components/FaqList';
+import { Markdown } from '../components/Markdown';
 import { caseSlug, findSolution } from '../site/links';
 import { useSite } from '../site/SiteContext';
 import { splitName } from './CasesView';
@@ -19,13 +21,23 @@ export const SolutionDetailView: React.FC<{ slug: string }> = ({ slug }) => {
   return (
     <div>
       <PageHeader
-        breadcrumbs={[{ label: t('案例', 'Cases'), href: '/cases' }, { label: sol.name }]}
+        breadcrumbs={[
+          { label: t('服务', 'Services'), href: '/services' },
+          { label: t('行业方案', 'Industry plans'), href: '/solutions' },
+          { label: sol.name },
+        ]}
         eyebrow={t('行业方案', 'Industry plan')}
         title={sol.name}
         intro={sol.description}
       />
 
       <div className="layout-text space-y-5 pb-[clamp(4.5rem,2.5rem+6vw,8.75rem)]">
+        {sol.guide && (
+          <article className="tile">
+            <Markdown source={sol.guide} />
+          </article>
+        )}
+
         <section className="tile" aria-labelledby="dm-title">
           <h2 id="dm-title" className="text-title-2">
             {t('海外决策者关注什么', 'What overseas decision-makers focus on')}
@@ -80,6 +92,12 @@ export const SolutionDetailView: React.FC<{ slug: string }> = ({ slug }) => {
             ))}
           </ul>
         </section>
+
+        {sol.faqs && sol.faqs.length > 0 && (
+          <div className="tile">
+            <FaqList items={sol.faqs} />
+          </div>
+        )}
 
         {relatedCase && (
           <Link href={path(`/cases/${caseSlug(relatedCase.id)}`)} className="tile interactive group flex flex-col items-start">

@@ -333,8 +333,8 @@ const ALL_COURSES: Course[] = [
   {
     id: 'course-c-geo',
     code: 'C',
-    title: 'GEO——让 AI 在答案里说出你的名字',
-    subtitle: '云端智荐旗舰课：AI 如何挑选供应商、如何衡量你在 AI 里的位置、如何按六步闭环持续改进。',
+    title: 'GEO 优化培训——让 AI 在答案里说出你的名字',
+    subtitle: 'GEO 优化培训课：AI 如何挑选供应商、如何衡量你在 AI 里的位置、如何按六步闭环持续改进，以及怎么自己做一次基线检测。',
     targetAudience: '出海企业决策者、市场总监、外贸业务掌门人',
     totalModules: 10,
     totalLessons: 36,

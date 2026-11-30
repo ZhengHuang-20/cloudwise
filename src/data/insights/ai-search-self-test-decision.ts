@@ -17,8 +17,9 @@ export const aiSearchSelfTestDecision: Insight = {
     ],
   },
   relatedServices: ['geo', 'seo-website'],
-  relatedTerms: ['term-geo', 'term-zero-click'],
+  relatedTerms: ['term-geo', 'term-zero-click', 'term-ai-visibility'],
   relatedLessons: ['lesson-c-1-1'],
+  relatedSolutions: ['manufacturing'],
   zh: {
     title: '2026 年 AI 搜索要不要研究？半天自测，按结果决定下一步',
     seoTitle: '2026 年要不要研究 AI 搜索？半天自测再决定',

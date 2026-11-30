@@ -13,6 +13,7 @@ export const geoElectronicsPcb: Insight = {
   relatedServices: ['geo', 'seo-website', 'ai-customer-service'],
   relatedTerms: ['term-structured-data', 'term-entity', 'term-eeat'],
   relatedLessons: ['lesson-c-3-1', 'lesson-a-1-2'],
+  relatedSolutions: ['pcb-electronics'],
   zh: {
     title: 'PCB 与电子制造企业怎么做 GEO？2026 年技术实现与注意事项',
     seoTitle: 'PCB 与电子制造企业 GEO 指南（2026）',

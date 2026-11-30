@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import Link from 'next/link';
-import { ChevronRight } from 'lucide-react';
+import { Check, ChevronRight } from 'lucide-react';
 import { PageHeader } from '../components/ui/PageHeader';
 import { FaqList } from '../components/FaqList';
 import { useLang } from '../context/LanguageContext';
@@ -8,7 +8,7 @@ import { useSite } from '../site/SiteContext';
 import type { PageData } from '../site/pageData';
 import { VisibilityAudit } from './home/LazyVisibilityAudit';
 
-/** AI 可见性测评独立页 /audit（首页的 #audit 区块是同一个组件） */
+/** AI 可见性检测独立页 /audit（首页的 #audit 区块是同一个组件） */
 export const AuditView: React.FC<{ method?: PageData['auditMethod'] }> = ({ method }) => {
   const { t, path } = useLang();
   const { openBooking, navigate } = useSite();
@@ -38,14 +38,37 @@ export const AuditView: React.FC<{ method?: PageData['auditMethod'] }> = ({ meth
     },
   ];
 
+  const reportItems = [
+    t(
+      '官网可读性：AI 爬虫能不能访问、不执行 JavaScript 时有没有正文、有没有结构化数据、sitemap 与 llms.txt。',
+      'Site readability: whether AI crawlers can access the site, whether there is body text without JavaScript, and whether structured data, a sitemap and llms.txt exist.'
+    ),
+    t(
+      '各平台原始回答：以买家身份提问的问题清单，以及 ChatGPT、Perplexity、Gemini 返回的原文。',
+      'Raw answers per platform: the buyer question list and the original answers returned by ChatGPT, Perplexity and Gemini.'
+    ),
+    t(
+      '提及与引用：品牌被提到的次数、被引用的网页，以及是否进入推荐名单。',
+      'Mentions and citations: how often the brand is mentioned, which pages are cited, and whether it makes the shortlist.'
+    ),
+    t(
+      '竞品对比：同一组问题里被推荐最多的品牌，作为参照。',
+      'Competitor comparison: the brands most often recommended for the same questions, as a reference.'
+    ),
+    t(
+      '下一步清单：按优先级排列的改进建议，包括哪些可以自己做。',
+      'Next steps: prioritised improvements, including what you can do without an agency.'
+    ),
+  ];
+
   return (
     <div>
       <PageHeader
         eyebrow={t('免费工具', 'Free tool')}
-        title={t('AI 可见性测评：AI 会向海外买家推荐你吗？', 'AI visibility audit: will AI recommend you to overseas buyers?')}
+        title={t('AI 可见性检测：AI 会向海外买家推荐你吗？', 'AI visibility check: will AI recommend you to overseas buyers?')}
         intro={t(
-          '输入官网或品牌名，几分钟内看到 ChatGPT、Perplexity、Gemini 是否提到你、引用了哪些网页，以及官网能否被 AI 读取。',
-          'Enter your website or brand name. Within minutes, see whether ChatGPT, Perplexity and Gemini mention you, which pages they cite, and whether AI can read your website.'
+          '免费 AI 可见性检测：输入官网或品牌名，几分钟内看到 ChatGPT、Perplexity、Gemini 是否提到你、引用了哪些网页，以及官网能否被 AI 读取；结果也可以作为后续 AI 搜索可见性监测的基线。',
+          'Free AI visibility check: enter your website or brand name and, within minutes, see whether ChatGPT, Perplexity and Gemini mention you, which pages they cite, and whether AI can read your website. The result also works as a baseline for ongoing AI search visibility monitoring.'
         )}
       />
 
@@ -54,7 +77,7 @@ export const AuditView: React.FC<{ method?: PageData['auditMethod'] }> = ({ meth
       <div className="layout-text pb-[clamp(4.5rem,2.5rem+6vw,8.75rem)]">
         <section aria-labelledby="how-title" className="pt-[clamp(4rem,2.5rem+4vw,6rem)]">
           <h2 id="how-title" className="text-title-1">
-            {t('测评怎么做', 'How the audit works')}
+            {t('AI 可见性检测怎么做', 'How the AI visibility check works')}
           </h2>
           <ol className="mt-8 grid gap-5 md:grid-cols-3">
             {steps.map((step, i) => (
@@ -71,6 +94,26 @@ export const AuditView: React.FC<{ method?: PageData['auditMethod'] }> = ({ meth
               <ChevronRight />
             </Link>
           )}
+        </section>
+
+        <section aria-labelledby="report-title" className="mt-16">
+          <h2 id="report-title" className="text-title-2">
+            {t('检测报告里会看到什么', 'What the report includes')}
+          </h2>
+          <ul className="mt-6 grid gap-3 md:grid-cols-2">
+            {reportItems.map((item) => (
+              <li key={item} className="flex gap-3 text-body">
+                <Check className="mt-1 h-5 w-5 shrink-0 text-success" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-caption text-label-secondary">
+            {t(
+              '样本有限：AI 回答有随机性，单次检测不能代表长期结果；我们也不承诺排名或「保证 AI 推荐」。',
+              'Sample size is limited: AI answers vary, so one check is not a long-term result, and we do not promise rankings or guaranteed recommendations.'
+            )}
+          </p>
         </section>
 
         {method && <FaqList items={method.faqs} className="mt-16" />}

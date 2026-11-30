@@ -130,9 +130,33 @@ function chatFallback(r: ChatRequest) {
     intentReason = '询问合作费用，进入高意向商务评估阶段';
     services.push(`整体服务组合（${count}项全做）`);
     next = '建议打开站内“方案规划”查看交付周期与交付物，再预约 30 分钟诊断会获取定制方案。';
+  } else if (has('服务商', '选型', '哪家好', '怎么选', '对比', '靠谱')) {
+    answer =
+      '选 GEO 服务商，建议按六条可核验的标准逐项核对：① 方法论与验收口径是否写清楚；② 证据链是否能被第三方核对（专利、认证、案例）；③ 是否承诺「保证 AI 推荐/排名」；④ 内容、数据与账号归谁；⑤ 能否先给出可复测的基线；⑥ 有没有可公开核对的第三方来源。\n\n我们把这六条和自己的回答都公开在选型页上，可以直接拿去核对任何一家服务商，包括我们。';
+    intent = 'MEDIUM';
+    intentReason = '正在比较 GEO 服务商，处于选型阶段';
+    services.push('出海 GEO 优化');
+    next = '打开「GEO 服务商怎么选」（chingeo.com/geo-providers），按六条标准逐项核对；需要时可以先用免费检测拿到基线。';
+    citations.push('GEO 服务商怎么选（chingeo.com/geo-providers）');
+  } else if (has('行业方案', '制造业', '光伏', '储能', '机械', '汽配', '汽车零部件', 'pcb', '电子制造', '医疗', '环保')) {
+    answer =
+      '我们按行业整理了 GEO 方案，写清这类企业的买家会问 AI 什么、官网要准备哪些可核验的证据：制造业、光伏、储能、机械设备、汽车零部件、PCB 与电子制造、医疗器械、环保与市政工程。\n\n如果你告诉我主营品类和目标市场，我也可以直接说这类产品最该先补的三类证据。';
+    intent = 'MEDIUM';
+    intentReason = '关注本行业的 GEO 做法，处于方案评估阶段';
+    services.push('出海 GEO 优化', '外贸 SEO 优化');
+    next = '打开行业方案页（chingeo.com/solutions）选择你的行业，看该类企业该准备的证据与做法。';
+    citations.push('行业方案（chingeo.com/solutions）');
+  } else if (has('检测', '测评', '监测', '检查', 'audit', '基线')) {
+    answer =
+      '免费的 AI 可见性检测会做两件事：① 以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，统计品牌被提及、被引用的次数与引用页面；② 检查官网能否被 AI 读取（AI 爬虫、正文、结构化数据、sitemap）。结果可以作为后续按月复测的基线。\n\n注意：AI 回答有随机性，单次检测不代表长期结果，我们也不承诺排名或「保证 AI 推荐」。';
+    intent = 'MEDIUM';
+    intentReason = '关注 AI 可见性检测与基线，处于问题确认阶段';
+    services.push('AI 可见性测评');
+    next = '打开检测页（chingeo.com/audit）输入官网或品牌名，几分钟后拿到基线报告。';
+    citations.push('AI 可见性检测（chingeo.com/audit）');
   } else if (has('geo', 'chatgpt', 'ai推荐', '可见性')) {
     answer =
-      'GEO（生成式引擎优化）是我们最具差异化的旗舰服务。不同于传统 SEO 仅在搜索结果列表排位，GEO 的核心是提高 ChatGPT、Perplexity、Gemini 等主流 AI 在向海外采购商推荐供应商时提到并引用您的品牌的机会；AI 的回答没有人能保证，所以我们每月用固定问题复测并汇报。\n\n我们通过六步闭环（诊断、建模、内容、信源、口碑、监测）建立权威证据链。以爱康医疗为例，我们新建的海外官网在 Google 搜索近 3 个月有 272 次点击（Search Console 数据），ChatGPT 连续数月带来引荐访问（来自客户的 Google Analytics 4 记录）。\n\n如果希望费用和效果挂钩，GEO 可以选择按线索付费，KPI 也由双方商定。';
+      'GEO（生成式引擎优化）是我们最具差异化的旗舰服务。不同于传统 SEO 仅在搜索结果列表排位，GEO 的核心是提高 ChatGPT、Perplexity、Gemini 等主流 AI 在向海外采购商推荐供应商时提到并引用您的品牌的机会；AI 的回答没有人能保证，所以我们每月用固定问题复测并汇报。\n\n我们通过六步闭环（诊断、建模、内容、信源、口碑、监测）建立权威证据链。以爱康医疗为例，我们新建的海外官网在 Google 搜索近 3 个月有 272 次点击（Search Console 数据，点击最多的是品牌词）。AI 平台的引荐访问以客户后台记录为准，对话里不承诺具体数字。\n\n如果希望费用和效果挂钩，GEO 可以选择按线索付费，KPI 也由双方商定。';
     intent = 'HIGH';
     intentReason = '主动咨询最新 GEO 旗舰技术，具备强烈获客升级意向';
     services.push('出海 GEO 优化', '外贸 SEO 优化');
@@ -153,8 +177,10 @@ function chatFallback(r: ChatRequest) {
     services.push('FDE 驻场工程师服务');
     next = '建议预约 60 分钟技术对接评估会，与我们的技术专家面对面梳理系统现状。';
   } else {
-    const connect = show ? '经验、系统与 AI 没打通，由 FDE 驻场解决' : '询盘与 CRM、ERP 系统没打通';
-    answer = `您好，我是云端智荐 AI 售前顾问。我们专注解决中国企业出海获客全链路的五个卡点：看不见（SEO/GEO）、读不懂（独立站）、不被信（权威内容）、接不住（AI 客服）、连不上（${connect}）。\n\n您可以告诉我您企业的主营产品和目前海外获客遇到的主要困扰，我将为您梳理最精准的破局路径。`;
+    const pain = show
+      ? '五个卡点：看不见（SEO/GEO）、读不懂（独立站）、不被信（权威内容）、接不住（AI 客服）、连不上（经验、系统与 AI 没打通，由 FDE 驻场解决）'
+      : '四个卡点：看不见（SEO/GEO）、读不懂（独立站）、不被信（权威内容）、接不住（AI 客服）';
+    answer = `您好，我是云端智荐 AI 售前顾问。我们专注解决中国企业出海获客全链路的${pain}。\n\n您可以告诉我您企业的主营产品和目前海外获客遇到的主要困扰，我将为您梳理最精准的破局路径。`;
     intent = 'LOW';
     intentReason = '初次探索交流';
     services.push('AI 可见性测评', '独立站建站');
@@ -203,9 +229,33 @@ function chatFallbackEn(r: ChatRequest) {
     intentReason = 'Asked about cost, so the conversation has moved into a high-intent commercial assessment';
     services.push(`Full package (all ${countEn} services)`);
     next = 'Open the Project planner to review timelines and deliverables, then book a 30-minute diagnosis call for a tailored plan.';
+  } else if (has('choose', 'selection', 'which agency', 'compare', 'credible', 'trust')) {
+    answer =
+      'When choosing a GEO agency, check six verifiable criteria: (1) is the method and acceptance criteria written down; (2) can the evidence be checked by a third party (patents, certifications, cases); (3) does it promise guaranteed AI recommendations or rankings; (4) who owns the content, data and accounts; (5) can it give you a re-testable baseline; (6) does it have public, checkable third-party sources.\n\nWe publish all six, with our own answers, on the selection page — use it to check any provider, including us.';
+    intent = 'MEDIUM';
+    intentReason = 'Comparing GEO agencies and in the selection stage';
+    services.push('Export GEO');
+    next = 'Open "How to choose a GEO agency" (chingeo.com/en/geo-providers) and check each criterion; run the free audit first if you need a baseline.';
+    citations.push('How to choose a GEO agency (chingeo.com/en/geo-providers)');
+  } else if (has('industry', 'manufacturing', 'solar', 'storage', 'machinery', 'auto parts', 'pcb', 'medical', 'environmental')) {
+    answer =
+      'We publish GEO plans by industry, setting out what buyers in that industry ask AI and what verifiable evidence the website should prepare: manufacturing, solar, energy storage, machinery, auto parts, PCB and electronics, medical devices, and environmental and municipal engineering.\n\nTell me your product category and target market and I can point to the three kinds of evidence to fix first.';
+    intent = 'MEDIUM';
+    intentReason = 'Asking about GEO for a specific industry, evaluating options';
+    services.push('Export GEO', 'Export SEO');
+    next = 'Open the industry plans (chingeo.com/en/solutions), pick your industry and see the evidence checklist and approach.';
+    citations.push('Industry plans (chingeo.com/en/solutions)');
+  } else if (has('audit', 'check', 'monitor', 'baseline', 'test', 'visibility check')) {
+    answer =
+      'The free AI visibility check does two things: (1) asks ChatGPT, Perplexity and Gemini questions as an overseas buyer would, scoring mentions, citations and cited pages; (2) checks whether AI can read your website (AI crawlers, body text, structured data, sitemap). The result works as a baseline for monthly re-tests.\n\nNote: AI answers vary, so one check is not a long-term result, and we do not promise rankings or guaranteed recommendations.';
+    intent = 'MEDIUM';
+    intentReason = 'Asking about AI visibility checks and baselines';
+    services.push('AI visibility audit');
+    next = 'Open the check (chingeo.com/en/audit), enter your website or brand and get a baseline report in minutes.';
+    citations.push('AI visibility check (chingeo.com/en/audit)');
   } else if (has('geo', 'chatgpt', 'perplexity', 'gemini', 'visibility', 'recommend')) {
     answer =
-      'GEO (generative engine optimisation) is our most distinctive flagship service. Unlike traditional SEO, which only competes for positions in a results list, GEO raises the chance that ChatGPT, Perplexity, Gemini and other leading AI tools mention and cite your brand when they recommend suppliers to overseas buyers. Nobody can guarantee what an AI will answer, so we re-test a fixed set of questions every month and report the change.\n\nWe build the evidence chain through a six-step closed loop: diagnosis, modelling, content, sources, reputation and monitoring. Aikang Medical is an example: the new overseas site had 272 clicks from Google Search in 3 months (Search Console data), and ChatGPT has sent referral visits for several months (from the client’s Google Analytics 4 records).\n\nIf you want the fee tied to results, GEO can be paid for per lead, with the KPIs agreed between us.';
+      'GEO (generative engine optimisation) is our most distinctive flagship service. Unlike traditional SEO, which only competes for positions in a results list, GEO raises the chance that ChatGPT, Perplexity, Gemini and other leading AI tools mention and cite your brand when they recommend suppliers to overseas buyers. Nobody can guarantee what an AI will answer, so we re-test a fixed set of questions every month and report the change.\n\nWe build the evidence chain through a six-step closed loop: diagnosis, modelling, content, sources, reputation and monitoring. Aikang Medical is an example: the new overseas site had 272 clicks from Google Search in 3 months (Search Console data, and the top query by clicks is a brand term). AI referral traffic is reported per the client’s own analytics; we do not promise specific numbers in a chat.\n\nIf you want the fee tied to results, GEO can be paid for per lead, with the KPIs agreed between us.';
     intent = 'HIGH';
     intentReason = 'Asked about the flagship GEO service, with a strong intent to upgrade lead generation';
     services.push('Export GEO', 'Export SEO');
@@ -226,8 +276,10 @@ function chatFallbackEn(r: ChatRequest) {
     services.push('FDE on-site engineering service');
     next = 'Book a 60-minute technical integration review to go through your current systems face to face with our technical experts.';
   } else {
-    const connect = show ? 'experience, systems and AI are not yet connected, to be solved by an FDE on-site' : 'enquiries are not yet connected to the CRM and ERP';
-    answer = `Hello. I am the ChinGEO AI pre-sales advisor. We focus on the five bottlenecks in an export company’s overseas lead-generation chain: invisible (SEO/GEO), hard to read (websites), not trusted (authoritative content), can’t keep up (AI customer service), and not connected (${connect}).\n\nTell me about your main products and the biggest challenges you face in overseas lead generation today, and I will map out the most precise route forward.`;
+    const pain = show
+      ? 'five bottlenecks: invisible (SEO/GEO), hard to read (websites), not trusted (authoritative content), can’t keep up (AI customer service) and not connected (experience, systems and AI are not yet connected, solved by an FDE on-site)'
+      : 'four bottlenecks: invisible (SEO/GEO), hard to read (websites), not trusted (authoritative content) and can’t keep up (AI customer service)';
+    answer = `Hello. I am the ChinGEO AI pre-sales advisor. We focus on the ${pain} in an export company’s overseas lead-generation chain.\n\nTell me about your main products and the biggest challenges you face in overseas lead generation today, and I will map out the most precise route forward.`;
     intent = 'LOW';
     intentReason = 'Early exploratory conversation';
     services.push('AI visibility audit', 'Overseas websites');

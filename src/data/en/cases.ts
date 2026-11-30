@@ -22,6 +22,12 @@ export interface CaseStudyEn {
 export interface SolutionEn {
   name: string;
   description: string;
+  /** 可选：SEO 标题与描述（缺省用 name / description） */
+  seo?: { title: string; description: string };
+  /** 可选：行业方案正文（Markdown 子集，站内链接写相对路径，会自动加 /en 前缀） */
+  guide?: string;
+  /** 可选：常见问题 */
+  faqs?: { q: string; a: string }[];
   overseasDecisionMakers: { role: string; focusPoints: string[] }[];
   recommendedContentFormat: string[];
   complianceNotes: string[];
@@ -172,6 +178,414 @@ export const SOLUTIONS_EN: Record<string, SolutionEn> = {
     ],
     complianceNotes: [
       'State clearly that the products apply to local European and US engineering standards (such as BS EN 17152-1 and ASTM)',
+    ],
+  },
+  'solution-manufacturing': {
+    name: 'GEO for Chinese manufacturers: get found when buyers ask AI',
+    description:
+      'An industry plan for Chinese factories: turn capacity, equipment, certifications and delivery capability into public material AI can verify and cite, so overseas buyers are more likely to see you when they ask AI for suppliers.',
+    seo: {
+      title: 'GEO for Chinese manufacturers and factories',
+      description:
+        'A GEO plan for Chinese manufacturers: publish verifiable capacity, equipment, certification and delivery evidence so AI can cite you when buyers ask.',
+    },
+    guide: `## What overseas buyers ask AI
+
+Procurement managers and engineers now ask AI directly: "Is this Chinese factory reliable?", "Which suppliers can do this process?", "What are the MOQ and lead times?", "Do they have ISO or IATF certification?" AI assembles its shortlist from public material it can find, not only from whoever advertises.
+
+## What to publish as verifiable evidence
+
+- Factory and lines: floor area, equipment list, key processes, capacity and lead-time ranges (with checkable figures);
+- Quality and certification: certificate name, number, validity and scope;
+- Products and processes: material grades, tolerances, surface treatment, packaging and container loading;
+- Real projects: industries and applications that customers have agreed to publish;
+- Organisation: legal name, address, founding date and checkable official accounts.
+
+## How we work
+
+1. Map the buyers' question clusters and choose which to own;
+2. Rewrite the website material into passages and tables AI can quote directly;
+3. Build third-party sources in industry directories, associations, trade-fair listings and certification databases;
+4. Re-test with the same question set every month and record changes in mentions and citations.
+
+## Common mistakes
+
+- Keeping parameters only in PDFs and images that AI cannot read;
+- Writing "a professional manufacturer" with nothing checkable behind it;
+- Checking search engines only, without checking whether AI crawlers can access the site;
+- Describing one test result as "consistently recommended".
+
+See where you stand with a [free AI visibility check](/audit); more detail by industry: [machinery and machine tools](/insights/geo-industrial-machinery), [PCB and electronics](/insights/geo-electronics-pcb), [auto parts](/insights/geo-auto-parts).`,
+    faqs: [
+      {
+        q: 'How is GEO different from export SEO for a manufacturer?',
+        a: 'SEO aims to rank a page in search results; GEO aims to be mentioned and cited inside AI answers, which also needs verifiable material and third-party sources. Both share the same website, so fix the SEO foundation first and build citation assets on top.',
+      },
+      {
+        q: 'Can a factory with no English material do GEO?',
+        a: 'Yes, usually starting with certifications, equipment lists and product parameters. What matters is not the writing style but whether a third party can check the facts: certificate numbers, standards and test reports must be clear.',
+      },
+      {
+        q: 'How long does it take to see a change?',
+        a: 'We do not promise a timeline. We start with a baseline audit, then re-test the same question set monthly and record changes in mentions and citations, alongside visits and enquiries from AI platforms.',
+      },
+    ],
+    overseasDecisionMakers: [
+      { role: 'OEM and distributor procurement', focusPoints: ['Checkable capacity and lead times', 'Certification scope and validity', 'MOQ and payment terms'] },
+      { role: 'Design and process engineers', focusPoints: ['Tolerances and process capability', 'Material grades and test reports', 'Sampling and change control'] },
+      { role: 'Compliance and quality leads', focusPoints: ['ISO / IATF system certification', 'Third-party testing and factory audits', 'Traceability and batch consistency'] },
+    ],
+    recommendedContentFormat: [
+      'A factory capability page with equipment, key processes and capacity in HTML tables',
+      'A certification register with standards, numbers, issuing bodies and validity',
+      'Process capability and tolerance tables with test methods',
+      'Project case pages with industries, applications and regions, where customers allow',
+    ],
+    complianceNotes: [
+      'No invented capacity, customers or certifications; certificates must match the originals',
+      'Customer names and projects need written permission before publication',
+      'No unprovable terms such as "leading" or "number one"',
+      'No promise that AI will recommend you or that rankings are guaranteed',
+    ],
+  },
+  'solution-solar-pv': {
+    name: 'GEO for solar exporters: get your modules and inverters cited',
+    description:
+      'An industry plan for solar module, inverter and storage suppliers: organise certifications, grid files, parameters and warranty terms by market so AI can find and cite your material when buyers ask.',
+    seo: {
+      title: 'GEO for solar manufacturers and exporters',
+      description:
+        'A GEO plan for solar companies: publish IEC, UL and grid certifications by country, PAN / OND files, performance and warranty terms as citable content, with third-party sources.',
+    },
+    guide: `## What overseas buyers ask AI
+
+Project developers, EPC procurement and O&M engineers ask AI: "Which grid certifications does this market require?", "How are this brand's degradation and warranty written?", "Are there UL or IEC reports?", "Is the supply chain traceable?" AI builds its shortlist from public material and explains the basis.
+
+## What to publish as verifiable evidence
+
+- Certifications by country: standard, certificate number, issuing body, covered models and validity;
+- Grid files: what PAN / OND-type documents are available and how to get them;
+- Product data: efficiency, temperature coefficients, degradation and warranty terms in tables;
+- Supply chain: key material sources and traceability notes;
+- Projects and cases: project types and regions that customers have agreed to publish.
+
+## How we work
+
+1. Map certification and grid requirements for the target markets, then the question clusters;
+2. Turn certifications, parameters and warranty terms into citable tables and passages;
+3. Build third-party sources in certification databases, trade media and association directories;
+4. Re-test the same question set monthly and record mentions and citations per market.
+
+## Common mistakes
+
+- Publishing certificate images without numbers or validity dates;
+- Mixing certifications for different markets on one page, so AI cannot judge applicability;
+- Using unverifiable claims such as "highest efficiency";
+- Leaving warranty and degradation calculations undefined.
+
+Start with a [free AI visibility check](/audit); more detail in [GEO for solar module and inverter makers](/insights/geo-solar-pv).`,
+    faqs: [
+      {
+        q: 'Where should a solar company start with GEO?',
+        a: 'Start with certification information split by country and written as checkable tables (standard, certificate number, issuing body, covered models, validity), then grid files and warranty terms. These are what AI most often cites when answering whether a brand can be used in a given market.',
+      },
+      {
+        q: 'How should efficiency figures be written?',
+        a: 'State the test standard and testing body, distinguish lab from mass-production figures, and note which models the numbers apply to. An unsourced "highest efficiency" claim is worse than none.',
+      },
+      {
+        q: 'Can GEO guarantee that AI recommends us?',
+        a: 'No. AI answers depend on the public sources it can find. We work to raise the chance of being retrieved, cited and described correctly, and we re-test monthly and report the change.',
+      },
+    ],
+    overseasDecisionMakers: [
+      { role: 'Project developers and EPC procurement', focusPoints: ['Grid certification for the target market', 'Warranty and degradation terms', 'Delivery and project records'] },
+      { role: 'O&M and engineering teams', focusPoints: ['Datasheets and monitoring capability', 'Spare parts and local service', 'Fault-handling process'] },
+      { role: 'Compliance and finance parties', focusPoints: ['Certification scope and validity', 'Bankability documents', 'Supply-chain traceability'] },
+    ],
+    recommendedContentFormat: [
+      'A certification matrix by country (standard, number, body, validity)',
+      'The scope and availability of PAN / OND-type grid files',
+      'Datasheets, degradation and warranty terms as tables',
+      'Supply-chain traceability and project case notes',
+    ],
+    complianceNotes: [
+      'Certifications must state the standard version, covered models and applicable countries',
+      'No absolute terms such as "highest efficiency"',
+      'Warranty and degradation must state test conditions and calculation basis',
+      'No promise of rankings or guaranteed AI recommendations',
+    ],
+  },
+  'solution-energy-storage': {
+    name: 'GEO for energy storage: get your systems and cells recommended',
+    description:
+      'An industry plan for storage system integrators, cell makers and battery companies: turn safety tests, transport compliance, performance and warranty terms into public material AI can verify and cite.',
+    seo: {
+      title: 'GEO for energy storage and battery exporters',
+      description:
+        'A GEO plan for storage companies: publish safety test evidence, battery passport fields, cycle life and warranty terms as citable content, with third-party sources.',
+    },
+    guide: `## What overseas buyers ask AI
+
+Storage integrators, EPCs and utility procurement teams ask AI: "Which safety tests has this system passed?", "How are cycle life and warranty written?", "What does the EU Battery Regulation require?", "Is there local service?" AI screens suppliers using publicly checkable material.
+
+## What to publish as verifiable evidence
+
+- Safety and transport: test reports such as UN 38.3, IEC 62619 and UL 9540A, with report numbers, versions and covered models;
+- Regulation: the battery passport fields required by the EU Battery Regulation and how to obtain them;
+- Performance: cycle life, degradation and warranty terms with their calculation basis;
+- Systems and service: system configuration, parallel capability, local service locations;
+- Projects: project scale and regions that customers have agreed to publish.
+
+## How we work
+
+1. Map safety, transport and regulatory requirements for the target markets;
+2. Turn test reports, parameters and warranty terms into structured tables;
+3. Build third-party sources in certification and testing databases, industry associations and trade-fair listings;
+4. Re-test the same question set monthly and record changes in mentions and citations.
+
+## Common mistakes
+
+- Writing "multiple international certifications" without standard numbers or report numbers;
+- Cycle life without test conditions or calculation basis;
+- Treating battery-passport requirements as a slogan;
+- Mixing cell, module and system-level certifications together.
+
+Start with a [free AI visibility check](/audit); more detail in [GEO for energy storage and battery makers](/insights/geo-energy-storage-batteries).`,
+    faqs: [
+      {
+        q: 'How should storage companies write certifications?',
+        a: 'Write by level and model: which tests the cell, module and system each passed, under which standard, with the report number, issuing body and validity. "Multiple international certifications" alone cannot be checked.',
+      },
+      {
+        q: 'Should battery passport rules be published now?',
+        a: 'If you export to the EU, start with a page describing the fields that will need to be public and how to obtain them, naming the regulation and its effective date. Where you are unsure, say "subject to the official text" rather than inventing requirements.',
+      },
+      {
+        q: 'How is GEO related to product page optimisation?',
+        a: 'Product pages are the main GEO carrier: turn parameters, test reports and warranty into tables and passages AI can quote, then add third-party sources and monthly re-testing.',
+      },
+    ],
+    overseasDecisionMakers: [
+      { role: 'System integrators and EPCs', focusPoints: ['Safety tests and certification coverage', 'System configuration and parallel capability', 'Delivery and local service'] },
+      { role: 'Utility and project-owner procurement', focusPoints: ['Bankability documents', 'Warranty and cycle-life terms', 'Project records'] },
+      { role: 'Safety and compliance engineers', focusPoints: ['UL 9540A and similar test reports', 'Transport and installation compliance', 'Battery passport fields'] },
+    ],
+    recommendedContentFormat: [
+      'A safety and transport test register (standard, number, version, covered models)',
+      'Battery-passport field descriptions and how to obtain them',
+      'Performance, cycle-life and warranty terms as tables',
+      'System configuration and local service pages',
+    ],
+    complianceNotes: [
+      'Certifications must be separated by cell, module and system level',
+      'Report numbers and versions must be checkable',
+      'No claim of absolute safety and no unprovable terms',
+      'No prices and no promise that AI will recommend you',
+    ],
+  },
+  'solution-machinery': {
+    name: 'GEO for machinery exporters: get recommended at selection time',
+    description:
+      'An industry plan for machine tool and industrial equipment makers: turn accuracy definitions, regulatory compliance, applications and after-sales capability into public material AI can verify and cite.',
+    seo: {
+      title: 'GEO for machinery and machine tool exporters',
+      description:
+        'A GEO plan for machinery companies: publish CE and Machinery Regulation statements, accuracy test conditions, service and spare parts, and third-party sources AI can check.',
+    },
+    guide: `## What overseas buyers ask AI
+
+Equipment buyers, selection engineers and overseas distributors ask AI: "How is the accuracy of this machine verified?", "Does it comply with the EU Machinery Regulation?", "How are after-sales and spare parts handled?", "What materials and workpieces does it suit?" AI builds its shortlist from public material and explains the basis.
+
+## What to publish as verifiable evidence
+
+- Accuracy and specifications: test conditions and results against standards such as ISO 230-2, not just a single accuracy figure;
+- Regulatory compliance: the applicable version of the EU Machinery Regulation (2023/1230), declaration of conformity, risk assessment and how to obtain the technical file;
+- Application capability: materials, workpiece sizes, cycle times and capacity ranges;
+- After-sales and spare parts: service locations, spare-parts lists and response process;
+- Cases: industries and applications that customers have agreed to publish.
+
+## How we work
+
+1. Map regulations and buyer questions for the target markets;
+2. Turn accuracy, configuration and service information into citable tables and passages;
+3. Build third-party sources in industry associations, trade-fair listings and testing databases;
+4. Re-test the same question set monthly and record changes in mentions and citations.
+
+## Common mistakes
+
+- Giving an accuracy figure such as "±0.001 mm" without the test standard and conditions;
+- Citing the wrong or outdated regulation version or scope;
+- Promising after-sales support without service locations or spare-parts evidence;
+- Describing one test as "consistently stable".
+
+Start with a [free AI visibility check](/audit); more detail in [GEO for machinery and machine tool makers](/insights/geo-industrial-machinery).`,
+    faqs: [
+      {
+        q: 'How is GEO different from a product brochure for machinery?',
+        a: 'A brochure introduces you in your own words; GEO requires parameters, accuracy and compliance to be checkable by a third party and directly citable by AI. Public verifiable material comes first.',
+      },
+      {
+        q: 'What should be written about the EU Machinery Regulation?',
+        a: 'State the applicable regulation version, the declaration of conformity, risk assessment and how to obtain the technical file. Always follow the official EU text, and do not invent requirements where you are unsure.',
+      },
+      {
+        q: 'Can we do GEO without overseas cases?',
+        a: 'Yes. Start with accuracy tests, certifications and test reports, then add applications that can be published. Customer cases need written permission and must never be invented.',
+      },
+    ],
+    overseasDecisionMakers: [
+      { role: 'Equipment procurement and selection engineers', focusPoints: ['Accuracy and test standards', 'Working range and cycle time', 'Lead time and acceptance'] },
+      { role: 'Overseas distributors', focusPoints: ['Training and after-sales support', 'Spare-parts supply', 'Territory protection'] },
+      { role: 'Compliance and safety leads', focusPoints: ['CE and Machinery Regulation conformity', 'Risk assessment documents', 'Safety instructions and markings'] },
+    ],
+    recommendedContentFormat: [
+      'An accuracy and specification table (test standard, conditions, results)',
+      'A declaration of conformity and how to obtain the technical file',
+      'After-sales and spare-parts pages',
+      'Application case pages where customers allow',
+    ],
+    complianceNotes: [
+      'Regulation versions and scope must be accurate, following the official text',
+      'Accuracy must state the test standard and conditions',
+      'No promise of capacity or machining results',
+      'No prices and no promise that AI will recommend you',
+    ],
+  },
+  'solution-auto-parts': {
+    name: 'GEO for auto parts exporters: get recommended for fitment and sourcing',
+    description:
+      'An industry plan for automotive parts makers: turn OE cross references, fitment data, certifications and testing information into public material AI can verify and cite, so buyers asking AI for parts see you.',
+    seo: {
+      title: 'GEO for auto parts and aftermarket suppliers',
+      description:
+        'A GEO plan for auto parts companies: publish OE cross references, fitment data, IATF 16949 and E-mark certifications as citable content, plus industry directories.',
+    },
+    guide: `## What overseas buyers ask AI
+
+Overseas distributors, repair-chain buyers and Tier 1 quality engineers ask AI: "Which vehicles does this OE number fit?", "Is this supplier IATF 16949 certified?", "Do these brake pads meet ECE R90?", "Where can I check the fitment data?" AI builds its shortlist from public material and explains the basis.
+
+## What to publish as verifiable evidence
+
+- OE cross references: a table mapping OE numbers to your part numbers, with vehicle models and years;
+- Fitment data: what ACES / PIES or TecDoc data is available and how to obtain it;
+- Certification and testing: IATF 16949, ECE R90 and similar certificate numbers, scope and validity;
+- Product data: materials, dimensions, performance and packaging;
+- Quality and traceability: batch and inspection process notes.
+
+## How we work
+
+1. Map buyer questions and certification requirements for the target markets;
+2. Turn OE cross references, fitment and certification into citable tables;
+3. Build checkable sources in industry directories, associations and data providers;
+4. Re-test the same question set monthly and record changes in mentions and citations.
+
+## Common mistakes
+
+- Writing only "high-quality parts" with no fitment or certification information;
+- Keeping fitment data only in PDFs or a lookup system that AI cannot read;
+- Certification scope that does not match the models listed;
+- Using other companies' trademarks or misleading phrases such as "OEM quality".
+
+Start with a [free AI visibility check](/audit); more detail in [GEO for auto parts makers](/insights/geo-auto-parts).`,
+    faqs: [
+      {
+        q: 'How should OE numbers and fitment data be published?',
+        a: 'Use tables that map OE numbers, your part numbers, vehicle models and years. If you already have ACES / PIES or TecDoc data, state how to obtain it and what it covers. The data must be checkable, never guessed.',
+      },
+      {
+        q: 'How should IATF 16949 be shown?',
+        a: 'Write the certificate number, certification scope and validity, and make sure the scope matches the products listed. Do not present uncertified categories as certified.',
+      },
+      {
+        q: 'How is GEO different from being listed in an auto parts directory?',
+        a: 'A directory is a third-party channel; GEO is about being cited by AI from your own site and third-party sources. Do both: the site provides checkable fitment and certification, while directories and media provide third-party confirmation.',
+      },
+    ],
+    overseasDecisionMakers: [
+      { role: 'Overseas aftermarket distributors', focusPoints: ['OE cross reference and fitment accuracy', 'Stock and lead time', 'Certification and test reports'] },
+      { role: 'Repair-chain technical buyers', focusPoints: ['Fitment lookup experience', 'Warranty and returns', 'Installation instructions'] },
+      { role: 'Tier 1 and OEM quality teams', focusPoints: ['IATF 16949 scope', 'Inspection and traceability', 'Change management'] },
+    ],
+    recommendedContentFormat: [
+      'OE cross-reference and fitment tables (HTML)',
+      'A certification and testing register',
+      'Product catalogue and packaging information',
+      'Quality and traceability notes',
+    ],
+    complianceNotes: [
+      'Fitment data must be checkable and must not mislead buyers',
+      'Do not use other companies\u2019 trademarks or phrases such as "OEM quality"',
+      'Certification scope must match the models listed',
+      'No prices and no promise that AI will recommend you',
+    ],
+  },
+  'solution-pcb-electronics': {
+    name: 'GEO for PCB and electronics manufacturers: get your capability cited',
+    description:
+      'An industry plan for PCB, PCBA and electronics manufacturers: turn process capability, certifications, testing and prototyping-to-production flow into public material AI can verify and cite.',
+    seo: {
+      title: 'GEO for PCB and electronics manufacturers',
+      description:
+        'A GEO plan for PCB and electronics makers: publish capability tables, UL and IPC credentials, RoHS / REACH statements and third-party sources AI can check.',
+    },
+    guide: `## What overseas buyers ask AI
+
+Hardware engineers, EMS buyers and quality engineers ask AI: "How many layers and what minimum trace width can this PCB factory do?", "Is it UL recognised?", "How is RoHS / REACH compliance assured?", "What are the prototype and production lead times?" AI screens suppliers using publicly checkable material.
+
+## What to publish as verifiable evidence
+
+- Process capability: layer count, trace width / spacing, board thickness, surface finish, HDI and special processes in a capability table;
+- Certification and testing: UL, ISO 9001, IATF 16949 where applicable, and what IPC class means;
+- Environmental compliance: RoHS / REACH statements and how compliance is tested;
+- Process and lead time: prototyping, production, panelisation and packaging;
+- Quality data: inspection process and sample reports that can be published.
+
+## How we work
+
+1. Map buyer questions and requirements for the target industries;
+2. Turn process capability and certifications into citable tables;
+3. Build third-party sources in certification databases, industry associations and directories;
+4. Re-test the same question set monthly and record changes in mentions and citations.
+
+## Common mistakes
+
+- Keeping capability data only in PDFs that AI cannot read;
+- Writing "multiple certifications" without standards or numbers;
+- Mixing prototyping and mass-production capability in one statement;
+- Environmental claims without testing evidence.
+
+Start with a [free AI visibility check](/audit); more detail in [GEO for PCB and electronics manufacturers](/insights/geo-electronics-pcb).`,
+    faqs: [
+      {
+        q: 'How should PCB capability be written so AI can read it?',
+        a: 'Use HTML tables listing capability ranges by layer count, trace width / spacing, board thickness and surface finish, rather than PDFs or images only. State test methods and limits.',
+      },
+      {
+        q: 'How should UL and IPC credentials be shown?',
+        a: 'Write the credential type, number, scope and validity. For IPC, state whether it refers to product class or process capability. Do not present processes outside the certified scope as certified.',
+      },
+      {
+        q: 'How can environmental compliance be written credibly?',
+        a: 'Publish the RoHS / REACH statement, the testing body and how to obtain the evidence. Where requirements are unclear, follow the official text rather than inventing test conclusions.',
+      },
+    ],
+    overseasDecisionMakers: [
+      { role: 'Hardware and sourcing engineers', focusPoints: ['Process capability range', 'Quick-turn prototyping', 'Lead time and panelisation'] },
+      { role: 'EMS and ODM buyers', focusPoints: ['Quality system and capacity', 'Engineering support and change control', 'Inspection reports'] },
+      { role: 'Quality and compliance leads', focusPoints: ['UL / IPC / ISO credentials', 'RoHS / REACH statements', 'Traceability and batch records'] },
+    ],
+    recommendedContentFormat: [
+      'A process capability matrix (HTML)',
+      'A certification and testing register',
+      'Prototyping and production flow notes',
+      'Inspection and sample report pages',
+    ],
+    complianceNotes: [
+      'Process capability ranges must be real and checkable',
+      'Credential types, numbers and scope must be stated',
+      'Environmental statements need testing evidence',
+      'No prices and no promise that AI will recommend you',
     ],
   },
 };

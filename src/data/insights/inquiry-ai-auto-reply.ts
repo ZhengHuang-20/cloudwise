@@ -18,6 +18,7 @@ export const inquiryAiAutoReply: Insight = {
   relatedServices: ['ai-customer-service', 'seo-website'],
   relatedTerms: ['term-structured-data'],
   relatedLessons: ['lesson-d-1-2', 'lesson-d-9-2'],
+  relatedSolutions: ['manufacturing'],
   zh: {
     title: '外贸询盘 AI 自动回复：能做什么、不能做什么',
     seoTitle: '外贸询盘 AI 自动回复：能做什么、不能做什么（2026）',

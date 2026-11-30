@@ -11,8 +11,9 @@ export const geoVsSeo: Insight = {
     en: ['GEO vs SEO', 'what is generative engine optimization', 'should exporters do SEO or GEO first'],
   },
   relatedServices: ['geo', 'seo-website'],
-  relatedTerms: ['term-geo', 'term-eeat', 'term-aeo'],
+  relatedTerms: ['term-geo', 'term-eeat', 'term-aeo', 'term-citation'],
   relatedLessons: ['lesson-b-1-3', 'lesson-c-1-2'],
+  relatedSolutions: ['manufacturing'],
   zh: {
     title: 'GEO 和 SEO 有什么区别？2026 年出海企业应该先做哪个',
     description:

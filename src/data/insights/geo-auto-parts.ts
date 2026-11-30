@@ -13,6 +13,7 @@ export const geoAutoParts: Insight = {
   relatedServices: ['geo', 'seo-website'],
   relatedTerms: ['term-structured-data', 'term-entity', 'term-ai-crawlers'],
   relatedLessons: ['lesson-c-3-1', 'lesson-b-1-3'],
+  relatedSolutions: ['auto-parts'],
   zh: {
     title: '汽车零部件企业怎么做 GEO？2026 年技术实现与注意事项',
     seoTitle: '汽车零部件企业 GEO 指南（2026）：实现与注意事项',

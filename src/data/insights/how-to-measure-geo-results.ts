@@ -11,8 +11,9 @@ export const howToMeasureGeoResults: Insight = {
     en: ['how to measure GEO results', 'GEO metrics', 'AI mention rate', 'AI citation rate', 'track AI referral enquiries'],
   },
   relatedServices: ['geo', 'seo-website'],
-  relatedTerms: ['term-geo', 'term-ai-crawlers'],
+  relatedTerms: ['term-geo', 'term-ai-crawlers', 'term-ai-visibility', 'term-citation'],
   relatedLessons: ['lesson-c-3-1', 'lesson-c-10-2'],
+  relatedSolutions: ['manufacturing'],
   zh: {
     title: 'GEO 效果怎么衡量？2026 年看提及率、推荐率、引用率与 AI 询盘',
     seoTitle: '2026 年 GEO 效果怎么衡量？四个指标',

@@ -9,9 +9,10 @@ import { INSIGHT_TOPIC_LABEL } from '../data/insights/topics';
 import { SERVICES } from '../data/servicesData';
 import { glossaryList } from '../data/glossaryData';
 import { courseList } from '../data/coursesData';
+import { solutionList } from '../data/caseStudiesData';
 import { SERVICE_IDENTITY } from '../components/ui/serviceIdentity';
 import { AUTHORS } from '../data/authors';
-import { lessonPath, termSlug } from '../site/links';
+import { lessonPath, solutionSlug, termSlug } from '../site/links';
 import type { InsightPage } from '../site/pageData';
 import { useSite } from '../site/SiteContext';
 import { InsightCard } from './InsightsView';
@@ -27,6 +28,7 @@ export const InsightView: React.FC<{ insight: InsightPage }> = ({ insight }) => 
   const lessons = courseList(lang)
     .flatMap((c) => c.modules.flatMap((m) => m.lessons))
     .filter((lesson) => insight.relatedLessons.includes(lesson.id));
+  const solutions = solutionList(lang).filter((s) => insight.relatedSolutions.includes(solutionSlug(s.id)));
 
   return (
     <div>
@@ -63,7 +65,7 @@ export const InsightView: React.FC<{ insight: InsightPage }> = ({ insight }) => 
 
         <FaqList items={content.faqs} className="mt-16" />
 
-        {(services.length > 0 || terms.length > 0 || lessons.length > 0) && (
+        {(services.length > 0 || solutions.length > 0 || terms.length > 0 || lessons.length > 0) && (
           <section aria-labelledby="related-title" className="mt-16 border-t border-separator pt-10">
             <h2 id="related-title" className="text-title-2">
               {t('延伸阅读', 'Further reading')}
@@ -74,6 +76,15 @@ export const InsightView: React.FC<{ insight: InsightPage }> = ({ insight }) => 
                   <Link href={path(`/services/${svc.slug}`)} className="link">
                     {t('服务：', 'Service: ')}
                     {t(SERVICE_IDENTITY[svc.key].name, SERVICE_IDENTITY[svc.key].nameEn)}
+                    <ChevronRight />
+                  </Link>
+                </li>
+              ))}
+              {solutions.map((solution) => (
+                <li key={solution.id}>
+                  <Link href={path(`/solutions/${solutionSlug(solution.id)}`)} className="link">
+                    {t('行业方案：', 'Industry plan: ')}
+                    {solution.name}
                     <ChevronRight />
                   </Link>
                 </li>

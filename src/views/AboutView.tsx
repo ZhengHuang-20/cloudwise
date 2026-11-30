@@ -67,6 +67,12 @@ export const AboutView: React.FC = () => {
             <div className="sm:col-span-2">
               <dt className="text-caption text-label-secondary">{t('注册地址', 'Registered address')}</dt>
               <dd className="mt-1 text-body">{tb(COMPANY.address.full)}</dd>
+              <dd className="mt-2 text-body">
+                <Link href={path('/geo/shenzhen')} className="link">
+                  {t('深圳 GEO 优化服务说明', 'GEO services in Shenzhen')}
+                  <ChevronRight aria-hidden="true" />
+                </Link>
+              </dd>
             </div>
             <div>
               <dt className="text-caption text-label-secondary">{t('生态身份', 'Ecosystem')}</dt>

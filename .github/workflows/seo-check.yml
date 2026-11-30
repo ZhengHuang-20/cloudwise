@@ -1,0 +1,35 @@
+name: SEO checks
+
+# 站内 SEO / GEO 回归：类型检查 + 静态规范检查（scripts/seo-audit.ts）+ 生产构建。
+# 部署后检查用 scripts/seo-qa.ts（需要运行中的站点），见 docs/seo-geo-operations-handbook.md。
+
+on:
+  pull_request:
+  push:
+    branches-ignore:
+      - main
+
+jobs:
+  seo-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Type check
+        run: bun run lint
+
+      - name: Static SEO audit
+        run: bunx tsx scripts/seo-audit.ts
+
+      - name: Production build
+        env:
+          SKIP_DB_MIGRATE: '1'
+          SKIP_INDEXNOW: '1'
+        run: bun run build

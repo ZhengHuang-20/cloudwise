@@ -19,6 +19,7 @@ export const aiSupplierSearchProductPageChecklist: Insight = {
   relatedServices: ['geo', 'seo-website'],
   relatedTerms: ['term-geo', 'term-eeat', 'term-structured-data'],
   relatedLessons: ['lesson-c-1-1'],
+  relatedSolutions: ['manufacturing'],
   zh: {
     title: '买家问 AI 找供应商：2026 年外贸官网产品页 6 项自查清单',
     seoTitle: '买家问 AI 找供应商：2026 产品页 6 项自查',

@@ -41,6 +41,8 @@ export interface Insight {
   relatedTerms: string[];
   /** 相关课时 id（src/data/coursesData.ts，例如 lesson-c-1-1） */
   relatedLessons: string[];
+  /** 可选：相关行业方案 slug（src/data/caseStudiesData.ts 的 INDUSTRY_SOLUTIONS，例如 manufacturing、solar-pv） */
+  relatedSolutions?: string[];
   zh: InsightContent;
   en: InsightContent;
 }

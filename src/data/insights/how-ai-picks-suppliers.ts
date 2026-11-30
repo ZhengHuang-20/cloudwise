@@ -13,6 +13,7 @@ export const howAiPicksSuppliers: Insight = {
   relatedServices: ['geo', 'seo-website'],
   relatedTerms: ['term-geo', 'term-ai-crawlers', 'term-entity', 'term-eeat'],
   relatedLessons: ['lesson-c-1-1', 'lesson-c-3-1'],
+  relatedSolutions: ['manufacturing'],
   zh: {
     title: '2026 年 ChatGPT 和 Gemini 怎么挑选推荐供应商？工业企业能做什么',
     seoTitle: '2026 年 ChatGPT、Gemini 怎么推荐供应商？',

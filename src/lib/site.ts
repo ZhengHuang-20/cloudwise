@@ -61,7 +61,7 @@ export const COMPANY = {
       en: 'Room 510, Chang’an Building, 1133 Shennan East Road, Huangbei Subdistrict, Luohu District, Shenzhen, Guangdong, China',
     },
   },
-  email: 'bluu110@gmail.com',
+  email: 'chingeo@chingeo.com',
   /** 身份背书：只写确认过的身份，不扩大成「合作伙伴」「认证」 */
   endorsement: { zh: '腾讯 WorkBuddy 生态共建企业', en: 'Tencent WorkBuddy ecosystem co-builder' },
 };
@@ -114,9 +114,15 @@ export const PAGE_UPDATED = {
   /** 首页 */
   home: '2026-11-24',
   /** 服务列表与服务详情页 */
-  services: '2026-11-24',
+  services: '2026-11-29',
   /** 案例列表、案例详情与行业方案页 */
-  cases: '2026-11-24',
+  cases: '2026-11-29',
+  /** GEO 服务商选型页（/geo-providers） */
+  providers: '2026-11-29',
+  /** GEO 费用与合作方式页（/geo-pricing） */
+  pricing: '2026-11-29',
+  /** 区域页（/geo/<城市>） */
+  cities: '2026-11-29',
   /** 学院、课程与课时页 */
   academy: '2026-11-22',
   /** 「GEO 洞察」列表页自身的文案（不含文章） */
@@ -124,7 +130,7 @@ export const PAGE_UPDATED = {
   /** 术语列表与术语页 */
   glossary: '2026-11-20',
   /** AI 可见性测评页 */
-  audit: '2026-11-20',
+  audit: '2026-11-29',
   /** 关于页 */
   about: '2026-11-22',
   /** 方案规划页（/configurator）与方案空间 */

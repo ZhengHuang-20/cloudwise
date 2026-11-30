@@ -13,6 +13,7 @@ export const geo90DayPilot: Insight = {
   relatedServices: ['geo', 'seo-website'],
   relatedTerms: ['term-geo', 'term-ai-crawlers'],
   relatedLessons: ['lesson-c-3-1', 'lesson-c-10-2'],
+  relatedSolutions: ['manufacturing'],
   zh: {
     title: '2026 年 90 天 GEO 试点交付什么？怎么验收',
     description:

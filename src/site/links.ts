@@ -15,7 +15,11 @@ export type Route =
   | { kind: 'service'; slug: string }
   | { kind: 'cases' }
   | { kind: 'case'; slug: string }
+  | { kind: 'solutions' }
   | { kind: 'solution'; slug: string }
+  | { kind: 'providers' }
+  | { kind: 'pricing' }
+  | { kind: 'city'; slug: string }
   | { kind: 'academy' }
   | { kind: 'course'; slug: string }
   | { kind: 'lesson'; course: string; slug: string }
@@ -77,8 +81,16 @@ export function routePath(route: Route): string {
       return `/services/${route.slug}`;
     case 'case':
       return `/cases/${route.slug}`;
+    case 'solutions':
+      return '/solutions';
     case 'solution':
       return `/solutions/${route.slug}`;
+    case 'providers':
+      return '/geo-providers';
+    case 'pricing':
+      return '/geo-pricing';
+    case 'city':
+      return `/geo/${route.slug}`;
     case 'course':
       return `/academy/${route.slug}`;
     case 'lesson':
@@ -125,8 +137,10 @@ export const navSection = (route: Route): string => {
     case 'service':
       return 'services';
     case 'case':
-    case 'solution':
       return 'cases';
+    case 'solution':
+    case 'solutions':
+      return 'solutions';
     case 'course':
     case 'lesson':
       return 'academy';
