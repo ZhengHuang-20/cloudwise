@@ -15,7 +15,7 @@ export interface Contact {
 
 export const CONTACTS: Contact[] = [
   { name: '周荣岳', nameEn: 'Zhou Rongyue', title: '江浙沪销售负责人', titleEn: 'Jiangsu-Zhejiang-Shanghai Sales Lead', phone: '13880491401' },
-  { name: '吴科一', nameEn: 'Wu Keyi', title: '江浙沪销售代表 · 江苏办事处负责人', titleEn: 'Jiangsu Office Lead · Yangtze River Delta Sales', phone: '13912085558' },
+  { name: '吴科一', nameEn: 'Wu Keyi', title: '江苏办事处负责人', titleEn: 'Jiangsu Office Lead', phone: '13912085558' },
   { name: '崔跃', nameEn: 'Cui Yue', title: '华北大区负责人', titleEn: 'North China Regional Lead', phone: '13811954582' },
 ];
 
