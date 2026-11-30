@@ -90,3 +90,34 @@ export async function sendTestSms(r: Recipient, siteName: string): Promise<SmsRe
   await log(r, 'test', null, res);
   return res;
 }
+
+/**
+ * 管理员把线索分配给某个销售代表后，把该线索提醒短信发到代表手机。
+ * 复用新线索模板（${sitename} 站点名、${customer} 线索称呼）；发送结果同样写入 sms_logs（kind = 'lead'）。
+ * 说明：短信模板只有两个变量，短信里不放线索手机号与留言，联系方式请到后台查看。
+ */
+export async function sendLeadSmsTo(leadId: number, phone: string): Promise<{ ok: boolean; error: string }> {
+  const lead = await queryOne<{ name: string; site_name: string; org_id: number }>(
+    `SELECT l.name, s.name AS site_name, s.org_id FROM leads l JOIN sites s ON s.id = l.site_id WHERE l.id = $1`,
+    [leadId],
+  );
+  if (!lead) return { ok: false, error: '线索不存在' };
+  const logRow = async (status: 'sent' | 'failed' | 'skipped', bizId: string, error: string) =>
+    exec(
+      `INSERT INTO sms_logs (org_id, contact_id, lead_id, phone, kind, status, biz_id, error) VALUES ($1, NULL, $2, $3, 'lead', $4, $5, $6)`,
+      [lead.org_id, leadId, phone, status, bizId, error.slice(0, 255)],
+    );
+  if (!smsConfigured()) {
+    await logRow('skipped', '', '短信服务未配置（ALIYUN_* 环境变量）');
+    return { ok: false, error: '短信服务未配置，请先配置阿里云短信' };
+  }
+  const limit = config().smsDailyLimit;
+  if ((await sentToday(phone)) >= limit) {
+    await logRow('skipped', '', `该号码今天已收到 ${limit} 条，超出每日上限（SMS_DAILY_LIMIT）`);
+    return { ok: false, error: `该销售代表今天已收到 ${limit} 条短信，超出每日上限` };
+  }
+  const res = await sendSms(phone, leadSmsParams(lead.site_name, lead.name));
+  if (res.ok) await logRow('sent', res.bizId, '');
+  else await logRow('failed', '', res.error);
+  return { ok: res.ok, error: res.ok ? '' : res.error };
+}

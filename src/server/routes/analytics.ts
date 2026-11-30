@@ -12,7 +12,8 @@ import { parseAuditInput } from '../auditSite';
 import { jobJSON } from './audits';
 import { apiError, clientIP, clip, json, pathID, readJSON, route, str, userAgent } from '../http';
 import { limits } from '../ratelimit';
-import { notifyNewLead } from '../leadNotify';
+import { notifyNewLead, sendLeadSmsTo } from '../leadNotify';
+import { CONTACTS } from '../../data/contactsData';
 import { normalizeFields, parseFieldMap, resolveLead, STD_KEYS } from '../leadFields';
 import { authed, normalizeEmail, siteAccess, type AuthedUser } from '../auth';
 import { browserOf, deviceOf, isBot, normalizeLang, osOf } from '../useragent';
@@ -289,7 +290,8 @@ export const CN_OFFSET_MS = 8 * 3600 * 1000;
 
 const LEAD_STATUSES = new Set(['new', 'contacted', 'qualified', 'closed', 'invalid']);
 const LEAD_COLS = `id, name, phone, email, company, message, source_page, status, note, created_at,
-  channel, source, utm_campaign, landing_path, country, audit_id, extra`;
+  channel, source, utm_campaign, landing_path, country, audit_id, extra,
+  assignee_name, assignee_phone, assigned_at`;
 
 /** 测评提交产生的线索，留言以此开头（audit_id 出现之前的线索靠它识别） */
 const AUDIT_LEAD_PREFIX = 'AI 可见性测评：';
@@ -311,6 +313,9 @@ const leadJSON = (r: any) => ({
   landingPath: r.landing_path,
   country: r.country,
   extra: (r.extra ?? {}) as Record<string, string>,
+  assigneeName: r.assignee_name ?? '',
+  assigneePhone: r.assignee_phone ?? '',
+  assignedAt: r.assigned_at ?? null,
   hasAudit: !!r.audit_id || String(r.message).startsWith(AUDIT_LEAD_PREFIX),
 });
 
@@ -362,6 +367,32 @@ export const leadAudit = withSite(async (_req, _u, siteId, params) => {
   const job = id ? await auditStore().get(id) : null;
   if (!job) return apiError(404, 'not_found', '没有找到这条线索对应的测评报告');
   return json(jobJSON(withStale(job)));
+});
+
+/**
+ * 把线索分配给某个销售代表并给他发一条短信（手工选择，不自动分配）。
+ * 销售代表列表来自对外联系人（src/data/contactsData.ts），改名单只改那一处。
+ */
+export const assignLead = withSite(async (req, _u, siteId, params) => {
+  const leadId = pathID(params.leadId);
+  if (!leadId) return apiError(404, 'not_found', '线索不存在');
+  const body = await readJSON(req);
+  const repPhone = str(body.repPhone);
+  const rep = CONTACTS.find((c) => c.phone === repPhone);
+  if (!rep) return apiError(400, 'bad_rep', '请选择有效的销售代表');
+  const lead = await queryOne(`SELECT id, name, assignee_phone FROM leads WHERE id = $1 AND site_id = $2`, [leadId, siteId]);
+  if (!lead) return apiError(404, 'not_found', '线索不存在');
+  const n = await exec(
+    `UPDATE leads SET assignee_name = $1, assignee_phone = $2, assigned_at = now(), updated_at = now() WHERE id = $3 AND site_id = $4`,
+    [rep.name, rep.phone, leadId, siteId],
+  );
+  if (n === 0) return apiError(404, 'not_found', '线索不存在');
+  const sms = await sendLeadSmsTo(leadId, rep.phone);
+  return json({
+    ok: true,
+    assignee: { name: rep.name, title: rep.title, phone: rep.phone },
+    sms,
+  });
 });
 
 export const updateLead = withSite(async (req, _u, siteId, params) => {

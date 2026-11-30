@@ -21,6 +21,7 @@ import { Download } from 'lucide-react';
 import { AuditResult } from '../home/VisibilityAudit';
 import type { AuditJob } from '../../lib/audit';
 import { api, formatTime } from '../../lib/api';
+import { CONTACTS } from '../../data/contactsData';
 import { CHANNEL_LABEL, countryName, prettyPath } from './labels';
 import { PageTitle } from './parts';
 import { LEAD_BADGE, LEAD_STATUS, LEAD_STATUSES, type Lead, type Site } from './types';
@@ -32,6 +33,9 @@ interface Page {
 }
 
 const statusOptions = LEAD_STATUSES.map((s) => ({ value: s, label: <Badge status={LEAD_BADGE[s]} text={LEAD_STATUS[s]} /> }));
+
+/** 可分配的销售代表：来自对外联系人名单（src/data/contactsData.ts） */
+const REP_OPTIONS = CONTACTS.map((c) => ({ value: c.phone, label: `${c.name} · ${c.title}` }));
 
 const StatusSelect: React.FC<{ value: Lead['status']; onChange: (s: Lead['status']) => void; borderless?: boolean }> = ({
   value,
@@ -168,6 +172,11 @@ const LeadDrawer: React.FC<{
               ...(lead.utmCampaign ? [{ key: 'utm', label: '推广活动', children: lead.utmCampaign }] : []),
               { key: 'landing', label: '落地页', children: lead.landingPath ? <span className="break-all">{prettyPath(lead.landingPath)}</span> : '—' },
               { key: 'country', label: '国家/地区', children: lead.country ? countryName(lead.country) : '—' },
+              {
+                key: 'assignee',
+                label: '销售代表',
+                children: lead.assigneeName ? `${lead.assigneeName}（${lead.assigneePhone}）` : '未分配',
+              },
             ]}
           />
 
@@ -264,6 +273,30 @@ export const LeadsPanel: React.FC<{ site: Site }> = ({ site }) => {
     }
   };
 
+  /** 把线索分配给销售代表：成功后写入归属并给他发一条短信 */
+  const assign = async (lead: Lead, repPhone: string) => {
+    try {
+      const r = await api<{ assignee: { name: string; title: string; phone: string }; sms: { ok: boolean; error: string } }>(
+        `/api/sites/${site.id}/leads/${lead.id}/assign`,
+        { method: 'POST', body: { repPhone } },
+      );
+      setData((d) =>
+        d && {
+          ...d,
+          leads: d.leads.map((x) =>
+            x.id === lead.id
+              ? { ...x, assigneeName: r.assignee.name, assigneePhone: r.assignee.phone, assignedAt: new Date().toISOString() }
+              : x,
+          ),
+        },
+      );
+      if (r.sms.ok) message.success(`已分配给 ${r.assignee.name}，短信已发送`);
+      else message.warning(`已分配给 ${r.assignee.name}，但短信未发送：${r.sms.error}`);
+    } catch (e: any) {
+      message.error(e.message);
+    }
+  };
+
   const columns: TableColumnsType<Lead> = [
     {
       title: '提交时间 / 来源',
@@ -291,6 +324,24 @@ export const LeadsPanel: React.FC<{ site: Site }> = ({ site }) => {
       ),
     },
     { title: '联系方式', key: 'contact', width: 220, render: (_, l) => <Contact lead={l} /> },
+    {
+      title: '销售代表',
+      key: 'assignee',
+      width: 190,
+      render: (_, l) => (
+        <Select
+          aria-label="分配销售代表"
+          size="small"
+          placeholder="选择销售代表"
+          value={l.assigneePhone || undefined}
+          options={REP_OPTIONS}
+          style={{ width: 172 }}
+          popupMatchSelectWidth={false}
+          onChange={(v) => assign(l, v)}
+          onClick={(e) => e.stopPropagation()}
+        />
+      ),
+    },
 
     {
       title: '留言',

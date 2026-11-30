@@ -79,22 +79,25 @@ export const createAudit = route(async (req) => {
   const official = await queryOne(`SELECT id FROM sites WHERE site_key = $1`, [ANALYTICS_SITE_KEY]);
   let leadId: number | null = null;
   if (official) {
-    const lead = await queryOne(
-      `INSERT INTO leads (site_id, name, phone, message, source_page, ip, user_agent)
-       VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id`,
-      [
-        official.id,
-        contact.name,
-        contact.phone,
-        clip(`AI 可见性测评：${domain || brand}`, 2000),
-        sourcePageOf(req),
-        ip,
-        clip(userAgent(req), 255),
-      ],
+    // 同一手机号 24 小时内测同一个目标（www 与不带 www 视为同一目标）时复用已有线索，
+    // 避免一次提交产生一条新线索（包括命中 24 小时缓存、直接返回报告的情况）。
+    const auditMessage = clip(`AI 可见性测评：${domainKey || brand}`, 2000);
+    const existing = await queryOne<{ id: number }>(
+      `SELECT id FROM leads WHERE site_id = $1 AND phone = $2 AND message = $3 AND created_at > now() - interval '24 hours' ORDER BY id DESC LIMIT 1`,
+      [official.id, contact.phone, auditMessage],
     );
-    leadId = lead?.id ?? null;
-    // 给官网所属公司的联系人发新线索短信（响应之后执行）
-    if (lead) after(() => notifyNewLead(lead.id));
+    if (existing) {
+      leadId = existing.id;
+    } else {
+      const lead = await queryOne(
+        `INSERT INTO leads (site_id, name, phone, message, source_page, ip, user_agent)
+         VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id`,
+        [official.id, contact.name, contact.phone, auditMessage, sourcePageOf(req), ip, clip(userAgent(req), 255)],
+      );
+      leadId = lead?.id ?? null;
+      // 给官网所属公司的联系人发新线索短信（响应之后执行）；复用线索时不重复发
+      if (lead) after(() => notifyNewLead(lead.id));
+    }
   }
   // 线索关联到本次提交对应的测评任务，客户后台的线索详情据此展示报告
   const link = async (auditId: string) => {

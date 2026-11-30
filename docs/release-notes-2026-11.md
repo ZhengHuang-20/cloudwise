@@ -106,6 +106,11 @@
 - **修复后台「测评报告」直达地址**：`CONSOLE_SECTIONS` 补上 `audits`，刷新 `/console/audits` 不再 404（此前只能从后台内点进去）。
 - **防滥用限制**：同一手机号 24 小时最多 2 次、同一 IP 24 小时最多 5 次、同一 IP 每小时最多 4 次（登录客户不限）；管理员在「测评报告」页新增「限制名单」，可封禁手机号 / IP / 域名并查看最近 7 天提交最多的来源（`audit_submissions`、`audit_blocks` 两张表，迁移 `011_audit_guards.sql`）。
 
+## 四之三点五、2026-11-30 线索去重与销售代表分配
+
+- **线索去重**：AI 测评线索同一手机号 24 小时内测同一目标（www 与裸域视为同一目标）复用已有线索，不重复入库、不重复发提醒短信；迁移 `012_lead_assignee_dedupe.sql` 清理历史重复（同一天同一手机号同一目标保留最新一条）。
+- **销售代表分配**：后台「线索管理」每行新增「销售代表」下拉（周荣岳 / 吴科一 / 崔跃），选中后写入 `leads.assignee_name/assignee_phone/assigned_at` 并给该代表发一条线索提醒短信（复用阿里云新线索模板，`${sitename}` 站点名、`${customer}` 线索称呼）；短信失败会提示原因，发送记录写入 `sms_logs`。线索详情抽屉也显示当前负责人。
+
 ## 四之四、2026-11-30 运营信息更新
 
 - Bing 站点验证文件 `public/BingSiteAuth.xml` 已加入，部署后可通过 `https://chingeo.com/BingSiteAuth.xml` 访问；
