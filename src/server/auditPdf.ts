@@ -6,6 +6,8 @@
 import path from 'node:path';
 import PDFDocument from 'pdfkit';
 import type { AuditReport } from './audit';
+import { CONTACTS, formatPhone } from '../data/contactsData';
+import { COMPANY, SITE_URL } from '../lib/site';
 
 const FONT_DIR = path.join(process.cwd(), 'assets', 'og');
 const REGULAR = path.join(FONT_DIR, 'NotoSansSC-Regular-subset.ttf');
@@ -100,6 +102,7 @@ export function renderAuditPdf(r: AuditReport): Promise<Buffer> {
 
     // ---- 封面信息 ----
     doc.font('B').fontSize(9).fillColor(ACCENT).text('云端智荐 ChinGEO · AI 可见性测评', left, doc.y, { width: W });
+    doc.moveDown(0.25).font('R').fontSize(8.5).fillColor(MUTED).text(safe(`报告解读与诊断会预约：${COMPANY.email} · ${SITE_URL.replace(/^https?:\/\//, '')}`), left, doc.y, { width: W });
     doc.moveDown(0.3).font('B').fontSize(22).fillColor(INK).text(safe(`AI 可见性测评报告：${r.entity?.brand || r.target || r.domain}`), left, doc.y, { width: W, lineGap: 3 });
     doc.moveDown(0.5);
     kv('测评对象', r.target || r.domain || '-');
@@ -197,6 +200,20 @@ export function renderAuditPdf(r: AuditReport): Promise<Buffer> {
       }
     }
 
+    // ---- 联系我们（报告转发给客户后，客户能直接找到销售代表） ----
+    h1('联系我们');
+    para('如需解读报告、讨论改进方案或预约 30 分钟诊断会，可以直接联系我们：', { color: MUTED, size: 9 });
+    doc.moveDown(0.3);
+    table(
+      ['联系方式', '内容'],
+      [
+        ['公司邮箱', COMPANY.email],
+        ['官网', SITE_URL.replace(/^https?:\/\//, '')],
+        ...CONTACTS.map((c) => ['销售代表', `${c.name}（${c.title}）　${formatPhone(c.phone)}`]),
+      ],
+      [2.2, 7.8],
+    );
+
     // ---- 每个问题的 AI 回答 ----
     if (r.evidence?.length) {
       h1(`AI 的真实回答（共 ${r.evidence.length} 条，英文原文）`);
@@ -236,7 +253,7 @@ export function renderAuditPdf(r: AuditReport): Promise<Buffer> {
     for (let i = range.start; i < range.start + range.count; i++) {
       doc.switchToPage(i);
       doc.page.margins.bottom = 0;
-      doc.font('R').fontSize(8).fillColor(MUTED).text(safe(`云端智荐 ChinGEO · chingeo.com　　第 ${i - range.start + 1} / ${range.count} 页`), left, doc.page.height - 32, { width: W, align: 'center', lineBreak: false });
+      doc.font('R').fontSize(8).fillColor(MUTED).text(safe(`云端智荐 ChinGEO · chingeo.com · ${COMPANY.email}　　第 ${i - range.start + 1} / ${range.count} 页`), left, doc.page.height - 32, { width: W, align: 'center', lineBreak: false });
     }
     doc.end();
   });
