@@ -9,10 +9,10 @@ import { INSIGHT_TOPIC_LABEL } from '../data/insights/topics';
 import { SERVICES } from '../data/servicesData';
 import { glossaryList } from '../data/glossaryData';
 import { courseList } from '../data/coursesData';
-import { solutionList } from '../data/caseStudiesData';
+import { caseList, solutionList } from '../data/caseStudiesData';
 import { SERVICE_IDENTITY } from '../components/ui/serviceIdentity';
 import { AUTHORS } from '../data/authors';
-import { lessonPath, solutionSlug, termSlug } from '../site/links';
+import { caseSlug, lessonPath, solutionSlug, termSlug } from '../site/links';
 import type { InsightPage } from '../site/pageData';
 import { useSite } from '../site/SiteContext';
 import { InsightCard } from './InsightsView';
@@ -29,6 +29,8 @@ export const InsightView: React.FC<{ insight: InsightPage }> = ({ insight }) => 
     .flatMap((c) => c.modules.flatMap((m) => m.lessons))
     .filter((lesson) => insight.relatedLessons.includes(lesson.id));
   const solutions = solutionList(lang).filter((s) => insight.relatedSolutions.includes(solutionSlug(s.id)));
+  // 标杆案例内链：让「洞察 → 案例 → 免费测评」形成三跳路径，锚文本用真实结果口径，缩短点击深度
+  const cases = caseList(lang);
 
   return (
     <div>
@@ -65,12 +67,23 @@ export const InsightView: React.FC<{ insight: InsightPage }> = ({ insight }) => 
 
         <FaqList items={content.faqs} className="mt-16" />
 
-        {(services.length > 0 || solutions.length > 0 || terms.length > 0 || lessons.length > 0) && (
+        {(cases.length > 0 || services.length > 0 || solutions.length > 0 || terms.length > 0 || lessons.length > 0) && (
           <section aria-labelledby="related-title" className="mt-16 border-t border-separator pt-10">
             <h2 id="related-title" className="text-title-2">
               {t('延伸阅读', 'Further reading')}
             </h2>
             <ul className="mt-5 space-y-3 text-body">
+              {cases.map((c) => (
+                <li key={c.id}>
+                  <Link href={path(`/cases/${caseSlug(c.id)}`)} className="link">
+                    {t('案例：', 'Case: ')}
+                    {c.clientName}
+                    {t(' — ', ' — ')}
+                    {c.results.directOutcome}
+                    <ChevronRight />
+                  </Link>
+                </li>
+              ))}
               {services.map((svc) => (
                 <li key={svc.slug}>
                   <Link href={path(`/services/${svc.slug}`)} className="link">

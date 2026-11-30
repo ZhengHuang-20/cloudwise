@@ -172,9 +172,10 @@ const LLMS_ZH_KINDS: Route['kind'][] = [
   'term',
   'audit',
   'about',
+  'privacy',
   'configurator',
 ];
-const LLMS_EN_KINDS: Route['kind'][] = ['home', 'service', 'insight', 'case', 'solution', 'course', 'term', 'audit', 'about'];
+const LLMS_EN_KINDS: Route['kind'][] = ['home', 'service', 'insight', 'case', 'solution', 'course', 'term', 'audit', 'about', 'privacy'];
 
 /** 真正的站内相对链接：排除正文里举例的「- [页面名称](网址)」这类写法 */
 const relativeLinks = (text: string) =>

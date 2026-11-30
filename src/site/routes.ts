@@ -71,6 +71,7 @@ export function resolveRoute(segments: string[] = []): Route | null {
       return (CONSOLE_SECTIONS as readonly string[]).includes(b) ? { kind: 'console', section: b } : null;
     case 'audit':
     case 'about':
+    case 'privacy':
     case 'configurator':
     case 'deal-room':
     case 'login':
@@ -100,6 +101,7 @@ const PAGE_GROUP: Record<Exclude<Route['kind'], 'insight'>, PageGroup> = {
   term: 'glossary',
   audit: 'audit',
   about: 'about',
+  privacy: 'about',
   configurator: 'configurator',
   'deal-room': 'configurator',
   login: 'about',
@@ -144,6 +146,7 @@ export function allRoutes(): Route[] {
     ...GLOSSARY_TERMS.map((t) => ({ kind: 'term' as const, slug: termSlug(t.id) })),
     { kind: 'audit' },
     { kind: 'about' },
+    { kind: 'privacy' },
     { kind: 'configurator' },
     { kind: 'deal-room' },
     { kind: 'login' },

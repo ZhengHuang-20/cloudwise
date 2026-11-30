@@ -25,6 +25,7 @@ import { GlossaryView } from '../views/GlossaryView';
 import { TermView } from '../views/TermView';
 import { AuditView } from '../views/AuditView';
 import { AboutView } from '../views/AboutView';
+import { PrivacyView } from '../views/PrivacyView';
 import { ConfiguratorView } from '../views/ConfiguratorView';
 import { DealRoomView } from '../views/DealRoomView';
 import { NotFoundView } from '../views/NotFoundView';
@@ -79,6 +80,8 @@ export function RouteView({ route, data }: { route: Route; data: PageData }) {
       return <AuditView method={data.auditMethod} />;
     case 'about':
       return <AboutView />;
+    case 'privacy':
+      return <PrivacyView />;
     case 'configurator':
       return (
         <ConfiguratorView

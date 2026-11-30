@@ -11,6 +11,7 @@ import { SERVICES } from '../data/servicesData';
 import { CONTACTS } from '../data/contactsData';
 import { PROVIDERS_PAGE } from '../data/providersData';
 import { PRICING_PAGE } from '../data/pricingData';
+import { PRIVACY_PAGE } from '../data/privacyData';
 import { CITIES } from '../data/citiesData';
 import { SERVICE_COUNT_CN, SERVICE_COUNT_EN } from '../lib/features';
 import { BRAND, COMPANY, DISAMBIGUATION, SAME_AS, SITE_URL, TAGLINE, absoluteUrl } from '../lib/site';
@@ -71,6 +72,7 @@ export function llmsTxt(): string {
     '',
     '## 公司 Company',
     entry(`关于${BRAND.zh}`, '/about', desc({ kind: 'about' }, zh), zh),
+    entry(pick(PRIVACY_PAGE.h1, zh), '/privacy', desc({ kind: 'privacy' }, zh), zh),
     ...CONTACTS.map((c) => `- ${c.title}：${c.name}，手机 ${c.phone}`),
     `- 公司全称：${COMPANY.legalName.zh}（统一社会信用代码 ${COMPANY.creditCode}，成立于 ${COMPANY.foundingDate}）`,
     `- 注册地址：${COMPANY.address.full.zh}`,
@@ -93,6 +95,7 @@ export function llmsTxt(): string {
     ...glossaryList('en').map((t) => entry(t.questionTitle, `/glossary/${termSlug(t.id)}`, t.oneLineDefinition, 'en')),
     entry('Free AI visibility audit', '/audit', desc({ kind: 'audit' }, 'en'), 'en'),
     entry(`About ${BRAND.en}`, '/about', desc({ kind: 'about' }, 'en'), 'en'),
+    entry(pick(PRIVACY_PAGE.h1, 'en'), '/privacy', desc({ kind: 'privacy' }, 'en'), 'en'),
     entry(pick(PROVIDERS_PAGE.h1, 'en'), '/geo-providers', pick(PROVIDERS_PAGE.intro, 'en'), 'en'),
     entry(pick(PRICING_PAGE.h1, 'en'), '/geo-pricing', pick(PRICING_PAGE.intro, 'en'), 'en'),
     `- [30 questions overseas buyers ask AI (Markdown download)](${absoluteUrl('/resources/ai-buyer-questions-30.md')}): grouped by 8 industries, bilingual`,
@@ -279,6 +282,21 @@ export function llmsFullTxt(lang: Lang): string {
       );
     }
   }
+
+  out.push('', `## ${pick(PRIVACY_PAGE.h1, lang)}`);
+  out.push(
+    '',
+    `${t('页面：', 'Page: ')}${link('/privacy', lang)}`,
+    '',
+    pick(PRIVACY_PAGE.intro, lang),
+    '',
+    ...PRIVACY_PAGE.sections.flatMap((s) => [
+      `### ${pick(s.heading, lang)}`,
+      '',
+      absolutizeLinks(pick(s.body, lang), lang),
+      '',
+    ])
+  );
 
   out.push(
     '',
