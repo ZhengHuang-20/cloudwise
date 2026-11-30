@@ -50,7 +50,7 @@ const HINTS: Record<string, string> = {
  * 用新线索模板给一个号码发短信。params 是模板变量（如 { sitename, customer }），值需符合模板的变量属性。
  * 不抛异常：网络错误、超时与服务商拒绝都返回 { ok: false, error }。
  */
-export async function sendSms(phone: string, params: Record<string, string>): Promise<SmsResult> {
+export async function sendSms(phone: string, params: Record<string, string>, templateCode?: string): Promise<SmsResult> {
   const c = config();
   if (!smsConfigured()) return { ok: false, error: '短信服务未配置' };
   const p: Record<string, string> = {
@@ -63,7 +63,7 @@ export async function sendSms(phone: string, params: Record<string, string>): Pr
     SignatureMethod: 'HMAC-SHA1',
     SignatureNonce: randomUUID(),
     SignatureVersion: '1.0',
-    TemplateCode: c.smsTemplateLead,
+    TemplateCode: templateCode || c.smsTemplateLead,
     TemplateParam: JSON.stringify(params),
     Timestamp: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
     Version: '2017-05-25',

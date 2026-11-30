@@ -5,6 +5,7 @@ import { gemini } from '../gemini';
 import { textModel } from '../llm';
 import { json, route } from '../http';
 import { smsConfigured } from '../sms';
+import { config } from '../config';
 
 export const health = route(async () => {
   const { status, issue } = await dbStatus();
@@ -19,6 +20,8 @@ export const health = route(async () => {
     dbIssue: issue,
     // 新线索短信（阿里云）的 AccessKey、签名、模板是否配齐
     hasSms: smsConfigured(),
+    // 是否单独配置了「线索分配」短信模板（不配置则复用新线索模板）
+    hasSmsAssignTemplate: !!(config().smsTemplateLead && config().smsTemplateAssign),
     timestamp: new Date().toISOString(),
   });
 });

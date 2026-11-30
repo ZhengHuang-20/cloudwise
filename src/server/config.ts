@@ -95,6 +95,8 @@ export interface Config {
   aliyunAccessKeySecret: string;
   smsSignName: string;
   smsTemplateLead: string;
+  /** 可选：线索分配短信专用模板（含 ${sitename} ${customer} ${target} 三个变量）；未配置时复用新线索模板 */
+  smsTemplateAssign: string;
   smsEndpoint: string;
   /** 每个号码每天（北京时间）最多收到几条新线索短信，超出的只记日志不发送 */
   smsDailyLimit: number;
@@ -142,6 +144,7 @@ export function config(): Config {
     aliyunAccessKeySecret: env('ALIYUN_ACCESS_KEY_SECRET'),
     smsSignName: env('ALIYUN_SMS_SIGN_NAME'),
     smsTemplateLead: env('ALIYUN_SMS_TEMPLATE_LEAD'),
+    smsTemplateAssign: env('ALIYUN_SMS_TEMPLATE_ASSIGN'),
     smsEndpoint: env('ALIYUN_SMS_ENDPOINT', 'dysmsapi.aliyuncs.com'),
     smsDailyLimit: envInt('SMS_DAILY_LIMIT', 30),
 

@@ -97,8 +97,8 @@ export async function sendTestSms(r: Recipient, siteName: string): Promise<SmsRe
  * 说明：短信模板只有两个变量，短信里不放线索手机号与留言，联系方式请到后台查看。
  */
 export async function sendLeadSmsTo(leadId: number, phone: string): Promise<{ ok: boolean; error: string }> {
-  const lead = await queryOne<{ name: string; site_name: string; org_id: number }>(
-    `SELECT l.name, s.name AS site_name, s.org_id FROM leads l JOIN sites s ON s.id = l.site_id WHERE l.id = $1`,
+  const lead = await queryOne<{ name: string; site_name: string; org_id: number; message: string }>(
+    `SELECT l.name, l.message, s.name AS site_name, s.org_id FROM leads l JOIN sites s ON s.id = l.site_id WHERE l.id = $1`,
     [leadId],
   );
   if (!lead) return { ok: false, error: '线索不存在' };
@@ -116,7 +116,13 @@ export async function sendLeadSmsTo(leadId: number, phone: string): Promise<{ ok
     await logRow('skipped', '', `该号码今天已收到 ${limit} 条，超出每日上限（SMS_DAILY_LIMIT）`);
     return { ok: false, error: `该销售代表今天已收到 ${limit} 条短信，超出每日上限` };
   }
-  const res = await sendSms(phone, leadSmsParams(lead.site_name, lead.name));
+  // 配置了专用模板时多带一个 ${target}（线索关注的目标，如官网域名/品牌）；
+  // 没配置就复用新线索模板（只有 ${sitename} ${customer} 两个变量）。
+  const assignTemplate = config().smsTemplateAssign;
+  const params = assignTemplate
+    ? { ...leadSmsParams(lead.site_name, lead.name), target: clip(String(lead.message || '').replace(/^AI 可见性测评：/, ''), 20) || lead.site_name }
+    : leadSmsParams(lead.site_name, lead.name);
+  const res = await sendSms(phone, params, assignTemplate || undefined);
   if (res.ok) await logRow('sent', res.bizId, '');
   else await logRow('failed', '', res.error);
   return { ok: res.ok, error: res.ok ? '' : res.error };
