@@ -81,7 +81,14 @@ export async function sendSms(phone: string, params: Record<string, string>, tem
     if (data?.Code === 'OK') return { ok: true, bizId: data.BizId ?? '' };
     const code = data?.Code ?? `HTTP ${res.status}`;
     const hint = HINTS[code] ?? data?.Message ?? '发送失败';
-    return { ok: false, error: `${code}：${hint}`.slice(0, 255) };
+    // 签名/模板类错误把「当前线上配置的值」带出来（只有管理员与日志看得到），方便一眼看出是配置不一致还是审核问题
+    const detail =
+      String(code).includes('SIGN')
+        ? `（当前 ALIYUN_SMS_SIGN_NAME = ${c.smsSignName || '未配置'}，需与阿里云控制台签名名称完全一致）`
+        : String(code).includes('TEMPLATE')
+          ? `（当前模板 CODE = ${templateCode || c.smsTemplateLead || '未配置'}）`
+          : '';
+    return { ok: false, error: `${code}：${hint}${detail}`.slice(0, 255) };
   } catch (err) {
     const e = err as Error & { cause?: { code?: string; message?: string } };
     if (e?.name === 'TimeoutError') return { ok: false, error: '请求阿里云超时' };
