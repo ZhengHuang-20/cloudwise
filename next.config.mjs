@@ -11,6 +11,37 @@ const FDE_REDIRECTS = ['', '/en'].flatMap((prefix) => [
   { source: `${prefix}/glossary/fde`, destination: `${prefix}/glossary` },
 ]);
 
+// 已合并 / 已下线页面的 Markdown 版本（.md）也要跟着 HTML 一起跳转。
+// 只删 HTML 的跳转不够：rewrites 会把 *.md 交给 md-pages 渲染，旧地址会变成 404，
+// 而 AI 爬虫/智能体可能已经缓存了旧 .md 链接，所以按 HTML 的跳转规则补一份。
+const REDIRECTED_MD = [
+  // SEO 与建站合并
+  ['/services/website.md', '/services/seo-website.md'],
+  ['/services/seo.md', '/services/seo-website.md'],
+  ['/en/services/website.md', '/en/services/seo-website.md'],
+  ['/en/services/seo.md', '/en/services/seo-website.md'],
+  // FDE 下线（仅开关关闭时生效，见 redirects()）
+  ['/services/fde.md', '/services.md'],
+  ['/en/services/fde.md', '/en/services.md'],
+  ['/academy/fde.md', '/academy.md'],
+  ['/en/academy/fde.md', '/en/academy.md'],
+  ['/glossary/fde.md', '/glossary.md'],
+  ['/en/glossary/fde.md', '/en/glossary.md'],
+];
+
+const FDE_MD_REDIRECTS = [
+  '/services/fde.md',
+  '/en/services/fde.md',
+  '/academy/fde.md',
+  '/en/academy/fde.md',
+  '/glossary/fde.md',
+  '/en/glossary/fde.md',
+].map((source) => ({
+  source,
+  destination: (REDIRECTED_MD.find((pair) => pair[0] === source) || [])[1] || '/',
+  permanent: true,
+}));
+
 // 预览部署（*.vercel.app）不进搜索引擎，正式站才允许收录；robots.txt 也按同一变量区分（app/robots.ts）
 const isPreview = process.env.VERCEL_ENV === 'preview';
 
@@ -34,7 +65,16 @@ const nextConfig = {
       destination: source.startsWith('/en') ? '/en/services/seo-website' : '/services/seo-website',
       permanent: true,
     }));
-    return [...seoWebsite, ...(SHOW_FDE ? [] : FDE_REDIRECTS.map((r) => ({ ...r, permanent: true })))];
+    const mergedMd = ['/services/website.md', '/services/seo.md', '/en/services/website.md', '/en/services/seo.md'].map((source) => ({
+      source,
+      destination: source.startsWith('/en') ? '/en/services/seo-website.md' : '/services/seo-website.md',
+      permanent: true,
+    }));
+    return [
+      ...seoWebsite,
+      ...mergedMd,
+      ...(SHOW_FDE ? [] : [...FDE_REDIRECTS.map((r) => ({ ...r, permanent: true })), ...FDE_MD_REDIRECTS]),
+    ];
   },
   async rewrites() {
     return [

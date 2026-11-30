@@ -102,6 +102,7 @@
 ## 四之三、2026-11-30 测评报告下载与防滥用
 
 - **修复管理员下载 PDF**：`next.config.mjs` 的 `outputFileTracingIncludes` 路由 key 由 `'/api/admin/audits/[id]/download'` 改为 `'/api/admin/audits/*/download'`（picomatch 把 `[id]` 当字符类，字体没被打进函数），并在 PDF 生成失败时返回明确错误、提示改用 Markdown/JSON，不再整页 500。本地构建的 trace 已确认两个字体文件随函数部署。
+- **修复旧页面 `.md` 的 404**：SEO/建站合并页与已下线的 FDE 页，HTML 会 308 跳转，但 `*.md` 之前会 404；`next.config.mjs` 补了对应的 `.md` 永久跳转（如 `/services/website.md` → `/services/seo-website.md`），避免 AI 爬虫/外部缓存链接看到死链。
 - **修复后台「测评报告」直达地址**：`CONSOLE_SECTIONS` 补上 `audits`，刷新 `/console/audits` 不再 404（此前只能从后台内点进去）。
 - **防滥用限制**：同一手机号 24 小时最多 2 次、同一 IP 24 小时最多 5 次、同一 IP 每小时最多 4 次（登录客户不限）；管理员在「测评报告」页新增「限制名单」，可封禁手机号 / IP / 域名并查看最近 7 天提交最多的来源（`audit_submissions`、`audit_blocks` 两张表，迁移 `011_audit_guards.sql`）。
 
