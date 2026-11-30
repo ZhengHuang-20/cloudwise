@@ -15,6 +15,10 @@ export const health = route(async () => {
     // 文本模型（品牌识别、出题、事实抽取、AI 顾问）：OpenRouter 上的 Claude，未配置时为 Gemini
     textModel: textModel()?.id ?? null,
     auditEngines: activeEngines().map((e) => e.id),
+    // Gemini 探测当前走哪条通道：直连 Google Gemini API / 经 OpenRouter / 未启用
+    geminiProbeVia: !config().auditGeminiVia || config().auditGeminiVia === 'auto'
+      ? gemini() !== null ? 'direct' : config().openrouterKey ? 'openrouter' : 'none'
+      : config().auditGeminiVia === 'direct' ? 'direct' : config().openrouterKey ? 'openrouter' : 'none',
     hasDatabase: db() !== null,
     dbStatus: status,
     dbIssue: issue,

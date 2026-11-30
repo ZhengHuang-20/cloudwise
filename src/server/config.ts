@@ -70,6 +70,10 @@ export interface Config {
   auditDailyLimit: number;
   /** 每个问题问几次 */
   auditSamples: number;
+  /** Gemini 探测走哪条通道：auto（有 Gemini key 就直连，否则 OpenRouter）/ direct / openrouter */
+  auditGeminiVia: string;
+  /** 只启用部分探测平台（如 openai,perplexity），留空表示全部启用 */
+  auditEngines: string[];
   /** Vercel 访问令牌（只在服务端读取，用于查询 Web Analytics）；为空时不显示 Vercel 数据 */
   vercelToken: string;
   /** Vercel Web Analytics 能查询的天数（Hobby 1 个月，Pro 12 个月，Web Analytics Plus / Enterprise 24 个月）；超出的时间段不向 Vercel 查询 */
@@ -122,6 +126,11 @@ export function config(): Config {
     showFDE: showFDE(),
     auditDailyLimit: envInt('GEMINI_AUDIT_DAILY_LIMIT', 24),
     auditSamples: envInt('AUDIT_SAMPLES', 1),
+    auditGeminiVia: env('AUDIT_GEMINI_VIA', 'auto').toLowerCase(),
+    auditEngines: env('AUDIT_ENGINES')
+      .split(',')
+      .map((s) => s.trim())
+      .filter((s) => ['openai', 'perplexity', 'gemini'].includes(s)),
     vercelToken: env('VERCEL_API_TOKEN'),
     vercelWindowDays: envInt('VERCEL_ANALYTICS_DAYS', 30),
 
