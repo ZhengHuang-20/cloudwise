@@ -48,7 +48,8 @@ export const limits = {
   // 每次页面浏览约 1～3 次（浏览 + 参与时长补报），公司出口 IP 后面可能有很多访客
   collect: (ip: string) => allow('collect', ip, 300, 60),
   lead: (ip: string) => allow('lead', ip, 10, 60),
-  audit: (ip: string) => allow('audit', ip, 6, 3600),
+  // 免费测评：每小时 4 次（另有 auditGuards 的手机号/IP 24 小时上限与限制名单）
+  audit: (ip: string) => allow('audit', ip, 4, 3600),
   // AI 售前顾问每条消息都调用一次付费模型，不限流时可以被脚本刷
   chat: (ip: string) => allow('chat', ip, 30, 3600),
 };

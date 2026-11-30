@@ -14,6 +14,7 @@ import { currentUser, randomHex } from '../auth';
 import { hit, limits } from '../ratelimit';
 import { db, exec, queryOne } from '../db';
 import { parseContact } from '../../lib/contact';
+import { AUDIT_LIMITS, findAuditBlock, recentSubmissions, recordSubmission } from '../auditGuards';
 import { ANALYTICS_SITE_KEY } from '../../lib/site';
 
 const AUDIT_ID_RE = /^[0-9a-f]{32}$/;
@@ -50,9 +51,24 @@ export const createAudit = route(async (req) => {
   if (!db()) return apiError(503, 'db_unavailable', '测评服务暂未开放，请稍后再试，或直接预约诊断会');
   // 登录的客户不受每小时次数、当日名额与 24 小时复用的限制，每次都重新测评
   const unlimited = (await currentUser(req)) !== null;
-  if (!unlimited && !(await limits.audit(clientIP(req)))) return apiError(429, 'rate_limited', '测评次数过多，请一小时后再试');
-
+  const ip = clientIP(req);
   const { domain, brand } = input;
+  const domainKey = domain ? domain.replace(/^www\./, '') : '';
+  if (!unlimited) {
+    if (!(await limits.audit(ip))) return apiError(429, 'rate_limited', '测评次数过多，请一小时后再试');
+    // 防滥用：管理员限制名单 + 同一手机号/IP 的 24 小时提交上限（同行反复测无关网站时会被挡住）
+    if (await findAuditBlock(contact.phone, ip, domainKey)) {
+      return apiError(403, 'blocked', '当前无法提供免费测评，请预约诊断会沟通');
+    }
+    if ((await recentSubmissions('phone', contact.phone)) >= AUDIT_LIMITS.phonePerDay) {
+      return apiError(429, 'phone_limit', `该手机号 24 小时内最多提交 ${AUDIT_LIMITS.phonePerDay} 次测评`);
+    }
+    if ((await recentSubmissions('ip', ip)) >= AUDIT_LIMITS.ipPerDay) {
+      return apiError(429, 'ip_limit', '当前网络的测评次数已达上限，请明天再试，或预约诊断会');
+    }
+  }
+  // 记录每一次提交（包括复用缓存报告的提交），用于限额与后台排查滥用
+  await recordSubmission(contact.phone, ip, domain || brand);
   // 联系方式每次提交都入库，包括复用已有报告的提交
   await exec('INSERT INTO audit_contacts (target, contact_name, contact_phone) VALUES ($1, $2, $3)', [
     domain || brand,
@@ -72,7 +88,7 @@ export const createAudit = route(async (req) => {
         contact.phone,
         clip(`AI 可见性测评：${domain || brand}`, 2000),
         sourcePageOf(req),
-        clientIP(req),
+        ip,
         clip(userAgent(req), 255),
       ],
     );

@@ -1,8 +1,17 @@
 /** /api/admin/audits（仅管理员）：全部 AI 可见性测评项目，可查看并下载每份报告。 */
 import { authed, adminOnly } from '../auth';
 import { query, queryOne } from '../db';
-import { apiError, json } from '../http';
+import { apiError, json, str } from '../http';
 import { auditStore, withStale } from '../auditStore';
+import {
+  BLOCK_KINDS,
+  addAuditBlock,
+  listAuditBlocks,
+  normalizeBlockValue,
+  recentAuditSubmissions,
+  removeAuditBlock,
+  type BlockKind,
+} from '../auditGuards';
 import { jobJSON } from './audits';
 import type { AuditReport } from '../audit';
 import { auditPdfName, renderAuditPdf } from '../auditPdf';
@@ -89,10 +98,45 @@ export const downloadAudit = authed(adminOnly, async (req, _u, params) => {
     'Cache-Control': 'no-store',
   });
   if (format === 'pdf') {
-    const pdf = await renderAuditPdf(job.report);
-    return new Response(new Uint8Array(pdf), { headers: headers('application/pdf', auditPdfName(job.report, params.id)) });
+    // PDF 依赖随函数部署的中文字体（见 next.config.mjs 的 outputFileTracingIncludes）；
+    // 生成失败时给管理员明确提示，并让其它格式仍然可用，不要整页 500。
+    try {
+      const pdf = await renderAuditPdf(job.report);
+      return new Response(new Uint8Array(pdf), { headers: headers('application/pdf', auditPdfName(job.report, params.id)) });
+    } catch (e) {
+      console.error('audit pdf failed', e);
+      return apiError(500, 'pdf_failed', 'PDF 生成失败，请改用 Markdown 或 JSON 下载；如果持续失败请联系技术同事');
+    }
   }
   const name = `audit-${(job.report.domain || job.key).replace(/[^\w.-]+/g, '_').slice(0, 60)}-${params.id.slice(0, 8)}.${format}`;
   const body = format === 'json' ? JSON.stringify(job.report, null, 2) : toMarkdown(job.report);
   return new Response(body, { headers: headers(format === 'json' ? 'application/json; charset=utf-8' : 'text/markdown; charset=utf-8', name) });
+});
+
+
+/** 限制名单与最近提交：管理员用来看谁在滥用、并封禁手机号 / IP / 域名 */
+export const getAuditGuards = authed(adminOnly, async () => {
+  const [blocks, recent] = await Promise.all([listAuditBlocks(), recentAuditSubmissions()]);
+  return json({ blocks, recent });
+});
+
+export const createAuditBlock = authed(adminOnly, async (req) => {
+  const body = await req.json().catch(() => null);
+  const kind = str(body?.kind) as BlockKind;
+  if (!BLOCK_KINDS.includes(kind)) return apiError(400, 'bad_kind', '请选择要限制的类型：手机号、IP 或域名');
+  const value = normalizeBlockValue(kind, str(body?.value));
+  if (!value) return apiError(400, 'bad_value', '请填写要限制的手机号 / IP / 域名');
+  if (kind === 'phone' && !/^1\d{10}$/.test(value)) return apiError(400, 'bad_value', '手机号需要是 11 位大陆号码');
+  if (kind === 'domain' && !value.includes('.')) return apiError(400, 'bad_value', '域名格式不正确，例如 example.com');
+  if (kind === 'ip' && value.length > 60) return apiError(400, 'bad_value', 'IP 格式不正确');
+  const block = await addAuditBlock(kind, value, str(body?.reason));
+  return json({ block }, 201);
+});
+
+export const deleteAuditBlock = authed(adminOnly, async (_req, _u, params) => {
+  const id = Number(params.id);
+  if (!Number.isInteger(id) || id <= 0) return apiError(400, 'bad_request', '参数不正确');
+  const ok = await removeAuditBlock(id);
+  if (!ok) return apiError(404, 'not_found', '记录不存在');
+  return json({ ok: true });
 });

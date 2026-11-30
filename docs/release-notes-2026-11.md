@@ -99,6 +99,11 @@
 - 当前 11 篇的 `publishedAt` 都是 2026-11-29（写作/提交日）；一次上线会让 Article 的 datePublished 全部相同，既不符合发布纪律，也容易被当成批量内容；
 - 每批上线后：在 GSC / 必应 / 百度提交 sitemap 或 URL 检查，观察收录再上下一批。
 
+## 四之三、2026-11-30 测评报告下载与防滥用
+
+- **修复管理员下载 PDF**：`next.config.mjs` 的 `outputFileTracingIncludes` 路由 key 由 `'/api/admin/audits/[id]/download'` 改为 `'/api/admin/audits/*/download'`（picomatch 把 `[id]` 当字符类，字体没被打进函数），并在 PDF 生成失败时返回明确错误、提示改用 Markdown/JSON，不再整页 500。本地构建的 trace 已确认两个字体文件随函数部署。
+- **防滥用限制**：同一手机号 24 小时最多 2 次、同一 IP 24 小时最多 5 次、同一 IP 每小时最多 4 次（登录客户不限）；管理员在「测评报告」页新增「限制名单」，可封禁手机号 / IP / 域名并查看最近 7 天提交最多的来源（`audit_submissions`、`audit_blocks` 两张表，迁移 `011_audit_guards.sql`）。
+
 ## 四之四、2026-11-30 运营信息更新
 
 - Bing 站点验证文件 `public/BingSiteAuth.xml` 已加入，部署后可通过 `https://chingeo.com/BingSiteAuth.xml` 访问；
