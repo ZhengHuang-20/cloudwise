@@ -86,7 +86,7 @@ export async function sendSms(phone: string, params: Record<string, string>, tem
       String(code).includes('SIGN')
         ? `（当前 ALIYUN_SMS_SIGN_NAME = ${c.smsSignName || '未配置'}，需与阿里云控制台签名名称完全一致）`
         : String(code).includes('TEMPLATE')
-          ? `（当前模板 CODE = ${templateCode || c.smsTemplateLead || '未配置'}）`
+          ? `（当前模板 CODE = ${templateCode || c.smsTemplateLead || '未配置'}${code === 'isv.TEMPLATE_PARAMS_ILLEGAL' ? `；本次变量 = ${JSON.stringify(params)}` : ''}）`
           : '';
     return { ok: false, error: `${code}：${hint}${detail}`.slice(0, 255) };
   } catch (err) {

@@ -22,8 +22,24 @@ interface Recipient {
 export function leadSmsParams(site: string, name: string) {
   return {
     sitename: clip(site, 20) || '官网',
-    customer: clip(name, 12) || '访客',
+    customer: smsPersonName(name),
   };
+}
+
+/**
+ * ${customer} 在阿里云模板里的变量属性是「个人姓名」，服务商会校验内容是否符合姓名格式：
+ * 英文名、带数字或特殊字符、只有称谓等都会返回 isv.TEMPLATE_PARAMS_ILLEGAL。
+ * 这里只保留能确定是姓名的值（中文姓名，或「中文名 + 先生/女士/总/经理/总监」），
+ * 其余统一换成「客户」——短信内容仍然是「x 收到新线索：客户请尽快跟进」，不会少发。
+ */
+function smsPersonName(name: string): string {
+  const s = String(name ?? '')
+    .replace(/[\r\n\t]+/g, ' ')
+    .trim()
+    .slice(0, 20);
+  if (/^[\u4e00-\u9fa5·]{2,10}$/.test(s)) return s;
+  if (/^[\u4e00-\u9fa5]{1,4}(先生|女士|小姐|总|经理|总监)$/.test(s)) return s;
+  return '客户';
 }
 
 async function log(r: Recipient, kind: 'lead' | 'test', leadId: number | null, res: SmsResult | { skipped: string }) {
