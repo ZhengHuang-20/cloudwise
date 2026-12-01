@@ -364,7 +364,11 @@ function mainEntities(route: Route, lang: Lang, pageUrl: string): Json[] {
           author: orgRef,
         },
       ];
-      if (video) {
+      // VideoObject 只给中文课时页：片源是中文的，英文页里挂一条 inLanguage 为 zh-CN 的视频，
+      // 等于告诉 Google「英文页面上的中文视频」，视频索引里这类页本就判不成观看页，不如不声明。
+      // 不输出 embedUrl：player.bilibili.com 是第三方播放页而不是本站这个视频的观看页，
+      // 声明它会让 Google 把视频记到那个地址上；本站 mp4 用 contentUrl 表述已足够，B 站地址放 sameAs。
+      if (video && lang === 'zh') {
         entities.push({
           '@type': 'VideoObject',
           '@id': `${pageUrl}#video`,
@@ -376,9 +380,7 @@ function mainEntities(route: Route, lang: Lang, pageUrl: string): Json[] {
           duration: `PT${Math.floor(video.seconds / 60)}M${video.seconds % 60}S`,
           inLanguage: 'zh-CN',
           publisher: orgRef,
-          ...(bvid
-            ? { sameAs: `https://www.bilibili.com/video/${bvid}`, embedUrl: `https://player.bilibili.com/player.html?bvid=${bvid}` }
-            : {}),
+          ...(bvid ? { sameAs: `https://www.bilibili.com/video/${bvid}` } : {}),
         });
       }
       return entities;
