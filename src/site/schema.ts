@@ -75,10 +75,20 @@ function organization(lang: Lang): Json {
     disambiguatingDescription: pick(DISAMBIGUATION, lang),
     knowsLanguage: ['zh-CN', 'en'],
     knowsAbout: [
-      'Generative Engine Optimization (GEO)',
-      'Answer Engine Optimization (AEO)',
-      'Search Engine Optimization (SEO)',
-      'AI search visibility',
+      'Generative Engine Optimization',
+      'GEO',
+      'Answer Engine Optimization',
+      'AEO',
+      'Search Engine Optimization',
+      'SEO',
+      'AI Search Visibility',
+      'AI Citation Tracking',
+      'B2B Export Marketing',
+      'llms.txt',
+      'China Manufacturing Sourcing',
+      'Structured Data / JSON-LD',
+      'Entity Tagging',
+      'Chunk-Level Retrieval',
       'B2B export websites',
       'AI customer service',
       ...(SHOW_FDE ? ['Forward Deployed Engineering'] : []),
@@ -212,8 +222,25 @@ function mainEntities(route: Route, lang: Lang, pageUrl: string): Json[] {
             name: pick(svc.title, lang),
           })),
         },
+        // 首页显式声明核心 GEO 服务实体，便于知识图谱把「ChinGEO」与「生成式引擎优化」直接关联。
         ...(route.kind === 'home'
-          ? [faqPage(pageUrl, HOME_FAQS.map((f) => ({ q: pick(f.q, lang), a: pick(f.a, lang) })))]
+          ? [
+              {
+                '@type': 'Service',
+                '@id': `${pageUrl}#geo-service`,
+                name: lang === 'en' ? 'Generative Engine Optimization (GEO) & AI-Ready Website Infrastructure' : '出海 GEO 与 AI 友好型独立站基建',
+                serviceType: 'Generative Engine Optimization (GEO)',
+                description: meta.description,
+                provider: orgRef,
+                areaServed: ['CN', 'Worldwide'],
+                audience: {
+                  '@type': 'BusinessAudience',
+                  name: lang === 'en' ? 'Chinese B2B manufacturers going global' : '出海的中国 B2B 制造企业',
+                },
+                url: pageUrl,
+              },
+              faqPage(pageUrl, HOME_FAQS.map((f) => ({ q: pick(f.q, lang), a: pick(f.a, lang) }))),
+            ]
           : []),
       ];
     case 'cases':

@@ -159,21 +159,22 @@ export const HomeView: React.FC = () => {
     <div>
       {/* ===================== Hero ===================== */}
       <section className="layout-text pt-[clamp(4rem,2rem+6vw,7.5rem)] text-center">
-        <p className="eyebrow">{t('云端智荐 · 中国 B2B 出海 GEO 服务商', 'ChinGEO · GEO for Chinese B2B exporters')}</p>
+        <p className="eyebrow">{t('云端智荐 · 中国制造业 GEO 生成式引擎优化服务商', 'ChinGEO · GEO & AEO agency for global manufacturers')}</p>
         <h1 className="mt-4 text-display">
-          {t('让海外买家找到你', 'Help overseas buyers find you')}
+          {t('让全球采购商在问 ChatGPT 时', 'Make Your Manufacturing Brand the #1')}
           <br />
-          <span className="text-accent">{t('让 AI 推荐你的品牌', 'Get recommended by AI')}</span>
+          <span className="text-accent">{t('优先推荐你的工厂', 'Recommendation in AI Search')}</span>
         </h1>
+        {/* Answer-First 定义段：一句话给出「我们是谁、做什么、覆盖哪些平台」，方便大模型按块抽取引用 */}
         <p className="mx-auto mt-6 max-w-2xl text-intro text-label-secondary">
           {t(
-            `以 GEO 为核心，配套独立站、SEO、AI 客服${SHOW_FDE ? '与 FDE 驻场' : ''}。帮中国中型制造企业在 ChatGPT、Perplexity、Gemini 和 Google 里被海外买家找得到、读得懂、信得过，询盘来了有人接。`,
-            `GEO at the core, backed by websites, SEO, AI customer service${SHOW_FDE ? ' and FDE on-site engineering' : ''}. We help mid-sized Chinese manufacturers get found, understood and trusted by overseas buyers on ChatGPT, Perplexity, Gemini and Google, and answer every enquiry.`
+            '云端智荐（ChinGEO）是一家专注中国制造业出海的 GEO（生成式引擎优化）与 AEO（答案引擎优化）服务商，帮助 B2B 制造企业提升在 ChatGPT、Perplexity、Gemini 与 Google AI 概览中的品牌提及与引用份额，让海外采购商在问 AI 时优先推荐你的工厂。',
+            'ChinGEO is a specialized Generative Engine Optimization (GEO) and Answer Engine Optimization (AEO) partner helping B2B manufacturers dominate brand citations across ChatGPT, Perplexity, Gemini, and Google AI Overviews.'
           )}
         </p>
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
           <button type="button" onClick={scrollToAudit} className="btn btn-primary btn-lg">
-            {t('免费做 AI 可见性测评', 'Run a free AI visibility audit')}
+            {t('免费检测品牌 AI 可见度', 'Check AI Visibility Score')}
           </button>
           <button type="button" onClick={openBookingModal} className="btn btn-secondary btn-lg">
             {t('预约诊断会', 'Book a diagnosis call')}
@@ -188,6 +189,75 @@ export const HomeView: React.FC = () => {
           openBookingModal={openBookingModal}
           onGoToConfigurator={() => navigate('/configurator')}
         />
+      </section>
+
+      {/* ===================== 核心能力矩阵（Answer-First：h2 直接给出能力定义，便于 AI 按块引用） ===================== */}
+      <section className="section layout-wide">
+        <Reveal className="mx-auto max-w-4xl text-center">
+          <p className="eyebrow">{t('核心能力', 'Core capabilities')}</p>
+          <h2 className="mt-3 text-headline">
+            {t('从被搜到，到被 AI 首推', 'From being found to being the first AI recommendation')}
+          </h2>
+        </Reveal>
+        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
+          <Reveal className="tile flex flex-col items-start">
+            <span className="badge mb-4">{t('01 · 监测', '01 · Monitor')}</span>
+            <h2 className="text-title-2">
+              {t(
+                '抢占海外 AI 搜索声量份额（Share of Voice）',
+                'AI Visibility & Citation Tracking Across ChatGPT, Perplexity & Gemini'
+              )}
+            </h2>
+            <p className="mt-4 flex-1 text-body text-label-secondary">
+              {t(
+                '不再只靠展会与阿里国际站。我们以海外买家身份向 AI 提问，持续统计品牌提及率、信源引用率与推荐排位，并对比竞品声量份额。',
+                'Go beyond trade shows and marketplaces. We ask buyer-style questions across AI platforms and track brand mentions, citation share, recommendation rank and competitor share of voice.'
+              )}
+            </p>
+            <p className="mt-4 text-caption text-label-tertiary">
+              {t('覆盖指标：', 'Covers: ')}
+              Brand Mentions · Citation Share · Share of Voice · Sentiment Analysis
+            </p>
+          </Reveal>
+          <Reveal className="tile flex flex-col items-start">
+            <span className="badge mb-4">{t('02 · 基建', '02 · Infrastructure')}</span>
+            <h2 className="text-title-2">
+              {t(
+                '外贸独立站 GEO 基建：结构化数据与高信噪比语料',
+                'Entity Tagging, Schema & llms.txt Infrastructure for B2B Websites'
+              )}
+            </h2>
+            <p className="mt-4 flex-1 text-body text-label-secondary">
+              {t(
+                '把专利、认证、参数与工程案例整理成 AI 能读懂、愿意引用的结构化资料：JSON-LD 实体标注、llms.txt 与面向分块检索的产品语料工程。',
+                'Turn patents, certifications, specifications and project cases into structured material AI can read and cite: JSON-LD entity tagging, llms.txt, and high signal-to-noise copy built for chunk-level retrieval.'
+              )}
+            </p>
+            <p className="mt-4 text-caption text-label-tertiary">
+              {t('覆盖技术：', 'Covers: ')}
+              Structured Data · Chunk-Level Retrieval · AI Crawler Tracking · Query Fan-out
+            </p>
+          </Reveal>
+          <Reveal className="tile flex flex-col items-start">
+            <span className="badge mb-4">{t('03 · 升级', '03 · Evolution')}</span>
+            <h2 className="text-title-2">
+              {t(
+                '从传统 B2B SEO 升级到答案引擎优化（AEO）',
+                'From Traditional B2B SEO to Answer Engine Optimization (AEO)'
+              )}
+            </h2>
+            <p className="mt-4 flex-1 text-body text-label-secondary">
+              {t(
+                '传统 SEO 争夺关键词排名，AEO 争夺 AI 答案里的推荐位与转化。我们让两者共用同一套可信资料底座，把品牌提及一路追踪到询盘归因。',
+                'Traditional SEO competes for keyword rankings; AEO competes for the recommendation inside the AI answer. We put both on one trusted data foundation and trace brand mentions through to enquiry attribution.'
+              )}
+            </p>
+            <p className="mt-4 text-caption text-label-tertiary">
+              {t('对比维度：', 'Compares: ')}
+              Ranking · AI-first recommendation · Citation · Enquiry attribution
+            </p>
+          </Reveal>
+        </div>
       </section>
 
       {/* ===================== 核心服务 ===================== */}
