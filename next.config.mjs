@@ -80,6 +80,9 @@ const nextConfig = {
       source: '/:path*',
       has: [{ type: 'host', value: '^www\\.chingeo\\.com$' }],
       destination: `${SITE_URL}/:path*`,
+      // 308（permanent: true）与 301 在搜索引擎里等价，都按永久跳转处理并合并权重；308 额外保证
+      // 请求方法不被改成 GET。线上 www 的跳转由 Vercel 域名设置先行处理（同样是 308），
+      // 这条是应用层兜底：域名设置被改成别名或本地直连 www 时才轮到它。
       permanent: true,
     };
     return [

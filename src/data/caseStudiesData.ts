@@ -182,6 +182,11 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     name: '医疗器械与高端耗材出海方案',
     iconName: 'Activity',
     description: '面向海外医院、采购委员会与药监合规的获客方案。',
+    seo: {
+      title: '医疗器械与高端耗材出海方案',
+      description:
+        '面向海外医院、采购委员会与药监合规的获客方案：写清专科医生、采购主任与区域代理商各关心什么、常问什么，并给出配套内容形式。云端智荐',
+    },
     overseasDecisionMakers: [
       { role: '专科主治医生', focusPoints: ['临床实证数据', '生物相容性', '手术器械手感与操作便捷性'] },
       { role: '采购委员会主任', focusPoints: ['总采购成本', 'FDA/CE 认证编号', '批次稳定性与供应链交付'] },
@@ -205,6 +210,11 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     name: '环保科技与市政工程出海方案',
     iconName: 'ShieldCheck',
     description: '帮助国际总承包商、海外市政规划院与水务机构在选型时找到你、信任你。',
+    seo: {
+      title: '环保科技与市政工程出海方案',
+      description:
+        '帮助市政水务、国际 EPC 与环保机构在选型时找到你：写清水务总工、EPC 采购与 ESG 专员关注的规范、检测与交付问题，并配套内容。云端智荐',
+    },
     overseasDecisionMakers: [
       { role: '市政工程水务总工', focusPoints: ['暴雨重现期计算依据', '材质抗压等级', 'ASTM 检验报告'] },
       { role: '国际 EPC 总承包采购', focusPoints: ['装箱海运容积率', '现场拼装工时节约', '国际付款条件与质保'] },

@@ -167,7 +167,7 @@ export const aiSupplierSearchProductPageChecklist: Insight = {
     title: 'Buyers ask AI to find suppliers: a 2026 product page checklist',
     seoTitle: 'AI supplier search: a 2026 product page checklist',
     description:
-      'In a Gemini test, AI kept describing suppliers with the same 6 types of facts. Here is a 6-point product page checklist and copy templates for manufacturer websites.',
+      'In a Gemini test, AI kept describing suppliers with the same six kinds of facts. A six-point checklist and copy templates for manufacturer product pages.',
     answer:
       'In October 2026 we asked Gemini three supplier questions the way an overseas buyer would. Its answers described suppliers with six types of facts: certifications, product standards, export markets, testing, location and custom/OEM capability. None of the 22 supplier descriptions gave a certificate number or issuing body. Product pages should state all six as searchable, verifiable text.',
     body: `## 1. The short version: AI describes suppliers with concrete facts

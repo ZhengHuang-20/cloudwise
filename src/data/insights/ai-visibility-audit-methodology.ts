@@ -18,7 +18,7 @@ export const aiVisibilityAuditMethodology: Insight = {
     title: 'AI 可见性测评怎么做？2026 版测评方法、评分口径与局限',
     seoTitle: 'AI 可见性测评怎么做？2026 版方法与评分口径',
     description:
-      '云端智荐 AI 可见性测评的完整方法：如何抓取官网、如何以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，提及率、引用率、品牌认知与官网可读性怎么计分，以及测评的局限。',
+      '云端智荐 AI 可见性测评的完整方法：如何抓取官网、以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，四类指标怎么计分，以及测评的局限。',
     answer:
       '测评分两部分：一是抓取官网，检查 AI 爬虫能否访问、不执行 JavaScript 时有没有正文、有没有结构化数据等；二是以海外买家身份向 ChatGPT、Perplexity、Gemini 提 8 个问题、每题问 2 次，统计品牌被提及、被引用和被正确介绍的比例。总分 = AI 部分 × 70% + 官网可读性 × 30%。',
     body: `## 测评分五步
@@ -94,7 +94,7 @@ export const aiVisibilityAuditMethodology: Insight = {
     title: 'How does an AI visibility audit work? Our 2026 method, scoring and limits',
     seoTitle: 'How an AI visibility audit works: our 2026 method',
     description:
-      'The full method behind the ChinGEO AI visibility audit: how we check your website, how we ask ChatGPT, Perplexity and Gemini questions as an overseas buyer, how mention, citation, brand knowledge and site readability are scored, and the limits.',
+      'How the ChinGEO AI visibility audit works: website checks, buyer-style questions to ChatGPT, Perplexity and Gemini, and how mentions and citations are scored.',
     answer:
       'The audit has two parts. First, we check your website: whether AI crawlers can access it, whether it has body text without JavaScript, structured data and so on. Second, we ask ChatGPT, Perplexity and Gemini 8 questions as an overseas buyer, twice each, and measure how often your brand is mentioned, cited and described correctly. Total score = AI part × 70% + site readability × 30%.',
     body: `## Five steps

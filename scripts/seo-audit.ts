@@ -18,7 +18,8 @@
  * - robots.txt：AI 爬虫显式放行、通配规则、sitemap 声明、预览环境整站屏蔽
  * - llms.txt / llms-full.txt：覆盖全部可索引页、无 noindex 泄漏
  * - IndexNow：public/ 下的密钥文件与 src/lib/site.ts 一致
- * - --live：robots.txt / sitemap.xml / llms.txt / 抽样页面的标题、canonical、hreflang、robots meta、JSON-LD、.md 镜像
+ * - --live：robots.txt / sitemap.xml / llms.txt / 抽样页面的标题、canonical、hreflang、robots meta、JSON-LD、.md 镜像，
+ *   以及元数据是否原生 UTF-8（不允许 &#20113; 这类数字实体与 \uXXXX 转义）
  *
  * 与项目里其它模块的分工：本脚本只读不写，规范本身写在 src/site/{meta,schema,routes,llms}.ts 与 app/{sitemap,robots}.ts，
  * 修复规范请改那几个文件，不要在这里加特例。
@@ -243,7 +244,7 @@ function checkMeta() {
     const label = `${page.path}${page.lang === 'en' ? ' (en)' : ''}`;
 
     if (!meta.title?.trim()) error('meta/title-missing', `${label} 没有标题`);
-    if (!meta.description?.trim()) error('meta/description-missing', `${label} 没有描述`);
+    if (!meta.metaDescription?.trim()) error('meta/description-missing', `${label} 没有描述`);
 
     if (meta.title) {
       const { text, fitted } = resolveTitleText(meta, page.lang);
@@ -254,14 +255,15 @@ function checkMeta() {
       byTitle.set(`${page.lang}|${text}`, [...(byTitle.get(`${page.lang}|${text}`) ?? []), label]);
     }
 
-    if (meta.description) {
-      const length = meta.description.length;
-      const [min, max] = page.lang === 'en' ? [60, 180] : [40, 160];
-      if (length < min || length > max) {
-        warn('meta/description-length', `${label} 描述 ${length} 字（建议 ${min}–${max}）`);
-      }
-      byDescription.set(`${page.lang}|${meta.description}`, [
-        ...(byDescription.get(`${page.lang}|${meta.description}`) ?? []),
+    // 描述长度按搜索结果摘要的口径硬性约束：中文 65～85 字、英文 140～160 字符。
+    // 这是 Bing Site Scan 的过短判定与常见截断位置之间的区间，由 routeMeta 的 fitDescription 保证。
+    if (meta.metaDescription) {
+      const length = [...meta.metaDescription].length;
+      const [min, max] = page.lang === 'en' ? [140, 160] : [65, 85];
+      if (length < min) error('meta/description-short', `${label} 描述 ${length} 字，低于 ${min}`);
+      if (length > max) error('meta/description-long', `${label} 描述 ${length} 字，超过 ${max}`);
+      byDescription.set(`${page.lang}|${meta.metaDescription}`, [
+        ...(byDescription.get(`${page.lang}|${meta.metaDescription}`) ?? []),
         label,
       ]);
     }
@@ -640,6 +642,29 @@ async function checkLive(base: string) {
       warn('live/title-long', `${label} 的 <title> 占据宽度 ${titleWidth(title, page.lang)}，超过 ${TITLE_LIMIT[page.lang]}：「${title}」`);
     }
 
+    // 元数据必须是原生 UTF-8。曾经在 Bing 的 URL 检查里看到 og:title / og:description 是
+    // &#20113;&#31471; 这样的数字字符引用——那说明某一层把中文转义输出了，Bing 与其它爬虫
+    // 虽然能解码，但实体识别和展示都会变差。这里只禁数字字符引用，&amp; 这类必须的命名实体不算。
+    if (!/<meta[^>]+charset=/i.test(res.text)) error('live/charset', `${label} 没有 <meta charset>`);
+    const numericEntity = /&#(?:[0-9]{2,6}|x[0-9a-f]{2,6});/i;
+    if (numericEntity.test(title)) error('live/title-entities', `${label} 的 <title> 含 HTML 数字实体：${title.slice(0, 80)}`);
+    for (const [tag] of res.text.matchAll(/<meta[^>]+>/g)) {
+      if (!numericEntity.test(tag)) continue;
+      error('live/meta-entities', `${label} 的 meta 含 HTML 数字实体：${tag.slice(0, 140)}`);
+      break;
+    }
+
+    // 渲染出来的 meta description 也要落到 65～85 字 / 140～160 字符，防止 page.tsx 与 routeMeta 再次走散。
+    // noindex 页面（登录、后台、方案空间）不进搜索结果，不参与长度约束。
+    const description = /<meta[^>]+name="description"[^>]+content="([^"]*)"/.exec(res.text)?.[1] ?? '';
+    if (!description) error('live/description-missing', `${label} 没有 meta description`);
+    else if (isIndexable(page.route)) {
+      const length = [...description].length;
+      const [min, max] = page.lang === 'en' ? [140, 160] : [65, 85];
+      if (length < min) error('live/description-short', `${label} 的 meta description ${length} 字，低于 ${min}`);
+      if (length > max) error('live/description-long', `${label} 的 meta description ${length} 字，超过 ${max}`);
+    }
+
     const canonical = /<link[^>]+rel="canonical"[^>]+href="([^"]+)"/.exec(res.text)?.[1] ?? '';
     if (canonical !== page.url) error('live/canonical', `${label} 的 canonical 为 ${canonical || '(缺失)'}，应为 ${page.url}`);
 
@@ -665,6 +690,8 @@ async function checkLive(base: string) {
       } catch {
         error('live/jsonld-invalid', `${label} 第 ${i + 1} 段 JSON-LD 不是合法 JSON`);
       }
+      // JSON 是合法的，但 \u4e91 这种转义会让大模型多绕一步；JSON.stringify 默认不转义非 ASCII
+      if (/\\u[0-9a-fA-F]{4}/.test(raw)) warn('live/jsonld-escaped', `${label} 第 ${i + 1} 段 JSON-LD 含 \\uXXXX 转义`);
     }
 
     if (hasMarkdown(page.route)) {

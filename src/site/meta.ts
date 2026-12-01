@@ -1,6 +1,8 @@
 /**
  * 每个页面的标题与描述（服务端 generateMetadata、JSON-LD、llms.txt 共用）。
- * 标题含核心搜索词；描述 = 页面第一屏的直接回答，中文 70～90 字、英文不超过约 160 字符。
+ * 标题含核心搜索词；描述分两份：description 是页面摘要（JSON-LD、llms.txt 用），
+ * metaDescription 是按搜索结果摘要长度收敛后的版本（中文 65～85 字、英文 140～160 字符），
+ * meta / og / twitter 上的描述只用后者。
  */
 import { pick, type Lang } from '../lib/i18n';
 import { caseList, solutionList } from '../data/caseStudiesData';
@@ -34,6 +36,23 @@ const COURSE_SEO: Record<string, { zh: { title: string; description: string }; e
   },
 };
 
+/**
+ * 英文 meta description 的手工版本（按路由路径），只影响 meta / og / twitter 上的描述，不改 JSON-LD 与 llms.txt。
+ * 课时与课程页的自动描述由正文数据拼出，尺寸接近上限，这里登记一版专门写给搜索结果的措辞。
+ */
+const EN_DESCRIPTION_OVERRIDES: Record<string, string> = {
+  '/academy/website':
+    'Plan an export website on your own: who it is written for, which pages it needs, the technical standards it must meet, and the numbers to watch after launch.',
+  '/academy/seo':
+    'Run an export SEO project: Google standards, keyword mapping, the E-E-A-T framework and how to measure results, in 31 lessons for export marketing leads.',
+  '/academy/geo/c-1-1':
+    'Buyers used to open ten pages and filter by hand. AI now gives three to five recommended suppliers with reasons. Not being in the answer means being invisible.',
+  '/academy/geo/c-1-2':
+    'SEO aims to rank on the results page; GEO aims to be quoted as a recommended option inside the AI answer. This lesson explains how the two work together.',
+  '/academy/website/a-1-4':
+    'The cost structure of an export website, the two-to-three-month delivery rhythm and five acceptance criteria, so an owner can decide in fifteen minutes.',
+};
+
 const EN_SHORT_TITLES: Record<string, string> = {
   '/services/geo': 'GEO services for Chinese manufacturers',
   '/services/seo-website': 'Export SEO and B2B website development',
@@ -58,7 +77,13 @@ const EN_SHORT_TITLES: Record<string, string> = {
 
 export interface PageMeta {
   title: string;
+  /** 页面描述（页面正文的摘要），JSON-LD 与 llms.txt 用它，按正文完整给出 */
   description: string;
+  /**
+   * 搜索结果里的 meta description / og:description：在 description 基础上收敛到搜索引擎摘要长度
+   * （中文 65～85 字、英文 140～160 字符）。优先在句末断开，断不开才截断加省略号。
+   */
+  metaDescription: string;
   /** 首页用完整标题，其他页面在标题后加「 - 品牌名」 */
   absoluteTitle?: boolean;
   /** <title> 放不下时依次换用的短标题（JSON-LD、llms.txt 仍用完整的 title），见 src/site/title.ts 的 fitTitle */
@@ -73,6 +98,47 @@ const clip = (text: string, max: number) => {
   return clean.length <= max ? clean : `${clean.slice(0, max - 1).trimEnd()}…`;
 };
 
+/**
+ * 描述不足下限时按顺序追加补充句，直到达到下限。
+ * 用于课时这类摘要偏短、又不能再改正文的页面；只在低于下限时追加，不会把正常长度的描述改长。
+ */
+const fillToMin = (text: string, min: number, ...fills: string[]) => {
+  let out = text.trim();
+  for (const fill of fills) {
+    if ([...out].length >= min) break;
+    out += fill;
+  }
+  return out;
+};
+
+/**
+ * 把描述收敛到搜索结果摘要的长度：中文 65～85 字、英文 140～160 字符。
+ * 超长时先在句末断开（不加省略号），句子仍超过上限时按英文单词 / 中文字符截断并加省略号。
+ * 过短时原样返回，由内容层补足——这里不硬凑。
+ */
+const fitDescription = (text: string, lang: Lang) => {
+  const min = lang === 'en' ? 140 : 65;
+  const max = lang === 'en' ? 160 : 85;
+  const clean = text.replace(/\s+/g, ' ').trim();
+  const width = (value: string) => [...value].length;
+  if (width(clean) <= max) return clean;
+  let atSentence = -1;
+  for (const match of clean.matchAll(/[。！？!?]|\.(?=\s|$)/g)) {
+    const end = (match.index ?? 0) + match[0].length;
+    if (width(clean.slice(0, end)) <= max) atSentence = end;
+  }
+  if (atSentence > 0 && width(clean.slice(0, atSentence)) >= min) return clean.slice(0, atSentence).trim();
+  let cut = clean.slice(0, max - 1);
+  if (lang === 'en') {
+    const space = cut.lastIndexOf(' ');
+    if (space > max * 0.6) cut = cut.slice(0, space);
+  } else {
+    // 中文描述里可能夹着英文词（如 Authoritativeness），别把单词截一半
+    cut = cut.replace(/[A-Za-z0-9]+$/, '');
+  }
+  return `${cut.replace(/[\s（(（,，、;；:：]+$/u, '')}…`;
+};
+
 /** 课时标题去掉开头的编号（如「1.1 」），编号对搜索没有帮助 */
 const stripNumber = (title: string) => title.replace(/^\d+(\.\d+)*\s+/, '');
 
@@ -82,7 +148,7 @@ const courseLabel = (short: string, lang: Lang) => (lang === 'en' ? `${short} co
 /** 客户名形如「爱康医疗 (AK Medical)」，取主名 */
 const primaryName = (name: string) => name.replace(/\s*\(.*\)$/, '');
 
-function baseMeta(route: Route, lang: Lang): PageMeta {
+function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
   const t = (zh: string, en: string) => (lang === 'en' ? en : zh);
   const max = lang === 'en' ? 165 : 95;
   const svcList = SHOW_FDE ? t('出海 GEO、SEO 与建站、AI 客服与 FDE 驻场', 'GEO, SEO and website, AI customer service and FDE on-site engineering') : t('出海 GEO、SEO 与建站、AI 客服', 'GEO, SEO and website, and AI customer service');
@@ -106,8 +172,8 @@ function baseMeta(route: Route, lang: Lang): PageMeta {
           ),
         ],
         description: t(
-          `专注中国中型制造企业出海 GEO 与外贸 SEO，帮您的产品在 ChatGPT、Perplexity、Gemini 中被海外买家搜到并推荐。支持基础服务费或按有效线索付费，立即免费做 AI 可见性测评。`,
-          `Helping Chinese B2B manufacturers earn verified citations in ChatGPT, Perplexity and Gemini. Auditable case metrics (Aikang Medical, Taining Tech) and full client asset ownership.`
+          `专注中国 B2B 制造出海 GEO 与 SEO，帮产品在 ChatGPT、Perplexity、Gemini 中被海外买家搜到并推荐，免费做 AI 可见性测评。云端智荐`,
+          `ChinGEO helps Chinese B2B manufacturers get cited in ChatGPT, Perplexity and Gemini, with auditable case data and full ownership of client assets.`
         ),
       };
     case 'services':
@@ -115,8 +181,8 @@ function baseMeta(route: Route, lang: Lang): PageMeta {
         title: t(`${SERVICE_COUNT_CN}项服务：${svcList}`, `Services: ${svcList}`),
         shortTitles: [t(`${SERVICE_COUNT_CN}项出海获客服务：${svcList}`, `Services: ${svcShort}`)],
         description: t(
-          `${SERVICE_COUNT_CN}项核心服务共用同一套企业资料，各解决一类卡点：看不见、读不懂、不被信、接不住${SHOW_FDE ? '、连不上' : ''}。每项服务写明做什么、交什么、怎样验收。`,
-          `${SERVICE_COUNT_EN} services on one set of company material, each fixing one bottleneck, from being invisible to missed enquiries. Each states what we do and how it is accepted.`
+          `${SERVICE_COUNT_CN}项核心服务共用同一套企业资料，各解决一类卡点：看不见、读不懂、不被信、接不住${SHOW_FDE ? '、连不上' : ''}。每项写明做什么、交什么、怎样验收，可单独选也可组合。云端智荐`,
+          `${SERVICE_COUNT_EN} services on one set of company material: GEO, SEO and website, and AI customer service. Each fixes one bottleneck and states what is delivered.`
         ),
       };
     case 'service': {
@@ -127,7 +193,7 @@ function baseMeta(route: Route, lang: Lang): PageMeta {
       return {
         title: t('出海案例：爱康医疗、泰宁科创的 GEO 与 SEO 实战', 'Case studies: GEO and SEO results for Chinese exporters'),
         description: t(
-          '爱康医疗、泰宁科创的出海实战拆解：起点、做了什么、结果与数据口径，以及医疗器械、环保工程两个行业的出海方案。',
+          '爱康医疗、泰宁科创的出海实战拆解：起点、做了什么、结果与数据口径，以及医疗器械、环保工程两个行业的出海方案、买家问题与内容清单。云端智荐',
           'How Aikang Medical and Taining Tech went overseas: the starting point, what we did, the results and the data basis, plus two industry export plans.'
         ),
       };
@@ -168,7 +234,7 @@ function baseMeta(route: Route, lang: Lang): PageMeta {
         title: t(`出海学院：${COURSE_COUNT_CN}门公开课，讲透独立站、SEO 与 GEO`, `Export Academy: ${COURSE_COUNT_EN.toLowerCase()} open courses on websites, SEO and GEO`),
         shortTitles: [t(`出海学院：独立站、SEO 与 GEO 公开课`, `Export Academy: open courses on websites, SEO and GEO`)],
         description: t(
-          '面向出海企业决策者、外贸总监与技术负责人的公开课程，带视频、案例、误区与课后自测，按角色给出学习路径。',
+          '面向出海企业决策者、外贸总监与技术负责人的公开课：带视频、案例、误区与课后自测，按角色给出学习路径，学完能判断该先做什么。云端智荐',
           'Open courses for export decision-makers, export directors and technical leads, with videos, cases, misconceptions and quizzes, plus learning paths by role.'
         ),
       };
@@ -192,7 +258,20 @@ function baseMeta(route: Route, lang: Lang): PageMeta {
       return {
         title: `${lesson.title}${t('｜', ' | ')}${course}`,
         shortTitles: [`${bare}${t('｜', ' | ')}${course}`, bare],
-        description: clip(lesson.summary, max),
+        // 课时页的描述取课程摘要；摘要偏短时用所属课程与总课时补足（Bing 按字符数判断描述过短）。
+        // 只在低于下限时追加，且追加后不超过 clip 的上限，避免把正常长度的摘要改长。
+        description: clip(
+          fillToMin(
+            lesson.summary,
+            lang === 'en' ? 140 : 65,
+            t(
+              `本课属《${course}》，共 ${c.totalLessons} 节。`,
+              ` Part of the ${course}, one of ${c.totalLessons} lessons.`
+            ),
+            t('含视频、案例与课后自测。', ' With video, cases and a short quiz.')
+          ),
+          max
+        ),
       };
     }
     case 'insights':
@@ -200,7 +279,7 @@ function baseMeta(route: Route, lang: Lang): PageMeta {
         title: t('GEO 洞察：出海 SEO 与 GEO 的方法、数据与实操', 'GEO insights: methods, data and practice for export SEO and GEO'),
         shortTitles: [t('GEO 洞察：出海 SEO 与 GEO 实操文章', 'GEO insights: export SEO and GEO methods and data')],
         description: t(
-          '写给出海企业决策者与市场负责人的 SEO、GEO 实操文章：GEO 与 SEO 的区别、AI 可见性怎么测、llms.txt 怎么写。',
+          '写给出海企业决策者与市场负责人的 SEO、GEO 实操文章：GEO 与 SEO 的区别、AI 可见性怎么测、llms.txt 怎么写。云端智荐',
           'Practical SEO and GEO articles for export decision-makers and marketing leads: GEO vs SEO, how to measure AI visibility, and how to write llms.txt.'
         ),
       };
@@ -219,7 +298,7 @@ function baseMeta(route: Route, lang: Lang): PageMeta {
       return {
         title: t('出海 SEO、GEO 与 AI 术语百科', 'Glossary of export SEO, GEO and AI terms'),
         description: t(
-          '用一问一答讲清 GEO、AEO、AI Overviews、结构化数据、hreflang、AI 爬虫等出海获客术语：一句话定义、详细解释、案例与常见误区。',
+          '用一问一答讲清 GEO、AEO、AI Overviews、结构化数据、hreflang、AI 爬虫等出海获客术语：一句话定义、详细解释、案例与常见误区。云端智荐',
           'GEO, AEO, AI Overviews, structured data, hreflang, AI crawlers and more, explained as questions and answers: a one-line definition, an example and pitfalls.'
         ),
       };
@@ -250,8 +329,8 @@ function baseMeta(route: Route, lang: Lang): PageMeta {
         title: t('免费 AI 可见性检测：ChatGPT、Perplexity、Gemini 会推荐你的品牌吗？', 'Free AI visibility audit: do ChatGPT, Perplexity and Gemini recommend your brand?'),
         shortTitles: [t('免费 AI 可见性检测：AI 会推荐你的品牌吗？', 'Free AI visibility audit and checker: does ChatGPT recommend you?')],
         description: t(
-          '免费 AI 可见性检测：输入官网或品牌名，以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，统计品牌被提及与被引用的情况，并检查官网能否被 AI 读取，可作为 AI 搜索可见性监测的基线。',
-          'Free AI visibility check: enter a website or brand. We ask ChatGPT, Perplexity and Gemini buyer-style questions, then score mentions, citations and site readability.'
+          '免费 AI 可见性检测：输入官网或品牌名，以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，统计提及与引用，检查官网能否被 AI 读取。云端智荐',
+          'Free AI visibility check: enter a site or brand, ask ChatGPT, Perplexity and Gemini buyer-style questions, then score mentions, citations and site readability.'
         ),
       };
     case 'about':
@@ -282,8 +361,8 @@ function baseMeta(route: Route, lang: Lang): PageMeta {
         title: t('方案规划：组合出海服务，查看周期、排期与交付物', 'Project planner: combine services and see timelines and deliverables'),
         shortTitles: [t('方案规划：查看出海项目的周期与交付物', 'Project planner: export project timelines and deliverables')],
         description: t(
-          `自由组合${svcList}，按规模实时得到交付周期、阶段排期与交付物清单。`,
-          `Combine ${svcShort}, and see the delivery timeline, phased schedule and deliverables for your scale.`
+          `按企业规模自由组合${svcList}，实时看到交付周期、阶段排期与交付物清单，再预约一次方案诊断会。云端智荐`,
+          `Combine GEO, SEO and website, and AI customer service; see the delivery timeline, phased schedule and deliverables for your scale, then book a diagnostic call.`
         ),
       };
     case 'deal-room':
@@ -297,9 +376,12 @@ function baseMeta(route: Route, lang: Lang): PageMeta {
 
 /** 页面的标题与描述；英文页命中手动短标题时把它排在候选第一位 */
 export function routeMeta(route: Route, lang: Lang): PageMeta {
-  const meta = baseMeta(route, lang);
+  const base = baseMeta(route, lang);
+  const path = routePath(route);
+  const override = lang === 'en' ? EN_DESCRIPTION_OVERRIDES[path] : undefined;
+  const meta: PageMeta = { ...base, metaDescription: fitDescription(override ?? base.description, lang) };
   if (lang !== 'en') return meta;
-  const short = EN_SHORT_TITLES[routePath(route)];
+  const short = EN_SHORT_TITLES[path];
   if (!short) return meta;
   return { ...meta, shortTitles: [short, ...(meta.shortTitles ?? [])] };
 }

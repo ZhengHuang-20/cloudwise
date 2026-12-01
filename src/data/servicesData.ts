@@ -93,7 +93,7 @@ const ALL_SERVICES: Service[] = [
     courseId: 'C',
     seo: {
       title: { zh: 'GEO 服务：出海 GEO 优化，让 AI 推荐你的品牌', en: 'GEO services for Chinese manufacturers: get cited by AI' },
-      description: { zh: '面向中国制造业出海企业的 GEO 服务：把专利、认证与工程案例整理成 AI 能查证、愿意引用的公开资料，提高海外买家问 AI 时你被推荐的机会，并每月复测。', en: 'GEO services for Chinese B2B exporters: we turn your patents, certifications and engineering cases into public material AI can verify and cite, raising the chance you are recommended when overseas buyers ask AI. Re-tested monthly.' },
+      description: { zh: '面向中国制造业出海企业的 GEO 服务：把专利、认证与工程案例整理成 AI 能查证、愿意引用的公开资料，提高海外买家问 AI 时你被推荐的机会，并每月复测。云端智荐', en: 'GEO for Chinese exporters: we turn patents, certifications and cases into material AI can verify and cite, so buyers find you when they ask ChatGPT or Gemini.' },
     },
     faqs: [
       {
@@ -395,7 +395,7 @@ To see where you stand, [run a free AI visibility audit](/audit). To evaluate an
     extraCourseCodes: ['B'],
     seo: {
       title: { zh: '外贸 SEO 与独立站建设：让海外买家在 Google 搜到并看懂你', en: 'Export SEO and website development for Chinese manufacturers' },
-      description: { zh: '为中国制造企业建设海外独立站并做外贸 SEO：按采购、技术、合规三类读者组织页面，建立一词一页的采购级核心词库，Core Web Vitals 达标，内置结构化数据，附爱康医疗的 Search Console 数据。', en: 'Overseas websites and export SEO for Chinese manufacturers: pages organised for procurement, technical and compliance readers, a one-page-per-term procurement keyword library, fast Core Web Vitals and built-in structured data, with Search Console data from Aikang Medical.' },
+      description: { zh: '为中国制造企业建海外独立站并做外贸 SEO：按采购、技术、合规三类读者组织页面，建立采购级词库，Core Web Vitals 达标并内置结构化数据。云端智荐', en: 'Overseas websites and export SEO for Chinese manufacturers: pages for procurement, technical and compliance readers, a keyword library and fast Core Web Vitals.' },
     },
     proof: {
       title: { zh: '案例数据：爱康医疗新建海外官网的 Google 搜索表现', en: 'Case data: Google Search performance of the new Aikang Medical overseas site' },

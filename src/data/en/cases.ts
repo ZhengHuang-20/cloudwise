@@ -129,6 +129,11 @@ export const SOLUTIONS_EN: Record<string, SolutionEn> = {
   'solution-medical': {
     name: 'Medical devices and premium consumables export plan',
     description: 'A plan to win enquiries from overseas hospitals, procurement committees and drug regulators.',
+    seo: {
+      title: 'Medical devices export plan for Chinese manufacturers',
+      description:
+        'A plan for overseas hospitals and procurement committees: what specialist physicians, procurement chairs and distributors ask, and how to answer it.',
+    },
     overseasDecisionMakers: [
       {
         role: 'Specialist attending physicians',
@@ -157,6 +162,11 @@ export const SOLUTIONS_EN: Record<string, SolutionEn> = {
     name: 'Environmental technology and municipal engineering export plan',
     description:
       'Helps international contractors, overseas municipal planning institutes and water agencies find you, and trust you, when they select suppliers.',
+    seo: {
+      title: 'Environmental tech and municipal engineering export plan',
+      description:
+        'Help municipal water utilities, EPC contractors and ESG teams find and trust you: the standards and delivery questions they ask, and content that answers them.',
+    },
     overseasDecisionMakers: [
       {
         role: 'Municipal water engineering chief engineers',

@@ -43,7 +43,7 @@ export function siteMetadata(lang: Lang, slug?: string[]): Metadata {
   const ogTitle = meta.absoluteTitle ? meta.title : `${meta.title} - ${lang === 'en' ? BRAND.en : BRAND.zh}`;
   return {
     title,
-    description: meta.description,
+    description: meta.metaDescription,
     keywords: meta.keywords,
     alternates: {
       canonical,
@@ -62,13 +62,13 @@ export function siteMetadata(lang: Lang, slug?: string[]): Metadata {
       url: canonical,
       siteName: lang === 'en' ? BRAND.en : BRAND.zh,
       title: ogTitle,
-      description: meta.description,
+      description: meta.metaDescription,
       locale: lang === 'en' ? 'en_US' : 'zh_CN',
       alternateLocale: hasEnglish(route) ? [lang === 'en' ? 'zh_CN' : 'en_US'] : undefined,
       images: [{ url: ogImagePath(route, lang), width: 1200, height: 630, type: 'image/png', alt: ogTitle }],
       ...(meta.article ? { publishedTime: meta.article.publishedTime, modifiedTime: meta.article.modifiedTime } : {}),
     },
-    twitter: { card: 'summary_large_image', title: ogTitle, description: meta.description, images: [ogImagePath(route, lang)] },
+    twitter: { card: 'summary_large_image', title: ogTitle, description: meta.metaDescription, images: [ogImagePath(route, lang)] },
   };
 }
 
