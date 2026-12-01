@@ -45,6 +45,9 @@ const FDE_MD_REDIRECTS = [
 // 预览部署（*.vercel.app）不进搜索引擎，正式站才允许收录；robots.txt 也按同一变量区分（app/robots.ts）
 const isPreview = process.env.VERCEL_ENV === 'preview';
 
+// 正式域名（与 src/lib/site.ts 的 SITE_URL 同口径；next.config 不能 import TS 模块，这里直接读环境变量）
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://chingeo.com').replace(/\/+$/, '');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -70,7 +73,17 @@ const nextConfig = {
       destination: source.startsWith('/en') ? '/en/services/seo-website.md' : '/services/seo-website.md',
       permanent: true,
     }));
+    // 域级规范化：www 与裸域曾并存，导致权重分散、搜索引擎在两组主机名间来回切换。
+    // 全站 301 把 www.chingeo.com 永久收敛到 chingeo.com，与每页的自指向 canonical 同口径。
+    // has.host 用正则匹配主机名；预览部署的 host 不含 www.chingeo.com，不受影响。
+    const wwwToApex = {
+      source: '/:path*',
+      has: [{ type: 'host', value: '^www\\.chingeo\\.com$' }],
+      destination: `${SITE_URL}/:path*`,
+      permanent: true,
+    };
     return [
+      wwwToApex,
       ...seoWebsite,
       ...mergedMd,
       ...(SHOW_FDE ? [] : [...FDE_REDIRECTS.map((r) => ({ ...r, permanent: true })), ...FDE_MD_REDIRECTS]),

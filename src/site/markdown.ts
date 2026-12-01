@@ -14,6 +14,7 @@ import { HOME_FAQS } from '../data/homeFaqs';
 import { INSIGHTS } from '../data/insights';
 import { PROVIDERS_PAGE } from '../data/providersData';
 import { PRICING_PAGE } from '../data/pricingData';
+import { PRIVACY_PAGE } from '../data/privacyData';
 import { findCity } from '../data/citiesData';
 import { SERVICES, type Engagement, type Proof } from '../data/servicesData';
 import { BILIBILI_VIDEOS, BRAND, COMPANY, DISAMBIGUATION, OFFICIAL_ACCOUNTS, SITE_URL, TAGLINE, absoluteUrl } from '../lib/site';
@@ -362,6 +363,18 @@ function body(route: Route, lang: Lang): string[] {
         '',
         absolutizeLinks(pick(PROVIDERS_PAGE.guide, lang), lang),
         ...faqLines(PROVIDERS_PAGE.faqs.map((f) => ({ q: pick(f.q, lang), a: pick(f.a, lang) })), lang),
+      ];
+    case 'privacy':
+      return [
+        pick(PRIVACY_PAGE.intro, lang),
+        '',
+        ...PRIVACY_PAGE.sections.flatMap((s) => [
+          `## ${pick(s.heading, lang)}`,
+          '',
+          absolutizeLinks(pick(s.body, lang), lang),
+          '',
+        ]),
+        ...faqLines(PRIVACY_PAGE.faqs.map((f) => ({ q: pick(f.q, lang), a: pick(f.a, lang) })), lang),
       ];
     case 'audit': {
       const method = findInsight('ai-visibility-audit-methodology');

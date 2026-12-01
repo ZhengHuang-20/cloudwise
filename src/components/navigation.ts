@@ -181,10 +181,14 @@ export const NAV_GROUPS: NavGroup[] = [
 
 export const NAV_ITEMS: NavItem[] = NAV_GROUPS.flatMap((group) => group.items);
 
-/** 只在页脚出现的页面（全站内链，帮助商业页与区域页获得入口） */
+/**
+ * 只在页脚出现的页面（全站内链，帮助商业页与区域页获得入口）。
+ *
+ * 注意：/geo-providers 与 /geo-pricing 已在 NAV_MORE（页脚「了解更多」组）里各出现一次，
+ * 这里不再重复挂——否则同一 URL 会以「GEO 费用与合作方式 / GEO 费用说明」两个锚文本出现两次，
+ * 稀释内链权重并引发关键词蚕食。只保留导航里没有的区域页与关于页。
+ */
 export const FOOTER_EXTRA: { href: string; label: Bi }[] = [
-  { href: '/geo-providers', label: { zh: 'GEO 服务商怎么选', en: 'How to choose a GEO agency' } },
-  { href: '/geo-pricing', label: { zh: 'GEO 费用说明', en: 'GEO cost' } },
   { href: '/geo/shenzhen', label: { zh: '深圳 GEO 优化', en: 'GEO in Shenzhen' } },
   { href: '/about', label: { zh: '关于我们', en: 'About us' } },
 ];

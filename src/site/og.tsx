@@ -53,6 +53,7 @@ const SECTION: Partial<Record<Route['kind'], { zh: string; en: string }>> = {
   term: { zh: '术语百科', en: 'Glossary' },
   audit: { zh: '免费工具', en: 'Free tool' },
   about: { zh: '关于我们', en: 'About us' },
+  privacy: { zh: '隐私政策', en: 'Privacy policy' },
   configurator: { zh: '方案规划', en: 'Plan builder' },
 };
 

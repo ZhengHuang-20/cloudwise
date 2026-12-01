@@ -80,6 +80,10 @@ export const Footer: React.FC = () => {
               <a href={`mailto:${COMPANY.email}`} className="hover:text-label">
                 {COMPANY.email}
               </a>
+              {' · '}
+              <Link href={path('/privacy')} className="hover:text-label">
+                {t('隐私政策', 'Privacy policy')}
+              </Link>
             </p>
           </div>
         </div>

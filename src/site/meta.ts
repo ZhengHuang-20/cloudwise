@@ -93,14 +93,21 @@ function baseMeta(route: Route, lang: Lang): PageMeta {
     case 'home':
       return {
         absoluteTitle: true,
+        // 标题融入「制造业 / 免费 AI 测评 / 独立站」等高意图词，并把品牌中英文名并列以消除实体混淆；
+        // 宽度按 title.ts 的中文 30 / 英文 60 约束校验，避免被搜索结果截断。
         title: t(
-          `${BRAND.zh} - 中国 B2B 出海 GEO 服务商 | 外贸 SEO 与独立站`,
-          `${BRAND.en} - GEO services for Chinese B2B exporters`
+          `${BRAND.zh} ChinGEO｜中国 B2B 制造出海 GEO 服务商`,
+          `${BRAND.en} | B2B Export GEO & Technical SEO Agency`
         ),
-        shortTitles: [t(`${BRAND.zh} - 出海 GEO 优化、外贸 SEO 与独立站建设`, `${BRAND.en}: GEO, SEO and websites for Chinese exporters`)],
+        shortTitles: [
+          t(
+            `${BRAND.zh}｜制造业出海 GEO 服务商·免费 AI 测评`,
+            `${BRAND.en}: GEO, SEO and websites for Chinese exporters`
+          ),
+        ],
         description: t(
-          `${BRAND.zh}专注中国 B2B 出海 GEO：让 ChatGPT、Perplexity、Gemini 推荐你的品牌，配套独立站、外贸 SEO、AI 客服${SHOW_FDE ? '与 FDE 驻场' : ''}，并提供免费 AI 可见性测评。`,
-          `${BRAND.en} is a GEO specialist for Chinese B2B exporters: get recommended by ChatGPT, Perplexity and Gemini, backed by websites, SEO and AI support. Free audit.`
+          `专注中国中型制造企业出海 GEO 与外贸 SEO，帮您的产品在 ChatGPT、Perplexity、Gemini 中被海外买家搜到并推荐。支持基础服务费或按有效线索付费，立即免费做 AI 可见性测评。`,
+          `Helping Chinese B2B manufacturers earn verified citations in ChatGPT, Perplexity and Gemini. Auditable case metrics (Aikang Medical, Taining Tech) and full client asset ownership.`
         ),
       };
     case 'services':
@@ -249,10 +256,25 @@ function baseMeta(route: Route, lang: Lang): PageMeta {
       };
     case 'about':
       return {
-        title: t(`关于${BRAND.zh}（${BRAND.en}）`, `About ${BRAND.en} (${BRAND.zh})`),
+        absoluteTitle: true,
+        title: t(
+          `关于${BRAND.zh}｜深圳 B2B 出海 GEO 团队与企业主体`,
+          `About ${BRAND.en} | Shenzhen B2B Export GEO Team`
+        ),
+        shortTitles: [
+          t(`关于${BRAND.zh}（${BRAND.en}）｜深圳出海 GEO 团队`, `About ${BRAND.en} (${BRAND.zh})`),
+        ],
         description: t(
           `${BRAND.zh}（${BRAND.en}）是专注中国 B2B 出海 GEO 的服务商，提供${svcList}服务。公司信息、做事原则、创始人、案例与联系方式。`,
           `${BRAND.en} (${BRAND.zh}) is a GEO specialist for Chinese B2B exporters: ${svcShort}. Company facts, founder, cases and contacts.`
+        ),
+      };
+    case 'privacy':
+      return {
+        title: t(`隐私政策与数据使用说明｜${BRAND.zh}`, `Privacy policy and data use | ${BRAND.en}`),
+        description: t(
+          `${BRAND.zh}（${BRAND.en}）如何收集、使用与保护您通过本网站提交的信息：免费 AI 可见性测评、预约咨询与客户后台的数据处理方式，以及您的权利与企业联系邮箱。`,
+          `How ${BRAND.en} (${BRAND.zh}) collects, uses and protects the information you submit: the free AI visibility audit, bookings, the client console, your rights and our company email.`
         ),
       };
     case 'configurator':

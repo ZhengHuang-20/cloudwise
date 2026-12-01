@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { AlertTriangle, Check, CheckCircle2, ChevronRight, Globe, Loader2, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useLang } from '../../context/LanguageContext';
@@ -51,7 +52,7 @@ interface VisibilityAuditProps {
 
 export const VisibilityAudit: React.FC<VisibilityAuditProps> = ({ inputRef, openBookingModal, onGoToConfigurator }) => {
   const { logLeadActivity, saveDiagnosis, showToast } = useApp();
-  const { t, lang } = useLang();
+  const { t, lang, path } = useLang();
   const [input, setInput] = useState('');
   const [inputError, setInputError] = useState('');
   const [contactName, setContactName] = useState('');
@@ -257,7 +258,10 @@ export const VisibilityAudit: React.FC<VisibilityAuditProps> = ({ inputRef, open
             {t(
               '联系方式仅用于发送测评结果，以及安排 30 分钟诊断会。',
               'Your contact details are used only to send the audit results and to arrange a 30-minute diagnosis call.'
-            )}
+            )}{' '}
+            <Link href={path('/privacy')} className="link">
+              {t('隐私政策与数据使用说明', 'Privacy policy and data use')}
+            </Link>
           </p>
         </div>
 

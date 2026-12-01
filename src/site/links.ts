@@ -29,6 +29,7 @@ export type Route =
   | { kind: 'term'; slug: string }
   | { kind: 'audit' }
   | { kind: 'about' }
+  | { kind: 'privacy' }
   | { kind: 'configurator' }
   | { kind: 'deal-room' }
   | { kind: 'login' }
@@ -89,6 +90,8 @@ export function routePath(route: Route): string {
       return '/geo-providers';
     case 'pricing':
       return '/geo-pricing';
+    case 'privacy':
+      return '/privacy';
     case 'city':
       return `/geo/${route.slug}`;
     case 'course':
