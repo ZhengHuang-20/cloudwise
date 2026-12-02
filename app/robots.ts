@@ -47,13 +47,13 @@ export default function robots(): MetadataRoute.Robots {
   }
   // /md-pages 是 Markdown 版本的内部地址，对外地址是 /<路径>.md
   const disallow = ['/api/', '/md-pages/'];
-  // LLMs-Txt：非标准但被越来越多 AI 工具识别的声明，指向写给大模型的站点导读。
-  // 只在通配规则块输出一次（所有爬虫都会读该块），避免多行重复指令。
-  const llmsDirective = { 'LLMs-Txt': `${SITE_URL}/llms.txt` };
+  // 不要把 llms.txt 写成 robots.txt 指令：LLMs-Txt / LLMS 都不是标准字段（RFC 9309 只认
+  // User-Agent、Allow、Disallow、Sitemap），校验工具会判为语法错误，严格的解析器可能整份失效。
+  // llms.txt 靠 /llms.txt 本身与页面 <head> 的 rel="alternate"（src/site/RootLayout.tsx）被发现。
   return {
     rules: [
       { userAgent: CRAWLERS, allow: '/', disallow },
-      { userAgent: '*', allow: '/', disallow, other: llmsDirective },
+      { userAgent: '*', allow: '/', disallow },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
   };

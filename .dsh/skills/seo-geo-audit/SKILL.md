@@ -56,6 +56,7 @@ hreflang 仍按 `NEXT_PUBLIC_SITE_URL`（缺省 `https://chingeo.com`）断言�
 | `sitemap/video-*` | 视频信息挂到了英文页或非课时页 | `app/sitemap.ts` 的 `lessonVideo` 调用条件 |
 | `robots/missing-bot`、`robots/wildcard-*`、`robots/preview` | AI 爬虫没放行、通配规则异常、预览环境没整站屏蔽 | `app/robots.ts` |
 | `robots/sitemap` | robots.txt 没声明 sitemap | `app/robots.ts` |
+| `robots/nonstandard-directive` | robots.txt 里写了 `LLMs-Txt` / `LLMS` 这类非标准指令，校验工具会判「语法有误」 | 删掉自定义指令，只留 RFC 9309 的字段；llms.txt 靠 `/llms.txt` 与页面 `<head>` 的 `rel="alternate"` 被发现 |
 | `llms/missing-page` | 可索引正文页没写进 llms.txt | `src/site/llms.ts`（按数据自动生成，通常是新数据没接进去） |
 | `llms/noindex-leak` | llms.txt 收录了 noindex 页面 | `llms.ts` |
 | `indexnow/key-file`、`indexnow/key-mismatch` | `public/<INDEXNOW_KEY>.txt` 缺失或内容与 `src/lib/site.ts` 不一致 | 补文件，或同步 `INDEXNOW_KEY` |

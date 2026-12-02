@@ -450,6 +450,7 @@ interface RobotsRule {
   userAgent?: string | string[];
   allow?: string | string[];
   disallow?: string | string[];
+  other?: Record<string, string | number | Array<string | number>>;
 }
 
 function flattenRules(result: { rules?: unknown }) {
@@ -487,6 +488,20 @@ function checkRobots() {
   const result = robotsRoute();
   if (result.sitemap !== absoluteUrl('/sitemap.xml')) {
     error('robots/sitemap', `sitemap 声明应为 ${absoluteUrl('/sitemap.xml')}，实际 ${String(result.sitemap)}`);
+  }
+
+  // RFC 9309 只认 User-Agent / Allow / Disallow / Sitemap，把 llms.txt 写成 LLMs-Txt: 之类的
+  // 自定义指令会被站长工具判为「语法有误」（2026-12 线上 robots.txt 第 40 行就是这条）。
+  const custom = [
+    ...new Set(
+      [...agents.values()]
+        .flat()
+        .flatMap((rule) => Object.keys(rule.other ?? {}))
+        .filter((key) => /^llms/i.test(key)),
+    ),
+  ];
+  if (custom.length > 0) {
+    error('robots/nonstandard-directive', `robots.txt 出现非标准指令 ${custom.join('、')}，校验工具会判为语法错误`);
   }
 
   // 预览部署必须整站屏蔽，否则 *.vercel.app 会被当成重复站点
