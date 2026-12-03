@@ -18,7 +18,7 @@ export const GLOSSARY_EN: Record<string, GlossaryEn> = {
     detailedExplanation:
       'Unlike traditional SEO, which only cares where a keyword ranks in a list of results, GEO targets large language models that combine several sources to write one answer. When a buyer asks something like "recommend a few high-quality Asian orthopaedic implant suppliers", the model draws on its training data and live retrieval results, and picks up entities with clear definitions, credible numerical tables and authoritative third-party citations. GEO means getting AI to cite your material through decision-maker modelling, technical white papers, authoritative industry sources and monthly monitoring.',
     realWorldExample:
-      'After Aikang Medical implemented GEO, when ChatGPT and Perplexity were asked about Asian 3D-printed porous titanium orthopaedic consumables, the company went from not being mentioned at all to ranking in the top three across repeated tests, with a link to its technical guide.',
+      'Example: an orthopaedic implant maker publishes its registration numbers, clinical material and parameter tables as public English pages, and describes them the same way on LinkedIn and industry directories. It then re-tests with a fixed set of buyer questions and records whether AI answers mention it and link to those pages.',
     commonPitfalls: [
       'Believing that GEO means "poisoning" a model or inflating results through hacking. Compliant GEO has to rest on a real, public and authoritative chain of technical evidence.',
       'Believing that generating hundreds of low-quality articles with AI on your website will improve GEO. In practice, low-quality rewritten articles get demoted by search engines, and AI does not cite them either.',
@@ -49,7 +49,7 @@ export const GLOSSARY_EN: Record<string, GlossaryEn> = {
     detailedExplanation:
       'In export B2B industrial and medical fields, overseas procurement is a major commercial decision, and Google’s quality assessment takes E-E-A-T signals into account. Companies need to show on their websites project photos from real surgical or engineering use, the credentials of technical authors, reports from internationally recognised testing laboratories, and strict privacy and anti-counterfeit policies.',
     realWorldExample:
-      'Taining Tech turned its standing as a co-author of Chinese national standards into an authoritative technical report that matches UK engineering standards, with verifiable references to the standards.',
+      'Example: a rainwater management company writes up the design parameters and operating data of its domestic projects as English technical reports, maps each point to the relevant clause of the UK SuDS standard, and names the engineers and their qualifications, so overseas engineers can check it.',
     commonPitfalls: [
       'Treating pure slogans, such as "world-leading, quality first", as professional evidence, without checkable third-party test reports.',
     ],

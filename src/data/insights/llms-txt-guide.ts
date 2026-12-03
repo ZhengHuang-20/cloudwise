@@ -5,7 +5,7 @@ export const llmsTxtGuide: Insight = {
   topic: 'website',
   author: 'founder',
   publishedAt: '2026-10-08',
-  updatedAt: '2026-10-08',
+  updatedAt: '2026-12-03',
   keywords: {
     zh: ['llms.txt 是什么', 'llms.txt 怎么写', 'llms.txt 有用吗', 'GEO 技术优化'],
     en: ['what is llms.txt', 'how to write llms.txt', 'does llms.txt help GEO'],
@@ -38,7 +38,7 @@ export const llmsTxtGuide: Insight = {
 ## 现在有谁在读
 
 - **编程助手与智能体**：一些开发工具会读取文档站的 llms.txt，这是它最常见的用途。
-- **搜索与 AI 平台**：主流平台都没有公开确认会在生成回答时读取 llms.txt。据多家 SEO 媒体报道，Google 搜索团队表示不使用它；它不影响 Google 排名。
+- **搜索与 AI 平台**：主流平台都没有公开确认会在生成回答时读取 llms.txt。Google 在 2026 年 5 月发布的[生成式 AI 功能优化指南](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)里写明，可以忽略 llms.txt 这类文件，做不做都不影响 Google 搜索。
 - **结论**：把 llms.txt 当作低成本的补充，而不是 GEO 的核心手段。
 
 ## 在 GEO 里的优先级
@@ -57,7 +57,12 @@ export const llmsTxtGuide: Insight = {
 - 内容和网站保持同步，最好从网站的数据自动生成，避免过期。
 - 不要放网站上没有的信息，也不要堆砌关键词。
 
-本站的 [llms.txt](/llms.txt) 与 [llms-full.txt](/llms-full.txt) 都是从网站数据自动生成的，可以作为参考。`,
+本站的 [llms.txt](/llms.txt) 与 [llms-full.txt](/llms-full.txt) 都是从网站数据自动生成的，可以作为参考。
+
+## 参考资料
+
+- [llms.txt 提案](https://llmstxt.org/)：llms.txt 格式的提案原文
+- [Google：生成式 AI 功能优化指南（2026 年 5 月）](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)：Google 对 AI 搜索优化的官方说明，其中写明可以忽略 llms.txt 这类文件`,
     faqs: [
       {
         q: 'llms.txt 和 robots.txt 有什么区别？',
@@ -69,7 +74,7 @@ export const llmsTxtGuide: Insight = {
       },
       {
         q: 'llms.txt 会提升 Google 排名吗？',
-        a: '不会。据公开报道，Google 搜索团队表示不使用 llms.txt。',
+        a: '不会。Google 的生成式 AI 功能优化指南写明可以忽略 llms.txt 这类文件。',
       },
     ],
   },
@@ -99,7 +104,7 @@ Many sites also publish llms-full.txt, which concatenates the text of the core p
 ## Who reads it today
 
 - **Coding assistants and agents**: some developer tools read llms.txt on documentation sites, which is its most common use.
-- **Search and AI platforms**: no major platform has publicly confirmed reading llms.txt when generating answers. According to several SEO publications, Google’s search team has said it does not use the file, and it does not affect Google rankings.
+- **Search and AI platforms**: no major platform has publicly confirmed reading llms.txt when generating answers. Google’s [guide to optimising for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), published in May 2026, says files like llms.txt can be ignored, so having one or not makes no difference to Google Search.
 - **In short**: treat llms.txt as a low-cost extra, not a core GEO technique.
 
 ## Where it sits in a GEO plan
@@ -118,7 +123,12 @@ Many sites also publish llms-full.txt, which concatenates the text of the core p
 - Keep it in sync with the site, ideally generated automatically from the site’s data so it never goes stale.
 - Do not include anything that is not on the site, and do not stuff keywords.
 
-This site’s [llms.txt](/llms.txt) and [llms-full.txt](/llms-full.txt) are generated automatically from the site’s data and can serve as an example.`,
+This site’s [llms.txt](/llms.txt) and [llms-full.txt](/llms-full.txt) are generated automatically from the site’s data and can serve as an example.
+
+## Sources
+
+- [The llms.txt proposal](https://llmstxt.org/): the original proposal for the llms.txt format
+- [Google: optimising for generative AI features (May 2026)](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide): Google's official guidance on AI search, including that files like llms.txt can be ignored`,
     faqs: [
       {
         q: 'How is llms.txt different from robots.txt?',
@@ -130,7 +140,7 @@ This site’s [llms.txt](/llms.txt) and [llms-full.txt](/llms-full.txt) are gene
       },
       {
         q: 'Will llms.txt improve Google rankings?',
-        a: 'No. According to public reports, Google’s search team has said it does not use llms.txt.',
+        a: 'No. Google’s guide to optimising for generative AI features says files like llms.txt can be ignored.',
       },
     ],
   },

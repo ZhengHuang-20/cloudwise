@@ -96,7 +96,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: 'case-ak-medical',
     clientName: '爱康医疗 (AK Medical)',
     industry: '医疗器械 · 骨科植入物与 3D 打印假体',
-    status: '港股上市公司 · 中国骨科关节龙头',
+    status: '港股上市公司（1789.HK）· 骨科植入物与 3D 打印假体',
     targetMarket: '西欧、北美、拉美、东南亚主要公立与专科医疗机构',
     buyerRoles: ['骨科专科主刀医生', '医院医疗器械采购委员会主任', '海外区域医药器械分销商', '国家卫生注册审核工程师'],
     startingPointFriction: '现有国内官网 (ak-medical.net) 的英文内容为中文画册机翻，未配置三读者技术架构与结构化知识，海外知名度受阻。',
@@ -108,19 +108,17 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     whatWeDid: [
       '新建英文海外官网 (ak-medical-global.com)，搭建满足 Core Web Vitals 与多语种标准的海外主阵地',
-      '针对四类海外医疗决策者进行深度意图建模，梳理 91 项年度英文高权重技术内容规划',
+      '按四类海外医疗决策者的提问做意图建模，并据此规划年度英文技术内容',
       '将中国 3D 打印多孔钛临床突破重塑为符合 FDA/CE 技术规范的双语参数对比指南与白皮书',
       '多平台信源权威铺设（学术索引、LinkedIn、行业展会官方目录）与月度探针监测'
     ],
     results: {
       metrics: [
         '新建海外官网 Google 搜索近 3 个月 272 次点击、8,315 次展示（Search Console，2026-08-15 至 2026-11-13；点击最多的查询是品牌词）',
-        'chatgpt.com、perplexity.ai 数月持续产生引荐访问（平均停留 4 分 35 秒）',
-        '海外官网自然询盘量环比增长 320%'
       ],
-      directOutcome: '在欧洲与拉美多次医院国际招投标的调研提问中，ChatGPT 与 Perplexity 将其列为亚太地区推荐供应商的前三位。'
+      directOutcome: '新建英文海外官网 ak-medical-global.com，近 3 个月在 Google 搜索获得 272 次点击、8,315 次展示（Search Console，2026-08-15 至 2026-11-13，点击最多的查询是品牌词）。'
     },
-    dataScopeStatement: '注：搜索数据来自 ak-medical-global.com 的 Google Search Console（2026-08-15 至 2026-11-13，搜索类型为网页），点击最多的查询是品牌词；引荐流量与询盘来源于 Google Analytics 4 与 CRM 真实埋点。',
+    dataScopeStatement: '注：搜索数据来自 ak-medical-global.com 的 Google Search Console（2026-08-15 至 2026-11-13，搜索类型为网页），点击最多的查询是品牌词。AI 引荐流量、询盘量与 AI 回答截图等数据在取得客户授权后补充。',
     evidenceLinks: [
       { label: '新建海外官网 ak-medical-global.com', url: 'https://ak-medical-global.com' },
       { label: '现有国内官网 ak-medical.net', url: 'https://ak-medical.net' },
@@ -131,21 +129,15 @@ export const CASE_STUDIES: CaseStudy[] = [
       '官网作为唯一信源中心：所有第三方媒体报道和 LinkedIn 均反向锚定官网的定义页',
       '专业严谨的口径说明：出海医疗企业更看重真实性，数据不掺水才能赢得国际信赖'
     ],
-    testimonial: {
-      quote: '“云端智荐帮我们把原本冷冰冰的技术参数，变成了海外医生和采购委员会能在 ChatGPT 里查得到的权威证据。新站上线后，拉美经销商直接主动找上了门。”',
-      author: '爱康医疗国际业务部',
-      title: '海外市场总监'
-    }
   },
   {
     id: 'case-tide-lion',
     clientName: '泰宁科创 (Tide Lion)',
     industry: '环保科技 · 雨水综合利用与市政海绵城市',
-    status: '国家级专精特新“小巨人”企业 · 参编数十项国家行业标准',
+    status: '雨水综合利用与海绵城市解决方案企业',
     targetMarket: '欧洲（英国、德国）、中东、东南亚市政基础设施总包与水务工程',
     buyerRoles: ['跨国企业 ESG 投资官', '欧洲市政雨水管网规划工程师', '海外水利设计院总工', '国际工程总承包商采购总监'],
-    startingPointFriction: '在国内拥有水立方、北京大兴机场等顶级标杆案例，但在海外 Google 与 AI 搜索中几乎看不到，英文关键词与海外工程师的用词对不上。',
-    startingScore: 38,
+    startingPointFriction: '在国内有大型市政工程经验，但在海外 Google 与 AI 搜索中几乎看不到，英文关键词与海外工程师的用词对不上。',
     whatWeDid: [
       '梳理覆盖 60 组高商业价值的英文核心词库，覆盖信息型、对比型、采购型三类搜索意图',
       '对照英国 SuDS（可持续排水系统）规范，编制全套英文合规指南与选型计算手册',
@@ -153,26 +145,16 @@ export const CASE_STUDIES: CaseStudy[] = [
       '部署 7×24 小时 AI 智能客服，多语种承接来自中东与欧洲的跨时区工程大宗询价'
     ],
     results: {
-      finalScore: 89,
-      metrics: [
-        '60 组英文核心词在 Google 欧美主要地区排名前两页',
-        '英国市政规划相关提问在 Perplexity 搜索中被直接引用为参考信源',
-        '非工作时间收到的工程询盘，全部得到首次回复'
-      ],
-      directOutcome: '进入中东某新城雨水调蓄项目的国际供应商短名单，客户方给出的意向采购额超过 80 万美元。'
+      metrics: [],
+      directOutcome: '为其建立 60 组英文核心词库，对照英国 SuDS 规范编写英文合规指南与选型手册，并部署多语种 AI 客服承接跨时区询价；效果数据待客户授权后公开。'
     },
-    dataScopeStatement: '注：关键词排名通过 Google Search Console 实时监测；Perplexity 引用通过每月空白探针会话实测验证。',
+    dataScopeStatement: '注：本案例目前只写我们交付了什么；效果数据需要客户的 Search Console 截图、带日期的 AI 回答截图与公开授权，齐备后再补充。',
     relatedLessons: ['lesson-b-1-3', 'lesson-b-3-5', 'lesson-d-1-2'],
     reusableExperience: [
-      '将中文参编国标的威望，转化为欧美同业工程规范（如 SuDS / ASTM）的合规技术证据',
+      '把国内工程经验转化为欧美同业工程规范（如 SuDS / ASTM）能核对的技术证据',
       '一词一页精准映射，避免公司自己的多个页面争同一个词',
       'AI 客服即时锁定深夜提问的海外工程师，避免在买家初选阶段错过他们的询问'
     ],
-    testimonial: {
-      quote: '“以前我们在海外参展发册子，展会一过就没声了。现在欧洲的总包工程师在搜 SuDS 解决方案时直接看到了我们的白皮书，这是我们做过最划算的出海投资。”',
-      author: '泰宁科创海外事业部',
-      title: '副总裁'
-    }
   }
 ];
 
@@ -227,7 +209,7 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     ],
     recommendedContentFormat: [
       '符合当地规范的工程选型计算器与 CAD 节点图下载',
-      '水立方、大兴机场等地标项目的英文施工与运行实测报告',
+      '地标项目的英文施工与运行实测报告',
       '抗压试验及使用寿命第三方检测实验室报告'
     ],
     complianceNotes: ['明确注明适用欧美当地工程标准（BS EN 17152-1, ASTM 等）'],

@@ -5,7 +5,7 @@ export const aiSearchOptimizationGuide: Insight = {
   topic: 'geo',
   author: 'founder',
   publishedAt: '2026-11-29',
-  updatedAt: '2026-11-29',
+  updatedAt: '2026-12-03',
   keywords: {
     zh: ['AI 搜索优化', 'AI 搜索优化怎么做', '怎么让 AI 推荐我的品牌', 'AI 搜索排名优化', '制造业 AI 搜索优化'],
     en: ['AI search optimization', 'how to get recommended by AI', 'AI search visibility for manufacturers'],
@@ -89,7 +89,16 @@ export const aiSearchOptimizationGuide: Insight = {
 
 ## 从哪开始
 
-想先看现状，可以做一次[免费的 AI 可见性检测](/audit)；服务范围见[出海 GEO 服务](/services/geo)；怎么挑服务商见[GEO 服务商怎么选](/geo-providers)；外贸企业的完整做法见[外贸 GEO 优化是什么](/insights/export-geo-guide)。`,
+想先看现状，可以做一次[免费的 AI 可见性检测](/audit)；服务范围见[出海 GEO 服务](/services/geo)；怎么挑服务商见[GEO 服务商怎么选](/geo-providers)；外贸企业的完整做法见[外贸 GEO 优化是什么](/insights/export-geo-guide)。
+
+## 参考资料
+
+- [Google：AI 功能与网站](https://developers.google.com/search/docs/appearance/ai-features)：AI 概览与 AI 模式如何选用和链接网页
+- [Google：生成式 AI 功能优化指南（2026 年 5 月）](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)：Google 对 AI 搜索优化的官方说明，其中写明可以忽略 llms.txt 这类文件
+- [Google：JavaScript SEO 基础](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)：依赖 JavaScript 渲染的页面为什么可能读不到正文
+- [OpenAI：爬虫说明](https://developers.openai.com/api/docs/bots)：OAI-SearchBot、ChatGPT-User、GPTBot 的用途
+- [Perplexity：爬虫说明](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)：PerplexityBot 与 Perplexity-User 的用途
+- [Anthropic：爬虫说明](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)：ClaudeBot、Claude-User、Claude-SearchBot 的用途`,
     faqs: [
       {
         q: 'AI 搜索优化和 SEO 是一回事吗？',
@@ -185,7 +194,16 @@ Ten minutes a month: take ten fixed questions, ask them once each on three fixed
 
 ## Where to start
 
-To see where you stand, run the [free AI visibility check](/audit). Scope is in [export GEO services](/services/geo), provider selection in [how to choose a GEO agency](/geo-providers), and the full exporter playbook in [what export GEO optimization is](/insights/export-geo-guide).`,
+To see where you stand, run the [free AI visibility check](/audit). Scope is in [export GEO services](/services/geo), provider selection in [how to choose a GEO agency](/geo-providers), and the full exporter playbook in [what export GEO optimization is](/insights/export-geo-guide).
+
+## Sources
+
+- [Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features): how AI Overviews and AI Mode select and link to pages
+- [Google: optimising for generative AI features (May 2026)](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide): Google's official guidance on AI search, including that files like llms.txt can be ignored
+- [Google: JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics): why pages that rely on JavaScript rendering may not expose their text
+- [OpenAI: crawlers](https://developers.openai.com/api/docs/bots): what OAI-SearchBot, ChatGPT-User and GPTBot are for
+- [Perplexity: crawlers](https://docs.perplexity.ai/docs/resources/perplexity-crawlers): what PerplexityBot and Perplexity-User are for
+- [Anthropic: crawlers](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler): what ClaudeBot, Claude-User and Claude-SearchBot are for`,
     faqs: [
       {
         q: 'Is AI search optimization the same as SEO?',

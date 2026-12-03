@@ -5,7 +5,7 @@ export const howToMeasureGeoResults: Insight = {
   topic: 'geo',
   author: 'founder',
   publishedAt: '2026-11-20',
-  updatedAt: '2026-11-20',
+  updatedAt: '2026-12-03',
   keywords: {
     zh: ['GEO 效果怎么衡量', 'GEO 指标', 'AI 提及率', 'AI 引用率', 'AI 询盘怎么统计'],
     en: ['how to measure GEO results', 'GEO metrics', 'AI mention rate', 'AI citation rate', 'track AI referral enquiries'],
@@ -93,7 +93,14 @@ AI 带来的询盘，只能靠多种来源信息拼起来，没有单一的准�
 
 每月复测一次，三个月看一次趋势，并与竞品对比：重点问题簇里提及率有没有高于基线，被引用的来源是官网还是第三方，AI 询盘占比有没有变化。哪个平台长期为零，就回头查技术底座，见[AI 是怎么挑选推荐供应商的](/insights/how-ai-picks-suppliers)。
 
-试点阶段每个指标怎么验收，见[90 天 GEO 试点交付什么](/insights/geo-90-day-pilot)。想先知道自己的基线，可以直接[做一次免费测评](/audit)；我们的[出海 GEO 服务](/services/geo)也按这套口径每月复测。想先理解概念，可以读术语 [GEO](/glossary/geo)。`,
+试点阶段每个指标怎么验收，见[90 天 GEO 试点交付什么](/insights/geo-90-day-pilot)。想先知道自己的基线，可以直接[做一次免费测评](/audit)；我们的[出海 GEO 服务](/services/geo)也按这套口径每月复测。想先理解概念，可以读术语 [GEO](/glossary/geo)。
+
+## 参考资料
+
+- [Search Console 帮助：AI 功能的展示统计](https://support.google.com/webmasters/answer/16984139)：AI 概览与 AI 模式里链接到你网站的展示怎么统计
+- [Search Console 帮助：展示、排名与点击的统计方式](https://support.google.com/webmasters/answer/7042828)：AI 概览在搜索结果里怎么计算排名位置
+- [Google Search Central 博客：生成式 AI 效果报告（2026 年 6 月）](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports)：Search Console 中 AI 相关数据的发布说明
+- [Bing Webmaster Tools 帮助：AI Performance](https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c)：Bing 与 Copilot 里网站被引用的统计`,
     faqs: [
       {
         q: '提及率、推荐率、引用率有什么区别？',
@@ -192,7 +199,14 @@ Keep in mind that many AI referrals arrive with no source information and are lo
 
 Re-test monthly, review the trend every three months, and compare with competitors. Did mention rate in the priority question clusters rise above the baseline? Are the cited sources your site or third parties? Has the share of AI-referred enquiries moved? If one platform stays at zero, go back to the technical foundation; see [how AI picks suppliers](/insights/how-ai-picks-suppliers).
 
-How each metric is accepted in a pilot is covered in [what a 90-day GEO pilot delivers](/insights/geo-90-day-pilot). To see your own baseline first, [run a free audit](/audit). Our [export GEO service](/services/geo) also re-tests monthly on these definitions. For the concept itself, read the glossary entry on [GEO](/glossary/geo).`,
+How each metric is accepted in a pilot is covered in [what a 90-day GEO pilot delivers](/insights/geo-90-day-pilot). To see your own baseline first, [run a free audit](/audit). Our [export GEO service](/services/geo) also re-tests monthly on these definitions. For the concept itself, read the glossary entry on [GEO](/glossary/geo).
+
+## Sources
+
+- [Search Console Help: reporting for AI features](https://support.google.com/webmasters/answer/16984139): how impressions of links to your site in AI Overviews and AI Mode are counted
+- [Search Console Help: how impressions, position and clicks are counted](https://support.google.com/webmasters/answer/7042828): how AI Overviews are counted for position in search results
+- [Google Search Central blog: generative AI performance reports (June 2026)](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports): the announcement of AI-related data in Search Console
+- [Bing Webmaster Tools Help: AI Performance](https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c): how citations of your site in Bing and Copilot are reported`,
     faqs: [
       {
         q: 'What is the difference between mention, recommendation and citation rate?',

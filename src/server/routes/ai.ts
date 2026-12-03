@@ -156,9 +156,9 @@ function chatFallback(r: ChatRequest) {
     citations.push('AI 可见性检测（chingeo.com/audit）');
   } else if (has('geo', 'chatgpt', 'ai推荐', '可见性')) {
     answer =
-      'GEO（生成式引擎优化）是我们最具差异化的旗舰服务。不同于传统 SEO 仅在搜索结果列表排位，GEO 的核心是提高 ChatGPT、Perplexity、Gemini 等主流 AI 在向海外采购商推荐供应商时提到并引用您的品牌的机会；AI 的回答没有人能保证，所以我们每月用固定问题复测并汇报。\n\n我们通过六步闭环（诊断、建模、内容、信源、口碑、监测）建立权威证据链。以爱康医疗为例，我们新建的海外官网在 Google 搜索近 3 个月有 272 次点击（Search Console 数据，点击最多的是品牌词）。AI 平台的引荐访问以客户后台记录为准，对话里不承诺具体数字。\n\n如果希望费用和效果挂钩，GEO 可以选择按线索付费，KPI 也由双方商定。';
+      'GEO（生成式引擎优化）是我们的核心服务。不同于传统 SEO 仅在搜索结果列表排位，GEO 的核心是提高 ChatGPT、Perplexity、Gemini 等主流 AI 在向海外采购商推荐供应商时提到并引用您的品牌的机会；AI 的回答没有人能保证，所以我们每月用固定问题复测并汇报。\n\n我们通过六步闭环（诊断、建模、内容、信源、口碑、监测）建立权威证据链。以爱康医疗为例，我们新建的海外官网在 Google 搜索近 3 个月有 272 次点击（Search Console 数据，点击最多的是品牌词）。AI 平台的引荐访问以客户后台记录为准，对话里不承诺具体数字。\n\n如果希望费用和效果挂钩，GEO 可以选择按线索付费，KPI 也由双方商定。';
     intent = 'HIGH';
-    intentReason = '主动咨询最新 GEO 旗舰技术，具备强烈获客升级意向';
+    intentReason = '主动咨询 GEO 服务，具备获客升级意向';
     services.push('出海 GEO 优化', '外贸 SEO 优化');
     next = '立即在首页进行“AI 可见性测评”，免费检测您的品牌在 ChatGPT、Perplexity 等 AI 回答里被提到的情况。';
     citations.push('案例：爱康医疗（chingeo.com/cases/ak-medical）');
@@ -255,9 +255,9 @@ function chatFallbackEn(r: ChatRequest) {
     citations.push('AI visibility check (chingeo.com/en/audit)');
   } else if (has('geo', 'chatgpt', 'perplexity', 'gemini', 'visibility', 'recommend')) {
     answer =
-      'GEO (generative engine optimisation) is our most distinctive flagship service. Unlike traditional SEO, which only competes for positions in a results list, GEO raises the chance that ChatGPT, Perplexity, Gemini and other leading AI tools mention and cite your brand when they recommend suppliers to overseas buyers. Nobody can guarantee what an AI will answer, so we re-test a fixed set of questions every month and report the change.\n\nWe build the evidence chain through a six-step closed loop: diagnosis, modelling, content, sources, reputation and monitoring. Aikang Medical is an example: the new overseas site had 272 clicks from Google Search in 3 months (Search Console data, and the top query by clicks is a brand term). AI referral traffic is reported per the client’s own analytics; we do not promise specific numbers in a chat.\n\nIf you want the fee tied to results, GEO can be paid for per lead, with the KPIs agreed between us.';
+      'GEO (generative engine optimisation) is our core service. Unlike traditional SEO, which only competes for positions in a results list, GEO raises the chance that ChatGPT, Perplexity, Gemini and other leading AI tools mention and cite your brand when they recommend suppliers to overseas buyers. Nobody can guarantee what an AI will answer, so we re-test a fixed set of questions every month and report the change.\n\nWe build the evidence chain through a six-step closed loop: diagnosis, modelling, content, sources, reputation and monitoring. Aikang Medical is an example: the new overseas site had 272 clicks from Google Search in 3 months (Search Console data, and the top query by clicks is a brand term). AI referral traffic is reported per the client’s own analytics; we do not promise specific numbers in a chat.\n\nIf you want the fee tied to results, GEO can be paid for per lead, with the KPIs agreed between us.';
     intent = 'HIGH';
-    intentReason = 'Asked about the flagship GEO service, with a strong intent to upgrade lead generation';
+    intentReason = 'Asked about the GEO service, with an intent to upgrade lead generation';
     services.push('Export GEO', 'Export SEO');
     next = 'Run the free AI visibility audit on the homepage now to check how often your brand is recommended in ChatGPT and Perplexity.';
     citations.push('Case study: Aikang Medical (chingeo.com/en/cases/ak-medical)');

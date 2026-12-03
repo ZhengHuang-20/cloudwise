@@ -5,7 +5,7 @@ export const exportSitePromotionBudget: Insight = {
   topic: 'website',
   author: 'founder',
   publishedAt: '2026-11-29',
-  updatedAt: '2026-11-29',
+  updatedAt: '2026-12-03',
   keywords: {
     zh: ['外贸独立站推广费用', '外贸独立站推广方法', '外贸推广渠道 费用', '独立站推广 预算', '外贸获客预算'],
     en: ['export website promotion budget', 'how to spend on B2B website marketing', 'export marketing budget allocation', 'B2B lead generation budget'],
@@ -84,7 +84,12 @@ export const exportSitePromotionBudget: Insight = {
 
 如果预算有限，先做两件事：查收录与修官网可读性、把认证和参数整理成可核对的页面。这两件事不需要大预算，却决定后面所有投放的效率。
 
-需要系统诊断，可以做[免费的 AI 可见性检测](/audit)；官网与 SEO 的做法见[外贸 SEO 与独立站](/services/seo-website)；GEO 的费用构成见[GEO 优化多少钱](/geo-pricing)；独立站没询盘的排查见[外贸独立站没有询盘](/insights/export-website-no-inquiry)。`,
+需要系统诊断，可以做[免费的 AI 可见性检测](/audit)；官网与 SEO 的做法见[外贸 SEO 与独立站](/services/seo-website)；GEO 的费用构成见[GEO 优化多少钱](/geo-pricing)；独立站没询盘的排查见[外贸独立站没有询盘](/insights/export-website-no-inquiry)。
+
+## 参考资料
+
+- [Google：你需要 SEO 吗](https://developers.google.com/search/docs/fundamentals/do-i-need-seo)：写明没有人能保证在 Google 排名第一
+- [Google Search Essentials：技术要求](https://developers.google.com/search/docs/essentials/technical)：页面能被收录的基本条件`,
     faqs: [
       {
         q: '推广预算应该先投广告还是先做官网？',
@@ -175,7 +180,12 @@ Each step should produce a measurable result before deciding the next investment
 
 With a limited budget, do two things first: check indexation and fix website readability, and turn certifications and parameters into checkable pages. Neither needs a big budget, and both determine the efficiency of everything else.
 
-For a systematic diagnosis, run the [free AI visibility check](/audit). Website and SEO work is in [export SEO and website development](/services/seo-website); GEO cost drivers are in [how much GEO costs](/geo-pricing); troubleshooting a site with no enquiries is in [export website with no enquiries](/insights/export-website-no-inquiry).`,
+For a systematic diagnosis, run the [free AI visibility check](/audit). Website and SEO work is in [export SEO and website development](/services/seo-website); GEO cost drivers are in [how much GEO costs](/geo-pricing); troubleshooting a site with no enquiries is in [export website with no enquiries](/insights/export-website-no-inquiry).
+
+## Sources
+
+- [Google: Do you need an SEO?](https://developers.google.com/search/docs/fundamentals/do-i-need-seo): states that no one can guarantee a #1 ranking on Google
+- [Google Search Essentials: technical requirements](https://developers.google.com/search/docs/essentials/technical): the basic conditions for a page to be indexed`,
     faqs: [
       {
         q: 'Should the budget go to ads first or to the website?',

@@ -5,7 +5,7 @@ export const geoMonthlyReport: Insight = {
   topic: 'geo',
   author: 'founder',
   publishedAt: '2026-11-29',
-  updatedAt: '2026-11-29',
+  updatedAt: '2026-12-03',
   keywords: {
     zh: ['GEO 月报', 'GEO 效果报告', 'AI 可见性报告 模板', '怎么汇报 GEO 效果', 'GEO 数据看板'],
     en: ['GEO monthly report', 'AI visibility report template', 'how to report GEO results', 'GEO reporting metrics'],
@@ -84,7 +84,13 @@ export const geoMonthlyReport: Insight = {
 
 可以直接用[月报记录表模板（CSV）](/resources/geo-monthly-report-template.csv)开始填。
 
-第一次做月报前，先做一次基线测评（如[免费的 AI 可见性检测](/audit)），把问题集固定下来。指标定义见[GEO 效果怎么衡量](/insights/how-to-measure-geo-results)；如果你在选服务商，可以直接要求对方按这个结构交付月报——这也是[GEO 服务商怎么选](/geo-providers)里的一条判断标准。`,
+第一次做月报前，先做一次基线测评（如[免费的 AI 可见性检测](/audit)），把问题集固定下来。指标定义见[GEO 效果怎么衡量](/insights/how-to-measure-geo-results)；如果你在选服务商，可以直接要求对方按这个结构交付月报——这也是[GEO 服务商怎么选](/geo-providers)里的一条判断标准。
+
+## 参考资料
+
+- [Search Console 帮助：AI 功能的展示统计](https://support.google.com/webmasters/answer/16984139)：AI 概览与 AI 模式里链接到你网站的展示怎么统计
+- [Google Search Central 博客：生成式 AI 效果报告（2026 年 6 月）](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports)：Search Console 中 AI 相关数据的发布说明
+- [Bing Webmaster Tools 帮助：AI Performance](https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c)：Bing 与 Copilot 里网站被引用的统计`,
     faqs: [
       {
         q: '月报需要多少个问题？',
@@ -175,7 +181,13 @@ Prioritised: which content to add, which third-party sources to build, which tec
 
 You can start with the [monthly report log template (CSV)](/resources/geo-monthly-report-template.csv).
 
-Before the first report, run a baseline audit (for example the [free AI visibility check](/audit)) and fix the question set. Metric definitions are in [how to measure GEO results](/insights/how-to-measure-geo-results); when choosing an agency, ask for monthly reports in this structure — it is one of the criteria in [how to choose a GEO agency](/geo-providers).`,
+Before the first report, run a baseline audit (for example the [free AI visibility check](/audit)) and fix the question set. Metric definitions are in [how to measure GEO results](/insights/how-to-measure-geo-results); when choosing an agency, ask for monthly reports in this structure — it is one of the criteria in [how to choose a GEO agency](/geo-providers).
+
+## Sources
+
+- [Search Console Help: reporting for AI features](https://support.google.com/webmasters/answer/16984139): how impressions of links to your site in AI Overviews and AI Mode are counted
+- [Google Search Central blog: generative AI performance reports (June 2026)](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports): the announcement of AI-related data in Search Console
+- [Bing Webmaster Tools Help: AI Performance](https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c): how citations of your site in Bing and Copilot are reported`,
     faqs: [
       {
         q: 'How many questions should the monthly report cover?',

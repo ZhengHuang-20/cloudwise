@@ -37,7 +37,7 @@ export const CASE_STUDIES_EN: Record<string, CaseStudyEn> = {
   'case-ak-medical': {
     clientName: 'Aikang Medical (AK Medical)',
     industry: 'Medical devices · orthopaedic implants and 3D-printed prostheses',
-    status: 'Hong Kong-listed company · a leading Chinese orthopaedic joint maker',
+    status: 'Hong Kong-listed company (1789.HK) · orthopaedic implants and 3D-printed prostheses',
     targetMarket: 'Major public and specialist medical institutions in Western Europe, North America, Latin America and Southeast Asia',
     buyerRoles: [
       'Orthopaedic surgeons',
@@ -49,21 +49,19 @@ export const CASE_STUDIES_EN: Record<string, CaseStudyEn> = {
       'The English content on the domestic site (ak-medical.net) was a machine translation of a Chinese brochure, with no three-reader technical architecture and no structured knowledge. and overseas awareness was held back.',
     whatWeDid: [
       'Built a new English overseas site (ak-medical-global.com) as the main overseas front, meeting Core Web Vitals and multilingual standards',
-      'Ran in-depth intent modelling for four types of overseas medical decision-makers, and mapped 91 high-authority English technical content items for the year',
+      'Modelled the questions of four types of overseas medical decision-makers and planned the year’s English technical content around them',
       'Turned the clinical results of China’s 3D-printed porous titanium into bilingual parameter comparison guides and white papers that meet FDA and CE technical requirements',
       'Built authoritative sources across platforms (academic indexes, LinkedIn, official trade-fair directories) and ran monthly probe monitoring',
     ],
     results: {
       metrics: [
         'The new overseas site had 272 clicks and 8,315 impressions on Google Search in 3 months (Search Console, 15 Aug to 13 Nov 2026; the top query by clicks is a brand term)',
-        'chatgpt.com and perplexity.ai have sent referral visits consistently for several months (average stay 4 minutes 35 seconds)',
-        'Organic enquiries to the overseas site up 320% month on month',
       ],
       directOutcome:
-        'In research questions about international hospital tenders in Europe and Latin America, ChatGPT and Perplexity listed the company among the top three recommended suppliers in the Asia-Pacific region.',
+        'Built a new English overseas site, ak-medical-global.com, which had 272 clicks and 8,315 impressions on Google Search in 3 months (Search Console, 15 Aug to 13 Nov 2026; the top query by clicks is a brand term).',
     },
     dataScopeStatement:
-      'Note: search data comes from Google Search Console for ak-medical-global.com (15 Aug to 13 Nov 2026, web search type), and the top query by clicks is a brand term. Referral traffic and enquiry sources come from real Google Analytics 4 and CRM tracking.',
+      'Note: search data comes from Google Search Console for ak-medical-global.com (15 Aug to 13 Nov 2026, web search type), and the top query by clicks is a brand term. AI referral traffic, enquiry volume and AI answer screenshots will be added once the client approves publication.',
     evidenceLinks: [
       { label: 'New overseas site: ak-medical-global.com', url: 'https://ak-medical-global.com' },
       { label: 'Current domestic site: ak-medical.net', url: 'https://ak-medical.net' },
@@ -73,17 +71,11 @@ export const CASE_STUDIES_EN: Record<string, CaseStudyEn> = {
       'Make the official site the single source of truth: every third-party media report and LinkedIn post links back to the site’s definition pages',
       'Be rigorous about how data is explained: overseas medical companies care about authenticity, and clean data earns international trust',
     ],
-    testimonial: {
-      quote:
-        '“ChinGEO helped us turn dry technical parameters into authoritative evidence that overseas doctors and procurement committees can look up in ChatGPT. Right after the new site went live, distributors in Latin America came to us directly.”',
-      author: 'International business department, Aikang Medical',
-      title: 'Overseas market director',
-    },
   },
   'case-tide-lion': {
     clientName: 'Taining Tech (Tide Lion)',
     industry: 'Environmental technology · rainwater management and municipal sponge-city works',
-    status: 'National “little giant” specialised SME · co-authored dozens of national industry standards',
+    status: 'Rainwater management and sponge-city solutions company',
     targetMarket:
       'Municipal infrastructure contracting and water engineering in Europe (UK, Germany), the Middle East and Southeast Asia',
     buyerRoles: [
@@ -93,7 +85,7 @@ export const CASE_STUDIES_EN: Record<string, CaseStudyEn> = {
       'Procurement directors at international EPC contractors',
     ],
     startingPointFriction:
-      'The company had top benchmark projects in China, including the Water Cube and Beijing Daxing Airport, but was almost invisible in overseas Google and AI search. Its English keywords did not match the words overseas engineers use.',
+      'The company had large municipal engineering experience in China, but was almost invisible in overseas Google and AI search. Its English keywords did not match the words overseas engineers use.',
     whatWeDid: [
       'Mapped a 60-group English core keyword library with high commercial value, covering informational, comparison and procurement search intent',
       'Against the UK SuDS (sustainable drainage systems) standard, wrote a full set of English compliance guides and a selection and calculation handbook',
@@ -102,26 +94,17 @@ export const CASE_STUDIES_EN: Record<string, CaseStudyEn> = {
     ],
     results: {
       metrics: [
-        '60 English core keyword groups reach the first two pages of Google in key US and European markets',
-        'In Perplexity search, questions about UK municipal planning directly cite the company as a reference source',
-        'Every engineering enquiry received outside working hours got a first reply',
       ],
       directOutcome:
-        'Entered the international supplier shortlist for a rainwater storage project in a new Middle East city, with a stated purchase intent of more than US$800,000.',
+        'We built 60 English core keyword groups, wrote English compliance guides and a selection handbook against the UK SuDS standard, and deployed multilingual AI customer service for enquiries across time zones. Results will be published once the client approves.',
     },
     dataScopeStatement:
-      'Note: keyword rankings are monitored in real time through Google Search Console. Perplexity citations are verified through monthly blank probe sessions.',
+      'Note: this case currently describes only what we delivered. Results need the client’s Search Console screenshots, dated AI answer screenshots and approval to publish, and will be added once available.',
     reusableExperience: [
-      'Turn the credibility of co-authoring Chinese national standards into technical evidence that matches overseas engineering standards such as SuDS and ASTM',
+      'Turn domestic engineering experience into technical evidence that can be checked against overseas standards such as SuDS and ASTM',
       'Map one keyword to one page, so the company’s own pages never compete for the same term',
       'AI customer service picks up the overseas engineers who ask late at night, so they are not lost before the buyer shortlists',
     ],
-    testimonial: {
-      quote:
-        '“We used to print brochures for overseas trade fairs, and nothing happened once the fair was over. Now European contractors searching for SuDS solutions find our white paper directly. It is the best export investment we have made.”',
-      author: 'Overseas business division, Taining Tech',
-      title: 'Vice president',
-    },
   },
 };
 
@@ -183,7 +166,7 @@ export const SOLUTIONS_EN: Record<string, SolutionEn> = {
     ],
     recommendedContentFormat: [
       'Engineering selection calculators and CAD node drawings that comply with local codes, available to download',
-      'English construction and operating performance reports for landmark projects such as the Water Cube and Beijing Daxing Airport',
+      'English construction and operating performance reports for landmark projects',
       'Third-party laboratory reports on compressive strength and service life',
     ],
     complianceNotes: [

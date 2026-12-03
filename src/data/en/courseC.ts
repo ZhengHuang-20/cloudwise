@@ -6,7 +6,7 @@ export const courseC: CourseEn = {
     'GEO training course: how AI picks suppliers, how to measure your position inside AI, and how to keep improving through a six-step loop.',
   targetAudience: 'Export decision-makers, marketing directors, heads of export sales',
   relatedService: 'Export GEO',
-  heroCase: 'Aikang Medical: 91 content items planned for the year and an AI recommendation score of 95',
+  heroCase: 'Aikang Medical’s new overseas site: 272 Google Search clicks in 3 months',
   toolName: 'AI visibility audit',
   executiveModuleSummary:
     'The buyer’s first stop is moving from the search box to the AI chat window. Doing GEO means raising your chance of being among the 3–5 supplier names that ChatGPT, Perplexity and Gemini give.',
@@ -78,7 +78,7 @@ SEO is the water channel; GEO is the knowledge that flows together into the sea.
       summary:
         'Stop running one-off blind campaigns. Run six steps of data-driven iteration every month, so that the work accumulates into a lasting international digital asset.',
       conceptContent: `ChinGEO’s standard GEO delivery follows a strict six-step closed loop:
-1. Diagnosis: run hundreds of probing questions across the major platforms in fresh, memory-free sessions, to map the current position and the gap with competitors.
+1. Diagnosis: run probing questions across the major platforms in fresh, memory-free sessions, to map the current position and the gap with competitors.
 2. Modelling: reconstruct the frequent purchase intents and real question clusters of three to seven overseas decision-making roles (procurement, engineers, distributors).
 3. Content: create the high-value technical white papers, compliance comparison guides and numerical definitions that AI is most willing to cite.
 4. Sources: centred on the independent site, build authoritative external links across academic platforms, overseas trade media and LinkedIn.
@@ -92,19 +92,20 @@ SEO is the water channel; GEO is the knowledge that flows together into the sea.
       nextStepLabel: 'Take the AI visibility audit',
     },
     'lesson-c-10-2': {
-      title: '10.2 Case study: stating the basis of Aikang Medical’s 47 and 95 points objectively',
+      title: '10.2 Case study: explaining the basis of Aikang Medical’s data',
       summary:
-        'Be clear about the basis. 47 and 95 are the GEO / SEO scores of the domestic site and the new overseas site, measured with the same third-party tool, arobis.ai. Alongside real referral visits from chatgpt.com, telling the truth shows professional respect.',
-      conceptContent: `The brochure publicly shares Aikang Medical’s results. Its domestic site (ak-medical.net) has a GEO / SEO score of 47, and the new overseas site we built (ak-medical-global.com) scores 95. When reporting to clients, the basis of the data must be explained up front:
-- This compares two different sites. It is not a before-and-after of one site after a rebuild. Both scores were estimated by the third-party evaluation platform arobis.ai on the same basis, covering content structure, definition completeness and source readiness.
-- More solid business evidence comes from the Google Analytics 4 back end: AI domains such as chatgpt.com and perplexity appear as referral sources, and for several months they have consistently brought referral visits, with an average session of 4 minutes 35 seconds.
+        'Using Search Console data from Aikang Medical’s new overseas site, see how to state the period, search type and brand-term share when reporting to a client. Figures without a source stay out of the report.',
+      conceptContent: `When reporting GEO / SEO results to a client, explain the basis of the data up front. Take Aikang Medical’s new overseas site, ak-medical-global.com:
+- What you can write: Google Search Console shows 272 clicks and 8,315 impressions from 15 Aug to 13 Nov 2026 (web search type), an average CTR of 3.3% and an average position of 8; the top query by clicks is the brand term ak medical.
+- What you must add: these clicks come mainly from brand terms, which does not mean non-brand terms already rank; this is a new site, not a before-and-after of one site.
+- What you cannot write: scores, growth rates or "consistently recommended" without screenshots, a period and a base. Visits from AI platforms are written up only once GA4 screenshots and the period are available.
 
-Being upfront about the basis, and not playing with numbers, is what makes ChinGEO a credible export engineering team.`,
+Being upfront about the basis, and not playing with numbers, is the minimum a professional provider owes its clients.`,
       caseSnippet: {
         company: 'Aikang Medical',
-        title: 'A global GEO example from a leading 3D-printed orthopaedic company',
+        title: 'Stating the data basis for a Hong Kong-listed orthopaedic implant maker’s overseas site',
         description:
-          'An annual plan of 91 technical content items and modelling of four types of overseas decision-makers took a leading domestic company towards a globally trusted brand.',
+          '272 Google Search clicks to the new overseas site in 3 months, mostly from brand terms. State the basis clearly and both clients and AI will trust it.',
       },
       misconceptions: [
         'Some unscrupulous providers claim "pay and ChatGPT will put your ad at the top". This deceives owners who do not understand the technology.',

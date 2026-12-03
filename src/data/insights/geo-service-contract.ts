@@ -5,7 +5,7 @@ export const geoServiceContract: Insight = {
   topic: 'geo',
   author: 'founder',
   publishedAt: '2026-11-29',
-  updatedAt: '2026-11-29',
+  updatedAt: '2026-12-03',
   keywords: {
     zh: ['GEO 服务合同', 'GEO 服务协议 要点', 'GEO 外包 合同', 'GEO 服务商 合同 注意', 'AI 搜索优化 合同'],
     en: ['GEO agency contract', 'GEO service agreement checklist', 'what to include in a GEO contract', 'AI search optimization contract'],
@@ -89,7 +89,11 @@ GEO 的结果不是确定性的：AI 回答会变、检索结果会变、平台�
 
 [GEO 服务商怎么选](/geo-providers)里的 6 条标准中，有 3 条直接对应合同：验收口径、资产归属、是否承诺结果。签约前把这三条落到纸面，比口头承诺有用。
 
-费用构成与两种合作方式见[GEO 优化多少钱](/geo-pricing)；周期与交付节奏见[90 天 GEO 试点交付什么](/insights/geo-90-day-pilot)。`,
+费用构成与两种合作方式见[GEO 优化多少钱](/geo-pricing)；周期与交付节奏见[90 天 GEO 试点交付什么](/insights/geo-90-day-pilot)。
+
+## 参考资料
+
+- [Google：你需要 SEO 吗](https://developers.google.com/search/docs/fundamentals/do-i-need-seo)：写明没有人能保证在 Google 排名第一`,
     faqs: [
       {
         q: '合同里要不要写「保证排名」？',
@@ -185,7 +189,11 @@ Amounts are agreed between the parties; the contract should state payment milest
 
 Three of the six criteria in [how to choose a GEO agency](/geo-providers) map directly to the contract: acceptance criteria, ownership and whether results are guaranteed. Put these three in writing before signing; verbal promises are worth less.
 
-Cost drivers and the two payment models are in [how much GEO costs](/geo-pricing); the delivery rhythm is in [what a 90-day GEO pilot delivers](/insights/geo-90-day-pilot).`,
+Cost drivers and the two payment models are in [how much GEO costs](/geo-pricing); the delivery rhythm is in [what a 90-day GEO pilot delivers](/insights/geo-90-day-pilot).
+
+## Sources
+
+- [Google: Do you need an SEO?](https://developers.google.com/search/docs/fundamentals/do-i-need-seo): states that no one can guarantee a #1 ranking on Google`,
     faqs: [
       {
         q: 'Should the contract guarantee rankings?',

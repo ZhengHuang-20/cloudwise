@@ -112,23 +112,23 @@ export const BILIBILI_VIDEOS: Record<string, string> = {
  */
 export const PAGE_UPDATED = {
   /** 首页 */
-  home: '2026-11-24',
+  home: '2026-12-03',
   /** 服务列表与服务详情页 */
-  services: '2026-11-29',
+  services: '2026-12-03',
   /** 案例列表、案例详情与行业方案页 */
-  cases: '2026-11-29',
+  cases: '2026-12-03',
   /** GEO 服务商选型页（/geo-providers） */
   providers: '2026-11-29',
   /** GEO 费用与合作方式页（/geo-pricing） */
-  pricing: '2026-11-29',
+  pricing: '2026-12-03',
   /** 区域页（/geo/<城市>） */
   cities: '2026-11-29',
   /** 学院、课程与课时页 */
-  academy: '2026-11-22',
+  academy: '2026-12-03',
   /** 「GEO 洞察」列表页自身的文案（不含文章） */
   insights: '2026-11-20',
   /** 术语列表与术语页 */
-  glossary: '2026-11-20',
+  glossary: '2026-12-03',
   /** AI 可见性测评页 */
   audit: '2026-11-29',
   /** 关于页 */

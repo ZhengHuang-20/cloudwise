@@ -5,7 +5,7 @@ export const exportWebsiteNoInquiry: Insight = {
   topic: 'website',
   author: 'founder',
   publishedAt: '2026-11-29',
-  updatedAt: '2026-11-29',
+  updatedAt: '2026-12-03',
   keywords: {
     zh: ['外贸独立站没有询盘', '外贸网站没流量', '独立站没询盘怎么办', '外贸官网没有客户', '独立站要不要重做'],
     en: ['export website not generating enquiries', 'B2B website no leads', 'should I rebuild my export website'],
@@ -81,7 +81,13 @@ export const exportWebsiteNoInquiry: Insight = {
 
 如果只想先做一件事：查收录 + 查首页标题。两件事半小时能做完，却能判断大半问题。
 
-需要更系统的诊断，可以做[免费的 AI 可见性检测](/audit)；建站与 SEO 的做法见[外贸 SEO 与独立站](/services/seo-website)；AI 搜索入口的做法见[AI 搜索优化怎么做](/insights/ai-search-optimization-guide)。`,
+需要更系统的诊断，可以做[免费的 AI 可见性检测](/audit)；建站与 SEO 的做法见[外贸 SEO 与独立站](/services/seo-website)；AI 搜索入口的做法见[AI 搜索优化怎么做](/insights/ai-search-optimization-guide)。
+
+## 参考资料
+
+- [Google Search Essentials：技术要求](https://developers.google.com/search/docs/essentials/technical)：页面能被收录的基本条件
+- [Google：JavaScript SEO 基础](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)：依赖 JavaScript 渲染的页面为什么可能读不到正文
+- [Bing Webmaster Tools 帮助：AI Performance](https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c)：Bing 与 Copilot 里网站被引用的统计`,
     faqs: [
       {
         q: '外贸独立站没有询盘，一定是网站的问题吗？',
@@ -169,7 +175,13 @@ Overseas buyers increasingly ask AI before looking for suppliers. If AI answers 
 
 If you only do one thing: check indexing and check the homepage title. Half an hour tells you most of the story.
 
-For a more systematic diagnosis, run the [free AI visibility check](/audit); website and SEO work is covered in [export SEO and website development](/services/seo-website); the AI search angle is in [how to do AI search optimization](/insights/ai-search-optimization-guide).`,
+For a more systematic diagnosis, run the [free AI visibility check](/audit); website and SEO work is covered in [export SEO and website development](/services/seo-website); the AI search angle is in [how to do AI search optimization](/insights/ai-search-optimization-guide).
+
+## Sources
+
+- [Google Search Essentials: technical requirements](https://developers.google.com/search/docs/essentials/technical): the basic conditions for a page to be indexed
+- [Google: JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics): why pages that rely on JavaScript rendering may not expose their text
+- [Bing Webmaster Tools Help: AI Performance](https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c): how citations of your site in Bing and Copilot are reported`,
     faqs: [
       {
         q: 'Does an export website with no enquiries always have a website problem?',

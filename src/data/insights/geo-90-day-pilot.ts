@@ -5,7 +5,7 @@ export const geo90DayPilot: Insight = {
   topic: 'geo',
   author: 'founder',
   publishedAt: '2026-11-20',
-  updatedAt: '2026-11-20',
+  updatedAt: '2026-12-03',
   keywords: {
     zh: ['GEO 试点', '90 天 GEO', 'GEO 交付物', 'GEO 怎么验收', 'GEO 项目周期'],
     en: ['GEO pilot', '90-day GEO', 'GEO deliverables', 'how to accept a GEO project', 'GEO project timeline'],
@@ -81,7 +81,13 @@ GEO 靠的是你的真实资料，企业配合得越到位，结果越可靠。
 
 试点结束时，你手里有一份基线、三次复测、一批已发布的内容与第三方来源，以及所有资产。是继续做、扩到更多产品线或市场，还是停下来自己维护，由你决定。
 
-想先知道基线，可以直接[做一次免费测评](/audit)；我们的[出海 GEO 服务](/services/geo)就按这套流程交付。关于怎么评估一家 GEO 服务商，见[8 个评估问题](/insights/geo-agency-selection)；想先理解概念，读术语 [GEO](/glossary/geo)。`,
+想先知道基线，可以直接[做一次免费测评](/audit)；我们的[出海 GEO 服务](/services/geo)就按这套流程交付。关于怎么评估一家 GEO 服务商，见[8 个评估问题](/insights/geo-agency-selection)；想先理解概念，读术语 [GEO](/glossary/geo)。
+
+## 参考资料
+
+- [Google：你需要 SEO 吗](https://developers.google.com/search/docs/fundamentals/do-i-need-seo)：写明没有人能保证在 Google 排名第一
+- [Search Console 帮助：AI 功能的展示统计](https://support.google.com/webmasters/answer/16984139)：AI 概览与 AI 模式里链接到你网站的展示怎么统计
+- [Bing Webmaster Tools 帮助：AI Performance](https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c)：Bing 与 Copilot 里网站被引用的统计`,
     faqs: [
       {
         q: '为什么试点是 90 天？',
@@ -169,7 +175,13 @@ GEO runs on your real material, and the more fully you take part, the more relia
 
 At the end you hold a baseline, three re-tests, a set of published content and third-party sources, and every asset. Whether to continue, extend to more product lines or markets, or stop and maintain it yourself is your decision.
 
-To see your baseline first, [run a free audit](/audit). Our [export GEO service](/services/geo) is delivered on this process. For how to evaluate any GEO provider, see [8 questions to ask](/insights/geo-agency-selection), and for the concept, the glossary entry on [GEO](/glossary/geo).`,
+To see your baseline first, [run a free audit](/audit). Our [export GEO service](/services/geo) is delivered on this process. For how to evaluate any GEO provider, see [8 questions to ask](/insights/geo-agency-selection), and for the concept, the glossary entry on [GEO](/glossary/geo).
+
+## Sources
+
+- [Google: Do you need an SEO?](https://developers.google.com/search/docs/fundamentals/do-i-need-seo): states that no one can guarantee a #1 ranking on Google
+- [Search Console Help: reporting for AI features](https://support.google.com/webmasters/answer/16984139): how impressions of links to your site in AI Overviews and AI Mode are counted
+- [Bing Webmaster Tools Help: AI Performance](https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c): how citations of your site in Bing and Copilot are reported`,
     faqs: [
       {
         q: 'Why is the pilot 90 days?',

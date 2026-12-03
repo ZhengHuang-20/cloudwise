@@ -74,21 +74,13 @@ function organization(lang: Lang): Json {
     description: pick(TAGLINE, lang),
     disambiguatingDescription: pick(DISAMBIGUATION, lang),
     knowsLanguage: ['zh-CN', 'en'],
+    // 只写真实提供的能力；不要单独写「GEO」（会和地理信息混淆），也不要写 sourcing 这类会把实体带偏的词
     knowsAbout: [
-      'Generative Engine Optimization',
-      'GEO',
-      'Answer Engine Optimization',
-      'AEO',
-      'Search Engine Optimization',
-      'SEO',
-      'AI Search Visibility',
-      'AI Citation Tracking',
-      'B2B Export Marketing',
-      'llms.txt',
-      'China Manufacturing Sourcing',
-      'Structured Data / JSON-LD',
-      'Entity Tagging',
-      'Chunk-Level Retrieval',
+      'Generative Engine Optimization (GEO)',
+      'Answer Engine Optimization (AEO)',
+      'Search Engine Optimization (SEO)',
+      'AI search visibility',
+      'Structured data (JSON-LD)',
       'B2B export websites',
       'AI customer service',
       ...(SHOW_FDE ? ['Forward Deployed Engineering'] : []),
@@ -223,23 +215,9 @@ function mainEntities(route: Route, lang: Lang, pageUrl: string): Json[] {
             name: pick(svc.title, lang),
           })),
         },
-        // 首页显式声明核心 GEO 服务实体，便于知识图谱把「ChinGEO」与「生成式引擎优化」直接关联。
+        // 首页只列服务清单（ItemList 指向各服务页），Service 实体只在 /services/<slug> 定义一次，避免同一服务出现两个 @id
         ...(route.kind === 'home'
           ? [
-              {
-                '@type': 'Service',
-                '@id': `${pageUrl}#geo-service`,
-                name: lang === 'en' ? 'Generative Engine Optimization (GEO) & AI-Ready Website Infrastructure' : '出海 GEO 与 AI 友好型独立站基建',
-                serviceType: 'Generative Engine Optimization (GEO)',
-                description: meta.description,
-                provider: orgRef,
-                areaServed: ['CN', 'Worldwide'],
-                audience: {
-                  '@type': 'BusinessAudience',
-                  name: lang === 'en' ? 'Chinese B2B manufacturers going global' : '出海的中国 B2B 制造企业',
-                },
-                url: pageUrl,
-              },
               faqPage(pageUrl, HOME_FAQS.map((f) => ({ q: pick(f.q, lang), a: pick(f.a, lang) }))),
             ]
           : []),

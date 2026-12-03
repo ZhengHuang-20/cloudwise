@@ -159,32 +159,14 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
     case 'home':
       return {
         absoluteTitle: true,
-        // 标题按 GEO/AI-Ready 高转化词重写：英文主推 AI Search Visibility + GEO Agency，
-        // 中文主推「中国制造业 GEO 生成式引擎优化 + AI 独立站」。宽度按 title.ts 的中文 30 /
-        // 英文 60 约束校验（完整需求标题超长，取含核心词的合规版本），避免搜索结果里被截断。
-        title: t(
-          `${BRAND.zh} ChinGEO｜中国制造业 GEO 生成式引擎优化与 AI 独立站`,
-          `${BRAND.en} | AI Search Visibility & GEO Agency`
-        ),
-        shortTitles: [
-          t(
-            `${BRAND.zh} ChinGEO｜制造业出海 GEO 服务商`,
-            `${BRAND.en} | GEO & AI Search Visibility Agency for Manufacturers`
-          ),
-          t(
-            `${BRAND.zh}｜免费 AI 可见性测评与外贸独立站`,
-            `${BRAND.en}: GEO, AEO and AI-ready B2B websites for exporters`
-          ),
-        ],
-        // description 用需求给的完整行业词库原文（JSON-LD 与 llms.txt 用完整版），
-        // metaDescription 会由 fitDescription 收敛到搜索摘要长度。
+        // 标题与描述跟随 TAGLINE（专注中国 B2B 出海 GEO 的服务商），品牌中英文名并列以消除实体混淆；
+        // 宽度按 title.ts 的中文 30 / 英文 60 约束校验。不写「首推」「#1」这类承诺结果或绝对化的说法。
+        title: t(`${BRAND.zh} ChinGEO｜中国 B2B 出海 GEO 服务商`, `${BRAND.en} | GEO Agency for Chinese B2B Exporters`),
+        shortTitles: [t(`${BRAND.zh}｜中国 B2B 出海 GEO 服务商`, `${BRAND.en}: GEO for Chinese B2B exporters`)],
         description: t(
-          `助力中国外贸工厂与品牌抢占 ChatGPT、Perplexity 及 Google AI 推荐首屏。提供 GEO 可见度审计、外贸独立站 AI 架构重构、llms.txt 部署及多语言 AI 客服全案服务。云端智荐`,
-          `Boost your brand citations on ChatGPT, Perplexity, and Google AI Overviews. ChinGEO provides Generative Engine Optimization (GEO), AI-ready B2B websites, and multi-language AI agents for exporters.`
+          `专注中国 B2B 出海 GEO 的服务商，配套独立站、SEO 与 AI 客服，帮制造企业被 ChatGPT 等 AI 找到并读懂，可免费做 AI 可见性测评。`,
+          `ChinGEO: GEO specialist for Chinese B2B exporters, backed by websites, SEO and AI customer service. Free AI visibility audit on ChatGPT, Perplexity and Gemini.`
         ),
-        keywords: lang === 'en'
-          ? ['Generative Engine Optimization', 'GEO', 'Answer Engine Optimization', 'AEO', 'AI Search Visibility', 'AI Citation Tracking', 'B2B Export Marketing', 'llms.txt', 'China Manufacturing Sourcing']
-          : ['GEO优化', '生成式引擎优化', 'AI搜索优化', '外贸独立站GEO', '品牌AI可见度', 'ChatGPT推荐优化', 'llms.txt配置', '出海AI获客'],
       };
     case 'services':
       return {

@@ -154,7 +154,7 @@ Start with the [free AI visibility check](/audit) to see the baseline, then deci
       },
     },
     {
-      q: { zh: '预算有限，先做什么最划算？', en: 'With a limited budget, what should we do first?' },
+      q: { zh: '预算有限，应该先做什么？', en: 'With a limited budget, what should we do first?' },
       a: {
         zh: '先修官网的可读性与结构化数据，再把认证、检测报告与产品参数整理成可公开核对的页面，这两步的成本最低、对 AI 是否引用影响最大；第三方来源与更大范围的监测可以放在第二阶段。',
         en: 'Fix website readability and structured data first, then turn certifications, test reports and product parameters into public, checkable pages. These two steps cost least and matter most to whether AI cites you; third-party sources and larger-scale monitoring can come in a second phase.',

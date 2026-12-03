@@ -18,6 +18,7 @@
  * - robots.txt：AI 爬虫显式放行、通配规则、sitemap 声明、预览环境整站屏蔽
  * - llms.txt / llms-full.txt：覆盖全部可索引页、无 noindex 泄漏
  * - IndexNow：public/ 下的密钥文件与 src/lib/site.ts 一致
+ * - 真实性红线：标题、描述、Markdown 正文、llms.txt 与视图文案里的绝对化用语、承诺结果与金额
  * - --live：robots.txt / sitemap.xml / llms.txt / 抽样页面的标题、canonical、hreflang、robots meta、JSON-LD、.md 镜像，
  *   以及元数据是否原生 UTF-8（不允许 &#20113; 这类数字实体与 \uXXXX 转义）
  *
@@ -25,7 +26,7 @@
  * 修复规范请改那几个文件，不要在这里加特例。
  */
 import { createSign } from 'node:crypto';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
@@ -936,6 +937,70 @@ async function checkGsc() {
 
 
 // ---------------------------------------------------------------------------
+// 10. 真实性红线：绝对化用语、承诺结果与金额（CLAUDE.md 开头的红线 5、6 与「不展示价格」）
+// ---------------------------------------------------------------------------
+
+/**
+ * 只放几乎不会有正当用法的词：出现即报错。文章里讲「不要这样写」的句子会带否定词，按行跳过。
+ * 确实需要写（例如引用第三方原文）时，在源码同一行加注释 redline-ok 并写明出处。
+ */
+const REDLINE_TERMS: { pattern: RegExp; label: string }[] = [
+  { pattern: /龙头|顶级|首推|最划算|行业第一|全网第一|唯一一家|稳居|源源不断|小巨人/, label: '绝对化用语' },
+  { pattern: /保证(排名|推荐|询盘|线索|效果|AI)|确保(排名|推荐)/, label: '承诺结果' },
+  { pattern: /#1\b|\bnumber[- ]one\b|\bdominat(e|es|ing)\b|\bguarantee[sd]? (a |your )?(rank|ranking|recommendation|leads)/i, label: 'absolute / guaranteed claim' },
+  { pattern: /\d[\d,.]*\s*(万|亿)?\s*(美元|美金|人民币)|(US)?\$\s?\d|¥\s?\d|\b(RMB|USD|CNY)\s?\d/, label: '金额' },
+];
+const NEGATION = /[？?]|没人|没有|不要|不写|不用|不能|不该|不会|不是|不做|不代表|不保证|承诺|做不到|跳过|别写|别用|别把|避免|禁止|禁用|拒绝|声称|宣称|号称|谨慎|反例|错误写法|\bno\b|\bnot\b|\bneither\b|\bnobody\b|n't\b|n’t\b|cannot|promis|unprovable|\bdo not\b|\bdon’t\b|\bdon't\b|\bavoid|\bnever\b|\bclaim|\bbeware|\bwarning/i;
+const REDLINE_SOURCES = ['src/views', 'src/components'];
+
+function redlineHits(text: string): string[] {
+  const hits: string[] = [];
+  for (const line of text.split(/\n/)) {
+    if (line.includes('redline-ok') || NEGATION.test(line)) continue;
+    for (const { pattern, label } of REDLINE_TERMS) {
+      const match = line.match(pattern);
+      if (match) hits.push(`${label}「${match[0]}」：${line.trim().slice(0, 80)}`);
+    }
+  }
+  return hits;
+}
+
+function listFiles(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) return entry.name === 'console' ? [] : listFiles(full);
+    return /\.(ts|tsx)$/.test(entry.name) ? [full] : [];
+  });
+}
+
+function checkRedline() {
+  let count = 0;
+  const report = (where: string, text: string) => {
+    for (const hit of redlineHits(text)) {
+      count += 1;
+      error('redline/term', `${where} ${hit}`);
+    }
+  };
+  // 生成出来的对外文本：标题、描述、Markdown 正文（与页面正文同源）、llms.txt
+  for (const page of indexable) {
+    const label = `${page.path}${page.lang === 'en' ? ' (en)' : ''}`;
+    const meta = routeMeta(page.route, page.lang);
+    report(`${label} 标题/描述`, `${meta.title}\n${meta.description}\n${meta.metaDescription}`);
+    if (hasMarkdown(page.route)) report(label, pageMarkdown(page.route, page.lang) ?? '');
+  }
+  report('llms.txt', llmsTxt());
+  // 视图与组件里直接写死的文案（首页 Hero 等不在 Markdown 版里）；后台（console）不对外，跳过
+  for (const file of REDLINE_SOURCES.flatMap((dir) => listFiles(dir))) {
+    const text = readFileSync(file, 'utf8')
+      .split('\n')
+      .filter((line) => !/^\s*(\/\/|\*|\/\*)/.test(line))
+      .join('\n');
+    report(file, text);
+  }
+  note(`· 真实性红线扫描：${count ? `${count} 处命中` : '未发现绝对化用语、承诺结果或金额'}`);
+}
+
+// ---------------------------------------------------------------------------
 // 运行
 // ---------------------------------------------------------------------------
 
@@ -948,6 +1013,7 @@ checkSitemap();
 checkRobots();
 checkLlms();
 checkIndexNow();
+checkRedline();
 if (liveBase) await checkLive(liveBase);
 if (gscEnabled) await checkGsc();
 
