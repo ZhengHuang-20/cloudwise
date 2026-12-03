@@ -53,7 +53,7 @@ More importantly, the answers from today's leading AI tools (Google AI Overviews
       title: '3.5 Case study: how Taining Tech built a 60-group English core keyword system',
       summary:
         'From a Chinese rainwater product line to 60 high-commercial-value English keyword groups that match how engineers on European and US municipal projects search.',
-      conceptContent: `Taining Tech is a leading Chinese rainwater management and sponge-city company. Early in its overseas push, it translated "rainwater module" and "infiltration well" word for word as "Rainwater Module". That term had very low search volume overseas and did not match engineering practice.
+      conceptContent: `Taining Tech is a Chinese rainwater management and sponge-city company. Early in its overseas push, it translated "rainwater module" and "infiltration well" word for word as "Rainwater Module". That term had very low search volume overseas and did not match engineering practice.
 
 The ChinGEO team rebuilt the buyer intent in depth:
 1. Keyword families: the library was split into informational ("What is SuDS compliance?"), comparison ("Siphon drainage vs gravity drainage cost comparison") and procurement ("stormwater attenuation tank manufacturer supplier") terms.
@@ -61,9 +61,9 @@ The ChinGEO team rebuilt the buyer intent in depth:
 3. Alignment with UK and EU standards: authoritative compliance guidance was written around SuDS (sustainable drainage systems), so international contractors can follow it directly.`,
       caseSnippet: {
         company: 'Taining Tech (Tide Lion)',
-        title: '60 core keyword groups reach European and US municipal engineering and water contractors precisely',
+        title: '60 English core keyword groups rebuilt around how European and US municipal engineers search',
         description:
-          'The company’s Chinese project experience, from landmark water and airport projects, was turned into English technical evidence that matches the UK SuDS standard and ASTM specifications.',
+          'The company’s domestic engineering experience was turned into English technical material that overseas engineers can check against the UK SuDS standard and ASTM specifications.',
       },
       misconceptions: [
         'Running keywords through machine translation word for word, ignoring the standard technical terms that engineers in the industry actually use.',

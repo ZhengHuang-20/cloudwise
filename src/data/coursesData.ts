@@ -216,14 +216,14 @@ const ALL_COURSES: Course[] = [
           {
             id: 'lesson-a-7-4',
             moduleIndex: 7,
-            title: '7.4 案例：爱康医疗海外站一周数据看板实战解读',
-            summary: '复刻爱康医疗全球官网实拍看板：看懂 Google 自然搜索、ChatGPT 引荐流量、高意向国家分布与询盘转化路径。',
+            title: '7.4 案例：用爱康医疗海外站的数据看懂获客指标',
+            summary: '以爱康医疗新建海外官网的 Google Search Console 数据为例，看懂点击、展示、点击率、平均排名与品牌词口径，再说明 AI 平台带来的访问该怎么记录。',
             durationMinutes: 20,
-            conceptContent: `在画册第 6 页中，爱康医疗（AK Medical）全球站的后台仪表盘展现了极具代表性的数据结构（以下数据来自爱康医疗全球站分析后台的一周统计）：\n1. 引荐流量来源中，chatgpt.com、perplexity.ai 等生成式 AI 带来的访问占比逐步攀升至 18%，且这类访客的停留时长是普通访客的 2.4 倍。\n2. 受访高频页面不再是关于我们（About Us），而是带 3D 打印多孔钛参数表的技术白皮书页面。\n3. 询盘漏斗清晰映射：AI 可见性测评 -> 技术白皮书下载 -> 智能客服在线沟通 -> 业务员跟进。`,
+            conceptContent: `以下数据来自爱康医疗新建海外官网 ak-medical-global.com 的 Google Search Console（2026-08-15 至 2026-11-13，搜索类型：网页），依据客户提供的截图：\n1. 近 3 个月 272 次点击、8,315 次展示，平均点击率 3.3%，平均排名 8。\n2. 点击最多的查询是品牌词：ak medical（60 次点击、1,882 次展示）、ak medical china（12 次点击、126 次展示）。汇报时要写明这些点击主要来自品牌词，不能说成非品牌词排名。\n3. 来自 chatgpt.com、perplexity.ai 等 AI 平台的访问，要在 GA4 的引荐来源（或单独建的「AI 助手」渠道组）里记录，写清时间段和基数后再和其他渠道比较。没有截图和口径的数字，不写进报告。`,
             caseSnippet: {
               company: '爱康医疗 (港股上市)',
-              title: '国内官网 47 分，新建海外官网 95 分，ChatGPT 带来持续真实询盘',
-              description: '通过爱康医疗国内官网 (ak-medical.net) 与新建海外官网 (ak-medical-global.com) 对比，全面展现了三读者架构与 GEO 布局在海外医疗采购场景中的落地实效。'
+              title: '新建海外官网近 3 个月 272 次 Google 搜索点击',
+              description: '数据来自 ak-medical-global.com 的 Search Console，点击最多的是品牌词；报告里写清时间段、搜索类型与品牌词口径。'
             },
             misconceptions: [
               '看数据只看 PV 和 UV，不看来源渠道质量与真实询盘转化率。'
@@ -309,11 +309,11 @@ const ALL_COURSES: Course[] = [
             title: '3.5 案例：泰宁科创 60 组英文核心词体系搭建全过程',
             summary: '从中文雨水收集产品线，到精准映射欧美市政工程工程师习惯的 60 组高商业价值英文词库。',
             durationMinutes: 22,
-            conceptContent: `泰宁科创作为中国雨水综合利用与海绵城市领军企业，在出海初期曾直接将“雨水模块”、“渗透井”字面翻译为 Rainwater Module，在海外搜索量极低且不符合工程惯例。\n\n云端智荐团队为其进行了深度买家意图重构：\n1. 词系归类：将词库分为信息型（What is SuDS compliance?）、对比型（Siphon drainage vs Gravity drainage cost comparison）、采购型（Stormwater attenuation tank manufacturer supplier）。\n2. 落地页一词一页映射：绝不让多个内部页面互相争抢相同关键词。\n3. 结合英国与欧盟规范：专门围绕 SuDS（可持续排水系统）撰写权威合规技术指引，让国际总包方直接按图索骥。`,
+            conceptContent: `泰宁科创是一家做雨水综合利用与海绵城市的企业，在出海初期曾直接将“雨水模块”、“渗透井”字面翻译为 Rainwater Module，在海外搜索量极低且不符合工程惯例。\n\n云端智荐团队为其进行了深度买家意图重构：\n1. 词系归类：将词库分为信息型（What is SuDS compliance?）、对比型（Siphon drainage vs Gravity drainage cost comparison）、采购型（Stormwater attenuation tank manufacturer supplier）。\n2. 落地页一词一页映射：绝不让多个内部页面互相争抢相同关键词。\n3. 结合英国与欧盟规范：专门围绕 SuDS（可持续排水系统）撰写权威合规技术指引，让国际总包方直接按图索骥。`,
             caseSnippet: {
               company: '泰宁科创 (Tide Lion)',
-              title: '60组核心词精准覆盖欧美市政工程与水务总包商',
-              description: '将中文“水立方、大兴机场”工程经验转化为符合英国 SuDS 规范与 ASTM 标准的英文技术证据。'
+              title: '60 组英文核心词：按欧美市政工程师的用词重建词库',
+              description: '把国内工程经验整理成对照英国 SuDS 规范与 ASTM 标准、海外工程师能核对的英文技术资料。'
             },
             misconceptions: [
               '用机器翻译软件直接翻关键词，忽视了欧美工程师行业内部的标准技术代号。'
@@ -341,7 +341,7 @@ const ALL_COURSES: Course[] = [
     durationHours: 14,
     relatedService: '出海 GEO 优化',
     frictionPoint: '不被信',
-    heroCase: '爱康医疗全年 91 项内容规划与 AI 推荐评分 95 分',
+    heroCase: '爱康医疗新建海外官网：近 3 个月 272 次 Google 搜索点击',
     relatedTool: {
       id: 'tool-ai-visibility',
       name: 'AI 可见性测评',
@@ -418,7 +418,7 @@ const ALL_COURSES: Course[] = [
             title: '3.1 六步闭环总览：诊断、建模、内容、信源、口碑、监测',
             summary: '拒绝一次性盲目投放，按月进行六步数据迭代，确保持续累积为可增值的企业国际数字资产。',
             durationMinutes: 24,
-            conceptContent: `云端智荐标准 GEO 交付实施采用严格的六步闭环体系：\n1. 诊断（Diagnosis）：通过无记忆会话对各大平台进行上百次探针提问，摸清现状与竞品差距。\n2. 建模（Modeling）：还原海外 3-7 类不同决策者（采购、工程师、分销商）的高频采购意图与真实提问簇。\n3. 内容（Content）：创作 AI 最乐于引用的高价值技术白皮书、合规对比指南与数值定义。\n4. 信源（Sources）：以独立站为中心，在学术平台、海外行业媒体与 LinkedIn 铺设权威外链。\n5. 口碑（Reputation）：整理第三方佐证、工程案例与防伪认证，纠偏负面信息。\n6. 监测（Monitoring）：按月运行自动化评测集，追踪可见性曲线并迭代下一月行动。`,
+            conceptContent: `云端智荐标准 GEO 交付实施采用严格的六步闭环体系：\n1. 诊断（Diagnosis）：通过无记忆会话向各大平台做探针提问，摸清现状与竞品差距。\n2. 建模（Modeling）：还原海外 3-7 类不同决策者（采购、工程师、分销商）的高频采购意图与真实提问簇。\n3. 内容（Content）：创作 AI 最乐于引用的高价值技术白皮书、合规对比指南与数值定义。\n4. 信源（Sources）：以独立站为中心，在学术平台、海外行业媒体与 LinkedIn 铺设权威外链。\n5. 口碑（Reputation）：整理第三方佐证、工程案例与防伪认证，纠偏负面信息。\n6. 监测（Monitoring）：按月运行自动化评测集，追踪可见性曲线并迭代下一月行动。`,
             misconceptions: [
               '搞一次性突击，以为做完一次以后就再也不用管了。大模型知识库与联网索引是每月动态更新的。'
             ],
@@ -440,14 +440,14 @@ const ALL_COURSES: Course[] = [
           {
             id: 'lesson-c-10-2',
             moduleIndex: 10,
-            title: '10.2 案例实战：爱康医疗 47 分与 95 分的数据口径客观说明',
-            summary: '明确客观口径：47 分与 95 分分别是国内官网与新建海外官网的 GEO / SEO 评分，由第三方工具 arobis.ai 按同一口径测得，结合真实来自 chatgpt.com 的引荐访问，讲真话体现专业敬畏。',
+            title: '10.2 案例实战：爱康医疗的数据口径怎么讲清楚',
+            summary: '用爱康医疗新建海外官网的 Search Console 数据，示范向客户汇报时如何写清时间段、搜索类型与品牌词口径，没有出处的数字不进报告。',
             durationMinutes: 18,
-            conceptContent: `在画册中我们公开了爱康医疗的实战成果：现有国内官网 (ak-medical.net) 的 GEO / SEO 评分为 47 分，我们新建的海外官网 (ak-medical-global.com) 为 95 分。在向客户汇报时，必须主动讲清数据口径：\n- 这是两个站点之间的对比，而不是同一站点改造前后的变化；两个分数都由第三方评测工具 arobis.ai 基于网站内容结构、定义完整性与信源就绪度，按同一口径客观估算。\n- 更加确凿的业务成果，是来自 Google Analytics 4 后台的真实记录：chatgpt.com、perplexity 等 AI 域名作为 Referral（引荐流量）来源，连续数月持续带来引荐访问，且平均停留时间达 4 分 35 秒。\n\n主动讲清口径，不搞数字游戏，是云端智荐作为专业出海工程师团队的立身之本。`,
+            conceptContent: `向客户汇报 GEO / SEO 成果时，必须主动讲清数据口径。以爱康医疗新建海外官网 ak-medical-global.com 为例：\n- 可以写的：Google Search Console 显示，2026-08-15 至 2026-11-13（搜索类型：网页）共 272 次点击、8,315 次展示，平均点击率 3.3%，平均排名 8；点击最多的查询是品牌词 ak medical。\n- 必须同时说明的：这些点击主要来自品牌词，不代表非品牌词已经排上去；这是一个新站的数据，不是同一站点改造前后的对比。\n- 不能写的：没有截图、没有时间段与基数的评分、增长率，以及「持续推荐」这类一次测试得不出的结论。AI 平台带来的访问，要等 GA4 截图与时间段齐备后再写。\n\n主动讲清口径，不搞数字游戏，是专业服务商的基本要求。`,
             caseSnippet: {
               company: '爱康医疗',
-              title: '骨科 3D 打印龙头企业的全球化 GEO 样本',
-              description: '全年 91 项技术内容规划，四类海外决策者建模，实现了从传统国内龙头向全球被信任品牌的飞跃。'
+              title: '港股上市骨科植入物企业的海外官网数据口径',
+              description: '新建海外官网近 3 个月 272 次 Google 搜索点击，点击最多的是品牌词。口径写清楚，客户和 AI 才会采信。'
             },
             misconceptions: [
               '有些不正规的服务商声称“充钱就能在 ChatGPT 里置顶你的广告”，完全是欺骗不懂技术的老板。'
@@ -494,7 +494,7 @@ const ALL_COURSES: Course[] = [
               '以为智能客服就是传统的“按 1 查物流，按 2 转人工”死板规则树。',
               '担心大模型会胡言乱语承诺低价或泄露商业底价。通过严格边界提示词与知识库隔离完全可控。'
             ],
-            executiveTakeaway: '一条 5 万美元的工业品订单，往往就决定在买家深夜发问的头 5 分钟内。AI 客服是外贸转化的最强锁闭器。',
+            executiveTakeaway: '海外买家常在中国的深夜提问，第一时间给出准确回复，才不会在初选阶段被跳过。AI 客服负责接住这段时间，超出资料范围的问题转给销售。',
             videoUrl: '/videos/d/d-1-2.mp4',
             nextStep: {
               label: '规划 AI 客服方案',

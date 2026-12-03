@@ -59,7 +59,7 @@ export const CasesView: React.FC = () => {
                       </p>
                       <p className="mt-1 text-caption text-label-secondary">{lang === 'en' ? c.headline.en.label : c.headline.label}</p>
                     </>
-                  ) : (
+                  ) : c.startingScore !== undefined ? (
                     <>
                       <p className="mt-8 flex items-center gap-3 text-headline tabular-nums">
                         <span className="text-label-secondary">{c.startingScore}</span>
@@ -73,7 +73,7 @@ export const CasesView: React.FC = () => {
                           : t('改造前 → 改造后', 'Before → after')}
                       </p>
                     </>
-                  )}
+                  ) : null}
                   <p className="mt-6 flex-1 text-body text-label-secondary">{c.results.directOutcome}</p>
                   <span className="link mt-6 text-body">
                     {t('阅读完整案例', 'Read the full case')}

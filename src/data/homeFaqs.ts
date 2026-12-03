@@ -39,7 +39,7 @@ export const HOME_FAQS: { q: Bi; a: Bi }[] = [
     q: { zh: '有可以核实的案例吗？', en: 'Are there cases we can verify?' },
     a: {
       zh: '有两个公开案例，都写明了数据口径。爱康医疗：新建海外官网在 Google 搜索近 3 个月（2026-08-15 至 2026-11-13）有 272 次点击、8,315 次展示（Search Console 数据，点击最多的是品牌词）。泰宁科创：围绕英国 SuDS 规范整理英文技术内容。其余说法以案例页口径为准，未经客户授权不在首页展开。',
-      en: 'There are two public cases, each with the basis of its data stated. Aikang Medical: the new overseas website had 272 clicks and 8,315 impressions on Google Search in 3 months, 15 Aug to 13 Nov 2026 (Search Console data; the top query is a brand term). Taining Tech: 60 English core keyword groups built around the UK SuDS standard, and a place on the supplier shortlist for a stormwater storage project in a new Middle East city. Details are on the case pages.',
+      en: 'There are two public cases, each with the basis of its data stated. Aikang Medical: the new overseas website had 272 clicks and 8,315 impressions on Google Search in 3 months, 15 Aug to 13 Nov 2026 (Search Console data; the top query is a brand term). Taining Tech: English technical content built around the UK SuDS standard. Other details follow the basis stated on the case pages and are not expanded on the home page without client approval.',
     },
   },
   {
@@ -61,22 +61,22 @@ export const HOME_FAQS: { q: Bi; a: Bi }[] = [
   },
   {
     q: {
-      zh: 'llms.txt 对 GPTBot、PerplexityBot 这类 AI 爬虫有什么用？',
-      en: 'How does llms.txt help AI crawlers like GPTBot and PerplexityBot?',
+      zh: 'llms.txt 有用吗？',
+      en: 'Is llms.txt worth adding?',
     },
     a: {
-      zh: 'llms.txt 是放在网站根目录、写给大模型的导航文件（遵循 llmstxt.org 规范），用简洁的 Markdown 告诉 GPTBot、PerplexityBot、ClaudeBot 等 AI 爬虫：这个站点是谁、有哪些核心服务、哪些页面最值得读与引用、如何联系我们。它不替代 robots.txt 或 sitemap.xml，而是给 AI 一条高信噪比的入口，让模型更快找到权威页面、按正确口径引用品牌与数据。本站的 llms.txt 可从 /llms.txt 直接访问。',
-      en: 'llms.txt is a Markdown navigation file at the site root, written for language models (following llmstxt.org). It tells AI crawlers such as GPTBot, PerplexityBot and ClaudeBot who the site is, its core services, which pages are most worth reading and citing, and how to contact us. It complements rather than replaces robots.txt and sitemap.xml, giving AI a high signal-to-noise entry point so models find authoritative pages faster and cite the brand and figures with the right context. This site publishes it at /llms.txt.',
+      zh: 'llms.txt 是放在网站根目录（/llms.txt）、写给大模型看的 Markdown 导航文件，由 Answer.AI 的 Jeremy Howard 在 2024 年 9 月提出（llmstxt.org），目前仍是社区提案，不是正式标准。它用一段简介和链接列表说明网站是谁、哪些页面最重要。截至目前没有主流 AI 平台公开确认在生成回答时读取它，所以它成本低、值得加，但替代不了 robots.txt、sitemap、服务端渲染的正文和第三方来源。本站的 llms.txt 在 /llms.txt。',
+      en: 'llms.txt is a Markdown navigation file at the site root (/llms.txt), written for language models. It was proposed by Jeremy Howard of Answer.AI in September 2024 (llmstxt.org) and is still a community proposal, not a formal standard. A short summary and a list of links tell models who the site is and which pages matter most. No major AI platform has publicly confirmed reading it when generating answers, so it is cheap and worth adding, but it cannot replace robots.txt, a sitemap, server-rendered text or third-party sources. This site publishes it at /llms.txt.',
     },
   },
   {
     q: {
-      zh: 'AI 搜索可见度和信源引用率（Citation Share）怎么衡量？',
-      en: 'How do you measure AI Search Visibility and Citation Share?',
+      zh: 'AI 可见性怎么衡量？',
+      en: 'How do you measure AI visibility?',
     },
     a: {
-      zh: '我们的免费 AI 可见性测评以海外买家身份，向 ChatGPT、Perplexity、Gemini 提出一批不带品牌名的采购问题，多次采样后统计四项指标：品牌提及率（被提到的比例与平均排位）、官网被引用率（回答来源中列出你官网的比例）、品牌认知（直接问品牌时 AI 是否答对）、官网 AI 可读取性（爬虫权限、无脚本正文、结构化数据、sitemap、llms.txt）。信源引用率与声量份额（Share of Voice）则对比同期竞品被提及的频次，形成可持续复测的基线。',
-      en: 'Our free AI visibility audit asks buyer-style questions without the brand name to ChatGPT, Perplexity and Gemini, and after repeated sampling reports four metrics: brand mention rate (how often and at what rank you appear), citation rate (how often your site is listed as a source), brand knowledge (whether AI answers correctly when asked directly), and website AI readability (crawler access, text without scripts, structured data, sitemap, llms.txt). Citation share and share of voice benchmark your mentions against competitors over the same questions, creating a baseline you can re-test over time.',
+      zh: '免费 AI 可见性测评以海外买家身份，向 ChatGPT、Perplexity、Gemini 提出一批不带品牌名的采购问题和两个带品牌名的问题，统计四项指标：品牌提及率（被提到的比例与平均排位）、官网被引用率（回答来源里列出你官网的比例）、品牌认知（直接问品牌时 AI 能否说出具体信息）、官网 AI 可读取性（爬虫权限、无脚本正文、结构化数据、sitemap、llms.txt）。报告同时列出 AI 在这些问题里提到的其他品牌及次数。AI 的回答有随机性，一次测评的样本有限，结果用作基线，之后用同样的方法复测对比。',
+      en: 'The free AI visibility audit asks ChatGPT, Perplexity and Gemini a set of buyer questions that do not name your brand, plus two that do, and reports four metrics: brand mention rate (how often you appear and at what average position), citation rate (how often your website is listed as a source), brand knowledge (whether AI gives specific information when asked about you directly), and website AI readability (crawler access, text without scripts, structured data, sitemap, llms.txt). The report also lists the other brands the answers name and how often. AI answers vary between runs and one audit is a limited sample, so treat the result as a baseline and re-test the same way to compare.',
     },
   },
   {
@@ -85,8 +85,8 @@ export const HOME_FAQS: { q: Bi; a: Bi }[] = [
       en: 'Can a multi-language AI agent help exporters capture enquiries?',
     },
     a: {
-      zh: '可以。AI 客服依据企业自己的参数库，全天候用多语种解答公差、认证与交期问题；超出资料范围的问题转给销售；同时识别询盘意向并同步到 CRM，避免海外买家在半夜或非工作时间提问后没有回应。它与 GEO、独立站共用同一套企业资料，让「被 AI 推荐」之后来的询盘有人接、接得住。',
-      en: 'Yes. Powered by the company’s own product data, an AI customer service agent answers multilingual questions about tolerances, certifications and lead times around the clock. Questions beyond the material go to a human sales rep, and buying intent is detected and synced to the CRM, so overseas enquiries are not left unanswered outside working hours. It shares the same company material as GEO and the website, so the enquiries that follow an AI recommendation actually get captured.',
+      zh: '可以。AI 客服依据企业自己的参数库，全天候用多语种解答公差、认证与交期问题；超出资料范围的问题转给销售；同时识别询盘意向并同步到 CRM，避免海外买家在半夜或非工作时间提问后没有回应。它与 GEO、独立站共用同一套企业资料，询盘进来后有人接、接得住。',
+      en: 'Yes. Powered by the company’s own product data, an AI customer service agent answers multilingual questions about tolerances, certifications and lead times around the clock. Questions beyond the material go to a human sales rep, and buying intent is detected and synced to the CRM, so overseas enquiries are not left unanswered outside working hours. It shares the same company material as GEO and the website, so enquiries that come in get answered.',
     },
   },
 ];

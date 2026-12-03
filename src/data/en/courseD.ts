@@ -35,7 +35,7 @@ export const courseD: CourseEn = {
         'Worrying that a large model might make things up, promise low prices or leak your cost price. With strict boundary prompts and knowledge-base isolation, this stays fully under control.',
       ],
       executiveTakeaway:
-        'An industrial order worth US$50,000 is often decided in the first five minutes after a buyer asks late at night. AI customer service is the strongest lock on export conversion.',
+        'Overseas buyers often ask during the Chinese night, and a prompt, accurate reply keeps you from being skipped at the shortlist stage. AI customer service covers those hours and hands anything beyond its material to a salesperson.',
       nextStepLabel: 'Plan the AI customer service solution',
     },
     'lesson-d-9-2': {

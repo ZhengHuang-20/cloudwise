@@ -157,8 +157,8 @@ const ALL_SERVICES: Service[] = [
       },
     },
     caseName: {
-      zh: '爱康医疗：ChatGPT、Perplexity 数月持续带来引荐访问',
-      en: 'Aikang Medical: ChatGPT and Perplexity have sent referral traffic consistently for several months',
+      zh: '爱康医疗：新建海外官网近 3 个月 272 次 Google 搜索点击',
+      en: 'Aikang Medical: 272 Google Search clicks to the new overseas site in 3 months',
     },
     judgement: {
       zh: '没有出处的说法，AI 不会引用，采购方也不会采信。',

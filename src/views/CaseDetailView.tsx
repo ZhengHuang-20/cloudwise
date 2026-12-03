@@ -105,6 +105,7 @@ export const CaseDetailView: React.FC<{ slug: string }> = ({ slug }) => {
           {/* 成果 */}
           <section className="mt-10 border-t border-separator pt-10">
             <h2 className="text-title-3">{t('结果', 'Results')}</h2>
+            {currentCase.results.metrics.length > 0 && (
             <ul className="mt-5 space-y-3">
               {currentCase.results.metrics.map((metric) => (
                 <li key={metric} className="flex gap-3 text-body">
@@ -113,6 +114,7 @@ export const CaseDetailView: React.FC<{ slug: string }> = ({ slug }) => {
                 </li>
               ))}
             </ul>
+            )}
             <p className="well mt-6 text-body">{currentCase.results.directOutcome}</p>
           </section>
 

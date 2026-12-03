@@ -85,8 +85,14 @@ const nextConfig = {
       // 这条是应用层兜底：域名设置被改成别名或本地直连 www 时才轮到它。
       permanent: true,
     };
+    // /index 与 /en/index 会被 Next 当成首页渲染（带指回首页的 canonical），这里直接 308 到首页，避免出现重复 URL
+    const indexAlias = [
+      { source: '/index', destination: '/', permanent: true },
+      { source: '/en/index', destination: '/en', permanent: true },
+    ];
     return [
       wwwToApex,
+      ...indexAlias,
       ...seoWebsite,
       ...mergedMd,
       ...(SHOW_FDE ? [] : [...FDE_REDIRECTS.map((r) => ({ ...r, permanent: true })), ...FDE_MD_REDIRECTS]),

@@ -55,12 +55,9 @@ export const VisibilityAudit: React.FC<VisibilityAuditProps> = ({ inputRef, open
   const { t, lang, path } = useLang();
   const [input, setInput] = useState('');
   const [inputError, setInputError] = useState('');
-  const [productKeyword, setProductKeyword] = useState('');
-  const [productError, setProductError] = useState('');
   const [contactName, setContactName] = useState('');
   const [contactPhone, setContactPhone] = useState('');
   const [contactErrors, setContactErrors] = useState<{ name: string; phone: string }>({ name: '', phone: '' });
-  const productRef = useRef<HTMLInputElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
   const [job, setJob] = useState<JobProgress | null>(null);
@@ -78,7 +75,6 @@ export const VisibilityAudit: React.FC<VisibilityAuditProps> = ({ inputRef, open
 
   const isRunning = job !== null;
   const targetError = t('请输入官网域名或品牌名称，例如 www.example.com 或 爱康医疗', 'Enter a website domain or brand name, e.g. www.example.com or Aikang Medical');
-  const productKeywordErrorText = t('主营产品请用英文填写，例如 CNC machining parts（2～80 个字符）', 'Enter the main product in English, e.g. CNC machining parts (2-80 characters)');
   const nameErrorText = t(`请填写联系人姓名（${CONTACT_NAME_MAX} 个字以内）`, `Enter a contact name (up to ${CONTACT_NAME_MAX} characters)`);
   const phoneErrorText = t('请填写 11 位手机号码', 'Enter an 11-digit mobile number');
 
@@ -132,16 +128,11 @@ export const VisibilityAudit: React.FC<VisibilityAuditProps> = ({ inputRef, open
     const contact = parseContact(contactName, contactPhone);
     const nameError = contactNameError(contactName) ? nameErrorText : '';
     const phoneError = contactPhoneError(contactPhone) ? phoneErrorText : '';
-    // 主营产品英文词选填：只做前端校验，用于让 AI 以更贴近买家的方式提问；不写入后端必填字段。
-    const kw = productKeyword.trim();
-    const kwError = kw && !/^[A-Za-z0-9][A-Za-z0-9 ,.&/\-]{1,79}$/.test(kw) ? productKeywordErrorText : '';
     setInputError(parsed ? '' : targetError);
-    setProductError(kwError);
     setContactErrors({ name: nameError, phone: phoneError });
-    if (!parsed || !contact.ok || kwError) {
+    if (!parsed || !contact.ok) {
       // 错误都在表单里标出来；焦点落到第一个出错的字段
       if (!parsed) inputRef.current?.focus();
-      else if (kwError) productRef.current?.focus();
       else if (nameError) nameRef.current?.focus();
       else phoneRef.current?.focus();
       return;
@@ -153,8 +144,6 @@ export const VisibilityAudit: React.FC<VisibilityAuditProps> = ({ inputRef, open
     try {
       const started = await startAudit({ target, contactName: contact.name, contactPhone: contact.phone });
       if (!alive.current) return;
-      // 主营产品词作为上下文记入线索活动，供后续人工诊断时参考（不影响后端测评字段）
-      if (kw) logLeadActivity(`测评备注 · 主营产品：${kw}`, 0, { target, productKeyword: kw });
       await poll(started.id, Date.now());
     } catch (err) {
       fail(err instanceof ApiError ? err.message : t('测评失败，请稍后重试', 'The audit failed. Please try again later'));
@@ -206,37 +195,6 @@ export const VisibilityAudit: React.FC<VisibilityAuditProps> = ({ inputRef, open
           {inputError && (
             <p id="audit-target-error" role="alert" className="mt-2 text-caption text-danger">
               {inputError}
-            </p>
-          )}
-        </div>
-
-        <div>
-          <label htmlFor="audit-product" className="field-label">
-            {t('核心主营产品英文词（选填）', 'Core product keyword in English (optional)')}
-          </label>
-          <input
-            ref={productRef}
-            id="audit-product"
-            type="text"
-            value={productKeyword}
-            onChange={(e) => {
-              setProductKeyword(e.target.value);
-              if (productError) setProductError('');
-            }}
-            placeholder={t('例如 CNC machining parts', 'e.g. CNC machining parts')}
-            className="field"
-            autoComplete="off"
-            maxLength={80}
-            aria-invalid={productError ? true : undefined}
-            aria-describedby={productError ? 'audit-product-error' : 'audit-product-hint'}
-          />
-          {productError ? (
-            <p id="audit-product-error" role="alert" className="mt-2 text-caption text-danger">
-              {productError}
-            </p>
-          ) : (
-            <p id="audit-product-hint" className="mt-2 text-caption text-label-tertiary">
-              {t('让 AI 以更贴近买家的方式提问，测评结果更贴合你的产品。', 'Helps AI ask buyer-style questions closer to your product, for a more relevant result.')}
             </p>
           )}
         </div>
@@ -314,7 +272,7 @@ export const VisibilityAudit: React.FC<VisibilityAuditProps> = ({ inputRef, open
               {t('正在测评…', 'Running audit…')}
             </>
           ) : (
-            t('免费检测品牌 AI 可见度', 'Check AI Visibility Score')
+            t('开始测评', 'Start audit')
           )}
         </button>
       </form>

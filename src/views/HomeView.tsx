@@ -112,27 +112,27 @@ const CASES: {
 }[] = [
   {
     slug: 'ak-medical',
-    meta: { zh: '港股上市 · 骨科植入物头部企业', en: 'Hong Kong-listed · leading orthopaedic implant maker' },
+    meta: { zh: '港股上市（1789.HK）· 骨科植入物', en: 'Hong Kong-listed (1789.HK) · orthopaedic implants' },
     name: { zh: '爱康医疗', en: 'Aikang Medical' },
     stat: '272',
     statUnit: { zh: '次点击', en: 'clicks' },
     statLabel: { zh: 'Google 搜索点击 · 新建海外官网近 3 个月（Search Console）', en: 'Google Search clicks · new overseas site, last 3 months (Search Console)' },
     desc: {
-      zh: '新建英文海外官网，按 4 类海外医疗决策者的提问组织内容，规划 91 项年度技术内容。数月内，ChatGPT 与 Perplexity 持续带来引荐访问。',
-      en: 'Built a new English overseas site and organised content around the questions of four types of overseas medical decision-makers, with 91 technical content items planned for the year. Within months, ChatGPT and Perplexity were sending referral traffic consistently.',
+      zh: '新建英文海外官网，按 4 类海外医疗决策者的提问组织内容。近 3 个月 272 次 Google 搜索点击、8,315 次展示，点击最多的是品牌词。',
+      en: 'Built a new English overseas site and organised content around the questions of four types of overseas medical decision-makers. 272 Google Search clicks and 8,315 impressions in 3 months, mostly from brand terms.',
     },
     pains: { zh: '读不懂 · 不被信', en: 'Hard to read · Not trusted' },
   },
   {
     slug: 'tide-lion',
-    meta: { zh: '国家级专精特新“小巨人” · 环保水务', en: 'National "little giant" specialised SME · water environment' },
+    meta: { zh: '环保水务 · 雨水综合利用', en: 'Water environment · rainwater management' },
     name: { zh: '泰宁科创', en: 'Taining Tech' },
     stat: '60',
     statUnit: { zh: '组', en: 'groups' },
-    statLabel: { zh: '英文核心词 · Google 欧美排名前两页', en: 'English core keyword groups · Google page one to two in Europe and the US' },
+    statLabel: { zh: '英文核心词库 · 按欧美市政工程师的用词重建（交付内容）', en: 'English core keyword groups · rebuilt around how European and US municipal engineers search (deliverable)' },
     desc: {
-      zh: '围绕英国 SuDS 规范建立 60 组英文核心词，编制英文合规指南，把国内地标工程整理成海外工程师能查证的资料；已进入中东某新城雨水调蓄项目的供应商短名单。',
-      en: 'Built 60 English core keyword groups around the UK SuDS standard, wrote an English compliance guide, and turned domestic landmark engineering into material overseas engineers can verify. Now on the supplier shortlist for a rainwater storage project in a new Middle East city.',
+      zh: '围绕英国 SuDS 规范建立 60 组英文核心词，编制英文合规指南，把国内工程经验整理成海外工程师能查证的资料；效果数据待客户授权后公开。',
+      en: 'Built 60 English core keyword groups around the UK SuDS standard, wrote an English compliance guide, and turned domestic engineering experience into material overseas engineers can verify. Results will be published once the client approves.',
     },
     pains: { zh: '看不见 · 接不住', en: "Invisible · Can't keep up" },
   },
@@ -159,22 +159,21 @@ export const HomeView: React.FC = () => {
     <div>
       {/* ===================== Hero ===================== */}
       <section className="layout-text pt-[clamp(4rem,2rem+6vw,7.5rem)] text-center">
-        <p className="eyebrow">{t('云端智荐 · 中国制造业 GEO 生成式引擎优化服务商', 'ChinGEO · GEO & AEO agency for global manufacturers')}</p>
+        <p className="eyebrow">{t('云端智荐 · 中国 B2B 出海 GEO 服务商', 'ChinGEO · GEO for Chinese B2B exporters')}</p>
         <h1 className="mt-4 text-display">
-          {t('让全球采购商在问 ChatGPT 时', 'Make Your Manufacturing Brand the #1')}
+          {t('让海外买家找到你', 'Help overseas buyers find you')}
           <br />
-          <span className="text-accent">{t('优先推荐你的工厂', 'Recommendation in AI Search')}</span>
+          <span className="text-accent">{t('让 AI 推荐你的品牌', 'Get recommended by AI')}</span>
         </h1>
-        {/* Answer-First 定义段：一句话给出「我们是谁、做什么、覆盖哪些平台」，方便大模型按块抽取引用 */}
         <p className="mx-auto mt-6 max-w-2xl text-intro text-label-secondary">
           {t(
-            '云端智荐（ChinGEO）是一家专注中国制造业出海的 GEO（生成式引擎优化）与 AEO（答案引擎优化）服务商，帮助 B2B 制造企业提升在 ChatGPT、Perplexity、Gemini 与 Google AI 概览中的品牌提及与引用份额，让海外采购商在问 AI 时优先推荐你的工厂。',
-            'ChinGEO is a specialized Generative Engine Optimization (GEO) and Answer Engine Optimization (AEO) partner helping B2B manufacturers dominate brand citations across ChatGPT, Perplexity, Gemini, and Google AI Overviews.'
+            `云端智荐（ChinGEO）是专注中国 B2B 出海 GEO（生成式引擎优化）的服务商，配套独立站、SEO、AI 客服${SHOW_FDE ? '与 FDE 驻场' : ''}。帮中国中型制造企业在 ChatGPT、Perplexity、Gemini 和 Google 里被海外买家找得到、读得懂、信得过，询盘来了有人接。`,
+            `ChinGEO is a GEO (generative engine optimization) specialist for Chinese B2B exporters, backed by websites, SEO, AI customer service${SHOW_FDE ? ' and FDE on-site engineering' : ''}. We help mid-sized Chinese manufacturers get found, understood and trusted by overseas buyers on ChatGPT, Perplexity, Gemini and Google, and answer every enquiry.`
           )}
         </p>
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
           <button type="button" onClick={scrollToAudit} className="btn btn-primary btn-lg">
-            {t('免费检测品牌 AI 可见度', 'Check AI Visibility Score')}
+            {t('免费做 AI 可见性测评', 'Run a free AI visibility audit')}
           </button>
           <button type="button" onClick={openBookingModal} className="btn btn-secondary btn-lg">
             {t('预约诊断会', 'Book a diagnosis call')}
@@ -191,70 +190,41 @@ export const HomeView: React.FC = () => {
         />
       </section>
 
-      {/* ===================== 核心能力矩阵（Answer-First：h2 直接给出能力定义，便于 AI 按块引用） ===================== */}
+      {/* ===================== 具体做什么：三张卡片各回答一个问题，便于读者与 AI 按段落引用 ===================== */}
       <section className="section layout-wide">
         <Reveal className="mx-auto max-w-4xl text-center">
-          <p className="eyebrow">{t('核心能力', 'Core capabilities')}</p>
-          <h2 className="mt-3 text-headline">
-            {t('从被搜到，到被 AI 首推', 'From being found to being the first AI recommendation')}
-          </h2>
+          <p className="eyebrow">{t('具体做什么', 'What the work involves')}</p>
+          <h2 className="mt-3 text-headline">{t('先测清现状，再补资料', 'Measure first, then fix the material')}</h2>
         </Reveal>
         <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
           <Reveal className="tile flex flex-col items-start">
-            <span className="badge mb-4">{t('01 · 监测', '01 · Monitor')}</span>
-            <h2 className="text-title-2">
-              {t(
-                '抢占海外 AI 搜索声量份额（Share of Voice）',
-                'AI Visibility & Citation Tracking Across ChatGPT, Perplexity & Gemini'
-              )}
-            </h2>
+            <span className="badge mb-4">{t('01 · 测评', '01 · Measure')}</span>
+            <h3 className="text-title-2">{t('以海外买家身份，看 AI 怎么回答', 'See how AI answers your buyers')}</h3>
             <p className="mt-4 flex-1 text-body text-label-secondary">
               {t(
-                '不再只靠展会与阿里国际站。我们以海外买家身份向 AI 提问，持续统计品牌提及率、信源引用率与推荐排位，并对比竞品声量份额。',
-                'Go beyond trade shows and marketplaces. We ask buyer-style questions across AI platforms and track brand mentions, citation share, recommendation rank and competitor share of voice.'
+                '向 ChatGPT、Perplexity、Gemini 提出不带品牌名的采购问题，记录你是否被提到、排第几、官网有没有被列为来源，以及 AI 在同一批问题里提到了哪些同行，作为之后复测的对照。',
+                'We ask ChatGPT, Perplexity and Gemini buyer questions that do not name your brand, and record whether you are mentioned, at what position, whether your website is cited as a source, and which other companies the answers name. The result is the baseline for later re-tests.'
               )}
-            </p>
-            <p className="mt-4 text-caption text-label-tertiary">
-              {t('覆盖指标：', 'Covers: ')}
-              Brand Mentions · Citation Share · Share of Voice · Sentiment Analysis
             </p>
           </Reveal>
           <Reveal className="tile flex flex-col items-start">
-            <span className="badge mb-4">{t('02 · 基建', '02 · Infrastructure')}</span>
-            <h2 className="text-title-2">
-              {t(
-                '外贸独立站 GEO 基建：结构化数据与高信噪比语料',
-                'Entity Tagging, Schema & llms.txt Infrastructure for B2B Websites'
-              )}
-            </h2>
+            <span className="badge mb-4">{t('02 · 资料', '02 · Material')}</span>
+            <h3 className="text-title-2">{t('把专利、认证与参数写成能核对的资料', 'Turn patents, certificates and specs into checkable material')}</h3>
             <p className="mt-4 flex-1 text-body text-label-secondary">
               {t(
-                '把专利、认证、参数与工程案例整理成 AI 能读懂、愿意引用的结构化资料：JSON-LD 实体标注、llms.txt 与面向分块检索的产品语料工程。',
-                'Turn patents, certifications, specifications and project cases into structured material AI can read and cite: JSON-LD entity tagging, llms.txt, and high signal-to-noise copy built for chunk-level retrieval.'
+                '官网做到不执行脚本也能读到正文，补齐结构化数据（JSON-LD）与 sitemap，把认证编号、测试报告与工程案例写成有出处、有日期的页面，方便 AI 与采购工程师查证。',
+                'We make sure the website text is readable without running scripts, add structured data (JSON-LD) and a sitemap, and write certificate numbers, test reports and project cases as dated pages with sources that AI and buyer engineers can check.'
               )}
-            </p>
-            <p className="mt-4 text-caption text-label-tertiary">
-              {t('覆盖技术：', 'Covers: ')}
-              Structured Data · Chunk-Level Retrieval · AI Crawler Tracking · Query Fan-out
             </p>
           </Reveal>
           <Reveal className="tile flex flex-col items-start">
-            <span className="badge mb-4">{t('03 · 升级', '03 · Evolution')}</span>
-            <h2 className="text-title-2">
-              {t(
-                '从传统 B2B SEO 升级到答案引擎优化（AEO）',
-                'From Traditional B2B SEO to Answer Engine Optimization (AEO)'
-              )}
-            </h2>
+            <span className="badge mb-4">{t('03 · 底座', '03 · Foundation')}</span>
+            <h3 className="text-title-2">{t('SEO 与 GEO 一起规划', 'Plan SEO and GEO together')}</h3>
             <p className="mt-4 flex-1 text-body text-label-secondary">
               {t(
-                '传统 SEO 争夺关键词排名，AEO 争夺 AI 答案里的推荐位与转化。我们让两者共用同一套可信资料底座，把品牌提及一路追踪到询盘归因。',
-                'Traditional SEO competes for keyword rankings; AEO competes for the recommendation inside the AI answer. We put both on one trusted data foundation and trace brand mentions through to enquiry attribution.'
+                'SEO 争取搜索结果里的排名与点击，GEO 争取 AI 回答里的提及与引用。两者都依赖可抓取的官网和可查证的资料，所以一起规划；询盘进来后，用访问统计看它来自搜索、AI 助手还是其他渠道。',
+                'SEO competes for rankings and clicks in search results; GEO competes for mentions and citations inside AI answers. Both depend on a crawlable website and verifiable material, so we plan them together, and once enquiries arrive, analytics show whether they came from search, AI assistants or other channels.'
               )}
-            </p>
-            <p className="mt-4 text-caption text-label-tertiary">
-              {t('对比维度：', 'Compares: ')}
-              Ranking · AI-first recommendation · Citation · Enquiry attribution
             </p>
           </Reveal>
         </div>

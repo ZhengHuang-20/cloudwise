@@ -148,7 +148,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         shareId: 'ak-med-draft-2026',
         details: {
           packageType: 'package-acquisition',
-          deliverables: [t('三读者高转化独立站', 'Three-reader conversion website'), t('60组核心词库', '60 core keyword groups'), t('爱康同款91项技术内容规划', '91-item technical content plan, as used by Aikang Medical'), t('月度AI探针监测', 'Monthly AI probe monitoring')],
+          deliverables: [t('三读者高转化独立站', 'Three-reader conversion website'), t('60组核心词库', '60 core keyword groups'), t('年度技术内容规划', 'Annual technical content plan'), t('月度AI探针监测', 'Monthly AI probe monitoring')],
         },
       },
     ]);

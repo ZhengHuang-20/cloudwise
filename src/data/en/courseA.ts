@@ -100,18 +100,18 @@ A modern independent site offers three things nothing else can:
       nextStepLabel: 'Open the project planner to see the build timeline',
     },
     'lesson-a-7-4': {
-      title: '7.4 Case study: reading one week of data on the Aikang Medical overseas dashboard',
+      title: '7.4 Case study: reading lead metrics with Aikang Medical’s overseas site',
       summary:
-        'A real dashboard from the Aikang Medical global site. Read Google organic search, ChatGPT referral traffic, the spread of high-intent countries and the enquiry conversion path.',
-      conceptContent: `In the sixth page of the brochure, the back-end dashboard of the Aikang Medical (AK Medical) global site shows a highly representative data structure (the figures below come from one week of the site’s analytics):
-1. Among referral sources, visits from generative AI such as chatgpt.com and perplexity.ai have climbed to 18% of the total, and these visitors stay 2.4 times longer than an average visitor.
-2. The most visited pages are no longer "About Us" but the technical white-paper pages with parameter tables for porous 3D-printed titanium.
-3. The enquiry funnel maps clearly: AI visibility audit → download of the technical white paper → live chat with smart customer service → follow-up by a salesperson.`,
+        'Using Google Search Console data from Aikang Medical’s new overseas site, learn to read clicks, impressions, CTR, average position and brand-term share, and how to record visits from AI platforms.',
+      conceptContent: `The figures below come from Google Search Console for Aikang Medical’s new overseas site, ak-medical-global.com (15 Aug to 13 Nov 2026, web search type), based on screenshots provided by the client:
+1. 272 clicks and 8,315 impressions in 3 months, an average CTR of 3.3% and an average position of 8.
+2. The top queries by clicks are brand terms: ak medical (60 clicks, 1,882 impressions) and ak medical china (12 clicks, 126 impressions). A report must say these clicks come mainly from brand terms and must not present them as non-brand rankings.
+3. Visits from AI platforms such as chatgpt.com and perplexity.ai should be recorded in GA4 referral sources (or a dedicated "AI assistants" channel group), with the period and base stated, before comparing them with other channels. A figure without a screenshot and a stated basis does not go into the report.`,
       caseSnippet: {
         company: 'Aikang Medical (listed in Hong Kong)',
-        title: 'The domestic site scores 47, the new overseas site scores 95, and ChatGPT brings steady real enquiries',
+        title: '272 Google Search clicks to the new overseas site in 3 months',
         description:
-          'Comparing the domestic site (ak-medical.net) with the new overseas site (ak-medical-global.com) shows how the three-reader architecture and GEO planning work in overseas medical procurement.',
+          'From Search Console for ak-medical-global.com; the top queries are brand terms. Reports state the period, search type and brand-term share.',
       },
       misconceptions: [
         'Looking only at page views and unique visitors, and ignoring the quality of traffic sources and the real enquiry conversion rate.',

@@ -25,7 +25,7 @@ const ALL_GLOSSARY_TERMS: GlossaryTerm[] = [
     questionTitle: '什么是出海 GEO（生成式引擎优化）？',
     oneLineDefinition: 'GEO 是把企业资料整理成 AI 能查证、愿意引用的公开来源，提高 ChatGPT、Perplexity、Gemini 等在回答海外采购问题时提到你的机会。',
     detailedExplanation: `不同于传统 SEO 仅关注关键词在搜索结果列表中的排序，GEO 面向的是能综合多个来源生成回答的大语言模型。大模型在面对“推荐几家亚洲高质量骨科植入物供应商”等采购问题时，会基于训练数据及实时检索结果，抓取具备明确定义、可信数值表格与权威第三方引用的实体知识。GEO 就是通过决策者建模、技术白皮书、行业权威信源铺设与月度监测，让 AI 在回答时引用你的资料。`,
-    realWorldExample: '爱康医疗通过 GEO 实施，在 ChatGPT 与 Perplexity 提问亚洲 3D 打印多孔钛骨科耗材时，从最初没有被提及，变为在多次测试中位于前三位，并附上技术指南链接。',
+    realWorldExample: '示例：一家骨科植入物企业把产品注册证号、临床资料与参数表整理成英文公开页面，并在 LinkedIn、行业目录里保持同样的写法；之后用固定的买家问题复测，记录 AI 回答是否提到它、是否链接到这些页面。',
     commonPitfalls: [
       '误以为 GEO 是通过黑客手段给大模型“投毒”或刷单，合规的 GEO 必须建立在真实公开的权威技术证据链上。',
       '以为只要在官网用 AI 批量生成成百上千篇低质文章就能提升 GEO，实际上低质洗稿文章会被搜索引擎降权，AI 同样拒绝引用。'
@@ -60,7 +60,7 @@ const ALL_GLOSSARY_TERMS: GlossaryTerm[] = [
     questionTitle: '什么是 Google E-E-A-T 质量评估框架？',
     oneLineDefinition: 'Google 质量评估指南里用来评价内容可信度的框架，即：真实经验 (Experience)、专业水准 (Expertise)、行业权威度 (Authoritativeness) 与最高核心原则——可信赖度 (Trustworthiness)。',
     detailedExplanation: `在出海 B2B 工业品与医疗领域，海外采购属于重大商业决策。Google 的质量评估会参考 E-E-A-T 信号。企业必须在网站上展示具备真实手术经验或工程应用的项目照片、技术作者的认证背景、国际权威检测实验室的报告，以及严密的隐私与防伪政策。`,
-    realWorldExample: '泰宁科创将国内参编国标的行业地位，改写为符合英国工程标准的权威技术报告，补充了可核查的标准依据。',
+    realWorldExample: '示例：一家雨水管理企业把国内工程项目的设计参数与运行数据写成英文技术报告，逐条标注对应的英国 SuDS 规范条款，并署上工程师姓名与资质，方便海外工程师核对。',
     commonPitfalls: [
       '把纯宣传口号（如“世界领先、品质第一”）当成专业证据，缺乏可查验的第三方测试报告。'
     ],
