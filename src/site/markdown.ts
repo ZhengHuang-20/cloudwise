@@ -307,8 +307,9 @@ function body(route: Route, lang: Lang): string[] {
       const item = findInsight(route.slug)!;
       const content = item[lang];
       const author = AUTHORS[item.author];
+      const authorPath = author.kind === 'person' ? '/about' : '/';
       return [
-        `${t('作者', 'Author')}: [${pick(author.name, lang)}](${link('/about', lang)})${t('，', ', ')}${pick(author.title, lang)} · ${t('发布于', 'Published')} ${item.publishedAt}`,
+        `${t('作者', 'Author')}: [${pick(author.name, lang)}](${link(authorPath, lang)})${t('，', ', ')}${pick(author.title, lang)} · ${t('发布于', 'Published')} ${item.publishedAt}`,
         '',
         `**${content.answer}**`,
         '',

@@ -148,7 +148,9 @@ const EXPECTED_TYPES: Partial<Record<Route['kind'], string[]>> = {
   course: ['WebPage', 'Course', 'BreadcrumbList'],
   lesson: ['WebPage', 'LearningResource', 'BreadcrumbList'],
   insights: ['CollectionPage', 'ItemList', 'BreadcrumbList'],
-  insight: ['WebPage', 'Article', 'Person', 'FAQPage', 'BreadcrumbList'],
+  // 文章作者可以是 Person（人物署名）或 Organization（「ChinGEO 每周文章」这类品牌专栏），
+  // 两种都由 Article.author 引用，缺节点时下面的 schema/dangling-ref 会报错。
+  insight: ['WebPage', 'Article', 'FAQPage', 'BreadcrumbList'],
   glossary: ['CollectionPage', 'DefinedTermSet', 'BreadcrumbList'],
   term: ['WebPage', 'DefinedTerm', 'FAQPage', 'BreadcrumbList'],
   about: ['AboutPage', 'Person', 'BreadcrumbList'],

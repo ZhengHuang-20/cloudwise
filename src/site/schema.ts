@@ -108,9 +108,10 @@ function organization(lang: Lang): Json {
   };
 }
 
-/** 署名作者：关于页与文章页都输出完整节点，Article.author 引用它的 @id */
+/** 署名作者（人物）：关于页与文章页都输出完整节点，Article.author 引用它的 @id。品牌专栏直接引用站点 Organization。 */
 function person(id: AuthorId, lang: Lang): Json {
   const p = AUTHORS[id];
+  if (p.kind !== 'person') throw new Error(`author ${id} is not a person`);
   return {
     '@type': 'Person',
     '@id': personId(id),
@@ -422,6 +423,8 @@ function mainEntities(route: Route, lang: Lang, pageUrl: string): Json[] {
     case 'insight': {
       const item = findInsight(route.slug)!;
       const content = item[lang];
+      // 人物署名输出完整 Person 节点；品牌专栏（Organization）直接引用站点 Organization，避免重复实体
+      const authorNode = AUTHORS[item.author].kind === 'person' ? person(item.author, lang) : null;
       // 把文章挂到它真正讲的服务与术语上：AI 检索时更容易把「这篇文章」和「这项能力」连起来，
       // 也是站内 article → service / term 链接在结构化数据里的对应物。
       const aboutServices = item.relatedServices
@@ -447,7 +450,7 @@ function mainEntities(route: Route, lang: Lang, pageUrl: string): Json[] {
           abstract: content.answer,
           datePublished: item.publishedAt,
           dateModified: item.updatedAt,
-          author: { '@id': personId(item.author) },
+          author: authorNode ? { '@id': personId(item.author) } : orgRef,
           publisher: orgRef,
           inLanguage: inLanguage(lang),
           keywords: item.keywords[lang].join(', '),
@@ -466,7 +469,7 @@ function mainEntities(route: Route, lang: Lang, pageUrl: string): Json[] {
               }
             : {}),
         },
-        person(item.author, lang),
+        ...(authorNode ? [authorNode] : []),
         faqPage(pageUrl, content.faqs),
       ];
     }

@@ -33,6 +33,7 @@ import { exportSitePromotionBudget } from './export-site-promotion-budget';
 import { packagingHardwareGeo } from './packaging-hardware-geo';
 import { appliancesFurnitureGeo } from './appliances-furniture-geo';
 import { geoAnnualChecklist } from './geo-annual-checklist';
+import { searchConsoleAiClicks } from './search-console-ai-clicks';
 
 export type { Insight, InsightContent, InsightTopic } from './types';
 
@@ -74,6 +75,7 @@ const ALL_INSIGHTS: Insight[] = [
   packagingHardwareGeo,
   appliancesFurnitureGeo,
   geoAnnualChecklist,
+  searchConsoleAiClicks,
 ];
 
 export const INSIGHTS: Insight[] = ALL_INSIGHTS.filter((item) => SHOW_FDE || item.topic !== 'fde').sort(

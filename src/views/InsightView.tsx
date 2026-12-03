@@ -40,9 +40,13 @@ export const InsightView: React.FC<{ insight: InsightPage }> = ({ insight }) => 
         title={content.title}
       >
         <p className="text-caption text-label-secondary">
-          <Link href={path('/about')} className="link" rel="author">
-            {tb(author.name)}
-          </Link>
+          {author.kind === 'person' ? (
+            <Link href={path('/about')} className="link" rel="author">
+              {tb(author.name)}
+            </Link>
+          ) : (
+            <span>{tb(author.name)}</span>
+          )}
           {' · '}
           {tb(author.title)} · {t('发布于 ', 'Published ')}
           <time dateTime={insight.publishedAt}>{insight.publishedAt}</time>
