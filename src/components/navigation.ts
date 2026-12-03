@@ -11,6 +11,7 @@ export type TabId =
   | 'cases'
   | 'solutions'
   | 'providers'
+  | 'platforms'
   | 'pricing'
   | 'academy'
   | 'insights'
@@ -108,6 +109,13 @@ const ITEM = {
     fullLabel: { zh: 'GEO 服务商怎么选', en: 'How to choose a GEO agency' },
     desc: { zh: '6 条可核验的判断标准', en: 'Six checkable criteria' },
   },
+  platforms: {
+    id: 'platforms',
+    href: '/ai-platforms',
+    label: { zh: '平台', en: 'Platforms' },
+    fullLabel: { zh: 'AI 平台优化', en: 'AI platform optimization' },
+    desc: { zh: 'ChatGPT、Perplexity、Gemini 与 AI 概览', en: 'ChatGPT, Perplexity, Gemini and AI Overviews' },
+  },
   pricing: {
     id: 'pricing',
     href: '/geo-pricing',
@@ -170,7 +178,7 @@ const ITEM = {
 export const NAV_PRIMARY: NavItem[] = [ITEM.cases, ITEM.audit];
 
 /** 顶部导航「更多」菜单：学习与规划类入口，不占核心导航位置 */
-export const NAV_MORE: NavItem[] = [ITEM.solutions, ITEM.providers, ITEM.pricing, ITEM.academy, ITEM.insights, ITEM.glossary, ITEM.configurator, ITEM['deal-room']];
+export const NAV_MORE: NavItem[] = [ITEM.solutions, ITEM.platforms, ITEM.providers, ITEM.pricing, ITEM.academy, ITEM.insights, ITEM.glossary, ITEM.configurator, ITEM['deal-room']];
 
 /** 页脚与移动端菜单的分组 */
 export const NAV_GROUPS: NavGroup[] = [

@@ -119,6 +119,8 @@ export const PAGE_UPDATED = {
   cases: '2026-12-03',
   /** GEO 服务商选型页（/geo-providers） */
   providers: '2026-11-29',
+  /** AI 平台优化专项页（/ai-platforms） */
+  platforms: '2026-12-03',
   /** GEO 费用与合作方式页（/geo-pricing） */
   pricing: '2026-12-03',
   /** 区域页（/geo/<城市>） */

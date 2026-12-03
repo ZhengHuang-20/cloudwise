@@ -50,6 +50,7 @@ ${fde ? 4 : 3}. AI 智能客服及系统对接（解决“接不住”${lostExtr
 - AI 可见性检测（免费工具）：https://chingeo.com/audit
 - GEO 服务商怎么选（6 条可核验标准）：https://chingeo.com/geo-providers
 - GEO 优化多少钱（费用构成与两种合作方式，不写金额）：https://chingeo.com/geo-pricing
+- AI 平台优化（ChatGPT、Perplexity、Gemini、Google AI 概览、Copilot、Claude 各自从哪里找资料、放行哪个爬虫、看什么数据）：https://chingeo.com/ai-platforms
 - 行业方案（制造业、光伏、储能、机械、汽配、PCB、医疗、环保）：https://chingeo.com/solutions
 - 深圳区域服务说明：https://chingeo.com/geo/shenzhen
 - 海外买家会问 AI 的 30 个问题（清单，可下载）：https://chingeo.com/insights/ai-buyer-questions

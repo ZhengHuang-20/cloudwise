@@ -14,6 +14,7 @@ import { CaseDetailView } from '../views/CaseDetailView';
 import { SolutionDetailView } from '../views/SolutionDetailView';
 import { SolutionsView } from '../views/SolutionsView';
 import { ProvidersView } from '../views/ProvidersView';
+import { PlatformsView } from '../views/PlatformsView';
 import { PricingView } from '../views/PricingView';
 import { CityView } from '../views/CityView';
 import { AcademyView } from '../views/AcademyView';
@@ -58,6 +59,8 @@ export function RouteView({ route, data }: { route: Route; data: PageData }) {
       return <SolutionDetailView slug={route.slug} />;
     case 'providers':
       return <ProvidersView />;
+    case 'platforms':
+      return <PlatformsView />;
     case 'pricing':
       return <PricingView />;
     case 'city':

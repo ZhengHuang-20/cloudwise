@@ -51,6 +51,8 @@ export function resolveRoute(segments: string[] = []): Route | null {
       return c ? null : exists(findSolution(b), { kind: 'solution', slug: b });
     case 'geo-providers':
       return b ? null : { kind: 'providers' };
+    case 'ai-platforms':
+      return b ? null : { kind: 'platforms' };
     case 'geo-pricing':
       return b ? null : { kind: 'pricing' };
     case 'geo':
@@ -91,6 +93,7 @@ const PAGE_GROUP: Record<Exclude<Route['kind'], 'insight'>, PageGroup> = {
   solutions: 'cases',
   solution: 'cases',
   providers: 'providers',
+  platforms: 'platforms',
   pricing: 'pricing',
   city: 'cities',
   academy: 'academy',
@@ -131,6 +134,7 @@ export function allRoutes(): Route[] {
     { kind: 'solutions' },
     ...INDUSTRY_SOLUTIONS.map((s) => ({ kind: 'solution' as const, slug: solutionSlug(s.id) })),
     { kind: 'providers' },
+    { kind: 'platforms' },
     { kind: 'pricing' },
     ...CITIES.map((c) => ({ kind: 'city' as const, slug: c.slug })),
     { kind: 'academy' },

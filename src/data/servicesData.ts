@@ -92,13 +92,17 @@ const ALL_SERVICES: Service[] = [
     ],
     courseId: 'C',
     seo: {
-      title: { zh: 'GEO 服务：出海 GEO 优化，让 AI 推荐你的品牌', en: 'GEO services for Chinese manufacturers: get cited by AI' },
+      title: { zh: 'GEO 优化服务：出海生成式引擎优化，让 AI 推荐你的品牌', en: 'GEO services: Generative Engine Optimization for Chinese exporters' },
       description: { zh: '面向中国制造业出海企业的 GEO 服务：把专利、认证与工程案例整理成 AI 能查证、愿意引用的公开资料，提高海外买家问 AI 时你被推荐的机会，并每月复测。云端智荐', en: 'GEO for Chinese exporters: we turn patents, certifications and cases into material AI can verify and cite, so buyers find you when they ask ChatGPT or Gemini.' },
     },
     faqs: [
       {
         q: { zh: 'GEO 能保证 AI 一定推荐我们吗？', en: 'Can GEO guarantee that AI will recommend us?' },
         a: { zh: '不能。AI 的回答取决于它能查到的公开来源，任何人都无法保证结果。我们能做的是建设可查证的证据链、提高被引用的机会，并每月用同一组问题在主流 AI 平台复测，把变化如实汇报给你。如果希望费用和效果挂钩，可以选择按线索付费，KPI 也由双方商定。', en: 'No. AI answers depend on the public sources it can find, and nobody can guarantee the outcome. What we do is build a verifiable evidence chain that raises the chance of being cited, then re-test every month with the same question set on the major AI platforms and report the changes honestly. If you want the fee tied to results, you can choose to pay per lead, and the KPIs are agreed between us.' },
+      },
+      {
+        q: { zh: 'GEO 优化有用吗？哪些企业值得做？', en: 'Does GEO actually work, and which companies should do it?' },
+        a: { zh: '对面向海外 B2B 买家、又有可公开核对资料（认证、检测报告、参数、工程案例）的企业，GEO 能提高被 AI 找到和引用的机会；有没有用，要先做基线、再按月用同一组问题复测来判断，而不是凭感觉。没有可核对的资料、官网无法修改或只想做一次性投放的，建议先做别的，见本页「什么情况下不建议做 GEO」。', en: 'For companies that sell to overseas B2B buyers and have publishable, checkable material (certifications, test reports, parameters, engineering cases), GEO raises the chance of being found and cited by AI. Whether it works for you is judged by setting a baseline and re-testing the same questions every month, not by feel. If you have no checkable material, cannot change your website or only want a one-off campaign, start with something else; see "When we do not recommend GEO" on this page.' },
       },
       {
         q: { zh: 'GEO 可以按线索付费吗？', en: 'Can we pay for GEO per lead?' },
@@ -165,7 +169,11 @@ const ALL_SERVICES: Service[] = [
       en: 'A claim without a source will not be cited by AI, and buyers will not trust it either.',
     },
     guide: {
-      zh: `## 适合谁
+      zh: `## GEO 服务是什么
+
+GEO（Generative Engine Optimization，生成式引擎优化）是让海外买家问 AI 时，你的品牌能被找到、被准确描述、被列为来源的工作。国内也常把它叫作 AI 搜索优化、大模型搜索优化或 AI 推荐优化，英文里还有 AI SEO、LLM optimization 等说法，指的是同一件事。它覆盖海外买家常用的 ChatGPT、Perplexity、Gemini、Google AI 概览与 Microsoft Copilot，各平台从哪里找资料、要放行哪个爬虫，见 [AI 平台优化](/ai-platforms)；概念与 AEO 的区别见术语 [GEO](/glossary/geo) 与 [AEO](/glossary/aeo)。
+
+## 适合谁
 
 - 产品面向海外 B2B 买家的中国制造企业：工业设备、零部件、材料、新能源、医疗器械、电子制造等；
 - 有可以公开、可以被核对的资料：认证与检测报告、专利、参数与公差、工程案例；
@@ -241,7 +249,11 @@ AI 联网回答时，常常先检索搜索引擎的结果，所以页面要先�
 - 账号用你的企业主体注册，内容与数据归你，见[网站、内容、数据和账号归谁](/insights/chingeo-asset-ownership)。
 
 想先看看现状，[做一次免费的 AI 可见性测评](/audit)；怎么评估任何一家服务商，见[GEO 服务商怎么选](/insights/geo-agency-selection)。`,
-      en: `## Who it is for
+      en: `## What GEO services are
+
+GEO (Generative Engine Optimization) is the work of making sure that when overseas buyers ask AI, your brand can be found, described accurately and listed as a source. It also goes by AI SEO, AI search optimization and LLM optimization; they all mean the same thing. It covers the platforms overseas buyers use: ChatGPT, Perplexity, Gemini, Google AI Overviews and Microsoft Copilot. For where each platform finds its material and which crawler to allow, see [AI platform optimization](/ai-platforms); for the concept and how it differs from AEO, see the glossary entries [GEO](/glossary/geo) and [AEO](/glossary/aeo).
+
+## Who it is for
 
 - Chinese manufacturers selling to overseas B2B buyers: industrial equipment, components, materials, new energy, medical devices, electronics manufacturing and similar;
 - Companies with material that can be published and checked: certifications and test reports, patents, parameters and tolerances, engineering cases;

@@ -44,7 +44,7 @@ AI 平台没有公开完整的检索细节，下面只写官方说过的，没�
 | ChatGPT 搜索 | OpenAI 在[帮助文档](https://help.openai.com/en/articles/9237897-chatgpt-search)中说明会使用第三方搜索服务与合作方内容；同时有自己的爬虫 OAI-SearchBot，见[爬虫说明](https://platform.openai.com/docs/bots) | 第三方搜索服务具体是谁、各占多少，官方未公开；外界常提到 Bing，但那是观察，不是 OpenAI 的名单。所以 Google、Bing 的基础 SEO 都要做，并放行 OAI-SearchBot |
 | Perplexity | 有自己的爬虫 PerplexityBot | robots.txt 同样要放行 |
 
-结论很实际：**无法确认每个平台的完整来源时，就把能控制的底座做全**，也就是 Google 与 Bing 都能收录、AI 爬虫都能读取、不执行 JavaScript 也能看到正文。细节见 [AI 爬虫](/glossary/ai-crawlers)与 [GEO 和 SEO 的区别](/insights/geo-vs-seo)。
+结论很实际：**无法确认每个平台的完整来源时，就把能控制的底座做全**，也就是 Google 与 Bing 都能收录、AI 爬虫都能读取、不执行 JavaScript 也能看到正文。细节见 [AI 爬虫](/glossary/ai-crawlers)与 [GEO 和 SEO 的区别](/insights/geo-vs-seo)；Copilot、Claude 与 Google AI 概览在内的六个平台对照，见 [AI 平台优化](/ai-platforms)。
 
 ## 环节一：被抓到
 
@@ -143,7 +143,7 @@ The platforms do not publish full retrieval details. We only state what they hav
 | ChatGPT search | OpenAI’s [help article](https://help.openai.com/en/articles/9237897-chatgpt-search) says it uses third-party search providers and partner content, and it runs its own crawler, OAI-SearchBot (see the [bot documentation](https://platform.openai.com/docs/bots)) | Which providers, and in what proportion, is not published. Outside observers often mention Bing, but that is observation, not an OpenAI list. So do basic SEO for both Google and Bing, and allow OAI-SearchBot |
 | Perplexity | Runs its own crawler, PerplexityBot | Allow it in robots.txt as well |
 
-The practical conclusion: **when you cannot confirm every platform’s sources, make the foundation you control complete.** That means both Google and Bing can index you, AI crawlers can read you, and the body text is visible without JavaScript. See [AI crawlers](/glossary/ai-crawlers) and [GEO vs SEO](/insights/geo-vs-seo).
+The practical conclusion: **when you cannot confirm every platform’s sources, make the foundation you control complete.** That means both Google and Bing can index you, AI crawlers can read you, and the body text is visible without JavaScript. See [AI crawlers](/glossary/ai-crawlers) and [GEO vs SEO](/insights/geo-vs-seo); for six platforms side by side, including Copilot, Claude and Google AI Overviews, see [AI platform optimization](/ai-platforms).
 
 ## Stage 1: being crawled
 
