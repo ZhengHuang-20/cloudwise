@@ -5,7 +5,7 @@ export const geoVsSeo: Insight = {
   topic: 'geo',
   author: 'founder',
   publishedAt: '2026-10-08',
-  updatedAt: '2026-10-08',
+  updatedAt: '2026-12-03',
   keywords: {
     zh: ['GEO 和 SEO 的区别', 'GEO 是什么', '生成式引擎优化', '外贸企业先做 SEO 还是 GEO'],
     en: ['GEO vs SEO', 'what is generative engine optimization', 'should exporters do SEO or GEO first'],
@@ -52,7 +52,14 @@ export const geoVsSeo: Insight = {
 3. **铺第三方信源**：把核心事实发布到买家和 AI 都会参考的外部平台。
 4. **定期监测**：每月用同一组问题测一次，看提及率和引用来源的变化，再决定补哪些内容。
 
-如果不确定自己卡在哪一步，可以先做一次 [AI 可见性测评](/audit)，报告会同时检查官网的技术底座和 AI 回答里的表现。`,
+如果不确定自己卡在哪一步，可以先做一次 [AI 可见性测评](/audit)，报告会同时检查官网的技术底座和 AI 回答里的表现。
+
+## 参考资料
+
+- [Google：AI 功能与网站](https://developers.google.com/search/docs/appearance/ai-features)：AI 概览与 AI 模式如何选用和链接网页
+- [Google：生成式 AI 功能优化指南（2026 年 5 月）](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)：Google 对 AI 搜索优化的官方说明，其中写明可以忽略 llms.txt 这类文件
+- [Google Search Essentials：技术要求](https://developers.google.com/search/docs/essentials/technical)：页面能被收录的基本条件
+- [Google：你需要 SEO 吗](https://developers.google.com/search/docs/fundamentals/do-i-need-seo)：写明没有人能保证在 Google 排名第一`,
     faqs: [
       {
         q: '做了 SEO，还需要单独做 GEO 吗？',
@@ -107,7 +114,14 @@ For both SEO and GEO, the first step is making sure machines can read and unders
 3. **Build third-party sources**: publish the key facts on external platforms that buyers and AI both rely on.
 4. **Monitor regularly**: run the same question set every month, watch how mention rates and cited sources change, and decide what to add next.
 
-If you are not sure where you are stuck, start with an [AI visibility audit](/audit). The report checks both your website’s technical foundation and how you appear in AI answers.`,
+If you are not sure where you are stuck, start with an [AI visibility audit](/audit). The report checks both your website’s technical foundation and how you appear in AI answers.
+
+## Sources
+
+- [Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features): how AI Overviews and AI Mode select and link to pages
+- [Google: optimising for generative AI features (May 2026)](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide): Google's official guidance on AI search, including that files like llms.txt can be ignored
+- [Google Search Essentials: technical requirements](https://developers.google.com/search/docs/essentials/technical): the basic conditions for a page to be indexed
+- [Google: Do you need an SEO?](https://developers.google.com/search/docs/fundamentals/do-i-need-seo): states that no one can guarantee a #1 ranking on Google`,
     faqs: [
       {
         q: 'If we already do SEO, do we still need GEO?',

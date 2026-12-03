@@ -5,7 +5,7 @@ export const exportGeoGuide: Insight = {
   topic: 'geo',
   author: 'founder',
   publishedAt: '2026-11-29',
-  updatedAt: '2026-11-29',
+  updatedAt: '2026-12-03',
   keywords: {
     zh: ['外贸 GEO 优化', '外贸 GEO 是什么', '外贸企业 AI 搜索优化', '外贸 GEO 服务商', '怎么让 AI 推荐外贸品牌'],
     en: ['export GEO optimization', 'GEO for exporters', 'AI search optimization for Chinese exporters', 'how to get recommended by AI'],
@@ -68,7 +68,14 @@ export const exportGeoGuide: Insight = {
 
 ## 从哪开始
 
-如果还没做过基线，可以先做一次[免费的 AI 可见性检测](/audit)，问题清单可以直接用[海外买家会问 AI 的 30 个问题](/insights/ai-buyer-questions)；服务范围与做法见[出海 GEO 服务](/services/geo)，费用构成见[GEO 优化多少钱](/geo-pricing)；如果官网本身也需要修，按[外贸 SEO 与独立站](/services/seo-website)一起做。`,
+如果还没做过基线，可以先做一次[免费的 AI 可见性检测](/audit)，问题清单可以直接用[海外买家会问 AI 的 30 个问题](/insights/ai-buyer-questions)；服务范围与做法见[出海 GEO 服务](/services/geo)，费用构成见[GEO 优化多少钱](/geo-pricing)；如果官网本身也需要修，按[外贸 SEO 与独立站](/services/seo-website)一起做。
+
+## 参考资料
+
+- [Google：AI 功能与网站](https://developers.google.com/search/docs/appearance/ai-features)：AI 概览与 AI 模式如何选用和链接网页
+- [Google：生成式 AI 功能优化指南（2026 年 5 月）](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)：Google 对 AI 搜索优化的官方说明，其中写明可以忽略 llms.txt 这类文件
+- [OpenAI 帮助中心：ChatGPT 搜索](https://help.openai.com/en/articles/9237897-chatgpt-search)：ChatGPT 搜索使用第三方搜索服务与合作方内容
+- [Bing Webmaster Tools 帮助：AI Performance](https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c)：Bing 与 Copilot 里网站被引用的统计`,
     faqs: [
       {
         q: '外贸 GEO 优化多久能看到效果？',
@@ -142,7 +149,14 @@ The first two come from monthly re-tests on a fixed question set; the last two f
 
 ## Where to start
 
-If you have no baseline yet, run the [free AI visibility check](/audit); for the question list, use [the 30 questions overseas buyers ask AI](/insights/ai-buyer-questions). Scope and method are in [export GEO services](/services/geo), cost drivers in [how much GEO costs](/geo-pricing), and if the website itself needs work, it can be combined with [export SEO and website development](/services/seo-website).`,
+If you have no baseline yet, run the [free AI visibility check](/audit); for the question list, use [the 30 questions overseas buyers ask AI](/insights/ai-buyer-questions). Scope and method are in [export GEO services](/services/geo), cost drivers in [how much GEO costs](/geo-pricing), and if the website itself needs work, it can be combined with [export SEO and website development](/services/seo-website).
+
+## Sources
+
+- [Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features): how AI Overviews and AI Mode select and link to pages
+- [Google: optimising for generative AI features (May 2026)](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide): Google's official guidance on AI search, including that files like llms.txt can be ignored
+- [OpenAI Help Center: ChatGPT search](https://help.openai.com/en/articles/9237897-chatgpt-search): ChatGPT search uses third-party search providers and partner content
+- [Bing Webmaster Tools Help: AI Performance](https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c): how citations of your site in Bing and Copilot are reported`,
     faqs: [
       {
         q: 'How long does export GEO take to show results?',

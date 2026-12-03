@@ -5,7 +5,7 @@ export const geoAnnualChecklist: Insight = {
   topic: 'geo',
   author: 'founder',
   publishedAt: '2026-11-29',
-  updatedAt: '2026-11-29',
+  updatedAt: '2026-12-03',
   keywords: {
     zh: ['GEO 检查清单', '2027 GEO 规划', 'AI 可见性 年度计划', 'GEO 怎么做 全年', '出海 GEO 计划'],
     en: ['GEO checklist', 'annual AI visibility plan', 'GEO roadmap for exporters', 'AI search yearly plan'],
@@ -88,7 +88,14 @@ GEO 的效果来自累积：内容、第三方来源、实体信息与复测数�
 
 ## 从哪开始
 
-如果只能做一件事：先把基线测出来。用[免费的 AI 可见性检测](/audit)或者按[24 题题库](/insights/ai-buyer-questions)自己测；方法论见[AI 搜索优化怎么做](/insights/ai-search-optimization-guide)，行业做法见[行业方案](/solutions)。`,
+如果只能做一件事：先把基线测出来。用[免费的 AI 可见性检测](/audit)或者按[24 题题库](/insights/ai-buyer-questions)自己测；方法论见[AI 搜索优化怎么做](/insights/ai-search-optimization-guide)，行业做法见[行业方案](/solutions)。
+
+## 参考资料
+
+- [Google：生成式 AI 功能优化指南（2026 年 5 月）](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)：Google 对 AI 搜索优化的官方说明，其中写明可以忽略 llms.txt 这类文件
+- [Google：多地区与多语言网站](https://developers.google.com/search/docs/specialty/international)：多语言网址与 hreflang 的官方做法
+- [Google Search Central 博客：生成式 AI 效果报告（2026 年 6 月）](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports)：Search Console 中 AI 相关数据的发布说明
+- [Bing Webmaster Tools 帮助：AI Performance](https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c)：Bing 与 Copilot 里网站被引用的统计`,
     faqs: [
       {
         q: '这份年度清单适合多大规模的企业？',
@@ -178,7 +185,14 @@ Here is a yearly loop you can follow.
 
 ## Where to start
 
-If you do one thing, measure the baseline first: run the [free AI visibility check](/audit) or test yourself with the [24-question buyer list](/insights/ai-buyer-questions). The method is in [how to do AI search optimization](/insights/ai-search-optimization-guide), and industry approaches are in [industry plans](/solutions).`,
+If you do one thing, measure the baseline first: run the [free AI visibility check](/audit) or test yourself with the [24-question buyer list](/insights/ai-buyer-questions). The method is in [how to do AI search optimization](/insights/ai-search-optimization-guide), and industry approaches are in [industry plans](/solutions).
+
+## Sources
+
+- [Google: optimising for generative AI features (May 2026)](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide): Google's official guidance on AI search, including that files like llms.txt can be ignored
+- [Google: multi-regional and multilingual sites](https://developers.google.com/search/docs/specialty/international): the official approach to multilingual URLs and hreflang
+- [Google Search Central blog: generative AI performance reports (June 2026)](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports): the announcement of AI-related data in Search Console
+- [Bing Webmaster Tools Help: AI Performance](https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c): how citations of your site in Bing and Copilot are reported`,
     faqs: [
       {
         q: 'What size of company is this checklist for?',

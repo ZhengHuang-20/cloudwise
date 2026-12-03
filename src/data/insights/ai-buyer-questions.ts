@@ -5,7 +5,7 @@ export const aiBuyerQuestions: Insight = {
   topic: 'geo',
   author: 'founder',
   publishedAt: '2026-11-29',
-  updatedAt: '2026-11-29',
+  updatedAt: '2026-12-03',
   keywords: {
     zh: ['海外买家会问 AI 什么', 'AI 采购问题', '海外买家 AI 提问', 'B2B 买家 AI 问题清单', 'AI 找供应商 问题'],
     en: ['questions buyers ask AI', 'B2B buyer AI prompts', 'AI procurement questions', 'how do buyers ask AI for suppliers'],
@@ -93,7 +93,13 @@ GEO 不是猜「AI 喜欢什么词」，而是回答买家真正会问的问题�
 
 问题清单不是一次性任务，而是持续的内容地图：买家怎么问，官网就怎么答，AI 才更容易引用你。具体怎么改官网，见[AI 搜索优化怎么做](/insights/ai-search-optimization-guide)；AI 把品牌信息说错时怎么修正，见[AI 品牌信息纠错流程](/insights/ai-answer-accuracy)。
 
-需要更细的行业做法，可以看[制造业](/solutions/manufacturing)、[光伏](/solutions/solar-pv)、[储能](/solutions/energy-storage)、[机械设备](/solutions/machinery)、[汽车零部件](/solutions/auto-parts)、[PCB 与电子制造](/solutions/pcb-electronics)的行业方案；先看现状可以直接做[免费的 AI 可见性检测](/audit)。`,
+需要更细的行业做法，可以看[制造业](/solutions/manufacturing)、[光伏](/solutions/solar-pv)、[储能](/solutions/energy-storage)、[机械设备](/solutions/machinery)、[汽车零部件](/solutions/auto-parts)、[PCB 与电子制造](/solutions/pcb-electronics)的行业方案；先看现状可以直接做[免费的 AI 可见性检测](/audit)。
+
+## 参考资料
+
+- [Gartner（2026-05-20）](https://www.gartner.com/en/newsroom/press-releases/2026-05-20-gartner-survey-finds-sixty-nine-percent-of-b-two-b-buyers-turn-to-sales-reps-to-validate-ai-generated-insights)：69% 的 B2B 买家会找销售代表核实 AI 给出的信息
+- [EUR-Lex：机械法规 (EU) 2023/1230](https://eur-lex.europa.eu/eli/reg/2023/1230/oj)：法规原文
+- [EUR-Lex：RoHS 指令 2011/65/EU](https://eur-lex.europa.eu/eli/dir/2011/65/oj)：指令原文`,
     faqs: [
       {
         q: '这些问题应该用中文问还是英文问？',
@@ -189,7 +195,13 @@ You can save the list for your own use: [download the 30-question checklist (Mar
 
 The list is not a one-off task but a content map: answer the way buyers ask, and AI is more likely to cite you. For how to change the website, see [how to do AI search optimization](/insights/ai-search-optimization-guide); for correcting wrong brand facts, see [the AI answer correction process](/insights/ai-answer-accuracy).
 
-For industry specifics, see the plans for [manufacturing](/solutions/manufacturing), [solar](/solutions/solar-pv), [energy storage](/solutions/energy-storage), [machinery](/solutions/machinery), [auto parts](/solutions/auto-parts) and [PCB and electronics](/solutions/pcb-electronics). To see where you stand, run the [free AI visibility check](/audit).`,
+For industry specifics, see the plans for [manufacturing](/solutions/manufacturing), [solar](/solutions/solar-pv), [energy storage](/solutions/energy-storage), [machinery](/solutions/machinery), [auto parts](/solutions/auto-parts) and [PCB and electronics](/solutions/pcb-electronics). To see where you stand, run the [free AI visibility check](/audit).
+
+## Sources
+
+- [Gartner (20 May 2026)](https://www.gartner.com/en/newsroom/press-releases/2026-05-20-gartner-survey-finds-sixty-nine-percent-of-b-two-b-buyers-turn-to-sales-reps-to-validate-ai-generated-insights): 69% of B2B buyers turn to sales reps to validate AI-generated insights
+- [EUR-Lex: Machinery Regulation (EU) 2023/1230](https://eur-lex.europa.eu/eli/reg/2023/1230/oj): the full legal text
+- [EUR-Lex: RoHS Directive 2011/65/EU](https://eur-lex.europa.eu/eli/dir/2011/65/oj): the full legal text`,
     faqs: [
       {
         q: 'Should these questions be asked in Chinese or English?',

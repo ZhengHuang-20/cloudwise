@@ -5,7 +5,7 @@ export const multilingualGeo: Insight = {
   topic: 'geo',
   author: 'founder',
   publishedAt: '2026-11-29',
-  updatedAt: '2026-11-29',
+  updatedAt: '2026-12-03',
   keywords: {
     zh: ['多语言独立站 GEO', '西语市场 SEO', '阿语网站优化', '多语言 GEO', 'hreflang 外贸站', '小语种市场 获客'],
     en: ['multilingual GEO', 'Spanish market SEO for exporters', 'Arabic website optimization', 'multilingual website hreflang', 'export website in local languages'],
@@ -72,7 +72,12 @@ export const multilingualGeo: Insight = {
 
 先定一个语言与一个国家市场，做三件事：母语首页与产品页、按当地标准整理的认证与检测页、hreflang 与分语言 sitemap。然后用当地语言问 AI 与搜索，记录基线。
 
-需要建站与多语言技术底座的，见[外贸 SEO 与独立站](/services/seo-website)；hreflang 的写法见[什么是 hreflang](/glossary/hreflang)；先看现状可以做[免费的 AI 可见性检测](/audit)。`,
+需要建站与多语言技术底座的，见[外贸 SEO 与独立站](/services/seo-website)；hreflang 的写法见[什么是 hreflang](/glossary/hreflang)；先看现状可以做[免费的 AI 可见性检测](/audit)。
+
+## 参考资料
+
+- [Google：多地区与多语言网站](https://developers.google.com/search/docs/specialty/international)：多语言网址与 hreflang 的官方做法
+- [Google：AI 功能与网站](https://developers.google.com/search/docs/appearance/ai-features)：AI 概览与 AI 模式如何选用和链接网页`,
     faqs: [
       {
         q: '多语言站一定要用独立域名吗？',
@@ -150,7 +155,12 @@ Start with one language: get URLs, hreflang, native content, local evidence and 
 
 Pick one language and one country market, then do three things: a native-quality homepage and product pages, certification and testing pages organised to local standards, and hreflang plus per-language sitemaps. Then ask AI and search in the local language and record a baseline.
 
-For the website and multilingual technical foundation, see [export SEO and website development](/services/seo-website); for hreflang implementation, see [what hreflang is](/glossary/hreflang); to see where you stand, run the [free AI visibility check](/audit).`,
+For the website and multilingual technical foundation, see [export SEO and website development](/services/seo-website); for hreflang implementation, see [what hreflang is](/glossary/hreflang); to see where you stand, run the [free AI visibility check](/audit).
+
+## Sources
+
+- [Google: multi-regional and multilingual sites](https://developers.google.com/search/docs/specialty/international): the official approach to multilingual URLs and hreflang
+- [Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features): how AI Overviews and AI Mode select and link to pages`,
     faqs: [
       {
         q: 'Do multilingual sites need separate domains?',

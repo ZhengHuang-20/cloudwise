@@ -5,7 +5,7 @@ export const packagingHardwareGeo: Insight = {
   topic: 'geo',
   author: 'founder',
   publishedAt: '2026-11-29',
-  updatedAt: '2026-11-29',
+  updatedAt: '2026-12-03',
   keywords: {
     zh: ['包装机械 GEO', '五金工具 出海 GEO', '小品类出海 获客', '包装机械 出海 营销', '五金工具 AI 搜索'],
     en: ['packaging machinery GEO', 'hardware tools export marketing', 'niche industrial products AI search', 'packaging machine supplier AI visibility'],
@@ -79,7 +79,12 @@ export const packagingHardwareGeo: Insight = {
 
 先选一个主营品类，按上面的证据清单整理一页产品页，再用买家问题测一次基线。机械设备类的完整做法见[机械设备与机床企业怎么做 GEO](/insights/geo-industrial-machinery)与[机械设备行业方案](/solutions/machinery)；制造业通用方案见[制造业出海 GEO](/solutions/manufacturing)。
 
-想先看现状，可以[做一次免费测评](/audit)。`,
+想先看现状，可以[做一次免费测评](/audit)。
+
+## 参考资料
+
+- [EUR-Lex：机械法规 (EU) 2023/1230](https://eur-lex.europa.eu/eli/reg/2023/1230/oj)：法规原文
+- [Google：产品结构化数据](https://developers.google.com/search/docs/appearance/structured-data/product)：产品页可以标注的结构化信息`,
     faqs: [
       {
         q: '小品类做 GEO 值得吗？',
@@ -160,7 +165,12 @@ Packaging machinery, hardware tools and fasteners may have small search volumes 
 
 Pick one main category, organise a product page against the evidence checklist above, and test a baseline with buyer questions. For the full machinery approach, see [GEO for machinery and machine tool makers](/insights/geo-industrial-machinery) and the [machinery industry plan](/solutions/machinery); the general manufacturing plan is in [GEO for manufacturers](/solutions/manufacturing).
 
-To see where you stand, run the [free AI visibility check](/audit).`,
+To see where you stand, run the [free AI visibility check](/audit).
+
+## Sources
+
+- [EUR-Lex: Machinery Regulation (EU) 2023/1230](https://eur-lex.europa.eu/eli/reg/2023/1230/oj): the full legal text
+- [Google: Product structured data](https://developers.google.com/search/docs/appearance/structured-data/product): the structured information a product page can mark up`,
     faqs: [
       {
         q: 'Is GEO worth it for niche products?',

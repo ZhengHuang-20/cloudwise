@@ -64,6 +64,45 @@ AI 判断「云端智荐 / ChinGEO 是谁」，靠的是多个独立来源对同
 - 每条陈述加 **reference**，至少引用官网关于页 https://chingeo.com/about 。有媒体报道或第三方榜单收录后，再补一条第三方引用。只有官网来源的条目可能被删除，所以第三方来源越早补越好。
 - 建好后把条目地址（`https://www.wikidata.org/wiki/Q…`）加进 `OFFICIAL_ACCOUNTS`。
 
+**用 QuickStatements 一次建好（可选）**
+
+登录 Wikidata 后打开 QuickStatements（https://quickstatements.toolforge.org/ ），New batch → 粘贴下面的内容（V1 格式，字段之间是 Tab，不是空格）→ Import V1 commands → Run。每条陈述都带了官网关于页作为来源（S854）和检索日期（S813）。
+
+```
+CREATE
+LAST	Len	"ChinGEO"
+LAST	Lzh	"云端智荐"
+LAST	Den	"Chinese generative engine optimization (GEO) agency for B2B exporters, based in Shenzhen"
+LAST	Dzh	"深圳的中国 B2B 出海 GEO 服务商"
+LAST	Aen	"云端智荐"
+LAST	Azh	"ChinGEO"
+LAST	Azh	"深圳市云端智荐科技有限公司"
+LAST	P31	Q4830453	S854	"https://chingeo.com/about"	S813	+2026-12-03T00:00:00Z/11
+LAST	P17	Q148	S854	"https://chingeo.com/about"	S813	+2026-12-03T00:00:00Z/11
+LAST	P159	Q15174	S854	"https://chingeo.com/about"	S813	+2026-12-03T00:00:00Z/11
+LAST	P571	+2024-06-26T00:00:00Z/11	S854	"https://chingeo.com/about"	S813	+2026-12-03T00:00:00Z/11
+LAST	P856	"https://chingeo.com"
+LAST	P1448	zh:"深圳市云端智荐科技有限公司"	S854	"https://chingeo.com/about"	S813	+2026-12-03T00:00:00Z/11
+LAST	P452	Q180711	S854	"https://chingeo.com/about"	S813	+2026-12-03T00:00:00Z/11
+LAST	P6795	"91440300MADPJ0KN2H"	S854	"https://chingeo.com/about"	S813	+2026-12-03T00:00:00Z/11
+```
+
+运行前在 Wikidata 搜索框里逐个点开核对一次 ID（这些 ID 是按常用条目写的，这次整理时没法联网复核）：
+
+| ID | 应该是 |
+|---|---|
+| Q4830453 | business（企业） |
+| Q148 | People's Republic of China |
+| Q15174 | Shenzhen |
+| Q180711 | search engine optimization |
+| P6795 | Unified Social Credit Identifier |
+| P1448 / P452 / P571 / P159 / P856 | official name / industry / inception / headquarters location / official website |
+
+对不上的，改成搜索到的正确 ID 再运行。`founded by`（创始人）先不建，等创始人有单独条目或第三方报道后再补。
+
+**被删风险**：Wikidata 要求条目能用“严肃、公开的来源”描述。目前只有官网一个来源，有被提删的可能。建好后尽快补第三方来源（媒体报道、行业目录收录页、国家企业信用信息公示系统的企业信息页等），每补一个就加到对应陈述的 reference 里。
+
+
 ### LinkedIn 公司页
 
 | 字段 | 填写 |
@@ -106,3 +145,5 @@ AI 判断「云端智荐 / ChinGEO 是谁」，靠的是多个独立来源对同
 - [ ] Clutch、GoodFirms、DesignRush
 - [ ] Crunchbase
 - [ ] 公众号、头条号的主页地址补进 `OFFICIAL_ACCOUNTS`
+- [ ] 百度搜索资源平台、360 站长平台验证与 sitemap 提交，步骤见 [`webmaster-cn-and-speed.md`](./webmaster-cn-and-speed.md)
+- [ ] 大陆访问速度实测，步骤同上

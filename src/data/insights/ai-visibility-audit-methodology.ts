@@ -5,7 +5,7 @@ export const aiVisibilityAuditMethodology: Insight = {
   topic: 'audit',
   author: 'founder',
   publishedAt: '2026-10-08',
-  updatedAt: '2026-10-08',
+  updatedAt: '2026-12-03',
   keywords: {
     zh: ['AI 可见性测评', 'GEO 检测', '品牌在 ChatGPT 中的排名', 'AI 搜索可见性怎么测'],
     en: ['AI visibility audit', 'GEO audit methodology', 'how to measure brand visibility in ChatGPT'],
@@ -20,13 +20,13 @@ export const aiVisibilityAuditMethodology: Insight = {
     description:
       '云端智荐 AI 可见性测评的完整方法：如何抓取官网、以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，四类指标怎么计分，以及测评的局限。',
     answer:
-      '测评分两部分：一是抓取官网，检查 AI 爬虫能否访问、不执行 JavaScript 时有没有正文、有没有结构化数据等；二是以海外买家身份向 ChatGPT、Perplexity、Gemini 提 8 个问题、每题问 2 次，统计品牌被提及、被引用和被正确介绍的比例。总分 = AI 部分 × 70% + 官网可读性 × 30%。',
+      '测评分两部分：一是抓取官网，检查 AI 爬虫能否访问、不执行 JavaScript 时有没有正文、有没有结构化数据等；二是以海外买家身份向 ChatGPT、Perplexity、Gemini 提 8 个问题（默认每题问 1 次），统计品牌被提及、被引用和被正确介绍的比例。总分 = AI 部分 × 70% + 官网可读性 × 30%。',
     body: `## 测评分五步
 
 1. **找到官网并做技术检查**：输入官网域名，或只输入品牌名（此时先联网搜索查找官网，排除平台、目录与社交网站）。抓取首页、robots.txt、sitemap 与 llms.txt，记录首字节耗时。
 2. **识别品牌**：由模型根据官网内容识别品牌名、行业、主营产品与目标市场。
 3. **出题**：生成 6 个不带品牌名的海外买家问题（例如“欧洲有哪些可靠的某类产品供应商”），再加 2 个固定模板的带品牌名问题（例如“介绍一下某品牌”）。
-4. **向 AI 平台提问**：每个问题在每个平台各问 2 次。ChatGPT 使用联网搜索，Perplexity 使用 Sonar，Gemini 使用 Google 搜索增强，都是开启联网检索的回答方式。
+4. **向 AI 平台提问**：每个问题在每个平台默认各问 1 次（可以调成多次）。ChatGPT 使用联网搜索，Perplexity 使用 Sonar，Gemini 使用 Google 搜索增强，都是开启联网检索的回答方式。
 5. **抽取事实并计分**：由模型逐条阅读回答，只抽取事实（是否提到品牌、排在第几位、推荐了哪些品牌、引用了哪些网页），分数由代码按固定公式计算，不让模型直接打分。
 
 ## AI 部分怎么计分
@@ -57,9 +57,9 @@ export const aiVisibilityAuditMethodology: Insight = {
 
 总分 = AI 部分 × 70% + 官网可读性 × 30%。75 分以上为“表现良好”，50～74 分为“有基础，仍有明显短板”，50 分以下为“待改进”。只输入品牌名且找不到官网时，总分只按 AI 部分计算。
 
-## 为什么每题问两次
+## 为什么一次测评只是基线
 
-同一个问题，AI 每次的回答都可能不同。每题问两次可以减少一次偶然回答带来的偏差，但仍然只是一次快照。要判断趋势，应该用同一组问题定期复测，这也是我们 [GEO 服务](/services/geo) 每月复测的原因。
+同一个问题，AI 每次的回答都可能不同。公开测评默认每题只问一次，以控制联网提问的成本；多问几次可以减少偶然回答带来的偏差，但无论问几次，结果都只是一次快照。要判断趋势，应该用同一组问题定期复测，这也是我们 [GEO 服务](/services/geo) 每月复测的原因。
 
 ## 测评的局限
 
@@ -70,7 +70,16 @@ export const aiVisibilityAuditMethodology: Insight = {
 
 ## 下一步
 
-想知道自己的品牌在 AI 回答里的位置，可以直接[做一次免费测评](/audit)；看懂报告后仍不确定怎么改，可以预约诊断会，由顾问逐项解读。`,
+想知道自己的品牌在 AI 回答里的位置，可以直接[做一次免费测评](/audit)；看懂报告后仍不确定怎么改，可以预约诊断会，由顾问逐项解读。
+
+## 参考资料
+
+- [OpenAI：爬虫说明](https://developers.openai.com/api/docs/bots)：OAI-SearchBot、ChatGPT-User、GPTBot 的用途
+- [Perplexity：爬虫说明](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)：PerplexityBot 与 Perplexity-User 的用途
+- [Anthropic：爬虫说明](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)：ClaudeBot、Claude-User、Claude-SearchBot 的用途
+- [Google：JavaScript SEO 基础](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)：依赖 JavaScript 渲染的页面为什么可能读不到正文
+- [Google：生成式 AI 功能优化指南（2026 年 5 月）](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)：Google 对 AI 搜索优化的官方说明，其中写明可以忽略 llms.txt 这类文件
+- [llms.txt 提案](https://llmstxt.org/)：llms.txt 格式的提案原文`,
     faqs: [
       {
         q: '测评需要提供什么信息？',
@@ -96,13 +105,13 @@ export const aiVisibilityAuditMethodology: Insight = {
     description:
       'How the ChinGEO AI visibility audit works: website checks, buyer-style questions to ChatGPT, Perplexity and Gemini, and how mentions and citations are scored.',
     answer:
-      'The audit has two parts. First, we check your website: whether AI crawlers can access it, whether it has body text without JavaScript, structured data and so on. Second, we ask ChatGPT, Perplexity and Gemini 8 questions as an overseas buyer, twice each, and measure how often your brand is mentioned, cited and described correctly. Total score = AI part × 70% + site readability × 30%.',
+      'The audit has two parts. First, we check your website: whether AI crawlers can access it, whether it has body text without JavaScript, structured data and so on. Second, we ask ChatGPT, Perplexity and Gemini 8 questions as an overseas buyer (once each by default), and measure how often your brand is mentioned, cited and described correctly. Total score = AI part × 70% + site readability × 30%.',
     body: `## Five steps
 
 1. **Find the website and run technical checks**: enter a domain, or just a brand name (we then search the web for the official site, excluding marketplaces, directories and social networks). We fetch the home page, robots.txt, the sitemap and llms.txt, and record time to first byte.
 2. **Identify the brand**: a model reads the site and identifies the brand, industry, main products and target markets.
 3. **Write the questions**: 6 buyer questions without the brand name (for example "which reliable suppliers of this product serve Europe"), plus 2 templated questions that name the brand (for example "tell me about this brand").
-4. **Ask the AI platforms**: every question is asked twice on every platform. ChatGPT uses web search, Perplexity uses Sonar and Gemini uses Google Search grounding, so all answers come with live retrieval.
+4. **Ask the AI platforms**: by default, every question is asked once on every platform (this can be raised to several times). ChatGPT uses web search, Perplexity uses Sonar and Gemini uses Google Search grounding, so all answers come with live retrieval.
 5. **Extract facts and score**: a model reads each answer and extracts facts only (is the brand mentioned, at what position, which brands are recommended, which pages are cited). Scores are computed by code with fixed formulas; the model never assigns a score directly.
 
 ## How the AI part is scored
@@ -133,9 +142,9 @@ Each platform is scored separately, and the overall metrics are the average acro
 
 Total = AI part × 70% + site readability × 30%. 75 or above is "performing well", 50 to 74 is "a foundation with clear gaps", and below 50 is "needs work". If only a brand name is given and no website can be found, the total uses the AI part only.
 
-## Why each question is asked twice
+## Why one audit is only a baseline
 
-AI answers vary from one run to the next. Asking twice reduces the effect of a single random answer, but the result is still a snapshot. To see a trend, re-test with the same question set at regular intervals, which is why our [GEO service](/services/geo) re-tests every month.
+AI answers vary from one run to the next. The public audit asks each question once by default to keep the cost of live queries down. Asking several times reduces the effect of a single random answer, but however many times you ask, the result is still a snapshot. To see a trend, re-test with the same question set at regular intervals, which is why our [GEO service](/services/geo) re-tests every month.
 
 ## Limits
 
@@ -146,7 +155,16 @@ AI answers vary from one run to the next. Asking twice reduces the effect of a s
 
 ## Next step
 
-To see where your brand stands in AI answers, [run a free audit](/audit). If you are unsure what to change after reading the report, book a diagnosis call and an advisor will walk you through it.`,
+To see where your brand stands in AI answers, [run a free audit](/audit). If you are unsure what to change after reading the report, book a diagnosis call and an advisor will walk you through it.
+
+## Sources
+
+- [OpenAI: crawlers](https://developers.openai.com/api/docs/bots): what OAI-SearchBot, ChatGPT-User and GPTBot are for
+- [Perplexity: crawlers](https://docs.perplexity.ai/docs/resources/perplexity-crawlers): what PerplexityBot and Perplexity-User are for
+- [Anthropic: crawlers](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler): what ClaudeBot, Claude-User and Claude-SearchBot are for
+- [Google: JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics): why pages that rely on JavaScript rendering may not expose their text
+- [Google: optimising for generative AI features (May 2026)](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide): Google's official guidance on AI search, including that files like llms.txt can be ignored
+- [The llms.txt proposal](https://llmstxt.org/): the original proposal for the llms.txt format`,
     faqs: [
       {
         q: 'What information does the audit need?',

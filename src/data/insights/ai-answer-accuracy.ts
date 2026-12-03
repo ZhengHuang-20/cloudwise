@@ -5,7 +5,7 @@ export const aiAnswerAccuracy: Insight = {
   topic: 'geo',
   author: 'founder',
   publishedAt: '2026-11-29',
-  updatedAt: '2026-11-29',
+  updatedAt: '2026-12-03',
   keywords: {
     zh: ['AI 回答 品牌信息错误', 'ChatGPT 说错了', '修正 AI 错误信息', 'AI 品牌描述不准确', 'AI 信息纠错'],
     en: ['AI gives wrong information about my brand', 'how to fix wrong AI answers', 'AI brand accuracy', 'correct AI misinformation'],
@@ -69,7 +69,13 @@ export const aiAnswerAccuracy: Insight = {
 
 先做一次[免费的 AI 可见性检测](/audit)，拿到基线：AI 现在怎么描述你、引用了哪些页面。如果错误信息来自官网旧页，先修官网；如果来自第三方，按上面的优先级逐项处理。
 
-选服务商时，把「有没有纠错流程」列为判断标准之一，见[GEO 服务商怎么选](/geo-providers)；买家会问的问题清单见[海外买家会问 AI 的 30 个问题](/insights/ai-buyer-questions)。`,
+选服务商时，把「有没有纠错流程」列为判断标准之一，见[GEO 服务商怎么选](/geo-providers)；买家会问的问题清单见[海外买家会问 AI 的 30 个问题](/insights/ai-buyer-questions)。
+
+## 参考资料
+
+- [OpenAI：语言模型为什么会产生幻觉](https://openai.com/index/why-language-models-hallucinate/)：模型为什么会给出自信但错误的回答
+- [OpenAI 帮助中心：ChatGPT 搜索](https://help.openai.com/en/articles/9237897-chatgpt-search)：ChatGPT 搜索使用第三方搜索服务与合作方内容
+- [Google：AI 功能与网站](https://developers.google.com/search/docs/appearance/ai-features)：AI 概览与 AI 模式如何选用和链接网页`,
     faqs: [
       {
         q: 'AI 说错我的品牌信息，能要求平台删除吗？',
@@ -145,7 +151,13 @@ This gives you checkable evidence and a way to judge later whether it was actual
 
 Run the [free AI visibility check](/audit) for a baseline: how AI currently describes you and which pages it cites. If the wrong fact comes from an old page on your site, fix that first; if it comes from third parties, work through the priorities above.
 
-When choosing an agency, add "does it have a correction process" to your criteria, as described in [how to choose a GEO agency](/geo-providers); the questions buyers ask are in [the 30 questions overseas buyers ask AI](/insights/ai-buyer-questions).`,
+When choosing an agency, add "does it have a correction process" to your criteria, as described in [how to choose a GEO agency](/geo-providers); the questions buyers ask are in [the 30 questions overseas buyers ask AI](/insights/ai-buyer-questions).
+
+## Sources
+
+- [OpenAI: Why language models hallucinate](https://openai.com/index/why-language-models-hallucinate/): why models give confident but wrong answers
+- [OpenAI Help Center: ChatGPT search](https://help.openai.com/en/articles/9237897-chatgpt-search): ChatGPT search uses third-party search providers and partner content
+- [Google: AI features and your website](https://developers.google.com/search/docs/appearance/ai-features): how AI Overviews and AI Mode select and link to pages`,
     faqs: [
       {
         q: 'Can I ask an AI platform to delete wrong information about my brand?',
