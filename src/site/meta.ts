@@ -12,6 +12,7 @@ import { COURSE_COUNT_CN, COURSE_COUNT_EN, SERVICE_COUNT_CN, SERVICE_COUNT_EN, S
 import { BRAND } from '../lib/site';
 import { PROVIDERS_PAGE } from '../data/providersData';
 import { PRICING_PAGE } from '../data/pricingData';
+import { PLATFORMS_PAGE } from '../data/platformsData';
 import { findCity } from '../data/citiesData';
 import { findCase, findCourse, findInsight, findLesson, findService, findSolution, findTerm, routePath, type Route } from './routes';
 
@@ -54,7 +55,7 @@ const EN_DESCRIPTION_OVERRIDES: Record<string, string> = {
 };
 
 const EN_SHORT_TITLES: Record<string, string> = {
-  '/services/geo': 'GEO services for Chinese manufacturers',
+  '/services/geo': 'GEO services: Generative Engine Optimization for exporters',
   '/services/seo-website': 'Export SEO and B2B website development',
   '/services/ai-customer-service': 'AI customer service for exporters',
   '/audit': 'Free AI visibility audit and checker',
@@ -316,12 +317,18 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
         title: pick(PROVIDERS_PAGE.seo.title, lang),
         description: pick(PROVIDERS_PAGE.seo.description, lang),
       };
+    case 'platforms':
+      return {
+        title: pick(PLATFORMS_PAGE.seo.title, lang),
+        shortTitles: [t('ChatGPT、Perplexity、Gemini 怎么优化', 'ChatGPT SEO and AI platform optimization')],
+        description: pick(PLATFORMS_PAGE.seo.description, lang),
+      };
     case 'audit':
       return {
         title: t('免费 AI 可见性检测：ChatGPT、Perplexity、Gemini 会推荐你的品牌吗？', 'Free AI visibility audit: do ChatGPT, Perplexity and Gemini recommend your brand?'),
         shortTitles: [t('免费 AI 可见性检测：AI 会推荐你的品牌吗？', 'Free AI visibility audit and checker: does ChatGPT recommend you?')],
         description: t(
-          '免费 AI 可见性检测：输入官网或品牌名，以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，统计提及与引用，检查官网能否被 AI 读取。云端智荐',
+          '免费 AI 可见性检测与 GEO 诊断：输入官网或品牌名，以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，统计提及与引用，检查官网能否被 AI 读取。云端智荐',
           'Free AI visibility check: enter a site or brand, ask ChatGPT, Perplexity and Gemini buyer-style questions, then score mentions, citations and site readability.'
         ),
       };

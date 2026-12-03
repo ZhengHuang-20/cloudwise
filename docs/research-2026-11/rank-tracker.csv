@@ -27,3 +27,18 @@ P2,中,信息认知,AI爬虫,/glossary/ai-crawlers,百度/必应/360,,仅作技�
 P3,英,商业调查,GEO agency for Chinese manufacturers,/en/services/geo,Google/Bing,,,英文只做信任与引用载体，不作主 KPI
 P3,英,商业调查,how to choose a GEO agency,/en/geo-providers,Google/Bing,,,
 P3,英,商业调查,GEO services for solar manufacturers,/en/solutions/solar-pv,Google/Bing,,,
+P0,中,商业调查,GEO优化服务,/services/geo,百度/必应/360,,,2026-12-03 词库补充
+P1,中,商业调查,生成式引擎优化公司,/services/geo,百度/必应/360,,,2026-12-03 词库补充
+P1,中,问题解决,ChatGPT优化,/ai-platforms,百度/必应/360,,,2026-12-03 新建平台专项页
+P1,中,问题解决,怎么让ChatGPT推荐我的品牌,/ai-platforms,百度/必应/360,,,
+P1,中,问题解决,Google AI概览优化,/insights/google-ai-overviews-b2b,百度/必应/360,,,主词留在原文章，/ai-platforms 不抢
+P1,中,问题解决,GEO诊断,/audit,百度/必应/360,,,
+P2,中,信息认知,GEO优化有用吗,/services/geo,百度/必应/360,,,FAQ 承接
+P2,中,信息认知,AEO和GEO的区别,/glossary/aeo,百度/必应/360,,,
+P2,中,信息认知,AI声量份额,/glossary/ai-share-of-voice,百度/必应/360,,,
+P3,英,商业调查,generative engine optimization services,/en/services/geo,Google/Bing,,,
+P3,英,问题解决,ChatGPT SEO,/en/ai-platforms,Google/Bing,,,
+P3,英,问题解决,Perplexity SEO,/en/ai-platforms,Google/Bing,,,
+P3,英,问题解决,Google AI Overviews optimization,/en/insights/google-ai-overviews-b2b,Google/Bing,,,
+P3,英,信息认知,AI share of voice,/en/glossary/ai-share-of-voice,Google/Bing,,,
+P3,英,信息认知,GEO vs SEO,/en/insights/geo-vs-seo,Google/Bing,,,

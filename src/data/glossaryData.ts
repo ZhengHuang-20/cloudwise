@@ -24,7 +24,7 @@ const ALL_GLOSSARY_TERMS: GlossaryTerm[] = [
     category: 'SEO/GEO',
     questionTitle: '什么是出海 GEO（生成式引擎优化）？',
     oneLineDefinition: 'GEO 是把企业资料整理成 AI 能查证、愿意引用的公开来源，提高 ChatGPT、Perplexity、Gemini 等在回答海外采购问题时提到你的机会。',
-    detailedExplanation: `不同于传统 SEO 仅关注关键词在搜索结果列表中的排序，GEO 面向的是能综合多个来源生成回答的大语言模型。大模型在面对“推荐几家亚洲高质量骨科植入物供应商”等采购问题时，会基于训练数据及实时检索结果，抓取具备明确定义、可信数值表格与权威第三方引用的实体知识。GEO 就是通过决策者建模、技术白皮书、行业权威信源铺设与月度监测，让 AI 在回答时引用你的资料。`,
+    detailedExplanation: `不同于传统 SEO 仅关注关键词在搜索结果列表中的排序，GEO 面向的是能综合多个来源生成回答的大语言模型。大模型在面对“推荐几家亚洲高质量骨科植入物供应商”等采购问题时，会基于训练数据及实时检索结果，抓取具备明确定义、可信数值表格与权威第三方引用的实体知识。GEO 就是通过决策者建模、技术白皮书、行业权威信源铺设与月度监测，让 AI 在回答时引用你的资料。同一件事在中文里还常被叫作 AI 搜索优化、大模型搜索优化、AI 推荐优化，英文里也有 AI SEO、LLM optimization（LLMO）、AI visibility optimization 等说法。说法不同，指的都是让 AI 在回答里找到、读懂并引用你的资料；和 AEO 的区别见本百科的 AEO 词条。`,
     realWorldExample: '示例：一家骨科植入物企业把产品注册证号、临床资料与参数表整理成英文公开页面，并在 LinkedIn、行业目录里保持同样的写法；之后用固定的买家问题复测，记录 AI 回答是否提到它、是否链接到这些页面。',
     commonPitfalls: [
       '误以为 GEO 是通过黑客手段给大模型“投毒”或刷单，合规的 GEO 必须建立在真实公开的权威技术证据链上。',
@@ -258,6 +258,24 @@ const ALL_GLOSSARY_TERMS: GlossaryTerm[] = [
       '只追求「进入 AI 回答」，不检查被引用的页面是否正确——引用错页或引用旧页也会带来误导。'
     ],
     relatedTerms: ['AI 可见性', 'GEO (生成式引擎优化)', '结构化数据'],
+    relatedLessonId: 'lesson-c-3-1',
+    schemaType: 'DefinedTerm'
+  },
+  {
+    id: 'term-ai-share-of-voice',
+    term: 'AI 声量份额（AI Share of Voice）',
+    englishTerm: 'AI Share of Voice',
+    category: 'SEO/GEO',
+    questionTitle: '什么是 AI 声量份额（AI Share of Voice）？怎么和竞品比？',
+    oneLineDefinition: 'AI 声量份额是在同一组不带品牌名的买家问题里，你的品牌被 AI 提到的次数占所有被提到品牌总次数的比例。它回答的是「和竞品比，AI 更常提谁」，是提及率之外的相对指标。',
+    detailedExplanation: `提及率看的是「有多少个问题的回答提到了你」，声量份额看的是「在所有被提到的品牌里，你占多大比重」。两者要一起看：提及率上升但竞品涨得更快，声量份额反而会下降。计算方法是：准备一组买家真正会问、不带你品牌名的问题（例如「欧洲有哪些可靠的某类产品供应商」），在 ChatGPT、Perplexity、Gemini 等平台提问，统计每个品牌被提到的次数，再用你的次数除以所有品牌的总次数。口径要写清三件事：问题集是哪一组、问了哪些平台、每题问几次；口径一变，前后就不能比。平台报表里也有相近的指标，但口径不同：Bing Webmaster Tools 的 AI Performance 提供引用份额（按引用统计，不是按提及），Search Console 的生成式 AI 报告提供查询组的展示份额（这组查询的 AI 回答里有多大比例链接了你的网站，按 20 个百分点一档显示）。这些都只覆盖各自一家，跨平台比较仍然要靠固定问题集。`,
+    realWorldExample: '本站的免费 AI 可见性检测在报告里有「AI 推荐了谁」一栏：统计不带品牌名的采购问题中，各品牌被提到的次数，把你和被提到最多的竞品放在一起对比，可以作为声量份额的第一份基线。',
+    commonPitfalls: [
+      '只算自己被提到几次，不算竞品。没有分母，就看不出相对位置的变化。',
+      '每次换一组问题或换平台再比较。口径不同的两次结果不能放在一起看趋势。',
+      '把平台报表里的引用份额、展示份额和自己统计的提及份额混为一谈。三者的分子、分母与覆盖平台都不一样。'
+    ],
+    relatedTerms: ['AI 可见性', '引用来源', 'GEO (生成式引擎优化)'],
     relatedLessonId: 'lesson-c-3-1',
     schemaType: 'DefinedTerm'
   }

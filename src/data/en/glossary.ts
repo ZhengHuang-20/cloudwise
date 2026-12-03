@@ -16,7 +16,7 @@ export const GLOSSARY_EN: Record<string, GlossaryEn> = {
     oneLineDefinition:
       'GEO turns a company’s material into public sources that AI can verify and is willing to cite, so that ChatGPT, Perplexity and Gemini are more likely to mention you when they answer overseas procurement questions.',
     detailedExplanation:
-      'Unlike traditional SEO, which only cares where a keyword ranks in a list of results, GEO targets large language models that combine several sources to write one answer. When a buyer asks something like "recommend a few high-quality Asian orthopaedic implant suppliers", the model draws on its training data and live retrieval results, and picks up entities with clear definitions, credible numerical tables and authoritative third-party citations. GEO means getting AI to cite your material through decision-maker modelling, technical white papers, authoritative industry sources and monthly monitoring.',
+      'Unlike traditional SEO, which only cares where a keyword ranks in a list of results, GEO targets large language models that combine several sources to write one answer. When a buyer asks something like "recommend a few high-quality Asian orthopaedic implant suppliers", the model draws on its training data and live retrieval results, and picks up entities with clear definitions, credible numerical tables and authoritative third-party citations. GEO means getting AI to cite your material through decision-maker modelling, technical white papers, authoritative industry sources and monthly monitoring. The same work also goes by AI SEO, AI search optimization, LLM optimization (LLMO) and AI visibility optimization; whatever the name, the aim is for AI to find, understand and cite your material. For how it differs from AEO, see the AEO entry in this glossary.',
     realWorldExample:
       'Example: an orthopaedic implant maker publishes its registration numbers, clinical material and parameter tables as public English pages, and describes them the same way on LinkedIn and industry directories. It then re-tests with a fixed set of buyer questions and records whether AI answers mention it and link to those pages.',
     commonPitfalls: [
@@ -229,6 +229,22 @@ export const GLOSSARY_EN: Record<string, GlossaryEn> = {
       'Chasing "appearing in AI answers" without checking which page is cited — citing the wrong or an outdated page misleads readers too.',
     ],
     relatedTerms: ['AI visibility', 'GEO (Generative Engine Optimisation)', 'Structured data (Schema / JSON-LD)'],
+  },
+  'term-ai-share-of-voice': {
+    term: 'AI share of voice',
+    questionTitle: 'What is AI share of voice, and how do you compare it with competitors?',
+    oneLineDefinition:
+      'AI share of voice is your brand’s mentions as a share of all brand mentions in AI answers to the same set of unbranded buyer questions. It answers "which brand does AI mention more often than the others", a relative measure alongside mention rate.',
+    detailedExplanation:
+      'Mention rate asks how many answers mention you; share of voice asks how large your share is among all the brands mentioned. Read them together: if your mention rate rises but competitors rise faster, your share of voice falls. To calculate it, prepare questions buyers actually ask that do not contain your brand name (for example "reliable suppliers of X in Europe"), ask them on ChatGPT, Perplexity, Gemini and other platforms, count how often each brand is mentioned, and divide your count by the total for all brands. State three things in the definition: which question set, which platforms, and how many times each question was asked; if any of them changes, results are no longer comparable. Platform reports have similar metrics with different definitions: Bing Webmaster Tools AI Performance reports citation share (counted by citations, not mentions), and the Search Console generative AI report shows impression share for query groups (the proportion of AI answers for that group that link to your site, shown in 20-point bands). Each covers only its own platform, so comparing across platforms still needs a fixed question set.',
+    realWorldExample:
+      'The free AI visibility audit on this site includes a "Who AI recommends" panel: it counts how often each brand is mentioned in procurement questions without your brand name and puts you next to the most-mentioned competitors, which works as a first share-of-voice baseline.',
+    commonPitfalls: [
+      'Counting only your own mentions and not competitors’. Without a denominator you cannot see changes in relative position.',
+      'Comparing results after switching question sets or platforms. Two runs on different definitions cannot show a trend.',
+      'Treating a platform’s citation share or impression share as the same thing as your own mention share. Their numerators, denominators and platform coverage all differ.',
+    ],
+    relatedTerms: ['AI visibility', 'Citation', 'GEO (Generative Engine Optimisation)'],
   },
 };
 

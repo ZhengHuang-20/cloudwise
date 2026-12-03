@@ -12,6 +12,7 @@ import { SERVICES } from '../data/servicesData';
 import { INSIGHTS, INSIGHT_TOPIC_LABEL } from '../data/insights';
 import { HOME_FAQS } from '../data/homeFaqs';
 import { PROVIDERS_PAGE } from '../data/providersData';
+import { PLATFORMS_PAGE } from '../data/platformsData';
 import { PRICING_PAGE } from '../data/pricingData';
 import { findCity } from '../data/citiesData';
 import { SHOW_FDE } from '../lib/features';
@@ -152,6 +153,7 @@ function crumbs(route: Route, lang: Lang): { name: string; path: string }[] {
         here,
       ];
     case 'providers':
+    case 'platforms':
     case 'pricing':
     case 'city':
       return [home, { name: t('服务', 'Services'), path: '/services' }, here];
@@ -489,6 +491,8 @@ function mainEntities(route: Route, lang: Lang, pageUrl: string): Json[] {
     case 'about':
       // 创始人：只用关于页上已经写明的事实（姓名、职务、简介）
       return [person('founder', lang)];
+    case 'platforms':
+      return [faqPage(pageUrl, PLATFORMS_PAGE.faqs.map((f) => ({ q: pick(f.q, lang), a: pick(f.a, lang) })))];
     case 'providers':
       return [faqPage(pageUrl, PROVIDERS_PAGE.faqs.map((f) => ({ q: pick(f.q, lang), a: pick(f.a, lang) })))];
     case 'pricing':

@@ -13,6 +13,7 @@ import { glossaryList } from '../data/glossaryData';
 import { HOME_FAQS } from '../data/homeFaqs';
 import { INSIGHTS } from '../data/insights';
 import { PROVIDERS_PAGE } from '../data/providersData';
+import { PLATFORMS_PAGE } from '../data/platformsData';
 import { PRICING_PAGE } from '../data/pricingData';
 import { PRIVACY_PAGE } from '../data/privacyData';
 import { findCity } from '../data/citiesData';
@@ -357,6 +358,13 @@ function body(route: Route, lang: Lang): string[] {
         '',
         absolutizeLinks(pick(PRICING_PAGE.guide, lang), lang),
         ...faqLines(PRICING_PAGE.faqs.map((f) => ({ q: pick(f.q, lang), a: pick(f.a, lang) })), lang),
+      ];
+    case 'platforms':
+      return [
+        pick(PLATFORMS_PAGE.intro, lang),
+        '',
+        absolutizeLinks(pick(PLATFORMS_PAGE.guide, lang), lang),
+        ...faqLines(PLATFORMS_PAGE.faqs.map((f) => ({ q: pick(f.q, lang), a: pick(f.a, lang) })), lang),
       ];
     case 'providers':
       return [

@@ -11,6 +11,7 @@ import { SERVICES } from '../data/servicesData';
 import { CONTACTS } from '../data/contactsData';
 import { PROVIDERS_PAGE } from '../data/providersData';
 import { PRICING_PAGE } from '../data/pricingData';
+import { PLATFORMS_PAGE } from '../data/platformsData';
 import { PRIVACY_PAGE } from '../data/privacyData';
 import { CITIES } from '../data/citiesData';
 import { SERVICE_COUNT_CN, SERVICE_COUNT_EN } from '../lib/features';
@@ -62,6 +63,7 @@ export function llmsTxt(): string {
     entry('方案规划', '/configurator', desc({ kind: 'configurator' }, zh), zh),
     entry(pick(PROVIDERS_PAGE.h1, zh), '/geo-providers', pick(PROVIDERS_PAGE.intro, zh), zh),
     entry(pick(PRICING_PAGE.h1, zh), '/geo-pricing', pick(PRICING_PAGE.intro, zh), zh),
+    entry(pick(PLATFORMS_PAGE.h1, zh), '/ai-platforms', pick(PLATFORMS_PAGE.intro, zh), zh),
     `- [海外买家会问 AI 的 30 个问题（Markdown 下载）](${absoluteUrl('/resources/ai-buyer-questions-30.md')}): 按 8 个行业分组、中英对照的自查清单`,
     `- [GEO 月报记录表模板（CSV 下载）](${absoluteUrl('/resources/geo-monthly-report-template.csv')}): 平台/问题/是否提及/引用 URL/竞品 等列`,
     ...CITIES.map((c) => entry(pick(c.h1, zh), `/geo/${c.slug}`, pick(c.intro, zh), zh)),
@@ -114,6 +116,7 @@ export function llmsTxt(): string {
     entry(pick(PRIVACY_PAGE.h1, 'en'), '/privacy', desc({ kind: 'privacy' }, 'en'), 'en'),
     entry(pick(PROVIDERS_PAGE.h1, 'en'), '/geo-providers', pick(PROVIDERS_PAGE.intro, 'en'), 'en'),
     entry(pick(PRICING_PAGE.h1, 'en'), '/geo-pricing', pick(PRICING_PAGE.intro, 'en'), 'en'),
+    entry(pick(PLATFORMS_PAGE.h1, 'en'), '/ai-platforms', pick(PLATFORMS_PAGE.intro, 'en'), 'en'),
     `- [30 questions overseas buyers ask AI (Markdown download)](${absoluteUrl('/resources/ai-buyer-questions-30.md')}): grouped by 8 industries, bilingual`,
     `- [GEO monthly report log template (CSV download)](${absoluteUrl('/resources/geo-monthly-report-template.csv')}): platform, question, mention, cited URL, competitors`,
     ...CITIES.map((c) => entry(pick(c.h1, 'en'), `/geo/${c.slug}`, pick(c.intro, 'en'), 'en')),
@@ -177,6 +180,17 @@ export function llmsFullTxt(lang: Lang): string {
     '',
     absolutizeLinks(pick(PROVIDERS_PAGE.guide, lang), lang).replace(/^## /gm, '#### ').replace(/^### /gm, '##### '),
     ...PROVIDERS_PAGE.faqs.flatMap((f) => [`**${pick(f.q, lang)}**`, absolutizeLinks(pick(f.a, lang), lang), ''])
+  );
+
+  out.push('', `## ${pick(PLATFORMS_PAGE.h1, lang)}`);
+  out.push(
+    '',
+    `${t('页面：', 'Page: ')}${link('/ai-platforms', lang)}`,
+    '',
+    pick(PLATFORMS_PAGE.intro, lang),
+    '',
+    absolutizeLinks(pick(PLATFORMS_PAGE.guide, lang), lang).replace(/^## /gm, '#### ').replace(/^### /gm, '##### '),
+    ...PLATFORMS_PAGE.faqs.flatMap((f) => [`**${pick(f.q, lang)}**`, absolutizeLinks(pick(f.a, lang), lang), ''])
   );
 
   out.push('', `## ${pick(PRICING_PAGE.h1, lang)}`);
