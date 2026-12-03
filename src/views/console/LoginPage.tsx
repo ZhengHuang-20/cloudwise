@@ -77,7 +77,7 @@ export const LoginPage: React.FC<{ onLoggedIn: () => void; onGoHome: () => void;
             ))}
           </ul>
         </div>
-        <p className="relative text-caption text-label-tertiary">© {new Date().getFullYear()} 云端智荐</p>
+        <p className="relative text-caption text-label-tertiary">© 2024 云端智荐</p>
       </aside>
 
       {/* 表单 */}
