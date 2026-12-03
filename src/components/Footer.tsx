@@ -74,7 +74,7 @@ export const Footer: React.FC = () => {
 
         <div className="mt-12 flex flex-col gap-4 border-t border-separator pt-6 text-caption text-label-secondary md:flex-row md:items-center md:justify-between">
           <div className="space-y-1">
-            <p>{t(`Copyright © 2026 ${COMPANY.legalName.zh}。保留所有权利。`, `Copyright © 2026 ChinGEO (${COMPANY.legalName.zh}). All rights reserved.`)}</p>
+            <p>{t(`Copyright © 2024 ${COMPANY.legalName.zh}。保留所有权利。`, `Copyright © 2024 ChinGEO (${COMPANY.legalName.zh}). All rights reserved.`)}</p>
             <p>
               {tb(COMPANY.address.full)} ·{' '}
               <a href={`mailto:${COMPANY.email}`} className="hover:text-label">
