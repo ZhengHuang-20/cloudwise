@@ -134,7 +134,7 @@ export const PAGE_UPDATED = {
   /** AI 可见性测评页 */
   audit: '2026-12-04',
   /** 关于页 */
-  about: '2026-11-22',
+  about: '2026-12-04',
   /** 方案规划页（/configurator）与方案空间 */
   configurator: '2026-11-22',
 } as const;
