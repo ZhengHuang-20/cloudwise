@@ -625,7 +625,7 @@ const ProbeLogList: React.FC<{ entries: ProbeLogEntry[]; live?: boolean; classNa
               <>
                 <span className="block text-danger">{entry.reason || t('调用失败', 'Call failed')}</span>
                 {entry.detail && (
-                  <span className="block break-all text-label-tertiary" lang="en">
+                  <span className="block break-all text-label-secondary" lang="en">
                     {entry.detail}
                   </span>
                 )}

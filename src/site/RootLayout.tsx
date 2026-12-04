@@ -54,7 +54,7 @@ export function RootLayout({ lang, children }: { lang: Lang; children: React.Rea
     <html lang={lang === 'en' ? 'en' : 'zh-CN'} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: JS_FLAG }} />
-        {ANALYTICS_ON && <script async src="/cw.js" data-site={ANALYTICS_SITE_KEY} />}
+        {ANALYTICS_ON && <script async src={`/cw.js?v=${process.env.CW_JS_VERSION}`} data-site={ANALYTICS_SITE_KEY} />}
         <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
         {/* 百度：声明页面同时适配 PC 与移动端；360 浏览器：按极速模式（webkit）渲染 */}
         <meta name="applicable-device" content="pc,mobile" />

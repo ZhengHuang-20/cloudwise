@@ -155,7 +155,8 @@ const EXPECTED_TYPES: Partial<Record<Route['kind'], string[]>> = {
   glossary: ['CollectionPage', 'DefinedTermSet', 'BreadcrumbList'],
   term: ['WebPage', 'DefinedTerm', 'FAQPage', 'BreadcrumbList'],
   about: ['AboutPage', 'Person', 'BreadcrumbList'],
-  audit: ['WebPage', 'WebApplication', 'BreadcrumbList'],
+  // 测评改为申请制后（2a76f35）不再是即时出结果的网页工具，结构化数据由 WebApplication 改成 Service
+  audit: ['WebPage', 'Service', 'BreadcrumbList'],
   configurator: ['WebPage', 'BreadcrumbList'],
 };
 

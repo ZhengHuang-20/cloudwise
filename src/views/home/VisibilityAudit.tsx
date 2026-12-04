@@ -299,7 +299,7 @@ export const VisibilityAudit: React.FC<VisibilityAuditProps> = ({
               className="field min-h-24 resize-y"
               maxLength={NOTE_MAX}
             />
-            <p className="mt-2 text-caption text-label-tertiary">
+            <p className="mt-2 text-caption text-label-secondary">
               {t('只给顾问参考，不影响测评方法。', 'For the adviser only; it does not change the audit method.')}
             </p>
           </div>

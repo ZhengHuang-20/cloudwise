@@ -13,7 +13,7 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
           <div className="col-span-2 md:col-span-1">
             <p className="flex items-center gap-2 text-body font-semibold">
-              <img src="/brand/logo-mark.png" alt="" width={32} height={28} className="h-7 w-auto" />
+              <img src="/brand/logo-mark-64.webp" srcSet="/brand/logo-mark-64.webp 2x, /brand/logo-mark-96.webp 3x" alt="" width={32} height={28} className="h-7 w-auto" />
               {t('云端智荐', 'ChinGEO')}
             </p>
             <p className="mt-2 max-w-60 text-caption text-label-secondary">

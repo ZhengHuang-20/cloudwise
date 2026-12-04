@@ -83,13 +83,24 @@
   var engaged = 0, since = 0, scroll = 0;
   function resume() { if (!since && document.visibilityState === 'visible') since = Date.now(); }
   function pause() { if (since) { engaged += Date.now() - since; since = 0; } }
-  function onScroll() {
+  // 读 scrollHeight 会让浏览器立刻算布局。页面刚加载时 DOM 还在变（React 水合、图片进场），
+  // 这时读取会造成「强制重排」拖慢首屏（PageSpeed 曾指出这里耗时约 100 ms），所以加载时不读：
+  // 用户滚动时每帧最多读一次，离开页面上报参与时长前再补读一次（没滚动过的页面也有滚动深度）。
+  var measureQueued = false;
+  function measureScroll() {
+    measureQueued = false;
     var el = document.documentElement;
     var h = Math.max(el.scrollHeight, document.body ? document.body.scrollHeight : 0);
     if (h > 0) scroll = Math.max(scroll, Math.min(100, Math.round(((w.scrollY || el.scrollTop) + w.innerHeight) / h * 100)));
   }
+  function onScroll() {
+    if (measureQueued) return;
+    measureQueued = true;
+    (w.requestAnimationFrame || setTimeout)(measureScroll);
+  }
   function flush(beacon) {
     pause();
+    if (!scroll && lastPath !== null) measureScroll(); // 没滚动过的页面：离开时读一次
     if (lastPath === null || ignored || (engaged < 500 && !scroll)) { engaged = 0; return; }
     post({ type: 'engage', siteKey: site, visitorId: vid, sessionId: sid, path: lastPath, engagedMs: engaged, scroll: scroll }, beacon);
     touch();
@@ -104,7 +115,6 @@
     lastPath = path;
     scroll = 0;
     resume();
-    onScroll();
     if (ignored) return log('已排除本浏览器的访问，不上报 ' + path);
     touch();
     post({

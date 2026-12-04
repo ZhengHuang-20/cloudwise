@@ -13,7 +13,7 @@ const FEATURES = [
 
 const Brand: React.FC = () => (
   <div className="flex items-center gap-2.5">
-    <img src="/brand/logo-mark.png" alt="" className="h-7 w-auto" />
+    <img src="/brand/logo-mark-64.webp" srcSet="/brand/logo-mark-64.webp 2x, /brand/logo-mark-96.webp 3x" alt="" className="h-7 w-auto" />
     <span className="text-body font-semibold">云端智荐</span>
     <span className="text-caption text-label-tertiary">客户后台</span>
   </div>

@@ -7,11 +7,22 @@ import { AuthProvider } from '../context/AuthContext';
 import { Lang, LanguageProvider, useLang } from '../context/LanguageContext';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
-import { AiConsultantModal } from '../components/AiConsultantModal';
-import { BookingModal } from '../components/BookingModal';
-import { MySpaceModal } from '../components/MySpaceModal';
+import dynamic from 'next/dynamic';
 import { localizePath, splitLocale } from './locale';
 import { SiteActions, SiteContext } from './SiteContext';
+
+// 全局弹窗单独分块，第一次打开时才下载（首屏不需要它们的代码）；打开过之后保持挂载，
+// 关掉再打开时对话记录与表单内容都还在（弹窗关闭时 Dialog 本身不渲染内容）
+const AiConsultantModal = dynamic(() => import('../components/AiConsultantModal').then((m) => m.AiConsultantModal), { ssr: false });
+const BookingModal = dynamic(() => import('../components/BookingModal').then((m) => m.BookingModal), { ssr: false });
+const MySpaceModal = dynamic(() => import('../components/MySpaceModal').then((m) => m.MySpaceModal), { ssr: false });
+
+/** 返回 true 表示 open 曾经为 true：用于「第一次打开才挂载，之后一直挂载」 */
+function useOpenedOnce(open: boolean) {
+  const [opened, setOpened] = useState(open);
+  if (open && !opened) setOpened(true);
+  return opened || open;
+}
 
 /**
  * 官网的外壳：Provider、页眉页脚、AI 顾问入口与全局弹窗。放在根布局里，站内跳转时保持状态不重置。
@@ -34,6 +45,10 @@ function Chrome({ children }: { children: React.ReactNode }) {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [isMySpaceOpen, setIsMySpaceOpen] = useState(false);
   const [configuratorPrefill, setConfiguratorPrefill] = useState<Record<string, unknown> | null>(null);
+
+  const aiMounted = useOpenedOnce(isAiAdvisorOpen);
+  const bookingMounted = useOpenedOnce(isBookingOpen);
+  const mySpaceMounted = useOpenedOnce(isMySpaceOpen);
 
   const section = splitLocale(pathname).path.split('/')[1] || 'home';
   const isConsole = section === 'login' || section === 'console';
@@ -73,7 +88,7 @@ function Chrome({ children }: { children: React.ReactNode }) {
         <div data-clarity-mask="True" className="contents">
           {children}
         </div>
-        <BookingModal isOpen={isBookingOpen} onClose={() => setIsBookingOpen(false)} />
+        {bookingMounted && <BookingModal isOpen={isBookingOpen} onClose={() => setIsBookingOpen(false)} />}
       </SiteContext.Provider>
     );
   }
@@ -113,9 +128,9 @@ function Chrome({ children }: { children: React.ReactNode }) {
         )}
 
         {/* 全局弹窗 */}
-        <AiConsultantModal />
-        <BookingModal isOpen={isBookingOpen} onClose={() => setIsBookingOpen(false)} />
-        <MySpaceModal isOpen={isMySpaceOpen} onClose={() => setIsMySpaceOpen(false)} />
+        {aiMounted && <AiConsultantModal />}
+        {bookingMounted && <BookingModal isOpen={isBookingOpen} onClose={() => setIsBookingOpen(false)} />}
+        {mySpaceMounted && <MySpaceModal isOpen={isMySpaceOpen} onClose={() => setIsMySpaceOpen(false)} />}
 
         {/* Toast：顶部居中的状态提示 */}
         {toastMessage && (

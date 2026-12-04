@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
 // FDE 展示开关的单一来源是 src/lib/features.ts（next.config 不能引入 TS 模块，这里读取源码里的值）
@@ -42,6 +43,10 @@ const FDE_MD_REDIRECTS = [
   permanent: true,
 }));
 
+// 本站自己加载 cw.js 时带上内容指纹（/cw.js?v=xxxx，见 src/site/RootLayout.tsx）：带指纹的地址内容永远不变，可以长期缓存；
+// 脚本一改指纹就变，访客自动拿到新版。嵌入其他网站的 /cw.js（不带 v）仍是 1 小时缓存，改了脚本一小时内全部生效。
+const CW_JS_VERSION = createHash('sha256').update(readFileSync(new URL('./public/cw.js', import.meta.url))).digest('hex').slice(0, 10);
+
 // 预览部署（*.vercel.app）不进搜索引擎，正式站才允许收录；robots.txt 也按同一变量区分（app/robots.ts）
 const isPreview = process.env.VERCEL_ENV === 'preview';
 
@@ -60,6 +65,7 @@ const nextConfig = {
   // 仓库用 TypeScript 7（原生编译器，没有 Next 构建期类型检查需要的 JS API）。
   // 类型检查改由 `bun run lint`（tsc --noEmit）负责。
   typescript: { ignoreBuildErrors: true },
+  env: { CW_JS_VERSION },
   // 每个内容页的 Markdown 版本（src/site/markdown.ts）：/services/geo.md → app/md-pages/zh/services/geo
   async redirects() {
     // SEO 与建站合并为一项服务：旧的两个服务页地址永久跳转到合并后的页面
@@ -128,6 +134,12 @@ const nextConfig = {
           { key: 'Cache-Control', value: 'public, max-age=3600' },
           { key: 'Access-Control-Allow-Origin', value: '*' },
         ],
+      },
+      // 带内容指纹的地址（只有本站自己用）：同名头以后一条为准，覆盖上面的 1 小时
+      {
+        source: '/cw.js',
+        has: [{ type: 'query', key: 'v' }],
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
     ];
   },
