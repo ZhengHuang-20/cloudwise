@@ -81,7 +81,7 @@ GEO 靠的是你的真实资料，企业配合得越到位，结果越可靠。
 
 试点结束时，你手里有一份基线、三次复测、一批已发布的内容与第三方来源，以及所有资产。是继续做、扩到更多产品线或市场，还是停下来自己维护，由你决定。
 
-想先知道基线，可以直接[做一次免费测评](/audit)；我们的[出海 GEO 服务](/services/geo)就按这套流程交付。关于怎么评估一家 GEO 服务商，见[8 个评估问题](/insights/geo-agency-selection)；想先理解概念，读术语 [GEO](/glossary/geo)。
+想先知道基线，可以直接[申请一次免费测评](/audit)；我们的[出海 GEO 服务](/services/geo)就按这套流程交付。关于怎么评估一家 GEO 服务商，见[8 个评估问题](/insights/geo-agency-selection)；想先理解概念，读术语 [GEO](/glossary/geo)。
 
 ## 参考资料
 
@@ -175,7 +175,7 @@ GEO runs on your real material, and the more fully you take part, the more relia
 
 At the end you hold a baseline, three re-tests, a set of published content and third-party sources, and every asset. Whether to continue, extend to more product lines or markets, or stop and maintain it yourself is your decision.
 
-To see your baseline first, [run a free audit](/audit). Our [export GEO service](/services/geo) is delivered on this process. For how to evaluate any GEO provider, see [8 questions to ask](/insights/geo-agency-selection), and for the concept, the glossary entry on [GEO](/glossary/geo).
+To see your baseline first, [apply for a free audit](/audit). Our [export GEO service](/services/geo) is delivered on this process. For how to evaluate any GEO provider, see [8 questions to ask](/insights/geo-agency-selection), and for the concept, the glossary entry on [GEO](/glossary/geo).
 
 ## Sources
 

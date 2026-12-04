@@ -3,7 +3,7 @@ import type { Bi } from '../lib/i18n';
 
 /**
  * 全站导航的唯一数据源：Header、Footer 都从这里取。页面地址与路由表见 src/site/routes.ts。
- * 顶部导航直接列出三项核心服务（NAV_SERVICES，悬停展开简介），其后是案例与免费测评；学院、洞察、术语、方案规划与方案空间放进「更多」。
+ * 顶部导航直接列出三项核心服务（NAV_SERVICES，悬停展开简介），其后是案例与测评申请；学院、洞察、术语、方案规划与方案空间放进「更多」。
  */
 export type TabId =
   | 'home'
@@ -133,7 +133,7 @@ const ITEM = {
   audit: {
     id: 'audit',
     href: '/audit',
-    label: { zh: '免费测评', en: 'Free audit' },
+    label: { zh: '申请测评', en: 'Apply for an audit' },
     fullLabel: { zh: 'AI 可见性测评', en: 'AI visibility audit' },
     desc: { zh: '免费查看 ChatGPT、Perplexity、Gemini 是否推荐你', en: 'Free check: do ChatGPT, Perplexity and Gemini recommend you' },
   },

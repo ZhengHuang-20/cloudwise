@@ -88,7 +88,7 @@ GEO 的效果来自累积：内容、第三方来源、实体信息与复测数�
 
 ## 从哪开始
 
-如果只能做一件事：先把基线测出来。用[免费的 AI 可见性检测](/audit)或者按[24 题题库](/insights/ai-buyer-questions)自己测；方法论见[AI 搜索优化怎么做](/insights/ai-search-optimization-guide)，行业做法见[行业方案](/solutions)。
+如果只能做一件事：先把基线测出来。申请[免费的 AI 可见性测评](/audit)，或者按[24 题题库](/insights/ai-buyer-questions)自己测；方法论见[AI 搜索优化怎么做](/insights/ai-search-optimization-guide)，行业做法见[行业方案](/solutions)。
 
 ## 参考资料
 
@@ -185,7 +185,7 @@ Here is a yearly loop you can follow.
 
 ## Where to start
 
-If you do one thing, measure the baseline first: run the [free AI visibility check](/audit) or test yourself with the [24-question buyer list](/insights/ai-buyer-questions). The method is in [how to do AI search optimization](/insights/ai-search-optimization-guide), and industry approaches are in [industry plans](/solutions).
+If you do one thing, measure the baseline first: apply for the [free AI visibility audit](/audit) or test yourself with the [24-question buyer list](/insights/ai-buyer-questions). The method is in [how to do AI search optimization](/insights/ai-search-optimization-guide), and industry approaches are in [industry plans](/solutions).
 
 ## Sources
 

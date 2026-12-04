@@ -60,7 +60,7 @@ export const exportWebsiteNoInquiry: Insight = {
 
 ### 6. 有没有看 AI 这个新入口
 
-海外买家越来越多先问 AI 再找供应商。如果 AI 回答里没有你、引用的是竞品页面，说明可被 AI 检索的公开资料不足。可以先用[免费的 AI 可见性检测](/audit)看基线。
+海外买家越来越多先问 AI 再找供应商。如果 AI 回答里没有你、引用的是竞品页面，说明可被 AI 检索的公开资料不足。可以先申请[免费的 AI 可见性测评](/audit)看基线。
 
 ## 该修还是该重做
 
@@ -81,7 +81,7 @@ export const exportWebsiteNoInquiry: Insight = {
 
 如果只想先做一件事：查收录 + 查首页标题。两件事半小时能做完，却能判断大半问题。
 
-需要更系统的诊断，可以做[免费的 AI 可见性检测](/audit)；建站与 SEO 的做法见[外贸 SEO 与独立站](/services/seo-website)；AI 搜索入口的做法见[AI 搜索优化怎么做](/insights/ai-search-optimization-guide)。
+需要更系统的诊断，可以申请[免费的 AI 可见性测评](/audit)；建站与 SEO 的做法见[外贸 SEO 与独立站](/services/seo-website)；AI 搜索入口的做法见[AI 搜索优化怎么做](/insights/ai-search-optimization-guide)。
 
 ## 参考资料
 
@@ -154,7 +154,7 @@ Certifications and test reports with numbers and validity dates, real cases wher
 
 ### 6. Have you looked at AI as a new entry point?
 
-Overseas buyers increasingly ask AI before looking for suppliers. If AI answers never mention you and cite competitors instead, the public material AI can retrieve is insufficient. Start with the [free AI visibility check](/audit) for a baseline.
+Overseas buyers increasingly ask AI before looking for suppliers. If AI answers never mention you and cite competitors instead, the public material AI can retrieve is insufficient. Apply for the [free AI visibility audit](/audit) for a baseline.
 
 ## Fix or rebuild?
 
@@ -175,7 +175,7 @@ Overseas buyers increasingly ask AI before looking for suppliers. If AI answers 
 
 If you only do one thing: check indexing and check the homepage title. Half an hour tells you most of the story.
 
-For a more systematic diagnosis, run the [free AI visibility check](/audit); website and SEO work is covered in [export SEO and website development](/services/seo-website); the AI search angle is in [how to do AI search optimization](/insights/ai-search-optimization-guide).
+For a more systematic diagnosis, apply for the [free AI visibility audit](/audit); website and SEO work is covered in [export SEO and website development](/services/seo-website); the AI search angle is in [how to do AI search optimization](/insights/ai-search-optimization-guide).
 
 ## Sources
 

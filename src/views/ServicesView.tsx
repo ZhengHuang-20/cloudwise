@@ -181,7 +181,7 @@ export const ServicesView: React.FC = () => {
               {t('配置获客组合', 'Configure the lead package')}
             </button>
             <Link href={path('/audit')} className="btn btn-secondary btn-lg">
-              {t('先做 AI 可见性测评', 'Run the AI visibility audit first')}
+              {t('先申请 AI 可见性测评', 'Apply for the AI visibility audit first')}
             </Link>
           </div>
         </section>

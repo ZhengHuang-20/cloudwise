@@ -84,7 +84,7 @@ export const exportSitePromotionBudget: Insight = {
 
 如果预算有限，先做两件事：查收录与修官网可读性、把认证和参数整理成可核对的页面。这两件事不需要大预算，却决定后面所有投放的效率。
 
-需要系统诊断，可以做[免费的 AI 可见性检测](/audit)；官网与 SEO 的做法见[外贸 SEO 与独立站](/services/seo-website)；GEO 的费用构成见[GEO 优化多少钱](/geo-pricing)；独立站没询盘的排查见[外贸独立站没有询盘](/insights/export-website-no-inquiry)。
+需要系统诊断，可以申请[免费的 AI 可见性测评](/audit)；官网与 SEO 的做法见[外贸 SEO 与独立站](/services/seo-website)；GEO 的费用构成见[GEO 优化多少钱](/geo-pricing)；独立站没询盘的排查见[外贸独立站没有询盘](/insights/export-website-no-inquiry)。
 
 ## 参考资料
 
@@ -180,7 +180,7 @@ Each step should produce a measurable result before deciding the next investment
 
 With a limited budget, do two things first: check indexation and fix website readability, and turn certifications and parameters into checkable pages. Neither needs a big budget, and both determine the efficiency of everything else.
 
-For a systematic diagnosis, run the [free AI visibility check](/audit). Website and SEO work is in [export SEO and website development](/services/seo-website); GEO cost drivers are in [how much GEO costs](/geo-pricing); troubleshooting a site with no enquiries is in [export website with no enquiries](/insights/export-website-no-inquiry).
+For a systematic diagnosis, apply for the [free AI visibility audit](/audit). Website and SEO work is in [export SEO and website development](/services/seo-website); GEO cost drivers are in [how much GEO costs](/geo-pricing); troubleshooting a site with no enquiries is in [export website with no enquiries](/insights/export-website-no-inquiry).
 
 ## Sources
 

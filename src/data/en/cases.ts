@@ -208,7 +208,7 @@ Procurement managers and engineers now ask AI directly: "Is this Chinese factory
 - Checking search engines only, without checking whether AI crawlers can access the site;
 - Describing one test result as "consistently recommended".
 
-See where you stand with a [free AI visibility check](/audit); more detail by industry: [machinery and machine tools](/insights/geo-industrial-machinery), [PCB and electronics](/insights/geo-electronics-pcb), [auto parts](/insights/geo-auto-parts).`,
+See where you stand with a [free AI visibility audit](/audit); more detail by industry: [machinery and machine tools](/insights/geo-industrial-machinery), [PCB and electronics](/insights/geo-electronics-pcb), [auto parts](/insights/geo-auto-parts).`,
     faqs: [
       {
         q: 'How is GEO different from export SEO for a manufacturer?',
@@ -276,7 +276,7 @@ Project developers, EPC procurement and O&M engineers ask AI: "Which grid certif
 - Using unverifiable claims such as "highest efficiency";
 - Leaving warranty and degradation calculations undefined.
 
-Start with a [free AI visibility check](/audit); more detail in [GEO for solar module and inverter makers](/insights/geo-solar-pv).`,
+Apply for a [free AI visibility audit](/audit); more detail in [GEO for solar module and inverter makers](/insights/geo-solar-pv).`,
     faqs: [
       {
         q: 'Where should a solar company start with GEO?',
@@ -344,7 +344,7 @@ Storage integrators, EPCs and utility procurement teams ask AI: "Which safety te
 - Treating battery-passport requirements as a slogan;
 - Mixing cell, module and system-level certifications together.
 
-Start with a [free AI visibility check](/audit); more detail in [GEO for energy storage and battery makers](/insights/geo-energy-storage-batteries).`,
+Apply for a [free AI visibility audit](/audit); more detail in [GEO for energy storage and battery makers](/insights/geo-energy-storage-batteries).`,
     faqs: [
       {
         q: 'How should storage companies write certifications?',
@@ -412,7 +412,7 @@ Equipment buyers, selection engineers and overseas distributors ask AI: "How is 
 - Promising after-sales support without service locations or spare-parts evidence;
 - Describing one test as "consistently stable".
 
-Start with a [free AI visibility check](/audit); more detail in [GEO for machinery and machine tool makers](/insights/geo-industrial-machinery).`,
+Apply for a [free AI visibility audit](/audit); more detail in [GEO for machinery and machine tool makers](/insights/geo-industrial-machinery).`,
     faqs: [
       {
         q: 'How is GEO different from a product brochure for machinery?',
@@ -480,7 +480,7 @@ Overseas distributors, repair-chain buyers and Tier 1 quality engineers ask AI: 
 - Certification scope that does not match the models listed;
 - Using other companies' trademarks or misleading phrases such as "OEM quality".
 
-Start with a [free AI visibility check](/audit); more detail in [GEO for auto parts makers](/insights/geo-auto-parts).`,
+Apply for a [free AI visibility audit](/audit); more detail in [GEO for auto parts makers](/insights/geo-auto-parts).`,
     faqs: [
       {
         q: 'How should OE numbers and fitment data be published?',
@@ -548,7 +548,7 @@ Hardware engineers, EMS buyers and quality engineers ask AI: "How many layers an
 - Mixing prototyping and mass-production capability in one statement;
 - Environmental claims without testing evidence.
 
-Start with a [free AI visibility check](/audit); more detail in [GEO for PCB and electronics manufacturers](/insights/geo-electronics-pcb).`,
+Apply for a [free AI visibility audit](/audit); more detail in [GEO for PCB and electronics manufacturers](/insights/geo-electronics-pcb).`,
     faqs: [
       {
         q: 'How should PCB capability be written so AI can read it?',

@@ -101,12 +101,12 @@ Anthropic 把训练（ClaudeBot）、搜索索引（Claude-SearchBot）和用户
 
 | 平台 | 怎么测 |
 |---|---|
-| ChatGPT、Perplexity、Gemini | 用固定问题集定期提问，记录是否提及、引用了哪个网址、推荐了哪些竞品；我们的[免费 AI 可见性检测](/audit)覆盖这三个平台 |
+| ChatGPT、Perplexity、Gemini | 用固定问题集定期提问，记录是否提及、引用了哪个网址、推荐了哪些竞品；我们的[免费 AI 可见性测评](/audit)覆盖这三个平台 |
 | Google AI 概览、AI 模式 | Search Console 生成式 AI 报告 |
 | Copilot、Bing | Bing Webmaster Tools 的 AI Performance |
 | Claude | 人工用固定问题复测 |
 
-免费检测通过各平台开启联网检索的接口提问（ChatGPT 用联网搜索，Perplexity 用 Sonar，Gemini 用 Google 搜索增强），接口回答和网页版、App 里的回答不完全相同，一次结果只是基线。指标口径见 [GEO 效果怎么衡量](/insights/how-to-measure-geo-results)，月报格式见 [GEO 月报怎么写](/insights/geo-monthly-report)，完整测评方法见 [AI 可见性测评怎么做](/insights/ai-visibility-audit-methodology)。
+免费测评通过各平台开启联网检索的接口提问（ChatGPT 用联网搜索，Perplexity 用 Sonar，Gemini 用 Google 搜索增强），接口回答和网页版、App 里的回答不完全相同，一次结果只是基线。指标口径见 [GEO 效果怎么衡量](/insights/how-to-measure-geo-results)，月报格式见 [GEO 月报怎么写](/insights/geo-monthly-report)，完整测评方法见 [AI 可见性测评怎么做](/insights/ai-visibility-audit-methodology)。
 
 ## 我们怎么做
 
@@ -237,7 +237,7 @@ Our [export GEO service](/services/geo) follows this foundation: a baseline from
       },
     },
     {
-      q: { zh: '免费检测覆盖哪些平台？', en: 'Which platforms does the free audit cover?' },
+      q: { zh: '免费测评覆盖哪些平台？', en: 'Which platforms does the free audit cover?' },
       a: {
         zh: '自动检测覆盖 ChatGPT、Perplexity、Gemini 三个平台。Google AI 概览与 Copilot 的数据，用 Search Console 与 Bing Webmaster Tools 的官方报表看。',
         en: 'The automated audit covers ChatGPT, Perplexity and Gemini. For Google AI Overviews and Copilot, use the official reports in Search Console and Bing Webmaster Tools.',

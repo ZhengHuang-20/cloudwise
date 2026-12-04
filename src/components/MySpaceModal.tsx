@@ -154,8 +154,8 @@ export const MySpaceModal: React.FC<MySpaceModalProps> = ({ isOpen, onClose }) =
           (diagnoses.length === 0 ? (
             <EmptyState
               text={t(
-                '还没有测评记录。在首页完成 AI 可见性测评后，结果会自动保存在这里。',
-                'No audits yet. Once you complete the AI visibility audit on the homepage, the result is saved here.'
+                '还没有测评记录。AI 可见性测评报告由顾问在完成测评后联系交付，不会自动保存在这里。',
+                'No audit records yet. Audit reports are delivered by an adviser after the audit; they are not saved here automatically.'
               )}
             />
           ) : (

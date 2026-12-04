@@ -84,7 +84,7 @@ export const geoMonthlyReport: Insight = {
 
 可以直接用[月报记录表模板（CSV）](/resources/geo-monthly-report-template.csv)开始填。
 
-第一次做月报前，先做一次基线测评（如[免费的 AI 可见性检测](/audit)），把问题集固定下来。指标定义见[GEO 效果怎么衡量](/insights/how-to-measure-geo-results)；如果你在选服务商，可以直接要求对方按这个结构交付月报——这也是[GEO 服务商怎么选](/geo-providers)里的一条判断标准。
+第一次做月报前，先提交一次基线测评申请（可以用[免费的 AI 可见性测评](/audit)），把问题集固定下来。指标定义见[GEO 效果怎么衡量](/insights/how-to-measure-geo-results)；如果你在选服务商，可以直接要求对方按这个结构交付月报——这也是[GEO 服务商怎么选](/geo-providers)里的一条判断标准。
 
 ## 参考资料
 
@@ -181,7 +181,7 @@ Prioritised: which content to add, which third-party sources to build, which tec
 
 You can start with the [monthly report log template (CSV)](/resources/geo-monthly-report-template.csv).
 
-Before the first report, run a baseline audit (for example the [free AI visibility check](/audit)) and fix the question set. Metric definitions are in [how to measure GEO results](/insights/how-to-measure-geo-results); when choosing an agency, ask for monthly reports in this structure — it is one of the criteria in [how to choose a GEO agency](/geo-providers).
+Before the first report, request a baseline audit (for example the [free AI visibility audit](/audit)) and fix the question set. Metric definitions are in [how to measure GEO results](/insights/how-to-measure-geo-results); when choosing an agency, ask for monthly reports in this structure — it is one of the criteria in [how to choose a GEO agency](/geo-providers).
 
 ## Sources
 

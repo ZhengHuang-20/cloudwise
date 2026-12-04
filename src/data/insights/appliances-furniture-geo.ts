@@ -81,7 +81,7 @@ AI 给出的候选名单来自它能检索到的公开资料。官网只放产�
 
 先选一个主推品类与一个目标市场，做三件事：认证说明页、参数表、安装/售后页。再用买家问题测一次基线，看看 AI 现在怎么描述你。
 
-通用做法见[制造业出海 GEO](/solutions/manufacturing)；AI 可见性怎么测见[AI 可见性检测](/audit)；家电与家具的电商/平台差异不在本文范围，官网仍是可核验证据的主阵地。
+通用做法见[制造业出海 GEO](/solutions/manufacturing)；AI 可见性怎么测见[AI 可见性测评](/audit)；家电与家具的电商/平台差异不在本文范围，官网仍是可核验证据的主阵地。
 
 ## 参考资料
 
@@ -169,7 +169,7 @@ AI's shortlist comes from public material it can retrieve. If the site only has 
 
 Pick one main category and one target market, then do three things: a certification page, a specification table, and installation and after-sales pages. Test a baseline with buyer questions to see how AI currently describes you.
 
-For the general approach see [GEO for manufacturers](/solutions/manufacturing); to measure AI visibility see the [AI visibility check](/audit). Marketplace specifics for appliances and furniture are outside this article; the website remains the main home of checkable evidence.
+For the general approach see [GEO for manufacturers](/solutions/manufacturing); to measure AI visibility see the [AI visibility audit](/audit). Marketplace specifics for appliances and furniture are outside this article; the website remains the main home of checkable evidence.
 
 ## Sources
 

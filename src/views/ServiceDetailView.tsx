@@ -44,7 +44,7 @@ export const ServiceDetailView: React.FC<{ slug: string; insights?: InsightSumma
             {t('预约诊断会', 'Book a diagnosis call')}
           </button>
           <Link href={path('/audit')} className="btn btn-secondary btn-lg">
-            {t('先做 AI 可见性测评', 'Run the AI visibility audit first')}
+            {t('先申请 AI 可见性测评', 'Apply for the AI visibility audit first')}
           </Link>
         </div>
       </PageHeader>

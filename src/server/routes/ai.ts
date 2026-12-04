@@ -93,7 +93,7 @@ ${r.lang === 'en' ? '本次访客使用英文界面：answer、intentReason、ex
         intentReason: '自然语言应答解析',
         extractedFields: {},
         recommendedServices: ['出海GEO优化', 'AI智能客服及系统对接'],
-        suggestedNextAction: '建议在首页完成“AI 可见性测评”，免费查看品牌在 ChatGPT、Perplexity 与 Google 中的表现。',
+        suggestedNextAction: '建议在 /audit 提交“AI 可见性测评”申请，我们完成测评后联系你交付报告。',
         sourceCitations: ['《云端智荐知识库 · 售前五个卡点总览》'],
       });
     } catch (err) {
@@ -114,12 +114,12 @@ function chatFallback(r: ChatRequest) {
   let intent = 'MEDIUM';
   let intentReason = '常规业务咨询';
   const services: string[] = [];
-  let next = '建议在首页完成“AI 可见性测评”，再用“方案规划”匹配最适合的服务组合。';
+  let next = '建议在 /audit 提交“AI 可见性测评”申请，再用“方案规划”匹配最适合的服务组合。';
   const citations = ['服务介绍（chingeo.com/services）', '出海学院（chingeo.com/academy）'];
 
   if (has('联系', '电话', '手机', '人工', '客户经理', '负责人', '微信')) {
     const list = CONTACTS.map((c) => `- ${c.title}：${c.name}，手机 ${c.phone}`).join('\n');
-    answer = `您可以直接联系我们的售前同事：\n${list}\n\n电话沟通前，建议先在首页完成“AI 可见性测评”，把测评结果一并发给我们，沟通会更有针对性。`;
+    answer = `您可以直接联系我们的售前同事：\n${list}\n\n电话沟通前，建议先在 /audit 提交“AI 可见性测评”申请，我们完成测评后把报告一起看，沟通会更有针对性。`;
     intent = 'HIGH';
     intentReason = '主动索要联系方式，希望与人工售前沟通';
     next = '直接致电上方联系人，或预约 30 分钟线上诊断会。';
@@ -136,7 +136,7 @@ function chatFallback(r: ChatRequest) {
     intent = 'MEDIUM';
     intentReason = '正在比较 GEO 服务商，处于选型阶段';
     services.push('出海 GEO 优化');
-    next = '打开「GEO 服务商怎么选」（chingeo.com/geo-providers），按六条标准逐项核对；需要时可以先用免费检测拿到基线。';
+    next = '打开「GEO 服务商怎么选」（chingeo.com/geo-providers），按六条标准逐项核对；需要时可以先申请免费测评拿到基线。';
     citations.push('GEO 服务商怎么选（chingeo.com/geo-providers）');
   } else if (has('行业方案', '制造业', '光伏', '储能', '机械', '汽配', '汽车零部件', 'pcb', '电子制造', '医疗', '环保')) {
     answer =
@@ -148,19 +148,19 @@ function chatFallback(r: ChatRequest) {
     citations.push('行业方案（chingeo.com/solutions）');
   } else if (has('检测', '测评', '监测', '检查', 'audit', '基线')) {
     answer =
-      '免费的 AI 可见性检测会做两件事：① 以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，统计品牌被提及、被引用的次数与引用页面；② 检查官网能否被 AI 读取（AI 爬虫、正文、结构化数据、sitemap）。结果可以作为后续按月复测的基线。\n\n注意：AI 回答有随机性，单次检测不代表长期结果，我们也不承诺排名或「保证 AI 推荐」。';
+      '免费的 AI 可见性测评会做两件事：① 以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，统计品牌被提及、被引用的次数与引用页面；② 检查官网能否被 AI 读取（AI 爬虫、正文、结构化数据、sitemap）。提交申请后由我们完成测评并联系你交付报告，页面不会即时出结果。结果可以作为后续按月复测的基线。\n\n注意：AI 回答有随机性，单次检测不代表长期结果，我们也不承诺排名或「保证 AI 推荐」。';
     intent = 'MEDIUM';
-    intentReason = '关注 AI 可见性检测与基线，处于问题确认阶段';
+    intentReason = '关注 AI 可见性测评与基线，处于问题确认阶段';
     services.push('AI 可见性测评');
-    next = '打开检测页（chingeo.com/audit）输入官网或品牌名，几分钟后拿到基线报告。';
-    citations.push('AI 可见性检测（chingeo.com/audit）');
+    next = '打开测评页（chingeo.com/audit）提交申请，我们完成测评后联系你交付基线报告。';
+    citations.push('AI 可见性测评（chingeo.com/audit）');
   } else if (has('geo', 'chatgpt', 'ai推荐', '可见性')) {
     answer =
       'GEO（生成式引擎优化）是我们的核心服务。不同于传统 SEO 仅在搜索结果列表排位，GEO 的核心是提高 ChatGPT、Perplexity、Gemini 等主流 AI 在向海外采购商推荐供应商时提到并引用您的品牌的机会；AI 的回答没有人能保证，所以我们每月用固定问题复测并汇报。\n\n我们通过六步闭环（诊断、建模、内容、信源、口碑、监测）建立权威证据链。以爱康医疗为例，我们新建的海外官网在 Google 搜索近 3 个月有 272 次点击（Search Console 数据，点击最多的是品牌词）。AI 平台的引荐访问以客户后台记录为准，对话里不承诺具体数字。\n\n如果希望费用和效果挂钩，GEO 可以选择按线索付费，KPI 也由双方商定。';
     intent = 'HIGH';
     intentReason = '主动咨询 GEO 服务，具备获客升级意向';
     services.push('出海 GEO 优化', '外贸 SEO 优化');
-    next = '立即在首页进行“AI 可见性测评”，免费检测您的品牌在 ChatGPT、Perplexity 等 AI 回答里被提到的情况。';
+    next = '在 /audit 提交“AI 可见性测评”申请，我们完成测评后一起看你的品牌在 ChatGPT、Perplexity 等 AI 回答里的位置。';
     citations.push('案例：爱康医疗（chingeo.com/cases/ak-medical）');
   } else if (has('客服', '询盘', 'crm', '漏单')) {
     answer =
@@ -213,12 +213,12 @@ function chatFallbackEn(r: ChatRequest) {
   let intent = 'MEDIUM';
   let intentReason = 'General business question';
   const services: string[] = [];
-  let next = 'Run the AI visibility audit on the homepage first, then use the Project planner to match the right service package.';
+  let next = 'Apply for the AI visibility audit at chingeo.com/en/audit; we run it and contact you with the report, then use the Project planner to match the right service package.';
   const citations = ['Services (chingeo.com/en/services)', 'Export Academy (chingeo.com/en/academy)'];
 
   if (has('contact', 'phone', 'call', 'human', 'account manager', 'talk to', 'speak to', 'wechat')) {
     const list = CONTACTS.map((c) => `- ${c.titleEn}: ${c.nameEn}, phone ${c.phone}`).join('\n');
-    answer = `You can contact our pre-sales team directly:\n${list}\n\nBefore calling, we suggest running the AI visibility audit on the homepage and sending us the results, so the conversation can be more specific.`;
+    answer = `You can contact our pre-sales team directly:\n${list}\n\nBefore calling, we suggest applying for the AI visibility audit at chingeo.com/en/audit; we run it and contact you with the report, so the conversation can be more specific.`;
     intent = 'HIGH';
     intentReason = 'Asked for contact details and wants to speak to a person';
     next = 'Call the contacts above directly, or book a 30-minute online diagnosis call.';
@@ -235,7 +235,7 @@ function chatFallbackEn(r: ChatRequest) {
     intent = 'MEDIUM';
     intentReason = 'Comparing GEO agencies and in the selection stage';
     services.push('Export GEO');
-    next = 'Open "How to choose a GEO agency" (chingeo.com/en/geo-providers) and check each criterion; run the free audit first if you need a baseline.';
+    next = 'Open "How to choose a GEO agency" (chingeo.com/en/geo-providers) and check each criterion; apply for the free audit first if you need a baseline.';
     citations.push('How to choose a GEO agency (chingeo.com/en/geo-providers)');
   } else if (has('industry', 'manufacturing', 'solar', 'storage', 'machinery', 'auto parts', 'pcb', 'medical', 'environmental')) {
     answer =
@@ -247,19 +247,19 @@ function chatFallbackEn(r: ChatRequest) {
     citations.push('Industry plans (chingeo.com/en/solutions)');
   } else if (has('audit', 'check', 'monitor', 'baseline', 'test', 'visibility check')) {
     answer =
-      'The free AI visibility check does two things: (1) asks ChatGPT, Perplexity and Gemini questions as an overseas buyer would, scoring mentions, citations and cited pages; (2) checks whether AI can read your website (AI crawlers, body text, structured data, sitemap). The result works as a baseline for monthly re-tests.\n\nNote: AI answers vary, so one check is not a long-term result, and we do not promise rankings or guaranteed recommendations.';
+      'The free AI visibility audit does two things: (1) asks ChatGPT, Perplexity and Gemini questions as an overseas buyer would, scoring mentions, citations and cited pages; (2) checks whether AI can read your website (AI crawlers, body text, structured data, sitemap). After you apply, our team runs the audit and contacts you with the report; results are not shown instantly on the page. The report works as a baseline for monthly re-tests.\n\nNote: AI answers vary, so one check is not a long-term result, and we do not promise rankings or guaranteed recommendations.';
     intent = 'MEDIUM';
     intentReason = 'Asking about AI visibility checks and baselines';
     services.push('AI visibility audit');
-    next = 'Open the check (chingeo.com/en/audit), enter your website or brand and get a baseline report in minutes.';
-    citations.push('AI visibility check (chingeo.com/en/audit)');
+    next = 'Open chingeo.com/en/audit, submit an application, and we will contact you with the baseline report.';
+    citations.push('AI visibility audit (chingeo.com/en/audit)');
   } else if (has('geo', 'chatgpt', 'perplexity', 'gemini', 'visibility', 'recommend')) {
     answer =
       'GEO (generative engine optimisation) is our core service. Unlike traditional SEO, which only competes for positions in a results list, GEO raises the chance that ChatGPT, Perplexity, Gemini and other leading AI tools mention and cite your brand when they recommend suppliers to overseas buyers. Nobody can guarantee what an AI will answer, so we re-test a fixed set of questions every month and report the change.\n\nWe build the evidence chain through a six-step closed loop: diagnosis, modelling, content, sources, reputation and monitoring. Aikang Medical is an example: the new overseas site had 272 clicks from Google Search in 3 months (Search Console data, and the top query by clicks is a brand term). AI referral traffic is reported per the client’s own analytics; we do not promise specific numbers in a chat.\n\nIf you want the fee tied to results, GEO can be paid for per lead, with the KPIs agreed between us.';
     intent = 'HIGH';
     intentReason = 'Asked about the GEO service, with an intent to upgrade lead generation';
     services.push('Export GEO', 'Export SEO');
-    next = 'Run the free AI visibility audit on the homepage now to check how often your brand is recommended in ChatGPT and Perplexity.';
+    next = 'Apply for the AI visibility audit at chingeo.com/en/audit; we run it and contact you with the report.';
     citations.push('Case study: Aikang Medical (chingeo.com/en/cases/ak-medical)');
   } else if (has('enquir', 'inquir', 'crm', 'lead', 'overnight', 'after hours', 'missed', 'customer service')) {
     answer =

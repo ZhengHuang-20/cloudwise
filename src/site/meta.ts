@@ -58,7 +58,7 @@ const EN_SHORT_TITLES: Record<string, string> = {
   '/services/geo': 'GEO services: Generative Engine Optimization for exporters',
   '/services/seo-website': 'Export SEO and B2B website development',
   '/services/ai-customer-service': 'AI customer service for exporters',
-  '/audit': 'Free AI visibility audit and checker',
+  '/audit': 'Free AI visibility audit, run by our team',
   '/solutions/environmental': 'Environmental tech export plan',
   '/solutions/manufacturing': 'GEO for Chinese manufacturers and factories',
   '/solutions/solar-pv': 'GEO for solar manufacturers and exporters',
@@ -325,11 +325,11 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
       };
     case 'audit':
       return {
-        title: t('免费 AI 可见性检测：ChatGPT、Perplexity、Gemini 会推荐你的品牌吗？', 'Free AI visibility audit: do ChatGPT, Perplexity and Gemini recommend your brand?'),
-        shortTitles: [t('免费 AI 可见性检测：AI 会推荐你的品牌吗？', 'Free AI visibility audit and checker: does ChatGPT recommend you?')],
+        title: t('免费 AI 可见性测评：提交品牌，我们完成并交付报告', 'Free AI visibility audit: apply, we run it and deliver the report'),
+        shortTitles: [t('免费 AI 可见性测评：提交申请，顾问完成测评', 'Free AI visibility audit: apply and our team runs it')],
         description: t(
-          '免费 AI 可见性检测与 GEO 诊断：输入官网或品牌名，以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，统计提及与引用，检查官网能否被 AI 读取。云端智荐',
-          'Free AI visibility check: enter a site or brand, ask ChatGPT, Perplexity and Gemini buyer-style questions, then score mentions, citations and site readability.'
+          '免费 AI 可见性测评：提交官网或品牌名，我们以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，统计提及与引用，并检查官网能否被 AI 读取。完成后联系你交付报告。云端智荐',
+          'Free AI visibility audit: apply with your site or brand. Our team asks ChatGPT, Perplexity and Gemini buyer-style questions, then scores mentions and citations. We check AI readability and deliver the report.'
         ),
       };
     case 'about':

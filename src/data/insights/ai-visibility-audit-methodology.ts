@@ -5,7 +5,7 @@ export const aiVisibilityAuditMethodology: Insight = {
   topic: 'audit',
   author: 'founder',
   publishedAt: '2026-10-08',
-  updatedAt: '2026-12-03',
+  updatedAt: '2026-12-04',
   keywords: {
     zh: ['AI 可见性测评', 'GEO 检测', '品牌在 ChatGPT 中的排名', 'AI 搜索可见性怎么测'],
     en: ['AI visibility audit', 'GEO audit methodology', 'how to measure brand visibility in ChatGPT'],
@@ -59,18 +59,17 @@ export const aiVisibilityAuditMethodology: Insight = {
 
 ## 为什么一次测评只是基线
 
-同一个问题，AI 每次的回答都可能不同。公开测评默认每题只问一次，以控制联网提问的成本；多问几次可以减少偶然回答带来的偏差，但无论问几次，结果都只是一次快照。要判断趋势，应该用同一组问题定期复测，这也是我们 [GEO 服务](/services/geo) 每月复测的原因。
+同一个问题，AI 每次的回答都可能不同。本站的免费测评默认每题只问一次，以控制联网提问的成本；多问几次可以减少偶然回答带来的偏差，但无论问几次，结果都只是一次快照。要判断趋势，应该用同一组问题定期复测，这也是我们 [GEO 服务](/services/geo) 每月复测的原因。
 
 ## 测评的局限
 
 - **只是快照**：AI 的回答会随时间、地区、账号与模型版本变化，一次测评不能代表长期表现。
 - **平台范围**：自动测评目前覆盖 ChatGPT、Perplexity、Gemini 三个平台；豆包、DeepSeek、Kimi、腾讯元宝等国内平台暂未纳入自动测评。
 - **问题由模型生成**：买家问题按识别出的行业与市场自动生成，未必覆盖你最关心的采购场景。正式项目会和你一起确定固定问题集。
-- **结果复用**：为控制成本，同一官网（或同一品牌名）24 小时内的测评会复用最近一次的真实结果。
 
 ## 下一步
 
-想知道自己的品牌在 AI 回答里的位置，可以直接[做一次免费测评](/audit)；看懂报告后仍不确定怎么改，可以预约诊断会，由顾问逐项解读。
+想知道自己的品牌在 AI 回答里的位置，可以在 /audit [提交免费测评申请](/audit)；我们完成测评后联系你交付报告。看懂报告后仍不确定怎么改，可以预约诊断会，由顾问逐项解读。
 
 ## 参考资料
 
@@ -87,7 +86,7 @@ export const aiVisibilityAuditMethodology: Insight = {
       },
       {
         q: '测评需要多长时间？',
-        a: '通常几分钟内完成。页面会实时显示进度和每一次提问的状态，最长约 5 分钟。',
+        a: '提交申请后，我们通常 1 个工作日内联系你。测评本身约 1～3 分钟，由顾问在后台发起；页面不会即时显示进度或结果。',
       },
       {
         q: '为什么我的品牌在测评里没有被提到？',
@@ -144,18 +143,17 @@ Total = AI part × 70% + site readability × 30%. 75 or above is "performing wel
 
 ## Why one audit is only a baseline
 
-AI answers vary from one run to the next. The public audit asks each question once by default to keep the cost of live queries down. Asking several times reduces the effect of a single random answer, but however many times you ask, the result is still a snapshot. To see a trend, re-test with the same question set at regular intervals, which is why our [GEO service](/services/geo) re-tests every month.
+AI answers vary from one run to the next. The free audit asks each question once by default to keep the cost of live queries down. Asking several times reduces the effect of a single random answer, but however many times you ask, the result is still a snapshot. To see a trend, re-test with the same question set at regular intervals, which is why our [GEO service](/services/geo) re-tests every month.
 
 ## Limits
 
 - **A snapshot**: AI answers change with time, region, account and model version, so one audit does not represent long-term performance.
 - **Platform coverage**: the automated audit currently covers ChatGPT, Perplexity and Gemini. Chinese platforms such as Doubao, DeepSeek, Kimi and Tencent Yuanbao are not yet included.
 - **Model-written questions**: buyer questions are generated from the detected industry and market, and may miss the purchase scenarios you care about most. In a project, we agree a fixed question set with you.
-- **Reused results**: to control cost, audits of the same website (or brand name) within 7 days reuse the latest live result.
 
 ## Next step
 
-To see where your brand stands in AI answers, [run a free audit](/audit). If you are unsure what to change after reading the report, book a diagnosis call and an advisor will walk you through it.
+To see where your brand stands in AI answers, [apply for a free audit](/audit); we run it and contact you with the report. If you are unsure what to change after reading the report, book a diagnosis call and an advisor will walk you through it.
 
 ## Sources
 
@@ -172,7 +170,7 @@ To see where your brand stands in AI answers, [run a free audit](/audit). If you
       },
       {
         q: 'How long does the audit take?',
-        a: 'Usually a few minutes. The page shows progress and the status of every question live, and it takes about 5 minutes at most.',
+        a: 'We usually contact you within one business day after you apply. The audit itself takes a few minutes once an adviser starts it; the page does not show live progress or results.',
       },
       {
         q: 'Why was my brand not mentioned?',

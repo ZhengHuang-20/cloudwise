@@ -24,7 +24,7 @@ export const CityView: React.FC<{ slug: string }> = ({ slug }) => {
       >
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
           <Link href={path('/audit')} className="btn btn-primary btn-lg">
-            {t('先做免费 AI 可见性检测', 'Run the free AI visibility check')}
+            {t('先申请免费 AI 可见性测评', 'Apply for the free AI visibility check')}
           </Link>
           <button type="button" onClick={openBooking} className="btn btn-secondary btn-lg">
             {t('预约诊断会', 'Book a diagnosis call')}
@@ -45,12 +45,12 @@ export const CityView: React.FC<{ slug: string }> = ({ slug }) => {
           <h2 className="text-title-2">{t('先看基线，再决定下一步', 'See the baseline before the next step')}</h2>
           <p className="mx-auto mt-3 max-w-xl text-body text-label-secondary">
             {t(
-              '免费的 AI 可见性检测会以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，并检查官网能否被 AI 读取。',
+              '免费的 AI 可见性测评申请会以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，并检查官网能否被 AI 读取。',
               'The free AI visibility check asks ChatGPT, Perplexity and Gemini questions as an overseas buyer would, and checks whether AI can read your website.'
             )}
           </p>
           <Link href={path('/audit')} className="btn btn-primary mt-6">
-            {t('开始检测', 'Start the check')}
+            {t('申请测评', 'Apply for the audit')}
           </Link>
         </section>
       </div>

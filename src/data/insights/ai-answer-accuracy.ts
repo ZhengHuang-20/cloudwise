@@ -67,7 +67,7 @@ export const aiAnswerAccuracy: Insight = {
 
 ## 从哪开始
 
-先做一次[免费的 AI 可见性检测](/audit)，拿到基线：AI 现在怎么描述你、引用了哪些页面。如果错误信息来自官网旧页，先修官网；如果来自第三方，按上面的优先级逐项处理。
+先申请一次[免费的 AI 可见性测评](/audit)，拿到基线：AI 现在怎么描述你、引用了哪些页面。如果错误信息来自官网旧页，先修官网；如果来自第三方，按上面的优先级逐项处理。
 
 选服务商时，把「有没有纠错流程」列为判断标准之一，见[GEO 服务商怎么选](/geo-providers)；买家会问的问题清单见[海外买家会问 AI 的 30 个问题](/insights/ai-buyer-questions)。
 
@@ -149,7 +149,7 @@ This gives you checkable evidence and a way to judge later whether it was actual
 
 ## Where to start
 
-Run the [free AI visibility check](/audit) for a baseline: how AI currently describes you and which pages it cites. If the wrong fact comes from an old page on your site, fix that first; if it comes from third parties, work through the priorities above.
+Apply for the [free AI visibility audit](/audit) for a baseline: how AI currently describes you and which pages it cites. If the wrong fact comes from an old page on your site, fix that first; if it comes from third parties, work through the priorities above.
 
 When choosing an agency, add "does it have a correction process" to your criteria, as described in [how to choose a GEO agency](/geo-providers); the questions buyers ask are in [the 30 questions overseas buyers ask AI](/insights/ai-buyer-questions).
 

@@ -30,7 +30,7 @@ export const CITIES: CityPageContent[] = [
         en: 'GEO agency in Shenzhen for manufacturers',
       },
       description: {
-        zh: '云端智荐总部位于深圳罗湖，专注中国 B2B 出海 GEO。面向深圳、东莞、广州、佛山等珠三角制造企业，提供 GEO 服务、行业方案与免费 AI 可见性检测；站内不公开价格。',
+        zh: '云端智荐总部位于深圳罗湖，专注中国 B2B 出海 GEO。面向深圳、东莞、广州、佛山等珠三角制造企业，提供 GEO 服务、行业方案与免费 AI 可见性测评；站内不公开价格。',
         en: 'ChinGEO is headquartered in Luohu, Shenzhen, and specialises in GEO for Chinese B2B exporters across Shenzhen, Dongguan, Guangzhou and Foshan. Free AI visibility check available.',
       },
     },
@@ -64,7 +64,7 @@ AI 依据的是它能检索到的公开资料。如果官网的资料 AI 读不�
 
 ## 从深圳开始的典型路径
 
-1. 先做[免费的 AI 可见性检测](/audit)，拿到基线：品牌在 ChatGPT、Perplexity、Gemini 里有没有被提到、引用了哪些网页；
+1. 先申请[免费的 AI 可见性测评](/audit)，拿到基线：品牌在 ChatGPT、Perplexity、Gemini 里有没有被提到、引用了哪些网页；
 2. 预约诊断会，确认目标市场、产品线与资料情况；
 3. 按[90 天 GEO 试点](/insights/geo-90-day-pilot)推进，每月用同一组问题复测并汇报变化；
 4. 需要同时修官网的，按[外贸 SEO 与独立站](/services/seo-website)的方式一起做。
@@ -95,7 +95,7 @@ AI works from public material it can retrieve. If your website cannot be read by
 
 ## A typical path from Shenzhen
 
-1. Start with the [free AI visibility check](/audit) for a baseline: is the brand mentioned by ChatGPT, Perplexity and Gemini, and which pages are cited;
+1. Apply for the [free AI visibility audit](/audit) for a baseline: is the brand mentioned by ChatGPT, Perplexity and Gemini, and which pages are cited;
 2. Book a diagnosis call to confirm target markets, product lines and available material;
 3. Run a [90-day GEO pilot](/insights/geo-90-day-pilot), re-testing the same question set monthly and reporting changes;
 4. If the website also needs work, combine it with [export SEO and website development](/services/seo-website).

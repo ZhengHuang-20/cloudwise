@@ -132,7 +132,7 @@ function body(route: Route, lang: Lang): string[] {
         ...SERVICES.map((s) => entry(pick(s.title, lang), `/services/${s.slug}`, pick(s.oneLiner, lang), lang)),
         '',
         `## ${t('工具', 'Tools')}`,
-        entry(t('AI 可见性测评（免费）', 'AI visibility audit (free)'), '/audit', desc({ kind: 'audit' }), lang),
+        entry(t('AI 可见性测评（免费，提交申请）', 'AI visibility audit (free, by application)'), '/audit', desc({ kind: 'audit' }), lang),
         entry(t('方案规划', 'Project planner'), '/configurator', desc({ kind: 'configurator' }), lang),
         '',
         `## ${t('案例', 'Case studies')}`,
@@ -389,8 +389,8 @@ function body(route: Route, lang: Lang): string[] {
       const method = findInsight('ai-visibility-audit-methodology');
       return [
         t(
-          '在线工具：在页面上输入官网域名或品牌名即可开始，需要留下联系人姓名与手机号，几分钟内出报告。',
-          'An online tool: enter a website domain or brand name on the page to start. A contact name and mobile number are required, and the report is ready within minutes.'
+          '申请流程：在页面上提交官网域名或品牌名、联系人姓名与手机号。我们会在后台发起测评，通常 1 个工作日内通过手机号联系并交付 PDF 报告；页面不会即时出结果。',
+          'How it works: submit a website domain or brand name, a contact name and a mobile number. Our team then runs the audit and usually contacts you within one business day with the PDF report. Results are not shown instantly on the page.'
         ),
         '',
         `## ${t('测评做什么', 'What the audit does')}`,
@@ -462,7 +462,7 @@ export function pageMarkdown(route: Route, lang: Lang): string | null {
       `${BRAND.en} (${BRAND.zh}): ${TAGLINE.en}. The site does not publish prices; costs are discussed through the project planner and a diagnosis call.`
     ),
     '',
-    `- ${t('免费 AI 可见性测评', 'Free AI visibility audit')}: ${link('/audit', lang)}`,
+    `- ${t('AI 可见性测评（免费，提交申请）', 'AI visibility audit (free, by application)')}: ${link('/audit', lang)}`,
     `- ${t('全站导读', 'Site guide for LLMs')}: ${absoluteUrl('/llms.txt')}`,
     ...CONTACTS.map((c) => (lang === 'en' ? `- ${c.titleEn}: ${c.nameEn}, +86 ${c.phone}` : `- ${c.title}：${c.name}，手机 ${c.phone}`)),
   ];

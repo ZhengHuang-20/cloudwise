@@ -145,7 +145,7 @@ Next.js 的页面默认是服务端组件，可以在服务端取数据、渲染
 
 ## 怎么开始
 
-1. 先做一次 [AI 可见性测评](/audit)，看现有网站在抓取、正文、结构化数据和 AI 回答里的表现。
+1. 先申请一次 [AI 可见性测评](/audit)，看现有网站在抓取、正文、结构化数据和 AI 回答里的表现。
 2. 对照上面六个问题，确认自己是否真的需要定制。
 3. 需要的话，看 [外贸独立站服务](/services/seo-website) 的交付内容与验收方式；还在比较不同建站形式的，可以先读课程 [独立站、平台店铺和电子画册官网的区别](/academy/website/a-1-1)。`,
     faqs: [
@@ -288,7 +288,7 @@ Case in point: for [Aikang Medical](/cases/ak-medical) we built a new English ov
 
 ## Where to start
 
-1. Run the [AI visibility audit](/audit) to see how your current site does on crawling, readable text, structured data and AI answers.
+1. Apply for the [AI visibility audit](/audit) to see how your current site does on crawling, readable text, structured data and AI answers.
 2. Go through the six questions above and decide whether you really need a custom build.
 3. If you do, see what the [export website service](/services/seo-website) delivers and how it's accepted. If you're still comparing site types, start with the lesson on [independent sites vs platform stores vs e-brochure sites](/academy/website/a-1-1).`,
     faqs: [

@@ -78,6 +78,8 @@ export interface Lead {
   extra: Record<string, string>;
   /** 这条线索来自 AI 可见性测评，可以查看对应报告 */
   hasAudit: boolean;
+  /** 这条线索提交了测评申请（报告可能还没生成） */
+  hasAuditRequest: boolean;
   /** 已分配的销售代表（姓名/手机号），未分配为空 */
   assigneeName: string;
   assigneePhone: string;

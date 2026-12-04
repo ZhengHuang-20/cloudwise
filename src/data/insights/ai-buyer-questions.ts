@@ -93,7 +93,7 @@ GEO 不是猜「AI 喜欢什么词」，而是回答买家真正会问的问题�
 
 问题清单不是一次性任务，而是持续的内容地图：买家怎么问，官网就怎么答，AI 才更容易引用你。具体怎么改官网，见[AI 搜索优化怎么做](/insights/ai-search-optimization-guide)；AI 把品牌信息说错时怎么修正，见[AI 品牌信息纠错流程](/insights/ai-answer-accuracy)。
 
-需要更细的行业做法，可以看[制造业](/solutions/manufacturing)、[光伏](/solutions/solar-pv)、[储能](/solutions/energy-storage)、[机械设备](/solutions/machinery)、[汽车零部件](/solutions/auto-parts)、[PCB 与电子制造](/solutions/pcb-electronics)的行业方案；先看现状可以直接做[免费的 AI 可见性检测](/audit)。
+需要更细的行业做法，可以看[制造业](/solutions/manufacturing)、[光伏](/solutions/solar-pv)、[储能](/solutions/energy-storage)、[机械设备](/solutions/machinery)、[汽车零部件](/solutions/auto-parts)、[PCB 与电子制造](/solutions/pcb-electronics)的行业方案；先看现状可以直接申请[免费的 AI 可见性测评](/audit)。
 
 ## 参考资料
 
@@ -195,7 +195,7 @@ You can save the list for your own use: [download the 30-question checklist (Mar
 
 The list is not a one-off task but a content map: answer the way buyers ask, and AI is more likely to cite you. For how to change the website, see [how to do AI search optimization](/insights/ai-search-optimization-guide); for correcting wrong brand facts, see [the AI answer correction process](/insights/ai-answer-accuracy).
 
-For industry specifics, see the plans for [manufacturing](/solutions/manufacturing), [solar](/solutions/solar-pv), [energy storage](/solutions/energy-storage), [machinery](/solutions/machinery), [auto parts](/solutions/auto-parts) and [PCB and electronics](/solutions/pcb-electronics). To see where you stand, run the [free AI visibility check](/audit).
+For industry specifics, see the plans for [manufacturing](/solutions/manufacturing), [solar](/solutions/solar-pv), [energy storage](/solutions/energy-storage), [machinery](/solutions/machinery), [auto parts](/solutions/auto-parts) and [PCB and electronics](/solutions/pcb-electronics). To see where you stand, apply for the [free AI visibility audit](/audit).
 
 ## Sources
 

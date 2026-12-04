@@ -248,7 +248,7 @@ AI 联网回答时，常常先检索搜索引擎的结果，所以页面要先�
 - 不编造数据、案例或客户评价，没有授权的客户信息不公开；
 - 账号用你的企业主体注册，内容与数据归你，见[网站、内容、数据和账号归谁](/insights/chingeo-asset-ownership)。
 
-想先看看现状，[做一次免费的 AI 可见性测评](/audit)；怎么评估任何一家服务商，见[GEO 服务商怎么选](/insights/geo-agency-selection)。`,
+想先看看现状，[申请一次免费的 AI 可见性测评](/audit)；怎么评估任何一家服务商，见[GEO 服务商怎么选](/insights/geo-agency-selection)。`,
       en: `## What GEO services are
 
 GEO (Generative Engine Optimization) is the work of making sure that when overseas buyers ask AI, your brand can be found, described accurately and listed as a source. It also goes by AI SEO, AI search optimization and LLM optimization; they all mean the same thing. It covers the platforms overseas buyers use: ChatGPT, Perplexity, Gemini, Google AI Overviews and Microsoft Copilot. For where each platform finds its material and which crawler to allow, see [AI platform optimization](/ai-platforms); for the concept and how it differs from AEO, see the glossary entries [GEO](/glossary/geo) and [AEO](/glossary/aeo).
@@ -328,7 +328,7 @@ When AI answers with live search, it often retrieves search engine results first
 - No invented data, cases or reviews, and no customer details published without permission;
 - Accounts are registered under your company, and the content and data are yours; see [who owns the website, content, data and accounts](/insights/chingeo-asset-ownership).
 
-To see where you stand, [run a free AI visibility audit](/audit). To evaluate any provider, see [how to choose a GEO agency](/insights/geo-agency-selection).`,
+To see where you stand, [apply for a free AI visibility audit](/audit). To evaluate any provider, see [how to choose a GEO agency](/insights/geo-agency-selection).`,
     },
   },
   {

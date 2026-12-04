@@ -88,7 +88,7 @@ AI 回答这类问题时，会去检索它能读到的公开资料，挑出**能
 - 官网、LinkedIn、展会名录上的公司信息一致
 - robots.txt 放行 GPTBot、OAI-SearchBot、PerplexityBot 等 AI 爬虫
 
-想知道你的官网现在能不能被 AI 读到，先[做一次免费测评](/audit)。我们的[出海 GEO 服务](/services/geo)按这套方法交付，产品页的通用写法见[外贸官网产品页 6 项自查清单](/insights/ai-supplier-search-product-page-checklist)。`,
+想知道你的官网现在能不能被 AI 读到，先[申请一次免费测评](/audit)。我们的[出海 GEO 服务](/services/geo)按这套方法交付，产品页的通用写法见[外贸官网产品页 6 项自查清单](/insights/ai-supplier-search-product-page-checklist)。`,
     faqs: [
       {
         q: '储能企业做 GEO，最先该做什么？',
@@ -182,7 +182,7 @@ Project coverage in trade media (such as Energy-Storage.news or PV Magazine's st
 - Consistent company details on the website, LinkedIn and trade-fair listings
 - robots.txt allows AI crawlers such as GPTBot, OAI-SearchBot and PerplexityBot
 
-To see whether AI can read your site today, [run a free audit](/audit). Our [export GEO service](/services/geo) follows this method, and the general product page rules are in the [six-point product page checklist](/insights/ai-supplier-search-product-page-checklist).`,
+To see whether AI can read your site today, [apply for a free audit](/audit). Our [export GEO service](/services/geo) follows this method, and the general product page rules are in the [six-point product page checklist](/insights/ai-supplier-search-product-page-checklist).`,
     faqs: [
       {
         q: 'What should a storage company do first for GEO?',

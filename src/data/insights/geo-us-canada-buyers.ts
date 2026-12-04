@@ -71,7 +71,7 @@ export const geoUsCanadaBuyers: Insight = {
 4. **补齐可查证的第三方来源**：认证数据库、行业协会、行业媒体；
 5. **每月复测**，对照基线看变化。
 
-我们的[出海 GEO 服务](/services/geo)覆盖这些工作；想先知道自己在 AI 回答里的位置，可以[做一次免费测评](/audit)。想先理解概念，读术语 [GEO](/glossary/geo)；关于独立站本身的选择，见[外贸独立站什么时候需要 Next.js 定制开发](/insights/b2b-website-platform-choice)。`,
+我们的[出海 GEO 服务](/services/geo)覆盖这些工作；想先知道自己在 AI 回答里的位置，可以[申请一次免费测评](/audit)。想先理解概念，读术语 [GEO](/glossary/geo)；关于独立站本身的选择，见[外贸独立站什么时候需要 Next.js 定制开发](/insights/b2b-website-platform-choice)。`,
     faqs: [
       {
         q: '做美国市场和加拿大市场，要分开做吗？',
@@ -149,7 +149,7 @@ Each should have a clear answer on your pages, so buyers do not have to email yo
 4. **Add verifiable third-party sources**: certification databases, trade associations, trade media.
 5. **Re-test monthly** and compare with the baseline.
 
-Our [export GEO service](/services/geo) covers this work. To see where you stand in AI answers first, [run a free audit](/audit). For the concept, read the glossary entry on [GEO](/glossary/geo); for the website itself, see [when a B2B website needs a custom Next.js build](/insights/b2b-website-platform-choice).`,
+Our [export GEO service](/services/geo) covers this work. To see where you stand in AI answers first, [apply for a free audit](/audit). For the concept, read the glossary entry on [GEO](/glossary/geo); for the website itself, see [when a B2B website needs a custom Next.js build](/insights/b2b-website-platform-choice).`,
     faqs: [
       {
         q: 'Do we need to handle the US and Canada separately?',

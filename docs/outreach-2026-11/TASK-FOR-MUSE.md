@@ -51,13 +51,10 @@
 
 ## 复测与验证
 
-站外动作做了一轮后，用生产测评复测一次（免费，几分钟）：
+站外动作做了一轮后，请 root 在生产后台复测一次：
 
-```bash
-curl -s -X POST https://chingeo.com/api/public/audits \
-  -H 'content-type: application/json' \
-  -d '{"target":"chingeo.com","contactName":"<姓名>","contactPhone":"<11 位手机号>"}'
-# 然后轮询 https://chingeo.com/api/public/audits/<id>，看总分/提及率/引用率变化
-```
+- 公开接口 `POST /api/public/audits` 现在只提交测评申请，**不再返回报告，也没有公开的轮询接口**；
+- 由 root 在后台「测评申请」里点「开始测评」，完成后查看并下载 PDF / Markdown / JSON；
+- 在 `/audit` 页面提交申请也可以，但同样需要顾问在后台发起。
 
 对比基线：`docs/research-2026-11/ai-baseline-2026-11-30.md`。

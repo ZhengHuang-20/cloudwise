@@ -1,6 +1,6 @@
 /**
  * AI 可见性测评的接口封装与类型，与服务端 src/server/audit.ts 的 AuditReport 对应。
- * 测评是异步任务：startAudit 创建，getAudit 轮询。提交必须带联系人姓名与手机号（服务端会入库）。
+ * 公开流程只有 applyForAudit：客户提交申请，后台顾问手动发起测评后再联系交付。
  */
 import { api } from './api';
 
@@ -153,12 +153,42 @@ export const parseAuditInput = (input: string): { domain: string } | { brand: st
   return { brand };
 };
 
-/** 返回任务 id；24 小时内测过的目标返回 cached，仍需轮询一次拿到报告。 */
-export const startAudit = (input: { target: string; contactName: string; contactPhone: string }) =>
-  api<{ id: string; cached?: boolean }>('/api/public/audits', {
+/** 后台「测评申请」的一行：客户提交的申请 + 对应测评任务的当前状态 */
+export interface AuditRequest {
+  id: number;
+  target: string;
+  targetKey: string;
+  domain: string;
+  brand: string;
+  contactName: string;
+  contactPhone: string;
+  customerNote: string;
+  adminNote: string;
+  status: 'pending' | 'running' | 'done' | 'failed' | 'delivered' | 'cancelled';
+  auditId: string | null;
+  leadId: number | null;
+  auditStatus: AuditJob['status'] | null;
+  auditMode: AuditReport['mode'] | null;
+  score: number | null;
+  level: string;
+  auditError: string;
+  reportBrand: string;
+  createdAt: string;
+  updatedAt: string;
+  deliveredAt: string | null;
+}
+
+/**
+ * 提交测评申请（不发起测评、不返回报告）。后台顾问会手动发起测评，完成后联系客户交付。
+ * 同一手机号 24 小时内对同一目标重复提交时返回已有申请（duplicate=true）。
+ */
+export const applyForAudit = (input: {
+  target: string;
+  contactName: string;
+  contactPhone: string;
+  note?: string;
+}) =>
+  api<{ id: number; duplicate?: boolean }>('/api/public/audits', {
     method: 'POST',
     body: { ...input, website: '' },
   });
-
-export const getAudit = (id: string) => api<AuditJob>(`/api/public/audits/${id}`);
-

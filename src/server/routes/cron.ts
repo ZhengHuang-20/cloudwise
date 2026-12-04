@@ -4,7 +4,7 @@
  * 依次检查目标，第一个超过 MONITOR_INTERVAL_DAYS 天（默认 7）没有测过的才测，所以每个目标大约每周测一次。
  *
  * 只接受带 Authorization: Bearer <CRON_SECRET> 的请求（Vercel 调用定时任务时自动带上），没配 CRON_SECRET 时拒绝执行。
- * 不写线索、不占公开测评的每日额度；费用约为一次公开测评（平台数 × 8 个问题 × AUDIT_SAMPLES）。
+ * 不写线索、不占后台「开始测评」的每日额度；费用约为一次后台测评（平台数 × 8 个问题 × AUDIT_SAMPLES）。
  */
 import { after } from 'next/server';
 import { runAudit } from '../audit';

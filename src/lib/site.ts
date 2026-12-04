@@ -112,7 +112,7 @@ export const BILIBILI_VIDEOS: Record<string, string> = {
  */
 export const PAGE_UPDATED = {
   /** 首页 */
-  home: '2026-12-03',
+  home: '2026-12-04',
   /** 服务列表与服务详情页 */
   services: '2026-12-03',
   /** 案例列表、案例详情与行业方案页 */
@@ -132,7 +132,7 @@ export const PAGE_UPDATED = {
   /** 术语列表与术语页 */
   glossary: '2026-12-03',
   /** AI 可见性测评页 */
-  audit: '2026-11-29',
+  audit: '2026-12-04',
   /** 关于页 */
   about: '2026-11-22',
   /** 方案规划页（/configurator）与方案空间 */

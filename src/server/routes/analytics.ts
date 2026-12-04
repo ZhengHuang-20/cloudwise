@@ -290,7 +290,7 @@ export const CN_OFFSET_MS = 8 * 3600 * 1000;
 
 const LEAD_STATUSES = new Set(['new', 'contacted', 'qualified', 'closed', 'invalid']);
 const LEAD_COLS = `id, name, phone, email, company, message, source_page, status, note, created_at,
-  channel, source, utm_campaign, landing_path, country, audit_id, extra,
+  channel, source, utm_campaign, landing_path, country, audit_id, audit_request_id, extra,
   assignee_name, assignee_phone, assigned_at`;
 
 /** 测评提交产生的线索，留言以此开头（audit_id 出现之前的线索靠它识别） */
@@ -316,7 +316,9 @@ const leadJSON = (r: any) => ({
   assigneeName: r.assignee_name ?? '',
   assigneePhone: r.assignee_phone ?? '',
   assignedAt: r.assigned_at ?? null,
-  hasAudit: !!r.audit_id || String(r.message).startsWith(AUDIT_LEAD_PREFIX),
+  // 新流程的申请在发起测评前还没有 audit_id；旧线索靠留言前缀识别
+  hasAudit: !!r.audit_id || (String(r.message).startsWith(AUDIT_LEAD_PREFIX) && !r.audit_request_id),
+  hasAuditRequest: !!r.audit_request_id,
 });
 
 export const siteLeads = withSite(async (req, _u, siteId) => {
@@ -350,9 +352,11 @@ export const siteLeads = withSite(async (req, _u, siteId) => {
 export const leadAudit = withSite(async (_req, _u, siteId, params) => {
   const leadId = pathID(params.leadId);
   if (!leadId) return apiError(404, 'not_found', '线索不存在');
-  const lead = await queryOne(`SELECT message, audit_id FROM leads WHERE id = $1 AND site_id = $2`, [leadId, siteId]);
+  const lead = await queryOne(`SELECT message, audit_id, audit_request_id FROM leads WHERE id = $1 AND site_id = $2`, [leadId, siteId]);
   if (!lead) return apiError(404, 'not_found', '线索不存在');
   let id: string | null = lead.audit_id;
+  // 新流程：申请已提交但顾问还没发起测评时，没有报告可看
+  if (!id && lead.audit_request_id) return apiError(404, 'not_ready', '这份测评申请还没有生成报告');
   if (!id && String(lead.message).startsWith(AUDIT_LEAD_PREFIX)) {
     const input = parseAuditInput(String(lead.message).slice(AUDIT_LEAD_PREFIX.length));
     if (input) {

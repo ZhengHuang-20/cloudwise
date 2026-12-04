@@ -18,7 +18,7 @@ import {
   type TableColumnsType,
 } from 'antd';
 import { Download } from 'lucide-react';
-import { AuditResult } from '../home/VisibilityAudit';
+import { AuditResult } from '../home/AuditResult';
 import type { AuditJob } from '../../lib/audit';
 import { api, formatTime } from '../../lib/api';
 import { CONTACTS } from '../../data/contactsData';
@@ -198,7 +198,7 @@ const LeadDrawer: React.FC<{
             <p className="whitespace-pre-wrap break-words rounded-[10px] bg-surface-raised px-4 py-3">{lead.message || '（未填写）'}</p>
           </section>
 
-          {lead.hasAudit && (
+          {lead.hasAudit ? (
             <section>
               <h3 className="mb-2 text-caption text-label-secondary">AI 可见性测评</h3>
               <Button block onClick={() => setReportOpen(true)}>
@@ -206,7 +206,14 @@ const LeadDrawer: React.FC<{
               </Button>
               <AuditReportDrawer siteId={siteId} leadId={reportOpen ? lead.id : null} onClose={() => setReportOpen(false)} />
             </section>
-          )}
+          ) : lead.hasAuditRequest ? (
+            <section>
+              <h3 className="mb-2 text-caption text-label-secondary">AI 可见性测评</h3>
+              <p className="text-caption text-label-secondary">
+                测评申请已提交，报告生成后会在这里出现查看入口。顾问可在「测评申请」里发起测评。
+              </p>
+            </section>
+          ) : null}
 
           <section>
             <h3 className="mb-2 text-caption text-label-secondary">跟进备注</h3>

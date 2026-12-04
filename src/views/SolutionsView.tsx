@@ -26,7 +26,7 @@ export const SolutionsView: React.FC = () => {
       >
         <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
           <Link href={path('/audit')} className="btn btn-primary btn-lg">
-            {t('先做免费 AI 可见性检测', 'Run the free AI visibility check')}
+            {t('先申请免费 AI 可见性测评', 'Apply for the free AI visibility check')}
           </Link>
           <button type="button" onClick={openBooking} className="btn btn-secondary btn-lg">
             {t('预约诊断会', 'Book a diagnosis call')}

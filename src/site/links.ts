@@ -70,7 +70,7 @@ export const lessonPath = (lessonId: string) => {
 };
 
 /** 后台的子页面（与 src/views/console/ConsoleContext 的 Section 对应） */
-export const CONSOLE_SECTIONS = ['overview', 'leads', 'install', 'orgs', 'users', 'sites', 'audits'] as const;
+export const CONSOLE_SECTIONS = ['overview', 'leads', 'install', 'orgs', 'users', 'sites', 'requests', 'audits'] as const;
 
 // ---------- Route → URL ----------
 

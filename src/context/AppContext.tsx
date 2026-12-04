@@ -124,19 +124,8 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
       }))
     );
 
-    setDiagnoses(
-      read<DiagnosisRecord[]>(LOCAL_STORAGE_KEYS.DIAGNOSES, () => [
-        {
-          id: 'diag-demo-1',
-          toolType: 'ai_visibility',
-          toolName: t('AI 可见性测评', 'AI visibility audit'),
-          score: 62,
-          summary: t('在“看不见”与“不被信”卡点存在显著薄弱项，建议首选 SEO + GEO 获客组合。', 'Clear weak points in the “invisible” and “not trusted” bottlenecks. Start with the SEO + GEO lead-generation package.'),
-          date: new Date(Date.now() - 3600000 * 48).toLocaleDateString(),
-          details: {},
-        },
-      ])
-    );
+    // 测评改为申请制后，站内不再生成本地测评记录；历史记录仍从 localStorage 读取
+    setDiagnoses(read<DiagnosisRecord[]>(LOCAL_STORAGE_KEYS.DIAGNOSES, () => []));
 
     const proposals = read<SavedProposal[]>(LOCAL_STORAGE_KEYS.PROPOSALS, () => [
       {
@@ -158,7 +147,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
     setLeadActivities(
       read<LeadActivity[]>(LOCAL_STORAGE_KEYS.ACTIVITIES, () => [
         { id: 'act-1', action: t('完成课时：1.1 独立站与电子画册区别', 'Completed lesson 1.1: independent site vs e-brochure site'), scoreDelta: 1, timestamp: t('1天前', '1 day ago') },
-        { id: 'act-2', action: t('完成 AI 可见性测评', 'Completed the AI visibility audit'), scoreDelta: 10, timestamp: t('2天前', '2 days ago') },
+        { id: 'act-2', action: t('提交 AI 可见性测评申请', 'Applied for the AI visibility audit'), scoreDelta: 10, timestamp: t('2天前', '2 days ago') },
         { id: 'act-3', action: t('配置获客组合方案草案', 'Set up a lead-growth package draft'), scoreDelta: 15, timestamp: t('今天', 'Today') },
       ])
     );

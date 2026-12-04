@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { App as AntApp, Button, Card, Drawer, Dropdown, Empty, Input, Popconfirm, Select, Skeleton, Table, Tag } from 'antd';
+import { App as AntApp, Button, Card, Drawer, Dropdown, Input, Popconfirm, Select, Table, Tag } from 'antd';
 import { ChevronDown, Download, Eye, ShieldBan } from 'lucide-react';
 import { api, formatTime } from '../../../lib/api';
-import type { AuditJob } from '../../../lib/audit';
-import { AuditResult } from '../../home/VisibilityAudit';
+import { useConsole } from '../ConsoleContext';
 import { PageTitle } from '../parts';
+import { AuditReportDrawer } from './AuditReportDrawer';
 
 interface AuditRow {
   id: string;
@@ -29,37 +29,6 @@ const STATUS: Record<AuditRow['status'], { text: string; color?: string }> = {
 
 const PAGE_SIZE = 20;
 
-const ReportDrawer: React.FC<{ id: string | null; onClose: () => void }> = ({ id, onClose }) => {
-  const [job, setJob] = useState<AuditJob | null>(null);
-  const [error, setError] = useState('');
-  useEffect(() => {
-    if (!id) return;
-    setJob(null);
-    setError('');
-    let alive = true;
-    api<AuditJob>(`/api/admin/audits/${id}`)
-      .then((j) => alive && setJob(j))
-      .catch((e) => alive && setError(e.message));
-    return () => {
-      alive = false;
-    };
-  }, [id]);
-  return (
-    <Drawer open={!!id} onClose={onClose} size={Math.min(1100, window.innerWidth)} title="AI 可见性测评报告">
-      {error ? (
-        <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={error} />
-      ) : !job ? (
-        <Skeleton active />
-      ) : job.report ? (
-        <AuditResult report={job.report} />
-      ) : (
-        <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={job.status === 'failed' ? `测评未完成：${job.error || '失败'}` : '测评仍在进行中'} />
-      )}
-    </Drawer>
-  );
-};
-
-
 const KIND_LABEL: Record<'phone' | 'ip' | 'domain', string> = { phone: '手机号', ip: 'IP', domain: '域名' };
 
 interface AuditBlock {
@@ -78,7 +47,7 @@ interface RecentSubmission {
 }
 
 /** 管理员：防滥用限制名单（限制手机号 / IP / 域名）与最近 7 天提交最多的来源。 */
-const AuditGuardsDrawer: React.FC<{ open: boolean; onClose: () => void }> = ({ open, onClose }) => {
+export const AuditGuardsDrawer: React.FC<{ open: boolean; onClose: () => void }> = ({ open, onClose }) => {
   const { message } = AntApp.useApp();
   const [blocks, setBlocks] = useState<AuditBlock[]>([]);
   const [recent, setRecent] = useState<RecentSubmission[]>([]);
@@ -131,9 +100,9 @@ const AuditGuardsDrawer: React.FC<{ open: boolean; onClose: () => void }> = ({ o
   };
 
   return (
-    <Drawer open={open} onClose={onClose} width={Math.min(760, window.innerWidth)} title="免费测评限制名单">
+    <Drawer open={open} onClose={onClose} size={Math.min(760, window.innerWidth)} title="测评申请限制名单">
       <p className="mb-3 text-caption text-label-secondary">
-        已默认限制：同一手机号 24 小时最多 2 次、同一 IP 24 小时最多 5 次、同一 IP 每小时最多 4 次（登录客户不受限）。被限制的访客会看到「当前无法提供免费测评，请预约诊断会沟通」。
+        已默认限制：同一手机号 24 小时最多 2 次、同一 IP 24 小时最多 5 次、同一 IP 每小时最多 4 次。被限制的访客会看到「当前无法受理新的测评申请，请预约诊断会沟通」。
       </p>
       <div className="mb-4 flex flex-wrap gap-2">
         <Select
@@ -221,6 +190,7 @@ const AuditGuardsDrawer: React.FC<{ open: boolean; onClose: () => void }> = ({ o
 /** 管理员：全部测评项目，查看并下载每份报告。 */
 export const AuditsPanel: React.FC = () => {
   const { message } = AntApp.useApp();
+  const { go } = useConsole();
   const [rows, setRows] = useState<AuditRow[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
@@ -249,7 +219,13 @@ export const AuditsPanel: React.FC = () => {
 
   return (
     <>
-      <PageTitle title="测评报告" description="全部 AI 可见性测评项目。可查看每份报告，并下载为 PDF（完整报告）、Markdown 或 JSON。" />
+      <PageTitle
+        title="测评记录"
+        description="全部 AI 可见性测评任务（含定时自测）。客户提交的测评在「测评申请」里发起与交付；这里可查看每份报告并下载 PDF、Markdown 或 JSON。"
+        extra={
+          <Button onClick={() => go('requests')}>去测评申请</Button>
+        }
+      />
       <Card variant="borderless" styles={{ body: { padding: 0 } }}>
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-separator p-4">
           <div className="w-full sm:w-72">
@@ -332,7 +308,7 @@ export const AuditsPanel: React.FC = () => {
           ]}
         />
       </Card>
-      <ReportDrawer id={viewId} onClose={() => setViewId(null)} />
+      <AuditReportDrawer id={viewId} onClose={() => setViewId(null)} />
       <AuditGuardsDrawer open={guardsOpen} onClose={() => setGuardsOpen(false)} />
     </>
   );

@@ -252,7 +252,7 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
 - 只检查搜索引擎，不看 AI 爬虫能否访问；
 - 把一次测试结果说成「长期稳定推荐」。
 
-先看现状可以做一次[免费的 AI 可见性检测](/audit)；细分行业做法见[机械设备与机床](/insights/geo-industrial-machinery)、[PCB 与电子制造](/insights/geo-electronics-pcb)、[汽车零部件](/insights/geo-auto-parts)。`,
+先看现状可以申请一次[免费的 AI 可见性测评](/audit)；细分行业做法见[机械设备与机床](/insights/geo-industrial-machinery)、[PCB 与电子制造](/insights/geo-electronics-pcb)、[汽车零部件](/insights/geo-auto-parts)。`,
     faqs: [
       {
         q: '制造业做 GEO 和做外贸 SEO 有什么区别？',
@@ -327,7 +327,7 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
 - 写「最高效率」这类无法核对的表述；
 - 没有说明质保与衰减的计算口径。
 
-可先做[AI 可见性检测](/audit)看现状；更多细节见[光伏组件与逆变器企业怎么做 GEO](/insights/geo-solar-pv)。`,
+可先申请[AI 可见性测评](/audit)看现状；更多细节见[光伏组件与逆变器企业怎么做 GEO](/insights/geo-solar-pv)。`,
     faqs: [
       {
         q: '光伏企业做 GEO，最先补什么？',
@@ -402,7 +402,7 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
 - 电池护照等法规要求停留在宣传语；
 - 不区分电芯、模组与系统层级的认证。
 
-可先做[AI 可见性检测](/audit)；细节见[储能与锂电池企业怎么做 GEO](/insights/geo-energy-storage-batteries)。`,
+可先申请[AI 可见性测评](/audit)；细节见[储能与锂电池企业怎么做 GEO](/insights/geo-energy-storage-batteries)。`,
     faqs: [
       {
         q: '储能企业做 GEO，认证怎么写才有效？',
@@ -477,7 +477,7 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
 - 售后承诺没有服务网点与备件依据；
 - 把一次测试结果说成「长期稳定」。
 
-可先做[AI 可见性检测](/audit)；细节见[机械设备与机床企业怎么做 GEO](/insights/geo-industrial-machinery)。`,
+可先申请[AI 可见性测评](/audit)；细节见[机械设备与机床企业怎么做 GEO](/insights/geo-industrial-machinery)。`,
     faqs: [
       {
         q: '机械设备做 GEO 和做产品册有什么区别？',
@@ -552,7 +552,7 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
 - 认证范围与型号对不上；
 - 使用他人商标或「原厂品质」等误导性表述。
 
-可先做[AI 可见性检测](/audit)；细节见[汽车零部件企业怎么做 GEO](/insights/geo-auto-parts)。`,
+可先申请[AI 可见性测评](/audit)；细节见[汽车零部件企业怎么做 GEO](/insights/geo-auto-parts)。`,
     faqs: [
       {
         q: 'OE 号和适配数据要怎么公开？',
@@ -627,7 +627,7 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
 - 打样与量产能力混在一起写；
 - 环保声明没有检测依据。
 
-可先做[AI 可见性检测](/audit)；细节见[PCB 与电子制造企业怎么做 GEO](/insights/geo-electronics-pcb)。`,
+可先申请[AI 可见性测评](/audit)；细节见[PCB 与电子制造企业怎么做 GEO](/insights/geo-electronics-pcb)。`,
     faqs: [
       {
         q: 'PCB 工艺能力怎么写成 AI 能读的形式？',

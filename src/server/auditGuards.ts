@@ -1,5 +1,5 @@
 /**
- * 免费测评的防滥用：提交记录（按手机号/IP 限额）与限制名单（管理员封禁手机号、IP、域名）。
+ * 测评申请的防滥用：提交记录（按手机号/IP 限额）与限制名单（管理员封禁手机号、IP、域名）。
  * 所有状态都写在数据库里（Serverless 实例之间不共享内存），接口见 `/api/admin/audits/blocks`。
  */
 import { exec, query, queryOne } from './db';

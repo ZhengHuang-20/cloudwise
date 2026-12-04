@@ -54,7 +54,7 @@ When AI writes an answer, it does not show thousands of blue links. It gives a c
             'GEO works by building structured evidence, modelling decision-makers and placing content on third-party authoritative sources, so that when a large model compares options it has solid grounds to recommend your brand.',
         },
       ],
-      nextStepLabel: 'Take the AI visibility audit',
+      nextStepLabel: 'Apply for the AI visibility audit',
     },
     'lesson-c-1-2': {
       title: '1.2 What GEO is: how it differs from SEO and how they connect',
@@ -89,7 +89,7 @@ SEO is the water channel; GEO is the knowledge that flows together into the sea.
       ],
       executiveTakeaway:
         'The six-step loop turns the vague idea of "AI recommendation" into an engineered project that can be scheduled, measured and accepted every month.',
-      nextStepLabel: 'Take the AI visibility audit',
+      nextStepLabel: 'Apply for the AI visibility audit',
     },
     'lesson-c-10-2': {
       title: '10.2 Case study: explaining the basis of Aikang Medical’s data',

@@ -72,7 +72,7 @@ export const multilingualGeo: Insight = {
 
 先定一个语言与一个国家市场，做三件事：母语首页与产品页、按当地标准整理的认证与检测页、hreflang 与分语言 sitemap。然后用当地语言问 AI 与搜索，记录基线。
 
-需要建站与多语言技术底座的，见[外贸 SEO 与独立站](/services/seo-website)；hreflang 的写法见[什么是 hreflang](/glossary/hreflang)；先看现状可以做[免费的 AI 可见性检测](/audit)。
+需要建站与多语言技术底座的，见[外贸 SEO 与独立站](/services/seo-website)；hreflang 的写法见[什么是 hreflang](/glossary/hreflang)；先看现状可以申请[免费的 AI 可见性测评](/audit)。
 
 ## 参考资料
 
@@ -155,7 +155,7 @@ Start with one language: get URLs, hreflang, native content, local evidence and 
 
 Pick one language and one country market, then do three things: a native-quality homepage and product pages, certification and testing pages organised to local standards, and hreflang plus per-language sitemaps. Then ask AI and search in the local language and record a baseline.
 
-For the website and multilingual technical foundation, see [export SEO and website development](/services/seo-website); for hreflang implementation, see [what hreflang is](/glossary/hreflang); to see where you stand, run the [free AI visibility check](/audit).
+For the website and multilingual technical foundation, see [export SEO and website development](/services/seo-website); for hreflang implementation, see [what hreflang is](/glossary/hreflang); to see where you stand, apply for the [free AI visibility audit](/audit).
 
 ## Sources
 

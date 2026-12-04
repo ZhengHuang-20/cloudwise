@@ -780,9 +780,9 @@ function finishReport(rep: AuditReport, unbrandedAnswers: number) {
 
   if (!site && rep.mode === 'sample') {
     // 未配置模型，没有真的去查官网
-    issues.push('官网：只输入了品牌名，本次未做官网检查；输入官网域名可获得完整测评');
+    issues.push('官网：只提供了品牌名，本次未做官网检查；补充官网域名后可重新测评');
   } else if (!site) {
-    issues.push(`官网：AI 联网搜索没有找到 ${brand} 的官网，本次未做官网检查；输入官网域名可获得完整测评`);
+    issues.push(`官网：AI 联网搜索没有找到 ${brand} 的官网，本次未做官网检查；补充官网域名后可重新测评`);
   } else if (!site.reachable) {
     issues.push('官网：' + orDefault(site.error ?? '', '无法访问') + '，AI 爬虫同样无法读取');
   } else {
@@ -808,7 +808,7 @@ function finishReport(rep: AuditReport, unbrandedAnswers: number) {
   rep.findings = [...issues, ...goods].slice(0, 7);
 
   if (!site && rep.mode === 'sample') {
-    rep.recommendation = '建议输入官网域名重新测评，同时检查官网能否被 AI 读取。';
+    rep.recommendation = '建议补充官网域名后重新测评，同时检查官网能否被 AI 读取。';
   } else if (!site) {
     rep.recommendation =
       'AI 没能找到你的官网，这本身就是问题：海外买家向 AI 提问时，AI 也很难把你和官网对应起来。建议先建设或完善英文官网，再做 GEO 信源建设。';

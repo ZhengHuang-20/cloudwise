@@ -72,7 +72,7 @@ AI 更愿意引用独立来源：行业目录、协会、认证机构数据库�
 - 证据链：只使用企业可公开、可核对的资料，见[出海 GEO 服务](/services/geo)；
 - 不承诺结果：页面与合同都不写「保证推荐」「保证排名」；
 - 资产归属：见[网站、内容、数据和账号归谁](/insights/chingeo-asset-ownership)；合同里要写清的交付、验收、归属与退出，见[GEO 服务合同](/insights/geo-service-contract)；
-- 基线：可以先做一次[免费的 AI 可见性检测](/audit)；
+- 基线：可以先申请一次[免费的 AI 可见性测评](/audit)；
 - 第三方来源：交付清单里登记来源网址与日期，不采购、不伪造；
 - 费用：站内不公开价格，费用构成与两种合作方式见 [GEO 优化多少钱](/geo-pricing)。
 
@@ -125,7 +125,7 @@ AI prefers independent sources: industry directories, associations, certificatio
 - Evidence chain: only material the company can publish and check, as described in [export GEO services](/services/geo);
 - No promises: neither the website nor the contract says "guaranteed recommendation" or "guaranteed ranking";
 - Ownership: see [who owns the website, content, data and accounts](/insights/chingeo-asset-ownership); what the contract should state is in [the GEO services contract checklist](/insights/geo-service-contract);
-- Baseline: start with a [free AI visibility check](/audit);
+- Baseline: start with a [free AI visibility audit](/audit);
 - Third-party sources: the delivery register records source URLs and dates; we never buy or fabricate them;
 - Cost: prices are not published; what drives cost and the two models are in [how much GEO costs](/geo-pricing).
 

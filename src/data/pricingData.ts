@@ -78,7 +78,7 @@ GEO 不承诺时间表。通常的节奏是：先做基线测评，第 2 个月�
 
 ## 下一步
 
-可以先用[免费的 AI 可见性检测](/audit)看基线，再决定预算怎么花；周期与交付物见[90 天 GEO 试点交付什么](/insights/geo-90-day-pilot)，指标定义见[GEO 效果怎么衡量](/insights/how-to-measure-geo-results)，选型标准见[GEO 服务商怎么选](/geo-providers)。`,
+可以先申请[免费的 AI 可见性测评](/audit)看基线，再决定预算怎么花；周期与交付物见[90 天 GEO 试点交付什么](/insights/geo-90-day-pilot)，指标定义见[GEO 效果怎么衡量](/insights/how-to-measure-geo-results)，选型标准见[GEO 服务商怎么选](/geo-providers)。`,
     en: `## Why prices are not published
 
 Every company has different target markets, product lines, website readiness and publishable material. A diagnosis first, then a scope and quote, is clearer than naming a number up front and adding to it later. This site publishes no amounts and no budget ranges; a tailored quote follows the diagnosis call.
@@ -122,7 +122,7 @@ At acceptance, ask for: the deliverable list, the raw answers and cited URLs per
 
 ## Next step
 
-Start with the [free AI visibility check](/audit) to see the baseline, then decide where the budget should go. The schedule and deliverables are in [what a 90-day GEO pilot delivers](/insights/geo-90-day-pilot), the metrics in [how to measure GEO results](/insights/how-to-measure-geo-results), and the selection criteria in [how to choose a GEO agency](/geo-providers).`,
+Apply for the [free AI visibility audit](/audit) to see the baseline, then decide where the budget should go. The schedule and deliverables are in [what a 90-day GEO pilot delivers](/insights/geo-90-day-pilot), the metrics in [how to measure GEO results](/insights/how-to-measure-geo-results), and the selection criteria in [how to choose a GEO agency](/geo-providers).`,
   },
   faqs: [
     {

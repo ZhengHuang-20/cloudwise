@@ -82,7 +82,7 @@ PV Magazine、PV Tech 等行业媒体的报道、独立检测机构（如 PVEL �
 - 至少 3 个电站案例页，写清型号与并网时间
 - 供应链追溯说明与审计材料一致
 
-想知道 AI 现在怎么描述你的品牌，先[做一次免费测评](/audit)。我们的[出海 GEO 服务](/services/geo)会按目标国家整理问题集与证据；面向北美市场的通用注意事项见[面向美国、加拿大采购商做 GEO](/insights/geo-us-canada-buyers)。`,
+想知道 AI 现在怎么描述你的品牌，先[申请一次免费测评](/audit)。我们的[出海 GEO 服务](/services/geo)会按目标国家整理问题集与证据；面向北美市场的通用注意事项见[面向美国、加拿大采购商做 GEO](/insights/geo-us-canada-buyers)。`,
     faqs: [
       {
         q: '光伏企业的认证页为什么要按国家做？',
@@ -170,7 +170,7 @@ Coverage in trade media such as PV Magazine and PV Tech, published results from 
 - At least three project pages with models and grid connection dates
 - Traceability statements consistent with audit material
 
-To see how AI describes your brand today, [run a free audit](/audit). Our [export GEO service](/services/geo) builds the question set and evidence for each target country; general rules for North America are in [GEO for US and Canadian buyers](/insights/geo-us-canada-buyers).`,
+To see how AI describes your brand today, [apply for a free audit](/audit). Our [export GEO service](/services/geo) builds the question set and evidence for each target country; general rules for North America are in [GEO for US and Canadian buyers](/insights/geo-us-canada-buyers).`,
     faqs: [
       {
         q: 'Why organise certification pages by country?',

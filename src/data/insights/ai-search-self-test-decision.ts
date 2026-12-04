@@ -131,7 +131,7 @@ export const aiSearchSelfTestDecision: Insight = {
 
 即便要找，也先让对方用你的问题当面测一轮，对比他的记录方式和你自己的是否一致。
 
-不想手动问，也可以先做一次 [AI 可见性测评](/audit)：它会以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，并检查官网能不能被 AI 读取，方法见[《AI 可见性测评怎么做》](/insights/ai-visibility-audit-methodology)。需要按固定问题集长期复测，可以了解 [GEO 服务](/services/geo)。`,
+不想手动问，也可以先申请一次 [AI 可见性测评](/audit)：它会以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，并检查官网能不能被 AI 读取，方法见[《AI 可见性测评怎么做》](/insights/ai-visibility-audit-methodology)。需要按固定问题集长期复测，可以了解 [GEO 服务](/services/geo)。`,
     faqs: [
       {
         q: '我们是小公司，没有专人，值得做 AI 搜索自测吗？',

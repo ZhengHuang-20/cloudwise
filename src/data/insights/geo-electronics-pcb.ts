@@ -89,7 +89,7 @@ UL 的认证可以在 UL 的公开认证数据库中按档案号查询，档案�
 - 行业质量体系写清证书编号与覆盖工厂
 - 公司信息在官网、LinkedIn 与展会名录一致
 
-先[做一次免费测评](/audit)，看看 AI 能不能读到你的工艺能力。我们的[出海 GEO 服务](/services/geo)会按工艺与目标行业整理问题集；工程师常在非工作时间询价，可以配合 [AI 智能客服](/services/ai-customer-service) 及时回复。产品页的通用写法见[外贸官网产品页 6 项自查清单](/insights/ai-supplier-search-product-page-checklist)。`,
+先[申请一次免费测评](/audit)，看看 AI 能不能读到你的工艺能力。我们的[出海 GEO 服务](/services/geo)会按工艺与目标行业整理问题集；工程师常在非工作时间询价，可以配合 [AI 智能客服](/services/ai-customer-service) 及时回复。产品页的通用写法见[外贸官网产品页 6 项自查清单](/insights/ai-supplier-search-product-page-checklist)。`,
     faqs: [
       {
         q: 'PCB 企业做 GEO，最重要的页面是哪一个？',
@@ -184,7 +184,7 @@ Trade media, IPC member directories, factory profiles on component distribution 
 - Sector quality systems with certificate numbers and plants covered
 - Consistent company details on the website, LinkedIn and trade-fair listings
 
-[Run a free audit](/audit) to see whether AI can read your capabilities. Our [export GEO service](/services/geo) builds the question set by process and target industry; engineers often ask for quotes outside your working hours, so pair it with [AI customer service](/services/ai-customer-service). General product page rules are in the [six-point product page checklist](/insights/ai-supplier-search-product-page-checklist).`,
+[Apply for a free audit](/audit) to see whether AI can read your capabilities. Our [export GEO service](/services/geo) builds the question set by process and target industry; engineers often ask for quotes outside your working hours, so pair it with [AI customer service](/services/ai-customer-service). General product page rules are in the [six-point product page checklist](/insights/ai-supplier-search-product-page-checklist).`,
     faqs: [
       {
         q: 'Which page matters most for a PCB company’s GEO?',

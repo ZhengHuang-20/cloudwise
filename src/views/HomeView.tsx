@@ -72,10 +72,10 @@ const TOOLS: {
     icon: Radar,
     title: { zh: 'AI 可见性测评', en: 'AI visibility audit' },
     desc: {
-      zh: '输入官网或品牌名，我们以海外买家身份向 AI 搜索提问，看看你会不会被推荐、卡在哪一步。',
-      en: 'Enter your website or brand name. We ask AI search engines questions as an overseas buyer would, and show whether you get recommended and where you drop off.',
+      zh: '提交官网或品牌名，我们以海外买家身份向 AI 搜索提问，完成测评后联系你交付报告。',
+      en: 'Submit your website or brand name. We ask AI search engines questions as an overseas buyer would, then contact you with the completed report.',
     },
-    link: { zh: '开始测评', en: 'Start the audit' },
+    link: { zh: '申请测评', en: 'Apply for the audit' },
   },
   {
     tab: 'configurator',
@@ -173,7 +173,7 @@ export const HomeView: React.FC = () => {
         </p>
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
           <button type="button" onClick={scrollToAudit} className="btn btn-primary btn-lg">
-            {t('免费做 AI 可见性测评', 'Run a free AI visibility audit')}
+            {t('申请免费 AI 测评', 'Apply for a free AI audit')}
           </button>
           <button type="button" onClick={openBookingModal} className="btn btn-secondary btn-lg">
             {t('预约诊断会', 'Book a diagnosis call')}
@@ -181,7 +181,7 @@ export const HomeView: React.FC = () => {
         </div>
       </section>
 
-      {/* ===================== 即时评估工具 ===================== */}
+      {/* ===================== 测评申请工具 ===================== */}
       <section id="audit" className="scroll-mt-20 pt-16 md:pt-20">
         <VisibilityAudit
           inputRef={auditInputRef}
@@ -389,13 +389,13 @@ export const HomeView: React.FC = () => {
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-intro text-label-secondary">
             {t(
-              '先做免费的 AI 可见性测评；想要人工解读，就预约 30 分钟诊断会，会后给出书面的改进清单。',
-              'Start with the free AI visibility audit. For a human read-through, book a 30-minute diagnosis call and receive a written improvement list afterwards.'
+              '先申请免费的 AI 可见性测评；拿到报告后想人工解读，就预约 30 分钟诊断会，会后给出书面的改进清单。',
+              'Apply for the free AI visibility audit first. For a human read-through, book a 30-minute diagnosis call and receive a written improvement list afterwards.'
             )}
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
             <button type="button" onClick={scrollToAudit} className="btn btn-primary btn-lg">
-              {t('开始 AI 可见性测评', 'Start the AI visibility audit')}
+              {t('申请 AI 可见性测评', 'Apply for the AI visibility audit')}
             </button>
             <button type="button" onClick={openBookingModal} className="btn btn-secondary btn-lg">
               {t('预约 30 分钟诊断会', 'Book a 30-minute diagnosis call')}

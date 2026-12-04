@@ -516,14 +516,13 @@ function mainEntities(route: Route, lang: Lang, pageUrl: string): Json[] {
       const method = findInsight('ai-visibility-audit-methodology');
       return [
         {
-          '@type': 'WebApplication',
-          '@id': `${pageUrl}#app`,
+          '@type': 'Service',
+          '@id': `${pageUrl}#service`,
           name: lang === 'en' ? 'AI visibility audit' : 'AI 可见性测评',
           description: meta.description,
-          applicationCategory: 'BusinessApplication',
-          operatingSystem: 'Web',
-          isAccessibleForFree: true,
+          serviceType: lang === 'en' ? 'AI visibility audit' : 'AI 可见性测评',
           provider: orgRef,
+          areaServed: 'Worldwide',
           url: pageUrl,
         },
         ...(method ? [faqPage(pageUrl, method[lang].faqs)] : []),

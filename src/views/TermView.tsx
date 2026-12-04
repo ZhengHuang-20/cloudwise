@@ -114,7 +114,7 @@ export const TermView: React.FC<{ slug: string; insights?: InsightSummary[] }> =
             {t('免费的 AI 可见性测评会检查技术底座，并测试 AI 是否会推荐你', 'The free AI visibility audit checks your technical foundation and tests whether AI recommends you')}
           </p>
           <Link href={path('/audit')} className="btn btn-primary mt-6">
-            {t('开始测评', 'Start the audit')}
+            {t('申请测评', 'Apply for the audit')}
           </Link>
         </section>
       </article>

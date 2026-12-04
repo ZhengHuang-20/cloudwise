@@ -79,7 +79,7 @@ export const packagingHardwareGeo: Insight = {
 
 先选一个主营品类，按上面的证据清单整理一页产品页，再用买家问题测一次基线。机械设备类的完整做法见[机械设备与机床企业怎么做 GEO](/insights/geo-industrial-machinery)与[机械设备行业方案](/solutions/machinery)；制造业通用方案见[制造业出海 GEO](/solutions/manufacturing)。
 
-想先看现状，可以[做一次免费测评](/audit)。
+想先看现状，可以[申请一次免费测评](/audit)。
 
 ## 参考资料
 
@@ -165,7 +165,7 @@ Packaging machinery, hardware tools and fasteners may have small search volumes 
 
 Pick one main category, organise a product page against the evidence checklist above, and test a baseline with buyer questions. For the full machinery approach, see [GEO for machinery and machine tool makers](/insights/geo-industrial-machinery) and the [machinery industry plan](/solutions/machinery); the general manufacturing plan is in [GEO for manufacturers](/solutions/manufacturing).
 
-To see where you stand, run the [free AI visibility check](/audit).
+To see where you stand, apply for the [free AI visibility audit](/audit).
 
 ## Sources
 

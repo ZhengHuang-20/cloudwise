@@ -381,7 +381,7 @@ const ALL_COURSES: Course[] = [
               }
             ],
             nextStep: {
-              label: '进入 AI 可见性测评',
+              label: '提交 AI 可见性测评申请',
               actionType: 'tool',
               targetId: 'tool-ai-visibility'
             }
@@ -425,7 +425,7 @@ const ALL_COURSES: Course[] = [
             executiveTakeaway: '六步闭环把虚无缥缈的“AI 推荐”变成了可排期、可量化、可月度验收的工程化项目。',
             videoUrl: '/videos/c/c-3-1.mp4',
             nextStep: {
-              label: '进入 AI 可见性测评',
+              label: '提交 AI 可见性测评申请',
               actionType: 'tool',
               targetId: 'tool-ai-visibility'
             }

@@ -84,7 +84,7 @@ IATF 16949 证书可以在 IATF 的全球监督数据库中查询，证书编号
 - IATF 16949、E-mark 等资质写清编号与范围
 - 公司名与零件号写法在官网、展会名录和渠道商目录一致
 
-先[做一次免费测评](/audit)，看看 AI 能不能读到你的零件数据。我们的[出海 GEO 服务](/services/geo)会按零件品类与目标市场整理问题集；关键词与页面规划可以配合 [外贸 SEO](/services/seo-website)。`,
+先[申请一次免费测评](/audit)，看看 AI 能不能读到你的零件数据。我们的[出海 GEO 服务](/services/geo)会按零件品类与目标市场整理问题集；关键词与页面规划可以配合 [外贸 SEO](/services/seo-website)。`,
     faqs: [
       {
         q: '汽配企业做 GEO，最重要的数据是什么？',
@@ -174,7 +174,7 @@ Trade-fair exhibitor pages (such as Automechanika or AAPEX), distributors' catal
 - IATF 16949, E-mark and other approvals with numbers and scope
 - Consistent company name and part number format on the website, trade-fair listings and distributor catalogues
 
-[Run a free audit](/audit) to see whether AI can read your parts data. Our [export GEO service](/services/geo) builds the question set by part category and market; keyword and page planning pairs with [export SEO](/services/seo-website).`,
+[Apply for a free audit](/audit) to see whether AI can read your parts data. Our [export GEO service](/services/geo) builds the question set by part category and market; keyword and page planning pairs with [export SEO](/services/seo-website).`,
     faqs: [
       {
         q: 'What data matters most for auto parts GEO?',

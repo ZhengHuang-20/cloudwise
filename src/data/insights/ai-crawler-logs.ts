@@ -84,7 +84,7 @@ UA 是客户端自己声明的，任何人都能写「我是 GPTBot」。重要�
 
 ## 从哪开始
 
-如果不想碰日志，可以先看两个地方：站长平台的抓取统计，以及[免费的 AI 可见性检测](/audit)（会检查 AI 爬虫能否访问官网、不执行 JavaScript 时有没有正文）。想系统排查抓取与收录，见[AI 爬虫是什么](/glossary/ai-crawlers)与[IndexNow](/glossary/indexnow)。
+如果不想碰日志，可以先看两个地方：站长平台的抓取统计，以及[免费的 AI 可见性测评](/audit)（提交申请后，会检查 AI 爬虫能否访问官网、不执行 JavaScript 时有没有正文）。想系统排查抓取与收录，见[AI 爬虫是什么](/glossary/ai-crawlers)与[IndexNow](/glossary/indexnow)。
 
 ## 参考资料
 
@@ -181,7 +181,7 @@ A User-Agent is a claim made by the client; anyone can write "GPTBot". For impor
 
 ## Where to start
 
-If log analysis is too much for now, start with two places: crawl statistics in each webmaster platform, and the [free AI visibility check](/audit) (which tests whether AI crawlers can access the site and whether body text exists without JavaScript). For a systematic crawl and indexing review, see [what AI crawlers are](/glossary/ai-crawlers) and [IndexNow](/glossary/indexnow).
+If log analysis is too much for now, start with two places: crawl statistics in each webmaster platform, and the [free AI visibility audit](/audit) (which tests whether AI crawlers can access the site and whether body text exists without JavaScript). For a systematic crawl and indexing review, see [what AI crawlers are](/glossary/ai-crawlers) and [IndexNow](/glossary/indexnow).
 
 ## Sources
 

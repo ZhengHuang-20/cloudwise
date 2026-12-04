@@ -154,7 +154,7 @@ const RecentLeads: React.FC<{ site: Site }> = ({ site }) => {
   );
 };
 
-/** AI 来源：GEO 效果的直接证据。没有数据时引导去做 AI 可见性测评。 */
+/** AI 来源：GEO 效果的直接证据。没有数据时引导去申请 AI 可见性测评。 */
 const AiCard: React.FC<{ site: Site; days: Days; stats: Stats; comparable: boolean }> = ({ site, days, stats, comparable }) => {
   const { current, previous } = stats;
   return (
@@ -180,7 +180,7 @@ const AiCard: React.FC<{ site: Site; days: Days; stats: Stats; comparable: boole
         <p className="text-center text-caption text-label-secondary">
           ChatGPT、Perplexity、Gemini 等推荐您的网站时，访问会出现在这里。
           <a className="link ml-1" href="/audit" target="_blank" rel="noreferrer">
-            做一次 AI 可见性测评
+            申请 AI 可见性测评
           </a>
         </p>
       }

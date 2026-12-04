@@ -93,7 +93,7 @@ AI 带来的询盘，只能靠多种来源信息拼起来，没有单一的准�
 
 每月复测一次，三个月看一次趋势，并与竞品对比：重点问题簇里提及率有没有高于基线，被引用的来源是官网还是第三方，AI 询盘占比有没有变化。哪个平台长期为零，就回头查技术底座，见[AI 是怎么挑选推荐供应商的](/insights/how-ai-picks-suppliers)。
 
-试点阶段每个指标怎么验收，见[90 天 GEO 试点交付什么](/insights/geo-90-day-pilot)。想先知道自己的基线，可以直接[做一次免费测评](/audit)；我们的[出海 GEO 服务](/services/geo)也按这套口径每月复测。想先理解概念，可以读术语 [GEO](/glossary/geo)。
+试点阶段每个指标怎么验收，见[90 天 GEO 试点交付什么](/insights/geo-90-day-pilot)。想先知道自己的基线，可以直接[申请一次免费测评](/audit)；我们的[出海 GEO 服务](/services/geo)也按这套口径每月复测。想先理解概念，可以读术语 [GEO](/glossary/geo)。
 
 ## 参考资料
 
@@ -199,7 +199,7 @@ Keep in mind that many AI referrals arrive with no source information and are lo
 
 Re-test monthly, review the trend every three months, and compare with competitors. Did mention rate in the priority question clusters rise above the baseline? Are the cited sources your site or third parties? Has the share of AI-referred enquiries moved? If one platform stays at zero, go back to the technical foundation; see [how AI picks suppliers](/insights/how-ai-picks-suppliers).
 
-How each metric is accepted in a pilot is covered in [what a 90-day GEO pilot delivers](/insights/geo-90-day-pilot). To see your own baseline first, [run a free audit](/audit). Our [export GEO service](/services/geo) also re-tests monthly on these definitions. For the concept itself, read the glossary entry on [GEO](/glossary/geo).
+How each metric is accepted in a pilot is covered in [what a 90-day GEO pilot delivers](/insights/geo-90-day-pilot). To see your own baseline first, [apply for a free audit](/audit). Our [export GEO service](/services/geo) also re-tests monthly on these definitions. For the concept itself, read the glossary entry on [GEO](/glossary/geo).
 
 ## Sources
 

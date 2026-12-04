@@ -31,8 +31,8 @@ export const HOME_FAQS: { q: Bi; a: Bi }[] = [
   {
     q: { zh: 'AI 可见性测评测什么？是免费的吗？', en: 'What does the AI visibility audit test, and is it free?' },
     a: {
-      zh: '免费。输入官网域名或品牌名，系统以海外买家的身份向 ChatGPT、Perplexity、Gemini 提问，统计你的品牌是否被提及、排在第几位、和哪些品牌一起被推荐；同时检查官网能否被 AI 读取，包括 AI 爬虫权限、不执行脚本时的正文、结构化数据、sitemap 与 llms.txt。',
-      en: 'It is free. Enter your website domain or brand name. The system asks ChatGPT, Perplexity and Gemini questions as an overseas buyer would, then reports whether your brand is mentioned, where it ranks and which brands are recommended alongside it. It also checks whether AI can read your website: AI crawler permissions, content without scripts, structured data, the sitemap and llms.txt.',
+      zh: '免费。提交官网或品牌名、联系人与手机号后，我们以海外买家的身份向 ChatGPT、Perplexity、Gemini 提问，统计你的品牌是否被提及、排在第几位、和哪些品牌一起被推荐；同时检查官网能否被 AI 读取，包括 AI 爬虫权限、不执行脚本时的正文、结构化数据、sitemap 与 llms.txt。测评由我们完成，通常 1 个工作日内联系你交付 PDF 报告；页面不直接显示结果。',
+      en: 'It is free. Submit your website or brand name, a contact name and a mobile number. Our team asks ChatGPT, Perplexity and Gemini questions as an overseas buyer would, then reports whether your brand is mentioned, where it ranks and which brands are recommended alongside it. It also checks whether AI can read your website: AI crawler permissions, content without scripts, structured data, the sitemap and llms.txt. We run the audit and usually contact you within one business day with the PDF report; results are not shown on the page.',
     },
   },
   {

@@ -89,7 +89,7 @@ export const aiSearchOptimizationGuide: Insight = {
 
 ## 从哪开始
 
-想先看现状，可以做一次[免费的 AI 可见性检测](/audit)；服务范围见[出海 GEO 服务](/services/geo)；怎么挑服务商见[GEO 服务商怎么选](/geo-providers)；外贸企业的完整做法见[外贸 GEO 优化是什么](/insights/export-geo-guide)。
+想先看现状，可以申请一次[免费的 AI 可见性测评](/audit)；服务范围见[出海 GEO 服务](/services/geo)；怎么挑服务商见[GEO 服务商怎么选](/geo-providers)；外贸企业的完整做法见[外贸 GEO 优化是什么](/insights/export-geo-guide)。
 
 ## 参考资料
 
@@ -194,7 +194,7 @@ Ten minutes a month: take ten fixed questions, ask them once each on three fixed
 
 ## Where to start
 
-To see where you stand, run the [free AI visibility check](/audit). Scope is in [export GEO services](/services/geo), provider selection in [how to choose a GEO agency](/geo-providers), and the full exporter playbook in [what export GEO optimization is](/insights/export-geo-guide).
+To see where you stand, apply for the [free AI visibility audit](/audit). Scope is in [export GEO services](/services/geo), provider selection in [how to choose a GEO agency](/geo-providers), and the full exporter playbook in [what export GEO optimization is](/insights/export-geo-guide).
 
 ## Sources
 

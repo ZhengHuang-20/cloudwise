@@ -83,7 +83,7 @@ AI 会挑能说明**加工能力、合规与服务**的来源。只写“高精�
 - Product 结构化数据，公司信息在官网、LinkedIn、展会名录一致
 - 经销商页面的参数与官网一致
 
-想知道 AI 现在怎么回答“你的设备在某国有没有售后”，先[做一次免费测评](/audit)。我们的[出海 GEO 服务](/services/geo)会按机型与目标市场整理问题集；询盘来了要及时回复，可以配合 [AI 智能客服](/services/ai-customer-service)。`,
+想知道 AI 现在怎么回答“你的设备在某国有没有售后”，先[申请一次免费测评](/audit)。我们的[出海 GEO 服务](/services/geo)会按机型与目标市场整理问题集；询盘来了要及时回复，可以配合 [AI 智能客服](/services/ai-customer-service)。`,
     faqs: [
       {
         q: '机械设备企业做 GEO，最容易漏掉什么？',
@@ -172,7 +172,7 @@ Coverage in trade media (such as Modern Machine Shop or MM Maschinenmarkt), prod
 - Product structured data; consistent company details on the website, LinkedIn and trade-fair listings
 - Dealer pages consistent with your own specs
 
-To see how AI answers "is there service for your machines in country X?" today, [run a free audit](/audit). Our [export GEO service](/services/geo) builds the question set by machine type and market; to answer enquiries quickly, pair it with [AI customer service](/services/ai-customer-service).`,
+To see how AI answers "is there service for your machines in country X?" today, [apply for a free audit](/audit). Our [export GEO service](/services/geo) builds the question set by machine type and market; to answer enquiries quickly, pair it with [AI customer service](/services/ai-customer-service).`,
     faqs: [
       {
         q: 'What do machinery companies most often miss in GEO?',

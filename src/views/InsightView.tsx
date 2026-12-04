@@ -132,13 +132,13 @@ export const InsightView: React.FC<{ insight: InsightPage }> = ({ insight }) => 
           <h2 className="text-title-2">{t('看看 AI 现在怎么介绍你', 'See how AI describes you today')}</h2>
           <p className="mx-auto mt-3 max-w-xl text-body text-label-secondary">
             {t(
-              '免费的 AI 可见性测评会以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，并检查官网的技术底座。',
+              '免费的 AI 可见性测评申请会以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，并检查官网的技术底座。',
               'The free AI visibility audit asks ChatGPT, Perplexity and Gemini questions as an overseas buyer would, and checks your website’s technical foundation.'
             )}
           </p>
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link href={path('/audit')} className="btn btn-primary">
-              {t('开始测评', 'Start the audit')}
+              {t('申请测评', 'Apply for the audit')}
             </Link>
             <button type="button" onClick={openBooking} className="btn btn-secondary">
               {t('预约诊断会', 'Book a diagnosis call')}

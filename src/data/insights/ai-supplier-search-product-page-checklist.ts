@@ -137,7 +137,7 @@ export const aiSupplierSearchProductPageChecklist: Insight = {
 
 注意：AI 没提到你，不一定是官网的问题；这次提到了，也不代表下次还会提到。这个测试的用处是找出“官网缺了什么”，不是给自己排名次。
 
-不想手动问，也可以做一次 [AI 可见性测评](/audit)：它会以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，并检查官网能不能被 AI 读取，方法见[《AI 可见性测评怎么做》](/insights/ai-visibility-audit-methodology)。需要按固定问题集长期复测、逐页补齐产品页信息，可以了解 [GEO 服务](/services/geo)。
+不想手动问，也可以申请一次 [AI 可见性测评](/audit)：它会以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，并检查官网能不能被 AI 读取，方法见[《AI 可见性测评怎么做》](/insights/ai-visibility-audit-methodology)。需要按固定问题集长期复测、逐页补齐产品页信息，可以了解 [GEO 服务](/services/geo)。
 
 说明：本文由 AI 辅助起草，实测内容来自云端智荐 2026 年 10 月 16 日的 Gemini 测试记录。`,
     faqs: [
