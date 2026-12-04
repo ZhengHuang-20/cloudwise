@@ -127,7 +127,8 @@ export async function createSession(req: NextRequest, userId: number): Promise<{
   return { csrf, cookie: sessionCookie(req, token, expires) };
 }
 
-async function loadUser(req: NextRequest): Promise<AuthedUser | null> {
+/** 当前会话对应的用户（含尚未改初始密码的），没有有效会话时返回 null */
+export async function loadUser(req: NextRequest): Promise<AuthedUser | null> {
   const token = req.cookies.get(SESSION_COOKIE)?.value;
   if (!token) return null;
   const sid = sha256Hex(token);

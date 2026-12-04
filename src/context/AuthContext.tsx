@@ -32,7 +32,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   useEffect(() => {
-    api<{ user: AuthUser }>('/api/auth/me')
+    api<{ user: AuthUser | null }>('/api/auth/me')
       .then((r) => apply(r.user))
       .catch((e) => {
         if (!(e instanceof ApiError)) console.warn(e);

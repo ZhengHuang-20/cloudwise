@@ -78,7 +78,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, openBookingModal, op
             className="flex shrink-0 items-center gap-2 text-label"
             aria-label={t('云端智荐首页', 'ChinGEO home')}
           >
-            <img src="/brand/logo-mark.png" alt="" width={32} height={28} className="h-7 w-auto" />
+            <img src="/brand/logo-mark-64.webp" srcSet="/brand/logo-mark-64.webp 2x, /brand/logo-mark-96.webp 3x" alt="" width={32} height={28} className="h-7 w-auto" />
             <span className="text-body font-semibold">{t('云端智荐', 'ChinGEO')}</span>
           </Link>
 

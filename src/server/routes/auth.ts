@@ -9,6 +9,7 @@ import {
   createSession,
   getDummyHash,
   hashPassword,
+  loadUser,
   LOCK_MINUTES,
   MAX_FAILED_LOGIN,
   userJSON,
@@ -70,7 +71,14 @@ export const login = route(async (req) => {
   );
 });
 
-export const me = authed(anyUser, async (_req, u) => json({ user: userJSON(u) }));
+// 官网每个页面都会查一次登录态（页眉显示「登录 / 客户后台」）。匿名访客是常态，返回 200 + user: null，
+// 不用 401：401 会在每位访客的浏览器控制台留下一条报错（PageSpeed「最佳做法」因此扣分）。
+// 需要登录的接口仍由 authed() 返回 401。
+export const me = route(async (req) => {
+  if (!db()) return dbUnavailable();
+  const u = await loadUser(req);
+  return json({ user: u ? userJSON(u) : null });
+});
 
 export const logout = authed(anyUser, async (req, u) => {
   await exec(`DELETE FROM sessions WHERE id = $1`, [u.sessionId]);

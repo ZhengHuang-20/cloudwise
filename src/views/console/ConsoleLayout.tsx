@@ -54,7 +54,7 @@ const Nav: React.FC<{ onPick: () => void; onGoHome: () => void }> = ({ onPick, o
   return (
     <div className="flex h-full flex-col">
       <div className="flex h-16 shrink-0 items-center gap-2.5 px-6">
-        <img src="/brand/logo-mark.png" alt="" className="h-7 w-auto" />
+        <img src="/brand/logo-mark-64.webp" srcSet="/brand/logo-mark-64.webp 2x, /brand/logo-mark-96.webp 3x" alt="" className="h-7 w-auto" />
         <span className="text-body font-semibold">云端智荐</span>
         <span className="rounded-full bg-fill px-2 py-0.5 text-caption leading-tight text-label-secondary">
           {isAdmin ? '管理' : '后台'}
