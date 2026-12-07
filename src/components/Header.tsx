@@ -1,49 +1,188 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ChevronDown, ChevronRight, Menu, User, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useLang } from '../context/LanguageContext';
-import { FOOTER_EXTRA, NAV_GROUPS, NAV_MORE, NAV_PRIMARY, NAV_SERVICES, type NavItem } from './navigation';
+import { NAV_BAR, NAV_CTA, isCurrent, isNavMenu, type NavItem, type NavMenu } from './navigation';
 import { LanguageSwitch } from './LanguageSwitch';
+import { SERVICE_IDENTITY } from './ui/serviceIdentity';
 
 interface HeaderProps {
-  /** 当前页面所属的导航项（地址的第一段，首页为 home） */
-  currentTab: string;
   openBookingModal: () => void;
   openMySpaceModal: () => void;
 }
 
-/** 点击导航后让链接失焦，否则 focus-within 会让展开的面板一直开着 */
-const blurTarget = (e: React.MouseEvent<HTMLElement>) => e.currentTarget.blur();
+/** 导航栏上的文字项（链接或下拉按钮）：当前所在的栏目为绿字加底部指示条 */
+const barClass = (active: boolean) =>
+  `relative flex items-center gap-1 px-3 text-caption whitespace-nowrap transition-colors duration-200 after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:transition-colors ${
+    active ? 'text-link after:bg-accent' : 'text-label-secondary after:bg-transparent hover:text-label'
+  }`;
 
-const TopLink: React.FC<{ item: NavItem; active: boolean; href: string; label: string; onNavigate: (e: React.MouseEvent<HTMLElement>) => void }> = ({
-  active,
-  href,
-  label,
-  onNavigate,
-}) => (
-  <Link
-    href={href}
-    onClick={onNavigate}
-    aria-current={active ? 'page' : undefined}
-    className={`relative flex items-center px-3 text-caption whitespace-nowrap transition-colors duration-200 after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:transition-colors ${
-      active ? 'text-link after:bg-accent' : 'text-label-secondary after:bg-transparent hover:text-label'
-    }`}
-  >
-    {label}
-  </Link>
-);
+/** 下拉面板与移动端菜单里的一项：服务项带识别图标，其余只有名称与一句话说明 */
+const MenuEntry: React.FC<{ item: NavItem; current: boolean; onNavigate: () => void; large?: boolean }> = ({ item, current, onNavigate, large }) => {
+  const { tb, path } = useLang();
+  const identity = item.service ? SERVICE_IDENTITY[item.service] : undefined;
+  return (
+    <Link
+      href={path(item.href)}
+      onClick={onNavigate}
+      aria-current={current ? 'page' : undefined}
+      className={`flex gap-3 rounded-control transition-colors hover:bg-canvas ${large ? 'py-2.5' : 'p-3'}`}
+    >
+      {identity && <identity.icon className={`mt-1 h-5 w-5 shrink-0 ${identity.text}`} aria-hidden="true" />}
+      <span className="min-w-0">
+        <span className={`block ${large ? 'text-title-3' : 'text-body font-semibold'} ${current ? 'text-link' : 'text-label'}`}>
+          {tb(item.fullLabel)}
+        </span>
+        <span className="mt-0.5 block text-caption text-label-secondary">{tb(item.desc)}</span>
+      </span>
+    </Link>
+  );
+};
 
-export const Header: React.FC<HeaderProps> = ({ currentTab, openBookingModal, openMySpaceModal }) => {
+/**
+ * 顶部导航的下拉菜单：鼠标悬停或点击打开；键盘可用 Enter / 空格 / ↓ 打开，Esc 关闭并把焦点还给按钮，
+ * 焦点移出或点击别处时关闭。面板一直在 HTML 里（隐藏时 visibility: hidden），爬虫能顺着链接发现页面。
+ */
+const NavDropdown: React.FC<{ menu: NavMenu; pathname: string }> = ({ menu, pathname }) => {
+  const { tb, path } = useLang();
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const closeTimer = useRef<number | undefined>(undefined);
+  // 鼠标悬停刚打开的菜单，紧接着的一次点击不应把它关掉
+  const openedByHover = useRef(false);
+  const active = [...menu.items, ...menu.extra].some((item) => isCurrent(item, pathname));
+  const twoColumns = menu.items.length === 4;
+
+  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
+
+  // 站内跳转后收起
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      buttonRef.current?.focus();
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (!wrapRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [open]);
+
+  // 只对鼠标做悬停展开；触屏的 pointerenter 紧跟着 click，会把刚打开的菜单又关掉
+  const onPointerEnter = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse') return;
+    window.clearTimeout(closeTimer.current);
+    if (!open) openedByHover.current = true;
+    setOpen(true);
+  };
+  const onPointerLeave = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse') return;
+    window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => {
+      openedByHover.current = false;
+      setOpen(false);
+    }, 150);
+  };
+  const onClick = () => {
+    if (openedByHover.current) {
+      openedByHover.current = false;
+      setOpen(true);
+      return;
+    }
+    setOpen((v) => !v);
+  };
+
+  const close = () => setOpen(false);
+
+  return (
+    <div
+      ref={wrapRef}
+      className="relative flex items-stretch"
+      onPointerEnter={onPointerEnter}
+      onPointerLeave={onPointerLeave}
+      onBlur={(e) => {
+        if (!wrapRef.current?.contains(e.relatedTarget as Node | null)) setOpen(false);
+      }}
+    >
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={onClick}
+        onKeyDown={(e) => {
+          if (e.key !== 'ArrowDown') return;
+          e.preventDefault();
+          setOpen(true);
+          requestAnimationFrame(() => panelRef.current?.querySelector<HTMLElement>('a')?.focus());
+        }}
+        className={barClass(active)}
+      >
+        {tb(menu.label)}
+        <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+      </button>
+
+      <div
+        id={panelId}
+        ref={panelRef}
+        className={`absolute left-0 top-full pt-2 transition-opacity duration-200 ${open ? 'visible opacity-100' : 'invisible opacity-0'}`}
+      >
+        <div
+          className={`rounded-card border border-hairline bg-surface p-2 shadow-[0_12px_32px_rgb(18_38_30/0.14)] ${
+            twoColumns ? 'w-[38rem]' : 'w-80'
+          }`}
+        >
+          <ul className={twoColumns ? 'grid grid-cols-2 gap-1' : 'space-y-1'}>
+            {menu.items.map((item) => (
+              <li key={item.href}>
+                <MenuEntry item={item} current={isCurrent(item, pathname)} onNavigate={close} />
+              </li>
+            ))}
+          </ul>
+          {menu.extra.length > 0 && (
+            <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-2 border-t border-separator px-3 pb-2 pt-4">
+              {menu.extra.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={path(item.href)}
+                    onClick={close}
+                    aria-current={isCurrent(item, pathname) ? 'page' : undefined}
+                    className="link text-caption"
+                  >
+                    {tb(item.fullLabel)}
+                    <ChevronRight />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const Header: React.FC<HeaderProps> = ({ openBookingModal, openMySpaceModal }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { user } = useAuth();
   const { t, tb, path } = useLang();
-  // 服务入口共用同一个 tab（services），要按完整地址判断哪一项是当前页
+  // 英文站的页面物理上在 /en 下，按不带前缀的地址判断当前页
   const pathname = (usePathname() ?? '/').replace(/^\/en(?=\/|$)/, '') || '/';
-  const isHere = (item: NavItem) =>
-    item.id === 'services' ? pathname === item.href || pathname.startsWith(`${item.href}/`) : currentTab === item.id;
-  const moreActive = NAV_MORE.some(isHere) || currentTab === 'about';
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -82,79 +221,25 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, openBookingModal, op
             <span className="text-body font-semibold">{t('云端智荐', 'ChinGEO')}</span>
           </Link>
 
-          {/* 桌面导航：三项核心服务直接列出，悬停或聚焦时展开简介；学习与规划类入口收进「更多」 */}
+          {/* 桌面导航：服务 ▾ · 案例 · 行业方案 · 资源 ▾ · 关于 */}
           <nav aria-label={t('主导航', 'Main navigation')} className="hidden flex-1 items-stretch justify-center self-stretch lg:flex">
-            <div className="group flex items-stretch">
-              {NAV_SERVICES.map((item) => (
-                <TopLink key={item.href} item={item} active={isHere(item)} href={path(item.href)} label={tb(item.label)} onNavigate={blurTarget} />
-              ))}
-              <div className="invisible absolute inset-x-0 top-full border-b border-hairline bg-surface opacity-0 transition-opacity duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                <div className="layout-wide py-6">
-                  <ul className="grid gap-4 xl:grid-cols-3 lg:grid-cols-3">
-                    {NAV_SERVICES.map((item) => (
-                      <li key={item.href}>
-                        <Link
-                          href={path(item.href)}
-                          onClick={blurTarget}
-                          className="block h-full rounded-card p-4 transition-colors hover:bg-canvas"
-                        >
-                          <span className="block text-title-3">{tb(item.fullLabel)}</span>
-                          <span className="mt-2 block text-caption text-label-secondary">{tb(item.intro)}</span>
-                          <ul className="mt-3 space-y-1.5">
-                            {item.points.map((point) => (
-                              <li key={point.zh} className="flex gap-2 text-caption text-label-secondary">
-                                <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-brand" aria-hidden="true" />
-                                {tb(point)}
-                              </li>
-                            ))}
-                          </ul>
-                          <span className="link mt-3 text-caption">
-                            {t('了解详情', 'Learn more')}
-                            <ChevronRight />
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="mt-2 px-4 text-caption">
-                    <Link href={path('/services')} onClick={blurTarget} className="link">
-                      {t('查看全部服务与案例数据', 'All services and case data')}
-                      <ChevronRight />
-                    </Link>
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {NAV_PRIMARY.map((item) => (
-              <TopLink key={item.href} item={item} active={isHere(item)} href={path(item.href)} label={tb(item.label)} onNavigate={blurTarget} />
-            ))}
-
-            <div className="group relative flex items-stretch">
-              <button
-                type="button"
-                aria-haspopup="true"
-                className={`flex items-center gap-1 px-3 text-caption whitespace-nowrap transition-colors duration-200 ${
-                  moreActive ? 'text-link' : 'text-label-secondary hover:text-label'
-                }`}
-              >
-                {t('更多', 'More')}
-                <ChevronDown className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <ul className="invisible absolute left-1/2 top-full w-72 -translate-x-1/2 rounded-card border border-hairline bg-surface p-2 opacity-0 transition-opacity duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                {[...NAV_MORE, ...FOOTER_EXTRA.map((x) => ({ id: 'about', href: x.href, label: x.label, fullLabel: x.label, desc: { zh: '公司主体与团队', en: 'Company and team' } }))].map((item) => (
-                  <li key={item.href}>
-                    <Link href={path(item.href)} onClick={blurTarget} className="block rounded-control px-3 py-2 hover:bg-canvas">
-                      <span className="block text-body">{tb(item.fullLabel)}</span>
-                      <span className="block text-caption text-label-secondary">{tb(item.desc)}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            {NAV_BAR.map((entry) =>
+              isNavMenu(entry) ? (
+                <NavDropdown key={entry.id} menu={entry} pathname={pathname} />
+              ) : (
+                <Link
+                  key={entry.href}
+                  href={path(entry.href)}
+                  aria-current={isCurrent(entry, pathname) ? 'page' : undefined}
+                  className={barClass(isCurrent(entry, pathname))}
+                >
+                  {tb(entry.label)}
+                </Link>
+              )
+            )}
           </nav>
 
-          {/* 右侧操作 */}
+          {/* 右侧：语言与登录是安静的文字链接，唯一的按钮是「免费测评」 */}
           <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-0">
             <LanguageSwitch variant="text" className="hidden sm:inline-flex" />
 
@@ -162,9 +247,9 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, openBookingModal, op
               {user ? t('客户后台', 'Client console') : t('登录', 'Sign in')}
             </Link>
 
-            <button type="button" onClick={openBookingModal} className="btn btn-primary btn-sm">
-              {t('预约诊断', 'Book a call')}
-            </button>
+            <Link href={path(NAV_CTA.href)} onClick={closeMenu} className="btn btn-primary btn-sm">
+              {tb(NAV_CTA.label)}
+            </Link>
 
             <button
               type="button"
@@ -192,59 +277,54 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, openBookingModal, op
 
       {/* 移动端全屏菜单：必须放在 header 之外——header 的 backdrop-filter 会成为 fixed 子元素的定位容器 */}
       {isMenuOpen && (
-        <div
-          id="mobile-menu"
-          className="fixed inset-x-0 bottom-0 top-13 z-[45] overflow-y-auto bg-canvas animate-fade-in lg:hidden"
-        >
-          <nav aria-label={t('主导航', 'Main navigation')} className="layout-wide pb-12 pt-6">
-            <Link
-              href={path('/')}
-              onClick={closeMenu}
-              aria-current={currentTab === 'home' ? 'page' : undefined}
-              className={`block py-2 text-title-2 ${currentTab === 'home' ? 'text-label' : 'text-label-secondary'}`}
-            >
-              {t('首页', 'Home')}
-            </Link>
-
-            {NAV_GROUPS.map((group) => (
-              <div key={group.title.zh} className="mt-8">
-                <p className="text-caption text-label-secondary">{tb(group.title)}</p>
-                <ul className="mt-2">
-                  {group.items.map((item) => {
-                    const isActive = isHere(item);
-                    return (
+        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-13 z-[45] overflow-y-auto bg-canvas animate-fade-in lg:hidden">
+          <nav aria-label={t('主导航', 'Main navigation')} className="layout-wide pb-12 pt-2">
+            {/* 与桌面导航同序：下拉菜单展开成分组，直达链接是单独一行 */}
+            {NAV_BAR.map((entry) =>
+              isNavMenu(entry) ? (
+                <div key={entry.id} className="border-b border-separator py-5">
+                  <p className="text-caption text-label-secondary">{tb(entry.label)}</p>
+                  <ul className="mt-1">
+                    {entry.items.map((item) => (
                       <li key={item.href}>
-                        <Link
-                          href={path(item.href)}
-                          onClick={closeMenu}
-                          aria-current={isActive ? 'page' : undefined}
-                          className="block w-full py-2.5 text-left"
-                        >
-                          <span className={`block text-title-2 ${isActive ? 'text-label' : 'text-label-secondary'}`}>
-                            {tb(item.fullLabel)}
-                          </span>
-                          <span className="mt-0.5 block text-caption text-label-secondary">{tb(item.desc)}</span>
-                        </Link>
+                        <MenuEntry item={item} current={isCurrent(item, pathname)} onNavigate={closeMenu} large />
                       </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ))}
+                    ))}
+                  </ul>
+                  {entry.extra.length > 0 && (
+                    <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-2">
+                      {entry.extra.map((item) => (
+                        <li key={item.href}>
+                          <Link href={path(item.href)} onClick={closeMenu} className="link text-caption">
+                            {tb(item.fullLabel)}
+                            <ChevronRight />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ) : (
+                <Link
+                  key={entry.href}
+                  href={path(entry.href)}
+                  onClick={closeMenu}
+                  aria-current={isCurrent(entry, pathname) ? 'page' : undefined}
+                  className={`block border-b border-separator py-4 text-title-3 ${isCurrent(entry, pathname) ? 'text-link' : 'text-label'}`}
+                >
+                  {tb(entry.fullLabel)}
+                </Link>
+              )
+            )}
 
-            <div className="mt-10 space-y-3 border-t border-separator pt-8">
-              <button
-                type="button"
-                onClick={runAndClose(openBookingModal)}
-                className="btn btn-primary btn-lg btn-block"
-              >
-                {t('预约专家诊断', 'Book an expert diagnosis')}
+            <div className="mt-8 space-y-3">
+              <Link href={path(NAV_CTA.href)} onClick={closeMenu} className="btn btn-primary btn-lg btn-block">
+                {t('申请免费测评', 'Get a free audit')}
+              </Link>
+              <button type="button" onClick={runAndClose(openBookingModal)} className="btn btn-neutral btn-lg btn-block">
+                {t('预约诊断会', 'Book a diagnosis call')}
               </button>
-              <button
-                type="button"
-                onClick={runAndClose(openMySpaceModal)}
-                className="btn btn-neutral btn-lg btn-block"
-              >
+              <button type="button" onClick={runAndClose(openMySpaceModal)} className="btn btn-neutral btn-lg btn-block">
                 {t('我的空间', 'My space')}
               </button>
               <Link href={accountHref} rel="nofollow" onClick={closeMenu} className="btn btn-neutral btn-lg btn-block">

@@ -107,7 +107,7 @@ function Chrome({ children }: { children: React.ReactNode }) {
           {t('跳到主要内容', 'Skip to main content')}
         </a>
 
-        <Header currentTab={section} openBookingModal={actions.openBooking} openMySpaceModal={actions.openMySpace} />
+        <Header openBookingModal={actions.openBooking} openMySpaceModal={actions.openMySpace} />
 
         <main id="main" tabIndex={-1} className="relative flex-1 outline-none">
           {children}
