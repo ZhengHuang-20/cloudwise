@@ -113,7 +113,7 @@
 |---|---|---|---|
 | 首页 | `/` | `/en` | ✅ |
 | 服务总览 | `/services` | `/en/services` | ✅ |
-| 单项服务（5 个） | `/services/website`、`/seo`、`/geo`、`/ai-customer-service`、`/fde` | 同上加 `/en` | ✅（FDE 跟随 `SHOW_FDE`） |
+| 单项服务（3 个） | `/services/geo`、`/seo-website`、`/ai-customer-service`（旧的 `/website`、`/seo` 与已停止的 `/fde` 永久跳转） | 同上加 `/en` | ✅ |
 | 案例列表 / 详情 | `/cases`、`/cases/ak-medical`、`/cases/tide-lion` | 同上 | ✅ |
 | 行业方案 | `/solutions/medical`、`/solutions/environmental` | 同上 | ✅ |
 | 学院 / 课程 / 单节课 | `/academy`、`/academy/geo`、`/academy/geo/c-1-1` | 同上 | ✅ |
@@ -199,7 +199,6 @@
 | SEO 服务 | 外贸 SEO、谷歌 SEO 优化、外贸网站优化 | B2B SEO for manufacturers, Google SEO China exporters | `/services/seo` |
 | 独立站 | 外贸独立站建设、B2B 独立站、出海官网建设 | B2B website for Chinese manufacturers | `/services/website` |
 | AI 客服 | 外贸 AI 客服、多语言智能客服、询盘自动回复 | AI customer service for B2B export | `/services/ai-customer-service` |
-| FDE | FDE 驻场、前线部署工程师、企业 AI 落地 | forward deployed engineer, enterprise AI deployment | `/services/fde` |
 | 工具 | AI 可见性检测、GEO 检测工具、品牌 AI 排名查询 | AI visibility checker, GEO audit tool | `/audit` |
 | 知识 | 什么是 GEO、GEO 和 SEO 区别、llms.txt 是什么、AI Overviews 怎么优化…… | what is GEO, GEO vs SEO, … | `/glossary/*`、`/academy/*` |
 

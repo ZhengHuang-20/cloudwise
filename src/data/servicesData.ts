@@ -1,6 +1,5 @@
 import type { Bi } from '../lib/i18n';
 import type { ServiceKey } from '../components/ui/serviceIdentity';
-import { SHOW_FDE } from '../lib/features';
 
 /**
  * 核心服务的说明（GEO、SEO 与建站、AI 客服）：服务页、服务详情页（/services/<slug>）、llms.txt 与 JSON-LD 共用。
@@ -11,7 +10,7 @@ export interface Service {
   key: ServiceKey;
   /** 详情页地址 /services/<slug>，与课程页 /academy/<slug> 共用 */
   slug: string;
-  code: 'A' | 'B' | 'C' | 'D' | 'E';
+  code: 'A' | 'B' | 'C' | 'D';
   title: Bi;
   friction: Bi;
   oneLiner: Bi;
@@ -68,8 +67,8 @@ export interface Engagement {
   note: Bi;
 }
 
-/** 顺序即展示顺序：GEO 与 FDE 是主推服务，排在最前（code 与课程字母保持不变） */
-const ALL_SERVICES: Service[] = [
+/** 顺序即展示顺序：GEO 是主推服务，排在最前（code 与课程字母保持不变） */
+export const SERVICES: Service[] = [
   {
     key: 'geo',
     slug: 'geo',
@@ -332,54 +331,6 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
     },
   },
   {
-    key: 'fde',
-    slug: 'fde',
-    code: 'E',
-    title: { zh: 'AI 驱动的三层建设（FDE 驻场）', en: 'AI-driven three-layer build (FDE on-site)' },
-    friction: { zh: '连不上', en: 'Not connected' },
-    oneLiner: {
-      zh: '带着 AI 下到业务一线，把经验写成标准，把标准装进系统，再让 AI 在系统上干活',
-      en: 'Go to the front line with AI: write experience down as standards, load the standards into systems, then let AI work on those systems.',
-    },
-    desc: {
-      zh: 'FDE（前线部署工程师）源自 Palantir，如今 OpenAI、Anthropic 也在用它跨越“演示惊艳、上线艰难”的鸿沟。多数外贸企业的流程写在老业务员的经验和微信里，直接上 AI 只能做出演示。FDE 驻场跟岗，用 AI 加速完成标准化、信息化、智能化三层建设，对业务结果负责，离场时把标准、系统、数据和会用的人一起留给企业。',
-      en: 'FDE (Forward Deployed Engineer) originated at Palantir, and OpenAI and Anthropic now use it to bridge the gap between an impressive demo and a launch that actually works. Most export businesses keep their processes in veteran salespeople\'s experience and in WeChat chats, so putting AI on top only produces a demo. FDE engineers work on site alongside your team and use AI to speed up three layers of build: standardisation, digitisation and intelligence. They are accountable for business results, and when they leave, the standards, systems, data and trained people stay with your company.',
-    },
-    deliverables: [
-      { zh: '从一个高价值场景切入，2 ~ 4 周跑通第一个闭环', en: 'Start from one high-value scenario and complete the first closed loop in 2 to 4 weeks' },
-      { zh: '每周一轮“观察-原型-试用-沉淀”，每周都有可用成果', en: 'One observe–prototype–trial–consolidate cycle each week, with usable output every week' },
-      { zh: '按层验收：规则经业务审定、数据自动入库、AI 达到评测指标', en: 'Accepted layer by layer: rules approved by the business, data stored automatically, AI meets evaluation targets' },
-      { zh: '源码、数据与文档归企业，同步培养内部 AI 骨干', en: 'Source code, data and documentation belong to your company, and internal AI leads are trained alongside' },
-    ],
-    courseId: 'E',
-    seo: {
-      title: { zh: 'FDE 驻场工程师：AI 驱动的标准化、信息化、智能化三层建设', en: 'Forward deployed engineers (FDE): a three-layer AI build' },
-      description: { zh: 'FDE 带着 AI 驻场业务一线，自下而上完成标准化、信息化、智能化三层建设，每周一轮“观察-原型-试用-沉淀”，离场时把标准、系统、数据和会用的人留给企业。', en: 'FDE engineers work on site with AI and build three layers from the bottom up: standardisation, digitisation and intelligence, with a weekly observe–prototype–trial–consolidate cycle. Standards, systems, data and trained people stay with you.' },
-    },
-    faqs: [
-      {
-        q: { zh: 'FDE 和驻场外包有什么不同？', en: 'How is an FDE different from on-site outsourcing?' },
-        a: { zh: '外包对需求文档负责，FDE 对业务结果负责，并要把能力留给企业：源码、数据、文档归企业，同时培养内部 AI 骨干。', en: 'Outsourcing is accountable for a requirements document; an FDE is accountable for business results and leaves the capability behind: source code, data and documentation belong to you, and internal AI leads are trained alongside.' },
-      },
-      {
-        q: { zh: '为什么不直接上 AI，而要先做标准化和信息化？', en: 'Why not go straight to AI instead of standardising and digitising first?' },
-        a: { zh: '没有清晰的规则和干净的数据，AI 只能做演示，上线后答错了没人兜底。没有标准化的智能化，只是把混乱自动化。', en: 'Without clear rules and clean data, AI can only produce a demo, and nobody catches its mistakes after launch. Intelligence without standardisation just automates the mess.' },
-      },
-      {
-        q: { zh: 'FDE 项目从哪里开始？', en: 'Where does an FDE project start?' },
-        a: { zh: '从一个高价值场景切入，例如询盘分级或报价，2 ~ 4 周跑通第一个闭环，再按层验收、逐步扩展。', en: 'From one high-value scenario, such as enquiry grading or quoting. The first closed loop runs in 2 to 4 weeks, then the work is accepted layer by layer and extended step by step.' },
-      },
-    ],
-    caseName: {
-      zh: '示例：一周内，询盘分级从凭经验判断变为 AI 按规则打标',
-      en: 'Example: within one week, enquiry grading moves from gut feel to AI tagging by rules',
-    },
-    judgement: {
-      zh: '没有标准化的智能化，只是把混乱自动化。AI 只会放大企业已有的秩序。',
-      en: 'Intelligence without standardisation just automates the mess. AI only amplifies the order a company already has.',
-    },
-  },
-  {
     key: 'site',
     slug: 'seo-website',
     code: 'A',
@@ -564,4 +515,3 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
     },
   },
 ];
-export const SERVICES: Service[] = SHOW_FDE ? ALL_SERVICES : ALL_SERVICES.filter((svc) => svc.key !== 'fde');

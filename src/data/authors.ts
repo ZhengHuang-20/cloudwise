@@ -1,5 +1,5 @@
 import { SAME_AS } from '../lib/site';
-import { FOUNDER } from './fdeData';
+import { FOUNDER } from './founder';
 
 /**
  * 文章作者：id → 署名资料。

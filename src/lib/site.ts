@@ -2,7 +2,6 @@
  * 官网的身份信息：正式域名、中英文品牌名与官方账号。canonical、sitemap、llms.txt、JSON-LD 都从这里取，
  * 前后端都可以 import（不含服务端专用代码）。
  */
-import { SHOW_FDE } from './features';
 
 /** 正式域名（不带结尾斜杠）。预览环境也输出正式域名的 canonical，避免预览地址被当成正式站点 */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://chingeo.com').replace(/\/+$/, '');
@@ -37,15 +36,10 @@ export const BRAND = {
  * 一句话定位：页面描述、Organization schema、llms.txt 共用。
  * 定位已定为「专注中国 B2B 出海 GEO 的服务商」，未经用户明确要求不要修改措辞，也不要改回“AI 售前支持系统”。
  */
-export const TAGLINE = SHOW_FDE
-  ? {
-      zh: '专注中国 B2B 出海 GEO 的服务商：让 ChatGPT、Perplexity、Gemini 等 AI 推荐你的品牌，并配套独立站、SEO、AI 客服与 FDE 驻场',
-      en: 'GEO specialist for Chinese B2B exporters: get your brand recommended by ChatGPT, Perplexity and Gemini, backed by websites, SEO, AI customer service and FDE on-site engineering',
-    }
-  : {
-      zh: '专注中国 B2B 出海 GEO 的服务商：让 ChatGPT、Perplexity、Gemini 等 AI 推荐你的品牌，并配套独立站、SEO 与 AI 客服',
-      en: 'GEO specialist for Chinese B2B exporters: get your brand recommended by ChatGPT, Perplexity and Gemini, backed by websites, SEO and AI customer service',
-    };
+export const TAGLINE = {
+  zh: '专注中国 B2B 出海 GEO 的服务商：让 ChatGPT、Perplexity、Gemini 等 AI 推荐你的品牌，并配套独立站、SEO 与 AI 客服',
+  en: 'GEO specialist for Chinese B2B exporters: get your brand recommended by ChatGPT, Perplexity and Gemini, backed by websites, SEO and AI customer service',
+};
 
 /**
  * 实体消歧：品牌名里的 GEO 容易被理解成地理信息，ChinGEO 也和测绘展会 ChinterGEO、中国地质工程集团等名称相近，
@@ -118,9 +112,6 @@ export const BILIBILI_VIDEOS: Record<string, string> = {
   'lesson-c-3-1': 'BV14JaW68E4M',
   'lesson-d-1-2': 'BV12naW6ZE5N',
   'lesson-d-9-2': 'BV1qBaW6jE17',
-  'lesson-e-1-1': 'BV1qBaW6jEvs',
-  'lesson-e-1-2': 'BV1BBaW6jEJL',
-  'lesson-e-8-1': 'BV1BiaW6mEsv',
 };
 
 /**
@@ -147,7 +138,7 @@ export const PAGE_UPDATED = {
   /** 区域页（/geo/<城市>） */
   cities: '2026-11-29',
   /** 学院、课程与课时页 */
-  academy: '2026-12-03',
+  academy: '2026-12-07',
   /** 「GEO 洞察」列表页自身的文案（不含文章） */
   insights: '2026-11-20',
   /** 术语列表与术语页 */
@@ -157,7 +148,7 @@ export const PAGE_UPDATED = {
   /** 关于页 */
   about: '2026-12-04',
   /** 方案规划页（/configurator）与方案空间 */
-  configurator: '2026-11-22',
+  configurator: '2026-12-07',
 } as const;
 
 export type PageGroup = keyof typeof PAGE_UPDATED;

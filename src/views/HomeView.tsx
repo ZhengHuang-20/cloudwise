@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ChevronRight, ListChecks, Lock, Radar } from 'lucide-react';
 import { Reveal } from '../components/ui/Reveal';
 import { SERVICE_IDENTITY, ServiceKey } from '../components/ui/serviceIdentity';
-import { SERVICE_COUNT_CN, SERVICE_COUNT_EN, SHOW_FDE } from '../lib/features';
+import { SERVICE_COUNT_CN, SERVICE_COUNT_EN } from '../lib/features';
 import { Bi, useLang } from '../context/LanguageContext';
 import { VisibilityAudit } from './home/LazyVisibilityAudit';
 import { useSite } from '../site/SiteContext';
@@ -18,8 +18,8 @@ interface ServiceCard {
   link: Bi;
 }
 
-// 顺序即展示顺序：GEO 与 FDE 是主推服务，排在最前
-const ALL_SERVICES: ServiceCard[] = [
+// 顺序即展示顺序：GEO 是主推服务，排在最前
+const SERVICES: ServiceCard[] = [
   {
     key: 'geo',
     title: { zh: '出海 GEO 服务', en: 'Export GEO services' },
@@ -28,15 +28,6 @@ const ALL_SERVICES: ServiceCard[] = [
       en: 'When overseas buyers ask ChatGPT, Perplexity or Google AI Overviews for suppliers, we improve the chance your brand gets cited, and re-test every month so you can see the result. You can pay per lead, with KPIs agreed together.',
     },
     link: { zh: '了解 GEO 信源方案', en: 'See the GEO source plan' },
-  },
-  {
-    key: 'fde',
-    title: { zh: 'FDE 驻场工程师', en: 'FDE on-site engineers' },
-    desc: {
-      zh: '带着 AI 驻场一线，把业务经验写成标准、装进系统、交给 AI 执行。源码、数据和会用的人都留给企业。',
-      en: 'On-site engineers work alongside your business to turn experience into standards, load them into systems and hand them to AI to run. Source code, data and the people who can use it stay with your company.',
-    },
-    link: { zh: '了解三层建设', en: 'See the three-layer build' },
   },
   {
     key: 'site',
@@ -57,7 +48,6 @@ const ALL_SERVICES: ServiceCard[] = [
     link: { zh: '了解 AI 客服', en: 'See AI customer service' },
   },
 ];
-const SERVICES = SHOW_FDE ? ALL_SERVICES : ALL_SERVICES.filter((service) => service.key !== 'fde');
 
 // 售前工具：tab 为 'audit' 时滚动到首页的 AI 可见性测评，其余跳转到对应页面
 const TOOLS: {
@@ -82,8 +72,8 @@ const TOOLS: {
     icon: ListChecks,
     title: { zh: '方案组合与交付规划', en: 'Package planning and delivery' },
     desc: {
-      zh: `自由组合 GEO${SHOW_FDE ? '、FDE 驻场、' : '、'}SEO 与建站、AI 客服，实时得到交付周期、阶段排期与交付物清单。`,
-      en: `Combine GEO${SHOW_FDE ? ', FDE on-site engineering, ' : ', '}SEO and website, and AI customer service, and get delivery timelines, phased schedules and deliverables instantly.`,
+      zh: '自由组合 GEO、SEO 与建站、AI 客服，实时得到交付周期、阶段排期与交付物清单。',
+      en: 'Combine GEO, SEO and website, and AI customer service, and get delivery timelines, phased schedules and deliverables instantly.',
     },
     link: { zh: '规划方案', en: 'Plan a project' },
   },
@@ -167,8 +157,8 @@ export const HomeView: React.FC = () => {
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-intro text-label-secondary">
           {t(
-            `云端智荐（ChinGEO）是专注中国 B2B 出海 GEO（生成式引擎优化）的服务商，配套独立站、SEO、AI 客服${SHOW_FDE ? '与 FDE 驻场' : ''}。帮中国中型制造企业在 ChatGPT、Perplexity、Gemini 和 Google 里被海外买家找得到、读得懂、信得过，询盘来了有人接。`,
-            `ChinGEO is a GEO (generative engine optimization) specialist for Chinese B2B exporters, backed by websites, SEO, AI customer service${SHOW_FDE ? ' and FDE on-site engineering' : ''}. We help mid-sized Chinese manufacturers get found, understood and trusted by overseas buyers on ChatGPT, Perplexity, Gemini and Google, and answer every enquiry.`
+            `云端智荐（ChinGEO）是专注中国 B2B 出海 GEO（生成式引擎优化）的服务商，配套独立站、SEO、AI 客服。帮中国中型制造企业在 ChatGPT、Perplexity、Gemini 和 Google 里被海外买家找得到、读得懂、信得过，询盘来了有人接。`,
+            `ChinGEO is a GEO (generative engine optimization) specialist for Chinese B2B exporters, backed by websites, SEO and AI customer service. We help mid-sized Chinese manufacturers get found, understood and trusted by overseas buyers on ChatGPT, Perplexity, Gemini and Google, and answer every enquiry.`
           )}
         </p>
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
@@ -247,8 +237,8 @@ export const HomeView: React.FC = () => {
           {SERVICES.map((service, index) => {
             const identity = SERVICE_IDENTITY[service.key];
             const Icon = identity.icon;
-            // 三张：各占 2 列；四张（开启 FDE）：2 × 2
-            const span = SERVICES.length === 4 ? 'lg:col-span-3' : index === 2 ? 'md:col-span-2 lg:col-span-2' : 'lg:col-span-2';
+            // 三张各占 2 列；平板两列时第三张占满一行
+            const span = index === 2 ? 'md:col-span-2 lg:col-span-2' : 'lg:col-span-2';
             return (
               <Link
                 key={service.key}

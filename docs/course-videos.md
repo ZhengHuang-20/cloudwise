@@ -1,7 +1,7 @@
 # 出海学院课程视频 · B 站投稿清单
 
 - 账号：云端智荐出海学院（UID 375232709）
-- 共 15 条，分区：知识 · 野生技能协会（tid 122）
+- 网站在用 12 条（另有 3 条待删除，见文末），分区：知识 · 野生技能协会（tid 122）
 - 生成时间：2026-09-29
 
 
@@ -37,10 +37,12 @@
 | d-1-2 | 【出海学院】AI 智能客服｜1.2 案例：凌晨三点的一条询盘如何被接住 | [BV12naW6ZE5N](https://www.bilibili.com/video/BV12naW6ZE5N) | 开放浏览 |
 | d-9-2 | 【出海学院】AI 智能客服｜9.2 决策者篇：用询盘流失公式算清一笔账 | [BV1qBaW6jE17](https://www.bilibili.com/video/BV1qBaW6jE17) | 开放浏览 |
 
-## FDE 驻场工程师
+## 待在 B 站删除（课程 E 已停止）
 
-| 编号 | 标题 | BV号 | 状态 |
-|---|---|---|---|
-| e-1-1 | 【出海学院】FDE 驻场工程师｜1.1 FDE 从哪来，和外包、SaaS、咨询有什么不同 | [BV1qBaW6jEvs](https://www.bilibili.com/video/BV1qBaW6jEvs) | 开放浏览 |
-| e-1-2 | 【出海学院】FDE 驻场工程师｜1.2 三层建设：标准化、信息化、智能化 | [BV1BBaW6jEJL](https://www.bilibili.com/video/BV1BBaW6jEJL) | 修改内容待审核… |
-| e-8-1 | 【出海学院】FDE 驻场工程师｜8.1 决策者篇：从哪切入、怎么配合、怎么验收 | [BV1BiaW6mEsv](https://www.bilibili.com/video/BV1BiaW6mEsv) | 开放浏览 |
+FDE 驻场服务已停止，课程 E 的 3 个视频已从网站删除（2026-12-07）。B 站上的稿件需要在创作中心手动删除，删完后去掉这一节。
+
+| 编号 | BV号 |
+|---|---|
+| e-1-1 | [BV1qBaW6jEvs](https://www.bilibili.com/video/BV1qBaW6jEvs) |
+| e-1-2 | [BV1BBaW6jEJL](https://www.bilibili.com/video/BV1BBaW6jEJL) |
+| e-8-1 | [BV1BiaW6mEsv](https://www.bilibili.com/video/BV1BiaW6mEsv) |

@@ -45,7 +45,7 @@ export const solutionSlug = (id: string) => id.replace(/^solution-/, '');
 export const termSlug = (id: string) => id.replace(/^term-/, '');
 export const lessonSlug = (id: string) => id.replace(/^lesson-/, '');
 /** 课程地址固定（/academy/website、/academy/seo 等），与服务页地址分开：SEO 与建站合并为一项服务，但课程仍按 A、B 分开 */
-const COURSE_SLUGS: Record<string, string> = { A: 'website', B: 'seo', C: 'geo', D: 'ai-customer-service', E: 'fde' };
+const COURSE_SLUGS: Record<string, string> = { A: 'website', B: 'seo', C: 'geo', D: 'ai-customer-service' };
 export const courseSlug = (code: string) => COURSE_SLUGS[code] ?? code.toLowerCase();
 
 export const findService = (slug: string) => SERVICES.find((s) => s.slug === slug);

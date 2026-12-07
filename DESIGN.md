@@ -115,7 +115,7 @@ canvas  #F5F7F6   页面画布（带一点绿的浅灰）
 
 状态徽标写法：`badge bg-success/15 text-success`（背景用同色 15% 透明度）。
 
-**服务识别色**：`ui/serviceIdentity.ts` 集中定义。以主色为锚点取一组冷暖色（青蓝、靛蓝、紫、绿、橙），在白底上都 ≥ 3 : 1。**只用在图标和小色点上**，不用于文字、按钮或大面积背景。
+**服务识别色**：`ui/serviceIdentity.ts` 集中定义。以主色为锚点取一组颜色（青蓝、靛蓝、紫、绿），在白底上都 ≥ 3 : 1。**只用在图标和小色点上**，不用于文字、按钮或大面积背景。
 
 | 服务 | 代号 | 图标 | Token | 值 |
 | --- | --- | --- | --- | --- |
@@ -123,7 +123,6 @@ canvas  #F5F7F6   页面画布（带一点绿的浅灰）
 | 外贸 SEO | B | Search | `svc-seo` | `#4f6bed` |
 | 出海 GEO | C | Sparkles | `svc-geo` | `#8b5cf6` |
 | AI 智能客服 | D | Bot | `svc-chat` | `#00a06a` |
-| FDE 驻场 | E | Users | `svc-fde` | `#d0700a` |
 
 **首页 Hero 的绿字**：“让 AI 替你接住生意”这一行用纯色 `text-accent`。这是全站唯一一处把交互绿用在不可点击文字上，作为首屏的重点；其他地方的强调仍靠深色文字和字重。分享图 `public/og.png` 用同样的写法。
 
@@ -194,7 +193,7 @@ canvas  #F5F7F6   页面画布（带一点绿的浅灰）
 
 - 卡片间距：移动端 `gap-4`（16px），桌面 `gap-5`（20px）。
 - tile 内边距：24 → 40px，已内置在类里；card 为 24px；well 为 20px。
-- 首页服务区用 6 列 bento：前两张各占 3 列，后三张各占 2 列；FDE 隐藏、只有四项服务时为 2 × 2。
+- 首页服务区用 6 列 bento：三张服务卡各占 2 列；平板两列时第三张占满一行。
 - 工具页左右分栏为 7 : 5，结果栏在 `lg` 以上 `sticky top-20`。
 
 **断点**：`sm` 640 · `md` 768 · `lg` 1024（桌面导航出现）· `xl` 1280。
@@ -391,7 +390,7 @@ PageHeader（eyebrow → h1 text-headline → intro → 分段控件 / 页内索
 
 ### 4.2 首页
 
-Hero（eyebrow、`text-display` 标语、导语、两个按钮）→ AI 可见性测评 tile → 五项服务 bento → 售前工具（AI 可见性测评 · 方案规划 · 方案空间）→ 标杆案例 → 收尾行动区。营销章节用 `<Reveal>` 包裹，测评区不包。AI 可见性测评是站内唯一的自测工具，不单独成页。
+Hero（eyebrow、`text-display` 标语、导语、两个按钮）→ AI 可见性测评 tile → 三项服务 bento → 售前工具（AI 可见性测评 · 方案规划 · 方案空间）→ 标杆案例 → 收尾行动区。营销章节用 `<Reveal>` 包裹，测评区不包。AI 可见性测评是站内唯一的自测工具，不单独成页。
 
 ### 4.3 工具页（方案规划）
 
@@ -407,7 +406,7 @@ Hero（eyebrow、`text-display` 标语、导语、两个按钮）→ AI 可见�
 
 | 分组 | 页面（短标签 / 全称） |
 | --- | --- |
-| 了解 | 服务 / 五项服务 · 案例 / 标杆案例 · 学院 / 出海学院 · 洞察 / GEO 洞察 · 术语 / 术语百科 |
+| 了解 | 服务 / 三项服务 · 案例 / 标杆案例 · 学院 / 出海学院 · 洞察 / GEO 洞察 · 术语 / 术语百科 |
 | 决策 | 规划 / 方案规划 · 方案空间 |
 
 新增页面需要同时改动：`src/site/routes.ts`（路由）、`src/site/meta.ts`（标题与描述）、`src/site/RouteView.tsx`（渲染分支）、新的 view 文件（以 `PageHeader` 开头）；需要进导航时再改 `navigation.ts`。
@@ -423,16 +422,16 @@ Hero（eyebrow、`text-display` 标语、导语、两个按钮）→ AI 可见�
 | 场景 | 规则 | ✗ 之前 | ✓ 之后 |
 | --- | --- | --- | --- |
 | 眉标 | 中文页面名或章节名 | `OUR CORE SERVICES` | 核心服务 |
-| 标题 | 一句话讲一件事，末尾不加句号 | 云端智荐提供的四大出海核心服务。 | 五项服务，一套获客系统 |
+| 标题 | 一句话讲一件事，末尾不加句号 | 云端智荐提供的四大出海核心服务。 | 三项服务，一套获客系统 |
 | 句号 | 标题、单句导语、弹窗说明、按钮、标签、提示与 Toast 末尾都不加句号；只有两句以上的段落保留句号 | 带着测评报告进会议，直奔实质方案。 | 带着测评报告进会议，直奔实质方案 |
 | 感叹号 | 界面文案（含 AI 顾问的开场白与兜底回复）不用感叹号 | 您好！我是… | 您好，我是… |
 | 按钮 | 动词开头，不超过 8 字 | 立即智能评估出海 GEO & SEO → | 开始评估 |
-| 英文 | 行业术语保留（GEO、SEO、CRM、FDE、AI），去掉装饰性括注 | 实时透视面板 (Live Inspector) | 实时透视 |
+| 英文 | 行业术语保留（GEO、SEO、CRM、AI），去掉装饰性括注 | 实时透视面板 (Live Inspector) | 实时透视 |
 | Toast | 不超过 20 字的陈述句 | 🎉 本课时已学完！学习进度已实时更新到您的出海档案。 | 本课时已学完，进度已更新 |
 | 数字 | 阿拉伯数字，与单位之间加空格 | 8~12周 | 8 ~ 12 周 |
 | 称呼 | 营销叙述（标语、标题、导语、服务介绍）用“你”，与品牌标语“让海外买家找到你”一致；交互与服务场景（表单、题目、AI 对话、预约、方案与合同）用“您” | 说说你的品类… | 说说您的品类… |
 | 诚实 | 示例数据要标明是示例；题目数量等计数从数据计算 | 12 题（实际 8 题） | 共 {n} 题 |
-| 英文界面 | 与中文同一意思，句子短、动词在前；术语保留（GEO、SEO、CRM、FDE、AI）；眉标用句首大写而非全大写；按钮动词开头 | Please be informed that the audit has been completed | Your audit is ready |
+| 英文界面 | 与中文同一意思，句子短、动词在前；术语保留（GEO、SEO、CRM、AI）；眉标用句首大写而非全大写；按钮动词开头 | Please be informed that the audit has been completed | Your audit is ready |
 
 英文是中文的并列版本，不是替代品：每个新增文案都要有英文（`t(zh, en)` 或 `{ zh, en }`），英文不得用中文直译的句式。英文界面与中文一样，不写金额与价格。
 
@@ -503,7 +502,7 @@ Hero（eyebrow、`text-display` 标语、导语、两个按钮）→ AI 可见�
 | `src/components/ui/ScoreRing.tsx` | 圆环得分 |
 | `src/components/ui/Reveal.tsx` | 滚动出现 |
 | `src/components/ui/tone.ts` | 分数 → 状态色 |
-| `src/components/ui/serviceIdentity.ts` | 五项服务的图标与识别色 |
+| `src/components/ui/serviceIdentity.ts` | 服务的图标与识别色 |
 | `src/components/navigation.ts` | 导航分组与标签、`TabId` |
 | `src/components/Header.tsx` / `Footer.tsx` | 全局导航与页脚 |
 | `src/views/console/` | 后台（antd）：`ConsoleApp` 入口、`theme.ts` 主题、`ConsoleLayout` 外壳、`parts.tsx` 公共件，见第 10 节 |

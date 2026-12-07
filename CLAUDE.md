@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 项目概述
 
-「云端智荐」（英文名 **ChinGEO**，正式域名 https://chingeo.com）—— 专注中国 B2B 出海 GEO 的服务商（GEO 是核心定位，独立站 / SEO / AI 客服是配套服务，共四项；FDE 驻场已下线，见下文「FDE 展示开关」；对外不要再自称“AI 售前支持系统”或“能力样板间”，见 `src/lib/site.ts` 的 `TAGLINE`），同时承载客户后台（访问统计、线索）。技术栈：**Next.js 16（App Router）+ React 19 + TypeScript 7 + Tailwind CSS v4**（登录页与客户后台另用 **antd 6**），部署在 **Vercel**，数据库为 **Neon Postgres**；AI 能力来自服务端调用的 Gemini（REST）。界面默认为简体中文，官网同时提供英文（见下文「多语言」），新增文案需同时写中英文。
+「云端智荐」（英文名 **ChinGEO**，正式域名 https://chingeo.com）—— 专注中国 B2B 出海 GEO 的服务商（GEO 是核心定位，独立站 / SEO / AI 客服是配套服务，共四项；FDE 驻场服务已停止并从网站删除，见下文「已停止的 FDE 驻场服务」；对外不要再自称“AI 售前支持系统”或“能力样板间”，见 `src/lib/site.ts` 的 `TAGLINE`），同时承载客户后台（访问统计、线索）。技术栈：**Next.js 16（App Router）+ React 19 + TypeScript 7 + Tailwind CSS v4**（登录页与客户后台另用 **antd 6**），部署在 **Vercel**，数据库为 **Neon Postgres**；AI 能力来自服务端调用的 Gemini（REST）。界面默认为简体中文，官网同时提供英文（见下文「多语言」），新增文案需同时写中英文。
 
-**站点定位已定，不得改动**：对外定位固定为「专注中国 B2B 出海 GEO 的服务商」（英文 *GEO specialist for Chinese B2B exporters*），GEO 是核心，独立站 / SEO / AI 客服是配套（FDE 已下线，`TAGLINE` 随 `SHOW_FDE` 自动去掉 FDE）。定位只在 `src/lib/site.ts` 的 `TAGLINE` 维护，首页标题与描述（`src/site/meta.ts`）、关于页、页脚、首页 eyebrow、AI 顾问知识库（`src/server/knowledge.ts`）、`metadata.json` 都与它保持一致。除非用户明确要求改定位，修改网站其他内容（文案、服务、案例、文章、SEO 等）时**不要**改动、弱化或重新措辞这些位置的定位表述，也不要再引入「AI 售前支持系统」「能力样板间」「售前系统」这类自我定位。新增页面或文案涉及“我们是谁”时，沿用此定位。（站内「AI 售前顾问」是聊天功能名称，不属于定位，可保留。）
+**站点定位已定，不得改动**：对外定位固定为「专注中国 B2B 出海 GEO 的服务商」（英文 *GEO specialist for Chinese B2B exporters*），GEO 是核心，独立站 / SEO / AI 客服是配套（不再提供 FDE 驻场）。定位只在 `src/lib/site.ts` 的 `TAGLINE` 维护，首页标题与描述（`src/site/meta.ts`）、关于页、页脚、首页 eyebrow、AI 顾问知识库（`src/server/knowledge.ts`）、`metadata.json` 都与它保持一致。除非用户明确要求改定位，修改网站其他内容（文案、服务、案例、文章、SEO 等）时**不要**改动、弱化或重新措辞这些位置的定位表述，也不要再引入「AI 售前支持系统」「能力样板间」「售前系统」这类自我定位。新增页面或文案涉及“我们是谁”时，沿用此定位。（站内「AI 售前顾问」是聊天功能名称，不属于定位，可保留。）
 
 **真实性红线（最高优先级，适用于网站正文、AI 顾问的提示词与 fallback、llms.txt、结构化数据、分享图、对外资料与文档里所有写给外部看的内容）**：我们卖的是「让 AI 信任你」，站内任何一条虚假或夸大的信息都会直接毁掉这件事。
 
@@ -50,7 +50,7 @@ bun run audit-stats [--since YYYY-MM-DD --until YYYY-MM-DD --min 5 --out 文件]
 - Vercel 通过 Git 集成自动部署（push 到 `main` 即生产部署，其他分支为预览部署），框架自动识别为 Next.js；`vercel.json` 只用来声明 Cron（每天调用 `/api/cron/self-audit`，见下文「AI 可见性测评」）。仓库里没有 Dockerfile、服务器部署脚本或 GitHub Actions 部署工作流。
 - 数据库在 Vercel 项目里连接 Neon（Storage / Integrations），会自动注入 `DATABASE_URL`（pooled，运行时用）与 `DATABASE_URL_UNPOOLED`（直连，迁移用）；连接时设了变量前缀的（如 `STORAGE_DATABASE_URL`）也能识别（`src/server/config.ts` 的 `databaseUrls`）。**生产环境必须连上数据库**，否则 `/api/health` 的 `dbStatus` 为 `unconfigured`，账号后台不可用。若开启 Neon 的预览分支，每个预览部署有独立的数据库分支。
 - 构建命令就是 `bun run build`：先执行 `scripts/migrate.ts`（advisory lock 防并发，每个迁移文件一个事务；迁移失败会让部署失败），再 `next build`。设置 `SKIP_DB_MIGRATE=1` 可跳过迁移。迁移后若设置了 `CW_ADMIN_EMAIL` / `CW_ADMIN_PASSWORD`，会创建首个管理员（只创建不修改）。`next build` 之后执行 `scripts/indexnow.ts`：只在 `VERCEL_ENV=production` 时推送有变化的地址给 IndexNow（构建时线上仍是上一次部署，读线上 `sitemap.xml` 与本次的 lastmod 比较，只推新增、lastmod 变化与已删除的地址；读不到时推最近 7 天更新的；`INDEXNOW_ALL=1` 推全部，只在改版或迁移后用。密钥文件 `public/<INDEXNOW_KEY>.txt`，密钥在 `src/lib/site.ts`），配了 `BAIDU_PUSH_TOKEN` 时同时推送百度普通收录；失败只打日志，不影响部署，`SKIP_INDEXNOW=1` 跳过。
-- 其余运行时配置（Gemini / OpenRouter / OpenAI / Perplexity 的 key 与模型、`GEMINI_AUDIT_DAILY_LIMIT`、`SHOW_FDE`、`NEXT_PUBLIC_SITE_URL`、各站长平台验证码）都在 Vercel 的 Environment Variables 里配置，清单见 `.env.example`。改了环境变量要重新部署才生效（页面是构建时静态生成的）。
+- 其余运行时配置（Gemini / OpenRouter / OpenAI / Perplexity 的 key 与模型、`GEMINI_AUDIT_DAILY_LIMIT`、`NEXT_PUBLIC_SITE_URL`、各站长平台验证码）都在 Vercel 的 Environment Variables 里配置，清单见 `.env.example`。改了环境变量要重新部署才生效（页面是构建时静态生成的）。
 - 预览部署（`VERCEL_ENV=preview`）的 robots.txt 整站 `Disallow` 并加 `X-Robots-Tag: noindex`，只有生产部署允许收录；canonical 一律指向正式域名。
 - `/api/health` 返回 `hasGeminiKey`、`textModel`（当前文本模型标识）、`auditEngines`（实际启用的测评平台）、`hasDatabase`、`dbStatus`（`unconfigured` / `ok` / `failed`）与 `dbIssue`（阶段 + SQLSTATE，不含敏感信息），部署后用它确认配置是否生效。
 
@@ -116,7 +116,7 @@ bun run audit-stats [--since YYYY-MM-DD --until YYYY-MM-DD --min 5 --out 文件]
 - **双域名，各管一种语言**（同一份代码部署两处）：英文站 **chingeo.com**（Vercel，英文在根路径）与中文站 **yunduanzhijian.com**（阿里云，中文在根路径，ICP 备案）。两站路径结构一致、都没有语言前缀，互为对方的 hreflang 版本（`x-default` 指英文站），每种语言只有一个 canonical。当前部署的语言是 `src/lib/site.ts` 的 `SITE_LANG`：`NEXT_PUBLIC_SITE_LANG` 优先，否则看 `NEXT_PUBLIC_SITE_URL` 是不是中文站域名（`next.config.mjs` 同口径）；本地开发默认是英文站，想看中文设 `NEXT_PUBLIC_SITE_LANG=zh`。每个站只生成自己语言的页面、sitemap、`.md`、`llms-full.txt` 与 `/feed.xml`（`app/(zh)` 的后台 `/login`、`/console` 两站都能打开）。
 - 实现：英文页面物理上仍在 `app/(en)/en/[[...slug]]`，英文站用 `next.config.mjs` 的 rewrites 把根路径改写到 `/en`（后台、接口、分享图与静态文件除外），并把 `/en/*` 301 到根路径；中文站把 `/en/*` 301 到英文站同一路径。**跨站地址一律用 `pageUrl(path, lang)`**（语言所属域名 + 路径，hreflang、语言切换、llms.txt、RSS 用它），站内链接用 `path()` / `localizePath`（现在是原样返回）；`langHref(path, lang)` 对当前站点的语言给相对路径、对另一种语言给另一个域名的完整地址。`useLang()` → `{ lang, setLang, t(zh, en), tb({ zh, en }), path(p) }`；切换按钮（Header 的 `LanguageSwitch`）是指向另一个域名同一页面的链接，偏好记在 `localStorage`（`cw_lang`），不做自动跳转。英文品牌名一律写 **ChinGEO**（`src/lib/site.ts` 的 `BRAND`）。
 - 组件内文案写成 `t('中文', 'English')`；数据里的标题与描述用 `Bi`（`{ zh, en }`）对象，用 `tb()` 取值。新增页面或文案时两种语言要同时写。
-- 数据的英文是覆盖层，按 id 合并到中文数据上，结构保持一致：课程 `src/data/en/courseA–E.ts` 与 `paths.ts`（`courseList(lang)` / `pathList(lang)`）；案例与行业方案 `src/data/en/cases.ts`（`caseList` / `solutionList`）；术语与模板 `src/data/en/resources.ts`（`glossaryList` / `resourceList`）；`contactsData.ts`、`serviceIdentity.ts`、`fdeData.ts`、`servicePackages.ts` 直接带英文字段。改中文数据时要同步英文覆盖层，缺失的 id 会回退到中文。
+- 数据的英文是覆盖层，按 id 合并到中文数据上，结构保持一致：课程 `src/data/en/courseA–D.ts` 与 `paths.ts`（`courseList(lang)` / `pathList(lang)`）；案例与行业方案 `src/data/en/cases.ts`（`caseList` / `solutionList`）；术语与模板 `src/data/en/resources.ts`（`glossaryList` / `resourceList`）；`contactsData.ts`、`serviceIdentity.ts`、`founder.ts`、`servicePackages.ts` 直接带英文字段。改中文数据时要同步英文覆盖层，缺失的 id 会回退到中文。
 - 后台（`/login`、`/console/*`）只有中文。AI 顾问的 `/api/gemini/chat` 接收 `lang`，英文时回答全部用英文（提示词指令与 `chatFallbackEn`）。测评报告的分析文本（`audit.ts` 生成的核心发现、建议与探测失败原因）目前仍是中文。
 - 英文界面同样不写金额（与中文相同的价格规则）。
 
@@ -133,7 +133,7 @@ bun run audit-stats [--since YYYY-MM-DD --until YYYY-MM-DD --min 5 --out 文件]
 
 ### 静态内容
 
-案例可以登记带日期的 AI 回答记录 `aiChecks`（日期、平台、原样提问、结果、截图放 `public/cases/<slug>/`），案例页、`.md` 与 llms-full.txt 自动展示，只登记真实发生、有截图的记录。课程、案例、术语、服务说明（`servicesData.ts`：五项服务的文案、详情页 SEO 标题与常见问题）、服务组合、GEO 洞察文章（`src/data/insights/`）都是 `src/data/*.ts` 中的类型化常量。原来的「模板与白皮书」因为没有可下载的文件已经删除，不要再加没有真实文件的下载项。对外联系人（姓名、职务、手机）只在 `contactsData.ts` 维护，页脚、方案空间、AI 顾问知识库与 chat fallback 都引用它，不要在别处写死电话。FDE 的方法论（标准化 → 信息化 → 智能化三层建设、每周“观察-原型-试用-沉淀”）集中在 `fdeData.ts`，服务页三层图使用它；课程 E、术语表和 `SYSTEM_KNOWLEDGE_INSTRUCTION` 中的同类表述要与之一致。方案规划页（`/configurator`）的周期、交付物与阶段排期由 `servicePackages.ts` 的 `buildProposalPlan` 生成。内容类改动优先改这些数据文件，不要改组件。
+案例可以登记带日期的 AI 回答记录 `aiChecks`（日期、平台、原样提问、结果、截图放 `public/cases/<slug>/`），案例页、`.md` 与 llms-full.txt 自动展示，只登记真实发生、有截图的记录。课程、案例、术语、服务说明（`servicesData.ts`：三项服务的文案、详情页 SEO 标题与常见问题）、服务组合、GEO 洞察文章（`src/data/insights/`）都是 `src/data/*.ts` 中的类型化常量。原来的「模板与白皮书」因为没有可下载的文件已经删除，不要再加没有真实文件的下载项。对外联系人（姓名、职务、手机）只在 `contactsData.ts` 维护，页脚、方案空间、AI 顾问知识库与 chat fallback 都引用它，不要在别处写死电话。创始人资料（关于页与文章署名的 Person）在 `founder.ts`。方案规划页（`/configurator`）的周期、交付物与阶段排期由 `servicePackages.ts` 的 `buildProposalPlan` 生成。内容类改动优先改这些数据文件，不要改组件。
 
 课程视频放在 `public/videos/<课程字母>/<课程编号>.mp4`，由 `coursesData.ts` 的 `Lesson.videoUrl` 引用，课程弹窗与课时页直接播放；同名 `.jpg` 是封面（`ffmpeg -ss 2 -i x.mp4 -frames:v 1 -vf scale=1280:-2 -q:v 5 x.jpg`），时长与上线日期登记在 `src/data/videoMeta.ts`（VideoObject 与 video sitemap 用），对应的 B 站 BV 号登记在 `src/lib/site.ts` 的 `BILIBILI_VIDEOS`。VideoObject 只在中文课时页输出（片源是中文的，英文页不声明），且不带 `embedUrl`：本站 mp4 用 `contentUrl`，B 站地址只放 `sameAs`，别把第三方播放页声明成视频所在页。新增视频建议先压缩（画面流直接复制，音频转 96 kbps AAC，并加 `-movflags +faststart`），B 站投稿清单在 `docs/course-videos.md`（不要放进 `public/`，会被公开访问）。
 
@@ -165,7 +165,7 @@ bun run audit-stats [--since YYYY-MM-DD --until YYYY-MM-DD --min 5 --out 文件]
 
 ## 其他注意事项
 
-- **FDE 展示开关**：`src/lib/features.ts` 的 `SHOW_FDE`（当前为 `false`：FDE 已从网站下线，文案与数据保留；`next.config.mjs` 读取同一个值，关闭时把 `/services/fde`、`/academy/fde/*`、`/glossary/fde` 及英文版永久跳转到对应列表页）同时控制前端与服务端（服务端可用 `SHOW_FDE` 环境变量覆盖）。关闭时服务页（含 `/services/fde`）、首页、课程 E、术语、FDE 主题的洞察文章、方案规划与 AI 顾问都不出现 FDE，“五项服务 / 五门课”随 `SERVICE_COUNT_CN` 变为“四”。新增涉及 FDE 或服务数量的文案也要走这个开关；页面标题与描述（`src/site/meta.ts`）、`TAGLINE`（`src/lib/site.ts`）也读取这个开关。
+- **已停止的 FDE 驻场服务**：2026-12 起不再提供，服务页、课程 E（含 3 个视频）、术语、方案规划与 AI 顾问里的相关内容和 `SHOW_FDE` 开关都已删除；“卡点”只剩看不见、读不懂、不被信、接不住四个。旧地址 `/services/fde`、`/academy/fde`（含课时页）、`/glossary/fde` 及其 `.md` 由 `next.config.mjs` 永久跳转到对应列表页，不要删。新增内容不要再写 FDE、驻场工程师或“连不上”；AI 顾问知识库写明不提供驻场服务。服务数与课程数只在 `src/lib/features.ts`（`SERVICE_COUNT_*` 三项、`COURSE_COUNT_*` 四门）维护，涉及数量的文案引用它们。
 - **Vercel Web Analytics**：`app/layout.tsx` 渲染 `@vercel/analytics/next` 的 `<Analytics />`。项目在 Vercel 开启 Web Analytics 后才会上报；本地 `/_vercel/insights/script.js` 加载失败属正常现象。
 - **Microsoft Clarity**（热力图与会话回放，项目在 Bing Webmaster Tools 里创建）：`src/site/Clarity.tsx` 在挂载后插入脚本，项目 ID 是 `src/lib/site.ts` 的 `CLARITY_PROJECT_ID`。和 `cw.js` 一样只在 `VERCEL_ENV=production` 加载，遵守 `?cw_ignore=1`；`/login`、`/console/*` 不加载，站内跳进后台时由 `SiteShell` 的 `data-clarity-mask` 遮罩整个后台，AI 顾问的对话区同样遮罩。新增展示访客联系方式或客户数据的界面时也要加 `data-clarity-mask="True"`。
 - 路径别名 `@/` 指向**仓库根目录**而不是 `src/`（`tsconfig.json`）；现有代码均使用相对路径导入。

@@ -3,7 +3,6 @@ import { CheckCircle2 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { Bi, useLang } from '../context/LanguageContext';
 import { Dialog, DialogBody } from './ui/Dialog';
-import { SHOW_FDE } from '../lib/features';
 
 const MEETING_TYPES: { id: 'quick' | 'deep' | 'tech'; title: Bi; duration: Bi; desc: Bi; target: Bi }[] = [
   {
@@ -24,9 +23,7 @@ const MEETING_TYPES: { id: 'quick' | 'deep' | 'tech'; title: Bi; duration: Bi; d
     id: 'tech',
     title: { zh: '技术对接评估', en: 'Technical integration review' },
     duration: { zh: '60 分钟', en: '60 minutes' },
-    desc: SHOW_FDE
-      ? { zh: '线上 · 系统对接与 FDE', en: 'Online · system integration and FDE' }
-      : { zh: '线上 · 系统对接与数据打通', en: 'Online · system integration and data connection' },
+    desc: { zh: '线上 · 系统对接与数据打通', en: 'Online · system integration and data connection' },
     target: { zh: 'IT 负责人 + 业务', en: 'IT lead + business' },
   },
 ];

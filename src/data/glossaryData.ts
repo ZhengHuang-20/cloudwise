@@ -1,11 +1,10 @@
-import { SHOW_FDE } from '../lib/features';
 import { GLOSSARY_EN } from './en/glossary';
 
 export interface GlossaryTerm {
   id: string;
   term: string;
   englishTerm: string;
-  category: 'SEO/GEO' | '技术底座' | '交付与架构' | '智能客服';
+  category: 'SEO/GEO' | '技术底座' | '智能客服';
   questionTitle: string; // 问句式标题
   oneLineDefinition: string; // 一句话直答
   detailedExplanation: string;
@@ -16,7 +15,7 @@ export interface GlossaryTerm {
   schemaType: 'DefinedTerm';
 }
 
-const ALL_GLOSSARY_TERMS: GlossaryTerm[] = [
+export const GLOSSARY_TERMS: GlossaryTerm[] = [
   {
     id: 'term-geo',
     term: 'GEO (生成式引擎优化)',
@@ -32,24 +31,6 @@ const ALL_GLOSSARY_TERMS: GlossaryTerm[] = [
     ],
     relatedTerms: ['SEO', 'AEO', 'AI Overviews', 'E-E-A-T', '实体'],
     relatedLessonId: 'lesson-c-1-1',
-    schemaType: 'DefinedTerm'
-  },
-  {
-    id: 'term-fde',
-    term: 'FDE (前线部署工程师)',
-    englishTerm: 'Forward Deployed Engineer',
-    category: '交付与架构',
-    questionTitle: '什么是 FDE（前线部署工程师）？',
-    oneLineDefinition: 'FDE 是驻场在企业业务一线、对业务结果负责的工程师：用 AI 把一线经验写成标准、把标准装进系统，再让 AI 在系统上执行，离场时把能力留给企业。',
-    detailedExplanation: `FDE 诞生于 Palantir，内部分为懂行业的 Echo 与写代码的 Delta：普通工程师把一个功能做给很多客户，FDE 为一个客户把很多能力做通。2024 年后，OpenAI、Anthropic 等 AI 公司相继组建 FDE 团队，因为企业 AI 项目卡住的往往不是模型，而是模型进不了真实的流程、数据和系统。对中国外贸企业，这个问题更靠前：很多流程写在老业务员的经验和微信聊天里，而不在系统里。所以 FDE 自下而上推进三层建设：先标准化（把经验写成规则），再信息化（把规则装进系统），最后智能化（让 AI 在系统上干活）。每一层都用 AI 提速，每周一轮“观察-原型-试用-沉淀”，离场时标准、系统、数据和会用的人都留在企业。`,
-    realWorldExample: '示例：驻场第一周，FDE 发现业务员判断询盘值不值得跟全凭经验。于是用 AI 从近三个月的询盘邮件中归纳出分级规则，经销售总监审定后写进 CRM 意向字段，再让 AI 按规则给新询盘自动打标，业务员只需确认或纠正，纠正过的案例每周写回规则。',
-    commonPitfalls: [
-      '把 FDE 当成驻场外包或人力派遣。外包对需求文档负责，FDE 对业务结果负责，并要把能力留给企业。',
-      '跳过标准化和信息化直接上 AI。没有清晰的规则和干净的数据，AI 只能做演示，上线后答错了没人兜底。',
-      '只让 IT 部门对接 FDE。业务负责人和一线业务员不参与每周的试用与拍板，做出来的系统没人用。'
-    ],
-    relatedTerms: ['知识资产', '敏捷原型', '私有化部署'],
-    relatedLessonId: 'lesson-e-1-1',
     schemaType: 'DefinedTerm'
   },
   {
@@ -281,13 +262,10 @@ const ALL_GLOSSARY_TERMS: GlossaryTerm[] = [
   }
 ];
 
-export const GLOSSARY_TERMS: GlossaryTerm[] = SHOW_FDE ? ALL_GLOSSARY_TERMS : ALL_GLOSSARY_TERMS.filter((term) => term.id !== 'term-fde');
-
 /** 分类的英文显示名（内部仍用中文分类做筛选值） */
 export const GLOSSARY_CATEGORY_EN: Record<GlossaryTerm['category'], string> = {
   'SEO/GEO': 'SEO / GEO',
   技术底座: 'Technical foundation',
-  交付与架构: 'Delivery and architecture',
   智能客服: 'AI customer service',
 };
 

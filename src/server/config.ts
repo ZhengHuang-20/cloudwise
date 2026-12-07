@@ -2,7 +2,6 @@
  * 服务端配置：全部来自环境变量（Vercel 项目的 Environment Variables，本地用 .env.local）。
  * 缺省值保证「不配 key、不配数据库」也能运行：AI 接口走确定性 fallback，账号/后台接口返回 503。
  */
-import { SHOW_FDE } from '../lib/features';
 
 const env = (key: string, def = '') => {
   const v = process.env[key];
@@ -49,13 +48,6 @@ function geminiKey() {
   return key === 'MY_GEMINI_API_KEY' ? '' : key;
 }
 
-/** SHOW_FDE 环境变量优先，否则用前端 src/lib/features.ts 的开关（单一事实来源） */
-function showFDE() {
-  const v = env('SHOW_FDE');
-  if (v) return v === 'true' || v === '1';
-  return SHOW_FDE;
-}
-
 export interface Config {
   geminiKey: string;
   geminiModel: string;
@@ -64,7 +56,6 @@ export interface Config {
   /** 运行时连接串（Neon 的 pooled 地址）；为空表示未配置数据库 */
   databaseUrl: string;
   cookieSecure: boolean;
-  showFDE: boolean;
   /** AI 可见性测评每日真实探测次数上限（控制模型费用） */
   /** 每日（UTC）测评探测次数上限，按「平台 × 问题 × 采样」计，不是按测评次数计 */
   auditDailyLimit: number;
@@ -127,7 +118,6 @@ export function config(): Config {
     openrouterTextModel: env('OPENROUTER_TEXT_MODEL', 'anthropic/claude-haiku-5.5'),
     databaseUrl: databaseUrls().pooled,
     cookieSecure: env('COOKIE_SECURE') === 'true',
-    showFDE: showFDE(),
     auditDailyLimit: envInt('GEMINI_AUDIT_DAILY_LIMIT', 24),
     auditSamples: envInt('AUDIT_SAMPLES', 1),
     auditGeminiVia: env('AUDIT_GEMINI_VIA', 'auto').toLowerCase(),

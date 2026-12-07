@@ -4,8 +4,7 @@ import { Check, ChevronRight } from 'lucide-react';
 import { ServiceProof } from '../components/ServiceProof';
 import { PageHeader } from '../components/ui/PageHeader';
 import { SERVICE_IDENTITY } from '../components/ui/serviceIdentity';
-import { FdeBuildLayers } from '../components/FdeBuildLayers';
-import { SERVICE_COUNT_CN, SERVICE_COUNT_EN, SHOW_FDE } from '../lib/features';
+import { SERVICE_COUNT_CN, SERVICE_COUNT_EN } from '../lib/features';
 import { courseSlug, solutionSlug } from '../site/links';
 import { useLang } from '../context/LanguageContext';
 import { SERVICES as SUBSYSTEMS } from '../data/servicesData';
@@ -29,17 +28,10 @@ export const ServicesView: React.FC = () => {
       <PageHeader
         eyebrow={t(`${SERVICE_COUNT_CN}项服务`, `${SERVICE_COUNT_EN} services`)}
         title={t(`${SERVICE_COUNT_CN}项核心服务，各解决一类卡点`, `${SERVICE_COUNT_EN} core services, each solving a bottleneck`)}
-        intro={
-          SHOW_FDE
-            ? t(
-                `${SERVICE_COUNT_CN}项核心服务共用同一套企业资料：出海 GEO、FDE 驻场、SEO 与建站、AI 客服，内容可以互相复用。`,
-                'The core services share one set of company material: export GEO, FDE on-site engineering, SEO and website, and AI customer service. Content is reused across them.'
-              )
-            : t(
-                `${SERVICE_COUNT_CN}项核心服务共用同一套企业资料：出海 GEO、SEO 与建站、AI 客服，内容可以互相复用。每项都写明做什么、交什么，以及我们已有的案例数据。`,
-                'The core services share one set of company material: export GEO, SEO and website, and AI customer service. Content is reused across them, and each one states what we do, what you receive and the case data we already have.'
-              )
-        }
+        intro={t(
+          `${SERVICE_COUNT_CN}项核心服务共用同一套企业资料：出海 GEO、SEO 与建站、AI 客服，内容可以互相复用。每项都写明做什么、交什么，以及我们已有的案例数据。`,
+          'The core services share one set of company material: export GEO, SEO and website, and AI customer service. Content is reused across them, and each one states what we do, what you receive and the case data we already have.'
+        )}
       >
         {/* 页内索引 */}
         <nav aria-label={t('服务索引', 'Service index')} className="flex flex-wrap justify-center gap-2">
@@ -105,9 +97,6 @@ export const ServicesView: React.FC = () => {
 
               {/* 案例数据（Search Console 截图）横跨两栏 */}
               {svc.proof && <div className="lg:col-span-2"><ServiceProof proof={svc.proof} showImages={false} /></div>}
-
-              {/* FDE 需要讲清方法论：三层图横跨两栏，dense 排布让右侧栏回填第一行 */}
-              {svc.key === 'fde' && <FdeBuildLayers className="lg:col-span-2" />}
 
               <aside className="well self-start" aria-label={t(`${titleText}：案例与下一步`, `${titleText}: case and next step`)}>
                 <dl>

@@ -3,8 +3,6 @@ import Link from 'next/link';
 import { Check, ChevronRight } from 'lucide-react';
 import { PageHeader } from '../components/ui/PageHeader';
 import { SERVICE_IDENTITY } from '../components/ui/serviceIdentity';
-import { FdeBuildLayers } from '../components/FdeBuildLayers';
-import { FdeWhyUs } from '../components/FdeWhyUs';
 import { ServiceProof } from '../components/ServiceProof';
 import { FaqList } from '../components/FaqList';
 import { Markdown } from '../components/Markdown';
@@ -115,9 +113,6 @@ export const ServiceDetailView: React.FC<{ slug: string; insights?: InsightSumma
             <Markdown source={tb(svc.guide)} />
           </article>
         )}
-
-        {svc.key === 'fde' && <FdeBuildLayers />}
-        {svc.key === 'fde' && <FdeWhyUs />}
 
         <div className="tile">
           <FaqList items={svc.faqs.map((f) => ({ q: tb(f.q), a: tb(f.a) }))} />

@@ -1,40 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
-// FDE 展示开关的单一来源是 src/lib/features.ts（next.config 不能引入 TS 模块，这里读取源码里的值）
-const SHOW_FDE = /export const SHOW_FDE = true\b/.test(readFileSync(new URL('./src/lib/features.ts', import.meta.url), 'utf8'));
-
-// 关闭 FDE 后，已被收录的 FDE 页面永久跳转到对应的列表页，不留 404；重新打开时这些跳转自动失效
-const FDE_REDIRECTS = [''].flatMap((prefix) => [
-  { source: `${prefix}/services/fde`, destination: `${prefix}/services` },
-  { source: `${prefix}/academy/fde`, destination: `${prefix}/academy` },
-  { source: `${prefix}/academy/fde/:lesson`, destination: `${prefix}/academy` },
-  { source: `${prefix}/glossary/fde`, destination: `${prefix}/glossary` },
-]);
-
-// 已合并 / 已下线页面的 Markdown 版本（.md）也要跟着 HTML 一起跳转。
-// 只删 HTML 的跳转不够：rewrites 会把 *.md 交给 md-pages 渲染，旧地址会变成 404，
-// 而 AI 爬虫/智能体可能已经缓存了旧 .md 链接，所以按 HTML 的跳转规则补一份。
-const REDIRECTED_MD = [
-  // SEO 与建站合并
-  ['/services/website.md', '/services/seo-website.md'],
-  ['/services/seo.md', '/services/seo-website.md'],
-  // FDE 下线（仅开关关闭时生效，见 redirects()）
-  ['/services/fde.md', '/services.md'],
-  ['/academy/fde.md', '/academy.md'],
-  ['/glossary/fde.md', '/glossary.md'],
-];
-
-const FDE_MD_REDIRECTS = [
-  '/services/fde.md',
-  '/academy/fde.md',
-  '/glossary/fde.md',
-].map((source) => ({
-  source,
-  destination: (REDIRECTED_MD.find((pair) => pair[0] === source) || [])[1] || '/',
-  permanent: true,
-}));
-
 // 本站自己加载 cw.js 时带上内容指纹（/cw.js?v=xxxx，见 src/site/RootLayout.tsx）：带指纹的地址内容永远不变，可以长期缓存；
 // 脚本一改指纹就变，访客自动拿到新版。嵌入其他网站的 /cw.js（不带 v）仍是 1 小时缓存，改了脚本一小时内全部生效。
 const CW_JS_VERSION = createHash('sha256').update(readFileSync(new URL('./public/cw.js', import.meta.url))).digest('hex').slice(0, 10);
@@ -75,11 +41,24 @@ const nextConfig = {
       destination: '/services/seo-website',
       permanent: true,
     }));
+    // .md 版本也要跟着跳：rewrites 会把 *.md 交给 md-pages 渲染，旧地址会变成 404，
+    // 而 AI 爬虫/智能体可能已经缓存了旧 .md 链接
     const mergedMd = ['/services/website.md', '/services/seo.md'].map((source) => ({
       source,
       destination: '/services/seo-website.md',
       permanent: true,
     }));
+    // 已下线的 FDE 驻场服务（服务页、课程 E 与术语页）：已被收录的旧地址永久跳转到对应的列表页，不留 404。
+    // 课时页的 .md 也被 /academy/fde/:lesson 匹配（参数含扩展名）
+    const retired = [
+      ['/services/fde', '/services'],
+      ['/services/fde.md', '/services.md'],
+      ['/academy/fde', '/academy'],
+      ['/academy/fde.md', '/academy.md'],
+      ['/academy/fde/:lesson', '/academy'],
+      ['/glossary/fde', '/glossary'],
+      ['/glossary/fde.md', '/glossary.md'],
+    ].map(([source, destination]) => ({ source, destination, permanent: true }));
     // 域级规范化：www 与裸域曾并存，导致权重分散、搜索引擎在两组主机名间来回切换。
     // 全站 301 把 www.<本站域名> 永久收敛到裸域（chingeo.com 或 yunduanzhijian.com），与每页的自指向 canonical 同口径。
     // has.host 用正则匹配主机名；预览部署的 host 不含 www.chingeo.com，不受影响。
@@ -107,7 +86,7 @@ const nextConfig = {
       enPrefix,
       ...seoWebsite,
       ...mergedMd,
-      ...(SHOW_FDE ? [] : [...FDE_REDIRECTS.map((r) => ({ ...r, permanent: true })), ...FDE_MD_REDIRECTS]),
+      ...retired,
     ];
   },
   async rewrites() {

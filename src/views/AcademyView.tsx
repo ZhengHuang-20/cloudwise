@@ -37,7 +37,7 @@ const findLesson = (courses: Course[], lessonId: string) => {
   return null;
 };
 
-/** 路径里的课按顺序列出；有课程被隐藏（如 FDE 关闭）时已在数据层过滤掉 */
+/** 路径里的课按顺序列出；找不到的课时 id 跳过 */
 const pathLessons = (courses: Course[], path: RoleLearningPath) =>
   path.featuredLessonIds.flatMap((id) => {
     const found = findLesson(courses, id);

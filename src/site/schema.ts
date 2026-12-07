@@ -15,7 +15,6 @@ import { PROVIDERS_PAGE } from '../data/providersData';
 import { PLATFORMS_PAGE } from '../data/platformsData';
 import { PRICING_PAGE } from '../data/pricingData';
 import { findCity } from '../data/citiesData';
-import { SHOW_FDE } from '../lib/features';
 import { VIDEO_META, videoPoster } from '../data/videoMeta';
 import { CONTACTS } from '../data/contactsData';
 import { AUTHORS, type AuthorId } from '../data/authors';
@@ -84,7 +83,6 @@ function organization(lang: Lang): Json {
       'Structured data (JSON-LD)',
       'B2B export websites',
       'AI customer service',
-      ...(SHOW_FDE ? ['Forward Deployed Engineering'] : []),
     ],
     // 创始人：完整的 Person 节点在关于页与文章页输出，这里带上姓名，保证单独读这个节点也成立
     founder: { '@type': 'Person', '@id': personId('founder'), name: pick(AUTHORS.founder.name, lang), url: url('/about', lang) },

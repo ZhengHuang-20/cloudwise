@@ -1,4 +1,4 @@
-import { COURSE_COUNT_EN, SHOW_FDE } from '../../lib/features';
+import { COURSE_COUNT_EN } from '../../lib/features';
 import type { PathEn } from './types';
 
 /** 角色学习路径（英文），按 id 与 src/data/coursesData.ts 中的 ROLE_LEARNING_PATHS 对应 */
@@ -28,13 +28,11 @@ export const pathsEn: Record<string, PathEn> = {
       'Eliminate overnight losses completely, so that every overseas enquiry gets a professional, structured reply within 60 seconds',
   },
   'path-tech': {
-    title: SHOW_FDE
-      ? 'Tech evaluation and rollout path: foundations, security and FDE'
-      : 'Tech evaluation and rollout path: foundations, security and system integration',
+    title: 'Tech evaluation path: site foundations, structured data and system integration',
     targetRole: 'IT leads, technical architects, CIOs',
-    durationText: 'About 2.5 hours of in-depth study',
+    durationText: 'About 1 hour',
     description:
-      'Fully assess the independent site tech stack, Schema structured data, multi-system API integration, private deployment and data compliance.',
-    endGoal: 'Produce a clear internal plan for technical integration, and a security and compliance report',
+      'Assess the technical foundations and Schema structured data of the independent site, the technical side of GEO, and how AI customer service connects to the CRM.',
+    endGoal: 'Work out the technical preparation the website, content and customer-service systems each need, and produce an internal integration plan',
   },
 };

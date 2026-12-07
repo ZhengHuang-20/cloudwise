@@ -9,7 +9,6 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 import { pick, type Lang } from '../lib/i18n';
-import { SHOW_FDE } from '../lib/features';
 import { BRAND, SITE_URL } from '../lib/site';
 import { routeMeta } from './meta';
 import { allRoutes, hasEnglish, isIndexable, localizePath, routePath, type Route } from './routes';
@@ -64,8 +63,8 @@ const HOME_HEADLINE = [
 ];
 
 const SERVICE_LINE = {
-  zh: ['出海 GEO', '海外独立站', '外贸 SEO', 'AI 客服', ...(SHOW_FDE ? ['FDE 驻场'] : [])].join(' · '),
-  en: ['GEO', 'B2B websites', 'SEO', 'AI customer service', ...(SHOW_FDE ? ['FDE'] : [])].join(' · '),
+  zh: ['出海 GEO', '海外独立站', '外贸 SEO', 'AI 客服'].join(' · '),
+  en: ['GEO', 'B2B websites', 'SEO', 'AI customer service'].join(' · '),
 };
 
 // 路径写成字面量：构建工具按它追踪要带上的文件，变量拼接的路径会让它追踪整个项目

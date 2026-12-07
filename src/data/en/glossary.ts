@@ -25,22 +25,6 @@ export const GLOSSARY_EN: Record<string, GlossaryEn> = {
     ],
     relatedTerms: ['SEO', 'AEO', 'AI Overviews', 'E-E-A-T', 'Entity'],
   },
-  'term-fde': {
-    term: 'FDE (Forward Deployed Engineer)',
-    questionTitle: 'What is an FDE (forward deployed engineer)?',
-    oneLineDefinition:
-      'An FDE is an engineer who works on site inside a company’s business and is accountable for business results. Using AI, they write front-line experience down as standards, load the standards into systems, let AI carry out the work on those systems, and leave the capability with the company when they leave.',
-    detailedExplanation:
-      'The FDE originated at Palantir, where teams were split into Echo, who understand the industry, and Delta, who write code. An ordinary engineer builds one feature for many customers; an FDE makes many capabilities work for one customer. After 2024, AI companies such as OpenAI and Anthropic set up FDE teams, because what stalls enterprise AI projects is often not the model, but the fact that it cannot get into real processes, data and systems. For Chinese export companies the problem starts even earlier: many processes live in veteran salespeople’s experience and in WeChat chats, not in systems. So the FDE builds three layers from the bottom up: standardisation (write experience as rules), digitisation (load the rules into systems) and intelligence (let AI work on the systems). Each layer uses AI to speed things up, there is one observe–prototype–trial–consolidate cycle every week, and when the FDE leaves, the standards, systems, data and the people who can use them all stay with the company.',
-    realWorldExample:
-      'Example: in the first week on site, the FDE finds that salespeople judge by experience whether an enquiry is worth chasing. The FDE uses AI to distil grading rules from three months of enquiry emails, the sales director approves them, and they are written into the CRM intent field. AI then tags new enquiries by the rules, salespeople confirm or correct them, and corrected cases are written back into the rules every week.',
-    commonPitfalls: [
-      'Treating an FDE as on-site outsourcing or staffing. Outsourcing is accountable for a requirements document, but an FDE is accountable for business results and must leave the capability with the company.',
-      'Skipping standardisation and digitisation to go straight to AI. Without clear rules and clean data, AI only produces demos, and nobody catches its mistakes after launch.',
-      'Having only the IT department work with the FDE. If the business lead and frontline salespeople do not take part in the weekly trials and decisions, the system gets built and nobody uses it.',
-    ],
-    relatedTerms: ['Knowledge assets', 'Agile prototyping', 'Private deployment'],
-  },
   'term-eeat': {
     term: 'E-E-A-T quality framework',
     questionTitle: 'What is Google’s E-E-A-T quality framework?',

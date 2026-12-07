@@ -8,7 +8,7 @@ import { pick, type Lang } from '../lib/i18n';
 import { caseList, solutionList } from '../data/caseStudiesData';
 import { courseList } from '../data/coursesData';
 import { glossaryList } from '../data/glossaryData';
-import { COURSE_COUNT_CN, COURSE_COUNT_EN, SERVICE_COUNT_CN, SERVICE_COUNT_EN, SHOW_FDE } from '../lib/features';
+import { COURSE_COUNT_CN, COURSE_COUNT_EN, SERVICE_COUNT_CN, SERVICE_COUNT_EN } from '../lib/features';
 import { BRAND } from '../lib/site';
 import { PROVIDERS_PAGE } from '../data/providersData';
 import { PRICING_PAGE } from '../data/pricingData';
@@ -152,9 +152,7 @@ const primaryName = (name: string) => name.replace(/\s*\(.*\)$/, '');
 function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
   const t = (zh: string, en: string) => (lang === 'en' ? en : zh);
   const max = lang === 'en' ? 165 : 95;
-  const svcList = SHOW_FDE ? t('出海 GEO、SEO 与建站、AI 客服与 FDE 驻场', 'GEO, SEO and website, AI customer service and FDE on-site engineering') : t('出海 GEO、SEO 与建站、AI 客服', 'GEO, SEO and website, and AI customer service');
-  // 英文描述限 160 字符，用短一些的服务列表
-  const svcShort = SHOW_FDE ? t(svcList, 'GEO, SEO and website, AI customer service and FDE') : svcList;
+  const svcList = t('出海 GEO、SEO 与建站、AI 客服', 'GEO, SEO and website, and AI customer service');
 
   switch (route.kind) {
     case 'home':
@@ -172,9 +170,9 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
     case 'services':
       return {
         title: t(`${SERVICE_COUNT_CN}项服务：${svcList}`, `Services: ${svcList}`),
-        shortTitles: [t(`${SERVICE_COUNT_CN}项出海获客服务：${svcList}`, `Services: ${svcShort}`)],
+        shortTitles: [t(`${SERVICE_COUNT_CN}项出海获客服务：${svcList}`, `Services: ${svcList}`)],
         description: t(
-          `${SERVICE_COUNT_CN}项核心服务共用同一套企业资料，各解决一类卡点：看不见、读不懂、不被信、接不住${SHOW_FDE ? '、连不上' : ''}。每项写明做什么、交什么、怎样验收，可单独选也可组合。云端智荐`,
+          `${SERVICE_COUNT_CN}项核心服务共用同一套企业资料，各解决一类卡点：看不见、读不懂、不被信、接不住。每项写明做什么、交什么、怎样验收，可单独选也可组合。云端智荐`,
           `${SERVICE_COUNT_EN} services on one set of company material: GEO, SEO and website, and AI customer service. Each fixes one bottleneck and states what is delivered.`
         ),
       };
@@ -344,7 +342,7 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
         ],
         description: t(
           `${BRAND.zh}（${BRAND.en}）是专注中国 B2B 出海 GEO 的服务商，提供${svcList}服务。公司信息、做事原则、创始人、案例与联系方式。`,
-          `${BRAND.en} (${BRAND.zh}) is a GEO specialist for Chinese B2B exporters: ${svcShort}. Company facts, founder, cases and contacts.`
+          `${BRAND.en} (${BRAND.zh}) is a GEO specialist for Chinese B2B exporters: ${svcList}. Company facts, founder, cases and contacts.`
         ),
       };
     case 'privacy':

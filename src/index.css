@@ -78,12 +78,11 @@
   --color-warning: #a35300;
   --color-danger: #c42a24;
 
-  /* 五项服务识别色：以主色为锚点的冷暖一组，只用于图标与小色点，不用于文字和大面积填充 */
+  /* 服务识别色：以主色为锚点的一组，只用于图标与小色点，不用于文字和大面积填充 */
   --color-svc-site: #0b8fc9;
   --color-svc-seo: #4f6bed;
   --color-svc-geo: #8b5cf6;
   --color-svc-chat: #00a06a;
-  --color-svc-fde: #d0700a;
 
   /* ---------- 圆角 ---------- */
   --radius-tile: 1.75rem; /* 28：页面级大面板 */
