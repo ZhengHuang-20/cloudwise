@@ -17,6 +17,9 @@ import { courseCodeForLesson, courseSlug, findService, termSlug } from '../site/
 import type { InsightSummary } from '../site/pageData';
 import { useSite } from '../site/SiteContext';
 
+/** 大号的单句陈述不加句号（DESIGN.md 第 5 节）；两句以上的保留 */
+const asStatement = (text: string) => ((text.match(/[。！？.!?]/g) ?? []).length === 1 ? text.replace(/[。！？.!?]$/, '') : text);
+
 /**
  * 单项服务详情页 /services/<slug>，专题页模板（DESIGN.md §4.1.1）：
  * 左对齐首屏（标题、一句话、两个按钮 + 右侧一块事实）→ 左标题右内容的分节 → 收尾行动区。
@@ -69,7 +72,7 @@ export const ServiceDetailView: React.FC<{ slug: string; insights?: InsightSumma
           title={t('为什么要做', 'Why it matters')}
           note={t(`解决的卡点：${tb(svc.friction)}`, `Bottleneck: ${tb(svc.friction).toLowerCase()}`)}
         >
-          <p className="text-title-2">{tb(svc.judgement)}</p>
+          <p className="text-title-2">{asStatement(tb(svc.judgement))}</p>
           <p className="mt-5 text-body text-label-secondary">{tb(svc.desc)}</p>
           {paired && (
             <p className="well mt-8 text-body">
