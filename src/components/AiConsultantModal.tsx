@@ -3,7 +3,8 @@ import { ArrowUp, Loader2, Sliders, Sparkles } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { Bi, useLang } from '../context/LanguageContext';
 import { Dialog } from './ui/Dialog';
-import { SERVICE_COUNT_CN, SERVICE_COUNT_EN } from '../lib/features';
+import { SERVICE_COUNT_EN } from '../lib/features';
+import { LANG_ORIGIN } from '../lib/site';
 
 const QUICK_PROMPTS: Bi[] = [
   { zh: '爱康医疗案例具体是怎么做的？', en: 'How did the Aikang Medical project actually work?' },
@@ -57,7 +58,8 @@ export const AiConsultantModal: React.FC = () => {
     intent: 'LOW',
     intentReason: t('初始系统接待', 'Initial greeting'),
     sourceCitations: [
-      t(`《云端智荐知识库 · ${SERVICE_COUNT_CN}项服务总则》`, `ChinGEO knowledge base · ${SERVICE_COUNT_EN} services overview`),
+      // 只引用真实存在的站内页面（CLAUDE.md 真实性红线第 4 条），链接指向当前语言的站点
+      t(`服务介绍（${LANG_ORIGIN.zh.replace(/^https:\/\//, '')}/services）`, `Services (${LANG_ORIGIN.en.replace(/^https:\/\//, '')}/services)`),
     ],
     suggestedNextAction: t(
       '点击下方的快捷问题开始，或打开右上角的“CRM 透视”，看我如何实时提取采购意向。',
