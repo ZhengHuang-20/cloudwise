@@ -10,7 +10,7 @@ export const packagingHardwareGeo: Insight = {
     zh: ['包装机械 GEO', '五金工具 出海 GEO', '小品类出海 获客', '包装机械 出海 营销', '五金工具 AI 搜索'],
     en: ['packaging machinery GEO', 'hardware tools export marketing', 'niche industrial products AI search', 'packaging machine supplier AI visibility'],
   },
-  relatedServices: ['geo', 'seo-website'],
+  relatedServices: ['geo', 'website'],
   relatedTerms: ['term-ai-visibility', 'term-geo', 'term-entity'],
   relatedLessons: ['lesson-c-1-1', 'lesson-c-3-1'],
   relatedSolutions: ['machinery', 'manufacturing'],

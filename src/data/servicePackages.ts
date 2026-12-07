@@ -1,4 +1,3 @@
-import { SHOW_FDE } from '../lib/features';
 import type { Bi } from '../lib/i18n';
 
 export interface ServicePackage {
@@ -12,25 +11,24 @@ export interface ServicePackage {
   teamComposition: Bi[];
 }
 
-// 五个卡点的双语名称（与 src/data/coursesData.ts 的 frictionPoint 对应）
+// 四个卡点的双语名称（与 src/data/coursesData.ts 的 frictionPoint 对应）
 const READ: Bi = { zh: '读不懂', en: 'Hard to read' };
 const SEE: Bi = { zh: '看不见', en: 'Invisible' };
 const TRUST: Bi = { zh: '不被信', en: 'Not trusted' };
 const REPLY: Bi = { zh: '接不住', en: "Can't keep up" };
-const CONNECT: Bi = { zh: '连不上', en: 'Not connected' };
 
 export const SERVICE_PACKAGES: ServicePackage[] = [
   {
     id: 'package-starter',
     name: { zh: '起步深度诊断包', en: 'Starter diagnosis package' },
     tagline: {
-      zh: '找出五个卡点里哪几个最薄弱，得到一份书面诊断',
-      en: 'Find which of the five bottlenecks is weakest, and get a written diagnosis',
+      zh: '找出四个卡点里哪几个最薄弱，得到一份书面诊断',
+      en: 'Find which of the four bottlenecks is weakest, and get a written diagnosis',
     },
-    solvesFrictions: [{ zh: '五个卡点全面摸排', en: 'A full check of all five bottlenecks' }],
+    solvesFrictions: [{ zh: '四个卡点全面摸排', en: 'A full check of all four bottlenecks' }],
     durationWeeks: [1, 2],
     coreDeliverables: [
-      { zh: '五个卡点的诊断报告', en: 'Diagnosis report on the five bottlenecks' },
+      { zh: '四个卡点的诊断报告', en: 'Diagnosis report on the four bottlenecks' },
       { zh: 'AI 可见性（ChatGPT / Perplexity）30 组探针实测明细', en: 'AI visibility (ChatGPT / Perplexity) results from 30 live probe sets' },
       { zh: '现有官网技术 SEO 与 Core Web Vitals 缺陷清单', en: 'List of technical SEO and Core Web Vitals defects on the current site' },
       { zh: '60 分钟 1 对 1 诊断会', en: '60-minute one-to-one diagnosis session' },
@@ -84,37 +82,25 @@ export const SERVICE_PACKAGES: ServicePackage[] = [
   },
   {
     id: 'package-full',
-    name: SHOW_FDE
-      ? { zh: '整体全案服务（五项全做 + FDE 驻场）', en: 'Full-service package (all five services + FDE on-site)' }
-      : { zh: '整体全案服务（获客 + AI 客服 + 系统对接）', en: 'Full-service package (lead generation + AI customer service + system integration)' },
-    tagline: SHOW_FDE
-      ? {
-          zh: '从获客、转化到企业内部的标准化、信息化、智能化，由 FDE 驻场落地',
-          en: 'From lead generation and conversion to standardisation, digitisation and intelligence inside the company, delivered on site by FDEs',
-        }
-      : {
-          zh: '从获客、转化到企业 CRM、ERP 系统对接，一次覆盖',
-          en: 'From lead generation and conversion to CRM and ERP integration, all in one',
-        },
-    solvesFrictions: [SEE, READ, TRUST, REPLY, CONNECT],
+    name: { zh: '整体全案服务（获客 + AI 客服 + 系统对接）', en: 'Full-service package (lead generation + AI customer service + system integration)' },
+    tagline: {
+      zh: '从获客、转化到企业 CRM、ERP 系统对接，一次覆盖',
+      en: 'From lead generation and conversion to CRM and ERP integration, all in one',
+    },
+    solvesFrictions: [SEE, READ, TRUST, REPLY],
     durationWeeks: [12, 16],
     coreDeliverables: [
       { zh: '独立站、SEO、GEO 全部交付', en: 'Website, SEO and GEO all delivered' },
       { zh: '7×24 小时 AI 智能客服与企业知识库建设', en: 'Build 24/7 AI customer service and the company knowledge base' },
       { zh: '对接企业 CRM、ERP、邮件与企业微信/钉钉', en: 'Integration with the CRM, ERP, email, WeCom and DingTalk' },
-      SHOW_FDE
-        ? {
-            zh: 'FDE 驻场推进三层建设，每周交付可用成果，源码与数据全部归企业所有',
-            en: 'FDE on-site three-layer build, with usable results every week, and source code and data all owned by the company',
-          }
-        : {
-            zh: '每周迭代交付可用成果，源码与数据全部归企业所有',
-            en: 'Weekly delivery of usable results, with source code and data all owned by the company',
-          },
+      {
+        zh: '每周迭代交付可用成果，源码与数据全部归企业所有',
+        en: 'Weekly delivery of usable results, with source code and data all owned by the company',
+      },
     ],
     teamComposition: [
       { zh: '首席出海架构师 1 人', en: '1 chief export architect' },
-      SHOW_FDE ? { zh: '全栈 FDE 驻场工程师 2 人', en: '2 full-stack FDE on-site engineers' } : { zh: '全栈交付工程师 2 人', en: '2 full-stack delivery engineers' },
+      { zh: '全栈交付工程师 2 人', en: '2 full-stack delivery engineers' },
       { zh: '内容与合规顾问 1 人', en: '1 content and compliance adviser' },
       { zh: '交付项目总监 1 人', en: '1 delivery project director' },
     ],
@@ -149,8 +135,7 @@ export interface ConfiguratorInput {
   // AI 客服参数
   inquiryChannels: string[]; // 官网, WhatsApp, 邮件, LinkedIn
   integratedSystems: string[]; // 无CRM, 现有CRM, ERP, 企业微信
-  // FDE 参数
-  needFdeOnsite: boolean;
+  // 部署参数
   needPrivateDeploy: boolean;
 }
 
@@ -168,7 +153,7 @@ export const buildProposalPlan = (input: ConfiguratorInput, lang: 'zh' | 'en' = 
     minWeeks = 1;
     maxWeeks = 2;
     deliverables.push(
-      tx('五个卡点诊断报告', 'Diagnosis report on the five bottlenecks'),
+      tx('四个卡点诊断报告', 'Diagnosis report on the four bottlenecks'),
       tx('AI 可见性探针明细', 'AI visibility probe details'),
       tx('技术 SEO 缺陷清单', 'Technical SEO defect list'),
       tx('60 分钟诊断会', '60-minute diagnosis session')
@@ -244,14 +229,6 @@ export const buildProposalPlan = (input: ConfiguratorInput, lang: 'zh' | 'en' = 
       ),
       tx(`7×24 小时 AI 智能客服（支持接入 ${channels}）`, `24/7 AI customer service (connected to ${channels})`),
       tx(`企业现有系统打通（对接 ${systems}）`, `Integration with existing company systems (connected to ${systems})`),
-      ...(SHOW_FDE
-        ? [
-            tx(
-              'FDE 驻场三层建设：业务标准、系统打通与 AI 场景（每周“观察-原型-试用-沉淀”）',
-              'FDE on-site three-layer build: business standards, system integration and AI scenarios (a weekly observe–prototype–trial–consolidate cycle)'
-            ),
-          ]
-        : []),
       ...(input.needPrivateDeploy
         ? [tx('知识库与业务数据私有化部署到企业自有服务器', 'Knowledge base and business data deployed privately on the company’s own servers')]
         : []),
@@ -259,17 +236,11 @@ export const buildProposalPlan = (input: ConfiguratorInput, lang: 'zh' | 'en' = 
     );
 
     milestones.push(
-      SHOW_FDE
-        ? {
-            week: tx('第 1-2 周', 'Weeks 1–2'),
-            title: tx('驻场跟岗与标准梳理', 'On-site shadowing and standards mapping'),
-            task: tx('FDE 跟岗销售与客服，用 AI 归纳报价与询盘分级规则，完成知识资产盘点', 'FDE engineers shadow sales and customer service, use AI to distil quoting and enquiry-grading rules, and take stock of knowledge assets'),
-          }
-        : {
-            week: tx('第 1-2 周', 'Weeks 1–2'),
-            title: tx('业务梳理与知识盘点', 'Process review and knowledge audit'),
-            task: tx('梳理销售与客服的报价链路，完成知识资产盘点', 'Map the quoting flow of sales and customer service, and take stock of knowledge assets'),
-          },
+      {
+        week: tx('第 1-2 周', 'Weeks 1–2'),
+        title: tx('业务梳理与知识盘点', 'Process review and knowledge audit'),
+        task: tx('梳理销售与客服的报价链路，完成知识资产盘点', 'Map the quoting flow of sales and customer service, and take stock of knowledge assets'),
+      },
       {
         week: tx('第 3-6 周', 'Weeks 3–6'),
         title: tx('获客前端与原型验证', 'Front-end lead capture and prototype validation'),
@@ -285,17 +256,11 @@ export const buildProposalPlan = (input: ConfiguratorInput, lang: 'zh' | 'en' = 
         title: tx('全域联动与安全合规', 'Cross-channel integration, security and compliance'),
         task: tx('GEO 权威内容铺设，安全与合规检查，全量业务切换', 'Lay GEO authority content, run security and compliance checks, and switch all business over'),
       },
-      SHOW_FDE
-        ? {
-            week: tx('第 15-16 周', 'Weeks 15–16'),
-            title: tx('能力移交与离场', 'Handover and exit'),
-            task: tx('移交源码、数据与文档，内部 AI 骨干接手日常运营，FDE 转为顾问', 'Hand over source code, data and documents. Internal AI leads take over day-to-day operations, and the FDE becomes an adviser'),
-          }
-        : {
-            week: tx('第 15-16 周', 'Weeks 15–16'),
-            title: tx('团队交接与持续运维', 'Team handover and ongoing operations'),
-            task: tx('移交源码、数据与文档，完成管理员与业务员培训', 'Hand over source code, data and documents, and train administrators and salespeople'),
-          }
+      {
+        week: tx('第 15-16 周', 'Weeks 15–16'),
+        title: tx('团队交接与持续运维', 'Team handover and ongoing operations'),
+        task: tx('移交源码、数据与文档，完成管理员与业务员培训', 'Hand over source code, data and documents, and train administrators and salespeople'),
+      }
     );
   } else {
     // Single

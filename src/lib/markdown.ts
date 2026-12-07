@@ -93,3 +93,16 @@ export const stripInline = (text: string) =>
   parseInline(text)
     .map((n) => n.text)
     .join('');
+
+/** 把从「## 」开始的长说明拆成小节（标题 + 正文），供折叠展示；正文仍是同一套 Markdown 子集 */
+export function splitSections(src: string): { title: string; body: string }[] {
+  return src
+    .split(/^## /m)
+    .filter((chunk) => chunk.trim())
+    .map((chunk) => {
+      const end = chunk.indexOf('\n');
+      return end < 0
+        ? { title: chunk.trim(), body: '' }
+        : { title: chunk.slice(0, end).trim(), body: chunk.slice(end + 1).trim() };
+    });
+}

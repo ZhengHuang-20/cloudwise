@@ -46,7 +46,7 @@ export function RouteView({ route, data }: { route: Route; data: PageData }) {
 
   switch (route.kind) {
     case 'home':
-      return <HomeView />;
+      return <HomeView insights={data.insights ?? []} />;
     case 'services':
       return <ServicesView />;
     case 'service':

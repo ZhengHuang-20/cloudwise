@@ -3,7 +3,6 @@ import { CheckCircle2, Circle, Lock } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { Bi, useLang } from '../context/LanguageContext';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
-import { SHOW_FDE } from '../lib/features';
 import { CONTACTS, formatPhone } from '../data/contactsData';
 
 type DealTab = 'overview' | 'plan' | 'qa' | 'contract';
@@ -40,9 +39,7 @@ const INITIAL_ACTIONS: { id: number; title: Bi; owner: Bi; due: Bi; completed: b
   {
     id: 4,
     title: { zh: 'AI 智能客服沙盒内部测试与 CRM 接口联调', en: 'Internal testing of the AI customer service sandbox and CRM interface integration' },
-    owner: SHOW_FDE
-      ? { zh: '客户 IT 负责人 & FDE', en: 'Client IT lead & FDE' }
-      : { zh: '客户 IT 负责人 & 交付工程师', en: 'Client IT lead & delivery engineer' },
+    owner: { zh: '客户 IT 负责人 & 交付工程师', en: 'Client IT lead & delivery engineer' },
     due: { zh: '第 6 周', en: 'Week 6' },
     completed: false,
   },
@@ -201,7 +198,7 @@ export const DealRoomView: React.FC<{ onGoToBooking: () => void }> = ({ onGoToBo
                 {[
                   { label: t('交付周期', 'Delivery timeline'), value: activeProposal?.timeline || t('8 ~ 12 周', '8 ~ 12 weeks') },
                   { label: t('对接人', 'Contacts'), value: CONTACTS.map((c) => t(c.name, c.nameEn)).join(' · ') },
-                  { label: t('交付模式', 'Delivery model'), value: SHOW_FDE ? t('敏捷驻场', 'Agile on-site') : t('敏捷迭代', 'Agile iteration') },
+                  { label: t('交付模式', 'Delivery model'), value: t('敏捷迭代', 'Agile iteration') },
                 ].map((stat) => (
                   <div key={stat.label}>
                     <dt className="text-caption text-label-secondary">{stat.label}</dt>

@@ -3,7 +3,7 @@
 > **2026-11-29 修订：下一阶段的主方案改为 [`docs/seo-geo-master-plan-2026-11.md`](./seo-geo-master-plan-2026-11.md)**（中文主战场：百度 + 必应中国 + 中文 AI；行业垂直词；站外权威优先）。本文件保留，作为技术底座与历史决策记录。
 >
 > 状态：第一阶段（技术底座）与第二阶段的页面框架已实现（见 §0）；内容扩充与站外 GEO 持续进行。日期：2026-10-08。
-> 目标：让搜索引擎（Google、Bing、百度）和生成式引擎（ChatGPT、Perplexity、Gemini / AI Overviews、Copilot、DeepSeek、豆包、Kimi、元宝）都能**读到、读懂、愿意引用**本站，在「出海 GEO / SEO / 独立站 / AI 客服 / FDE」相关问题里稳定出现。
+> 目标：让搜索引擎（Google、Bing、百度）和生成式引擎（ChatGPT、Perplexity、Gemini / AI Overviews、Copilot、DeepSeek、豆包、Kimi、元宝）都能**读到、读懂、愿意引用**本站，在「出海 GEO / SEO / 独立站 / AI 客服」相关问题里稳定出现。
 
 ---
 
@@ -113,7 +113,7 @@
 |---|---|---|---|
 | 首页 | `/` | `/en` | ✅ |
 | 服务总览 | `/services` | `/en/services` | ✅ |
-| 单项服务（5 个） | `/services/website`、`/seo`、`/geo`、`/ai-customer-service`、`/fde` | 同上加 `/en` | ✅（FDE 跟随 `SHOW_FDE`） |
+| 单项服务（4 个） | `/services/geo`、`/website`、`/seo`、`/ai-customer-service`（外贸独立站与谷歌 SEO 一起交付、两页互链；2026-11 合并时用过的 `/seo-website` 与已停止的 `/fde` 永久跳转） | 同上加 `/en` | ✅ |
 | 案例列表 / 详情 | `/cases`、`/cases/ak-medical`、`/cases/tide-lion` | 同上 | ✅ |
 | 行业方案 | `/solutions/medical`、`/solutions/environmental` | 同上 | ✅ |
 | 学院 / 课程 / 单节课 | `/academy`、`/academy/geo`、`/academy/geo/c-1-1` | 同上 | ✅ |
@@ -199,7 +199,6 @@
 | SEO 服务 | 外贸 SEO、谷歌 SEO 优化、外贸网站优化 | B2B SEO for manufacturers, Google SEO China exporters | `/services/seo` |
 | 独立站 | 外贸独立站建设、B2B 独立站、出海官网建设 | B2B website for Chinese manufacturers | `/services/website` |
 | AI 客服 | 外贸 AI 客服、多语言智能客服、询盘自动回复 | AI customer service for B2B export | `/services/ai-customer-service` |
-| FDE | FDE 驻场、前线部署工程师、企业 AI 落地 | forward deployed engineer, enterprise AI deployment | `/services/fde` |
 | 工具 | AI 可见性检测、GEO 检测工具、品牌 AI 排名查询 | AI visibility checker, GEO audit tool | `/audit` |
 | 知识 | 什么是 GEO、GEO 和 SEO 区别、llms.txt 是什么、AI Overviews 怎么优化…… | what is GEO, GEO vs SEO, … | `/glossary/*`、`/academy/*` |
 

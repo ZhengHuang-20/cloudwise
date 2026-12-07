@@ -8,7 +8,7 @@ import { useSite } from '../site/SiteContext';
 import type { PageData } from '../site/pageData';
 import { VisibilityAudit } from './home/LazyVisibilityAudit';
 
-/** AI 可见性测评申请页 /audit（首页的 #audit 区块是同一个组件） */
+/** AI 可见性测评申请页 /audit：站内唯一的测评申请表单（2026-12 首页改版后，首页只放去这里的按钮） */
 export const AuditView: React.FC<{ method?: PageData['auditMethod'] }> = ({ method }) => {
   const { t, path } = useLang();
   const { openBooking, navigate } = useSite();

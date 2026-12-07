@@ -59,7 +59,7 @@
 | 词 | 承接页面 | 状态 |
 |---|---|---|
 | B2B GEO services / GEO for manufacturing / exporters / 外贸工厂 GEO | `/solutions/manufacturing`、`/insights/export-geo-guide` | 已覆盖 |
-| 独立站 GEO / 跨境 AI 搜索优化 | `/services/seo-website`、`/insights/export-geo-guide` | 已覆盖 |
+| 独立站 GEO / 跨境 AI 搜索优化 | `/services/website`、`/insights/export-geo-guide` | 已覆盖 |
 | 光伏、储能、机械、汽配、PCB、医疗器械、环保 | `/solutions/*` 共 8 页 | 已覆盖 |
 | GEO for healthcare | `/solutions/medical`（医疗器械出海） | 已覆盖（只做器械制造出海，不做医院与诊所） |
 | GEO for SaaS / local business / law firms / e-commerce / 本地生活 | — | **不做**：不在「中国 B2B 出海」定位内；做了会稀释实体认知（参见主方案 1.1「Google 把站点归入通用技术站」） |
@@ -78,7 +78,7 @@
 
 | 页面类型 | 承接的词群 | 页面 |
 |---|---|---|
-| 首页与核心服务页 | 服务交付词 + 行业词 | `/`、`/services/geo`、`/services/seo-website`、`/services/ai-customer-service` |
+| 首页与核心服务页 | 服务交付词 + 行业词 | `/`、`/services/geo`、`/services/website`、`/services/seo`、`/services/ai-customer-service` |
 | 平台专项页 | ChatGPT / Perplexity / Gemini / Copilot / Claude | `/ai-platforms`（新） |
 | 方法论与文章 | GEO vs SEO、痛点与结果词 | `/insights/*`、`/glossary/*` |
 | 免费诊断 / 工具页 | GEO audit、AI 可见性检测 | `/audit` |

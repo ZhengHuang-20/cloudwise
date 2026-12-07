@@ -1,187 +1,200 @@
 import React from 'react';
 import Link from 'next/link';
-import { Check, ChevronRight } from 'lucide-react';
-import { ServiceProof } from '../components/ServiceProof';
+import { ArrowRight, Check, ChevronRight } from 'lucide-react';
+import { CiteStats, SourceNotes } from '../components/CaseData';
 import { PageHeader } from '../components/ui/PageHeader';
+import { SectionRow } from '../components/ui/SectionRow';
 import { SERVICE_IDENTITY } from '../components/ui/serviceIdentity';
-import { FdeBuildLayers } from '../components/FdeBuildLayers';
-import { SERVICE_COUNT_CN, SERVICE_COUNT_EN, SHOW_FDE } from '../lib/features';
-import { courseSlug, solutionSlug } from '../site/links';
+import { SERVICE_COUNT_CN, SERVICE_COUNT_EN } from '../lib/features';
+import { zhJoin } from '../lib/i18n';
+import { findService, solutionSlug } from '../site/links';
 import { useLang } from '../context/LanguageContext';
-import { SERVICES as SUBSYSTEMS } from '../data/servicesData';
+import { SERVICES } from '../data/servicesData';
 import { solutionList } from '../data/caseStudiesData';
 import { useSite } from '../site/SiteContext';
 
+/** 买家找供应商的四个卡点，按发生的先后排列：先要搜得到，再看得懂、信得过，最后有人接 */
+const FRICTION_ORDER = ['seo', 'website', 'geo', 'ai-customer-service'];
 
+/**
+ * 服务总览 /services：只做导览（卡点 → 服务、每项服务一行、案例数字、合作方式、行业方案），
+ * 每项服务的完整说明在各自的详情页，这里不再重复。
+ */
 export const ServicesView: React.FC = () => {
   const { t, tb, lang, path } = useLang();
-  const solutions = solutionList(lang);
   const { goToConfigurator } = useSite();
-  const onGoToConfigurator = (combo: string) => goToConfigurator({ packageType: combo });
-
-  const scrollToService = (code: string) => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.getElementById(`service-${code}`)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-  };
+  const solutions = solutionList(lang);
+  const ordered = FRICTION_ORDER.map((slug) => findService(slug)!);
+  const seo = findService('seo')!;
+  const website = findService('website')!;
+  const geo = findService('geo')!;
+  const perf = website.proof?.pagespeed?.rows[0];
+  const nameOf = (key: keyof typeof SERVICE_IDENTITY) => t(SERVICE_IDENTITY[key].name, SERVICE_IDENTITY[key].nameEn);
 
   return (
     <div>
       <PageHeader
-        eyebrow={t(`${SERVICE_COUNT_CN}项服务`, `${SERVICE_COUNT_EN} services`)}
-        title={t(`${SERVICE_COUNT_CN}项核心服务，各解决一类卡点`, `${SERVICE_COUNT_EN} core services, each solving a bottleneck`)}
-        intro={
-          SHOW_FDE
-            ? t(
-                `${SERVICE_COUNT_CN}项核心服务共用同一套企业资料：出海 GEO、FDE 驻场、SEO 与建站、AI 客服，内容可以互相复用。`,
-                'The core services share one set of company material: export GEO, FDE on-site engineering, SEO and website, and AI customer service. Content is reused across them.'
-              )
-            : t(
-                `${SERVICE_COUNT_CN}项核心服务共用同一套企业资料：出海 GEO、SEO 与建站、AI 客服，内容可以互相复用。每项都写明做什么、交什么，以及我们已有的案例数据。`,
-                'The core services share one set of company material: export GEO, SEO and website, and AI customer service. Content is reused across them, and each one states what we do, what you receive and the case data we already have.'
-              )
+        eyebrow={t('服务', 'Services')}
+        title={t(`${SERVICE_COUNT_CN}项核心服务，各解决一类卡点`, `${SERVICE_COUNT_EN} core services, each solving one bottleneck`)}
+        intro={t(
+          `${SERVICE_COUNT_CN}项服务共用同一套企业资料；外贸独立站与谷歌 SEO 一起交付。`,
+          `All ${SERVICE_COUNT_EN.toLowerCase()} share one set of company material. The export website and Google SEO are delivered together.`
+        )}
+        aside={
+          <figure className="tile">
+            <figcaption className="text-caption text-label-secondary">
+              {t(`海外买家找供应商时的${SERVICE_COUNT_CN}个卡点`, `${SERVICE_COUNT_EN} places overseas buyers get stuck`)}
+            </figcaption>
+            <ol className="mt-4 divide-y divide-separator border-t border-separator">
+              {ordered.map((svc) => {
+                const identity = SERVICE_IDENTITY[svc.key];
+                const Icon = identity.icon;
+                return (
+                  <li key={svc.slug}>
+                    <Link href={path(`/services/${svc.slug}`)} className="group flex items-center gap-4 py-3.5">
+                      <span className={`${lang === 'en' ? 'w-28' : 'w-16'} shrink-0 text-body text-label-secondary`}>{tb(svc.friction)}</span>
+                      <ArrowRight className="h-4 w-4 shrink-0 text-label-tertiary" aria-hidden="true" />
+                      <Icon className={`h-5 w-5 shrink-0 ${identity.text}`} aria-hidden="true" />
+                      <span className="flex-1 text-title-3 transition-colors group-hover:text-link">{nameOf(svc.key)}</span>
+                      <ChevronRight className="h-5 w-5 text-label-tertiary" aria-hidden="true" />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
+          </figure>
         }
-      >
-        {/* 页内索引 */}
-        <nav aria-label={t('服务索引', 'Service index')} className="flex flex-wrap justify-center gap-2">
-          {SUBSYSTEMS.map((svc) => {
-            const identity = SERVICE_IDENTITY[svc.key];
-            return (
-              <button key={svc.code} type="button" onClick={() => scrollToService(svc.code)} className="chip">
-                <span className={`h-2 w-2 rounded-full ${identity.dot}`} aria-hidden="true" />
-                {t(identity.name, identity.nameEn)}
-              </button>
-            );
-          })}
-        </nav>
-      </PageHeader>
+      />
 
-      <div className="layout-wide space-y-5 pb-[clamp(4.5rem,2.5rem+6vw,8.75rem)]">
-        {SUBSYSTEMS.map((svc) => {
-          const identity = SERVICE_IDENTITY[svc.key];
-          const Icon = identity.icon;
-          const titleText = tb(svc.title);
-          return (
-            <article
-              key={svc.code}
-              id={`service-${svc.code}`}
-              aria-labelledby={`service-${svc.code}-title`}
-              className="tile grid scroll-mt-20 gap-10 lg:grid-flow-row-dense lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14"
-            >
-              <div>
-                <div className="flex items-center gap-3">
-                  <Icon className={`h-8 w-8 ${identity.text}`} />
-                  <span className="text-caption text-label-secondary">
-                    {t(`对应卡点：${tb(svc.friction)}`, `Pain point: ${tb(svc.friction)}`)}
-                  </span>
-                </div>
-                <h2 id={`service-${svc.code}-title`} className="mt-5 text-title-1">
-                  <Link href={path(`/services/${svc.slug}`)} className="transition-colors hover:text-link">
-                    {/* 在括注前断行，避免窄屏把词组拆开 */}
-                    {(lang === 'zh' ? titleText.split(/(?=（)/) : [titleText]).map((part) => (
-                      <span key={part} className="inline-block">
-                        {part}
-                      </span>
+      <div className="layout-wide pb-[clamp(4.5rem,2.5rem+6vw,8.75rem)]">
+        <SectionRow id="services-list" title={t('每项服务做什么', 'What each service does')}>
+          <ul className="divide-y divide-separator border-y border-separator">
+            {SERVICES.map((svc) => {
+              const identity = SERVICE_IDENTITY[svc.key];
+              const Icon = identity.icon;
+              return (
+                <li key={svc.slug} id={`service-${svc.code}`} className="scroll-mt-24 py-8">
+                  <div className="flex items-center gap-3">
+                    <Icon className={`h-6 w-6 shrink-0 ${identity.text}`} aria-hidden="true" />
+                    <h3 className="text-title-2">
+                      <Link href={path(`/services/${svc.slug}`)} className="transition-colors hover:text-link">
+                        {nameOf(svc.key)}
+                      </Link>
+                    </h3>
+                  </div>
+                  <p className="mt-3 text-body text-label-secondary">{tb(svc.oneLiner)}</p>
+                  <ul className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+                    {svc.deliverables.slice(0, 4).map((item) => (
+                      <li key={item.zh} className="flex gap-3 text-body">
+                        <Check className="mt-1 h-5 w-5 shrink-0 text-success" aria-hidden="true" />
+                        <span>{tb(item)}</span>
+                      </li>
                     ))}
+                  </ul>
+                  <Link href={path(`/services/${svc.slug}`)} className="link mt-5 text-body">
+                    {t(zhJoin('了解', nameOf(svc.key)), `About ${nameOf(svc.key)}`)}
+                    <ChevronRight />
                   </Link>
-                </h2>
-                <p className="mt-4 text-intro">{tb(svc.oneLiner)}</p>
-                <p className="mt-4 text-body text-label-secondary">{tb(svc.desc)}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </SectionRow>
 
-                <blockquote className="mt-6 border-l-2 border-separator-strong pl-4 text-body text-label-secondary">
-                  <span className="font-semibold text-label">{t('我们的判断　', 'Our view: ')}</span>
-                  {tb(svc.judgement)}
-                </blockquote>
+        {seo.proof && perf && (
+          <SectionRow
+            id="services-proof"
+            title={t('案例数据', 'Case data')}
+            note={t('爱康医疗新建的英文海外官网', 'The new English overseas site of Aikang Medical')}
+          >
+            <CiteStats
+              items={[
+                { value: seo.proof.stats[0].value, label: t('Google 搜索点击', 'Google Search clicks'), cite: 1 },
+                { value: seo.proof.stats[1].value, label: t('展示次数', 'Impressions'), cite: 1 },
+                { value: perf.mobile, label: t('PageSpeed 性能', 'PageSpeed performance'), cite: 2 },
+              ]}
+            />
+            <SourceNotes
+              className="mt-8"
+              items={[
+                { cite: 1, text: tb(seo.proof.short) },
+                {
+                  cite: 2,
+                  text:
+                    perf.mobile === perf.desktop
+                      ? t('爱康医疗海外官网首页，手机端与桌面端，2026-11-24 单次测试', 'Aikang Medical overseas site home page, mobile and desktop, one test, 24 Nov 2026')
+                      : t('爱康医疗海外官网首页，手机端，2026-11-24 单次测试', 'Aikang Medical overseas site home page, mobile, one test, 24 Nov 2026'),
+                },
+              ]}
+            />
+            <Link href={path('/cases/ak-medical')} className="link mt-6 text-body">
+              {t('查看爱康医疗完整案例', 'Read the full Aikang Medical case')}
+              <ChevronRight />
+            </Link>
+          </SectionRow>
+        )}
 
-                <h3 className="mt-10 text-title-3">{t('交付标准', 'Deliverables')}</h3>
-                <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-                  {svc.deliverables.map((item) => (
-                    <li key={item.zh} className="flex gap-3 text-body">
-                      <Check className="mt-1 h-5 w-5 shrink-0 text-success" />
-                      <span>{tb(item)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+        {geo.engagement && (
+          <SectionRow id="services-engagement" title={t('合作方式', 'How we work together')}>
+            <p className="text-title-2">{t('GEO 有两种付费方式，任选其一', 'GEO has two payment models; you choose one')}</p>
+            <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-2">
+              {geo.engagement.options.map((option) => (
+                <li key={option.title.zh} className="flex items-center gap-2 text-body">
+                  <Check className="h-5 w-5 shrink-0 text-success" aria-hidden="true" />
+                  {tb(option.title)}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-body text-label-secondary">
+              {t('衡量效果的 KPI 在合作前双方商定。', 'The KPIs used to judge results are agreed before the work starts. ')}
+              {tb(geo.engagement.note)}
+            </p>
+            <Link href={path('/geo-pricing')} className="link mt-5 text-body">
+              {t('GEO 费用与合作方式', 'GEO pricing and engagement')}
+              <ChevronRight />
+            </Link>
+          </SectionRow>
+        )}
 
-              {/* 案例数据（Search Console 截图）横跨两栏 */}
-              {svc.proof && <div className="lg:col-span-2"><ServiceProof proof={svc.proof} showImages={false} /></div>}
-
-              {/* FDE 需要讲清方法论：三层图横跨两栏，dense 排布让右侧栏回填第一行 */}
-              {svc.key === 'fde' && <FdeBuildLayers className="lg:col-span-2" />}
-
-              <aside className="well self-start" aria-label={t(`${titleText}：案例与下一步`, `${titleText}: case and next step`)}>
-                <dl>
-                  <dt className="text-caption text-label-secondary">{t('案例', 'Case')}</dt>
-                  <dd className="mt-1 text-body">{tb(svc.caseName)}</dd>
-                  {svc.engagement && (
-                    <>
-                      <dt className="mt-4 text-caption text-label-secondary">{t('合作方式', 'How we work together')}</dt>
-                      <dd className="mt-1 text-body">{tb(svc.engagement.summary)}</dd>
-                    </>
-                  )}
-                </dl>
-                <Link href={path(`/services/${svc.slug}`)} className="btn btn-primary btn-block mt-6">
-                  {t('查看服务详情', 'Service details')}
-                </Link>
-                <Link href={path(`/academy/${courseSlug(svc.code)}`)} className="link mt-4 w-full justify-center text-body">
-                  {t(`学习课程 ${svc.code}`, `Study course ${svc.code}`)}
-                  <ChevronRight />
-                </Link>
-              </aside>
-            </article>
-          );
-        })}
-
-        {/* 按行业看方案 */}
-        <section aria-labelledby="industries-title" className="pt-[clamp(3.5rem,2rem+4vw,6rem)]">
-          <h2 id="industries-title" className="text-headline text-center">
-            {t('按行业看方案', 'Industry plans')}
-          </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-center text-intro text-label-secondary">
-            {t(
-              '不同行业的买家问 AI 的问题、要核对的证据差别很大。行业方案页写清这类企业该准备哪些可核验的资料，以及我们怎么做。',
-              'Buyers in different industries ask AI different questions and check different evidence. The industry plans set out what verifiable material companies should prepare and how we work.'
-            )}
-          </p>
-          <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <SectionRow
+          id="services-industries"
+          title={t('按行业看方案', 'Industry plans')}
+          note={t('不同行业的买家要核对的证据不一样。', 'Buyers in each industry check different evidence.')}
+        >
+          <ul className="grid border-t border-separator sm:grid-cols-2 sm:gap-x-8">
             {solutions.map((sol) => (
-              <Link
-                key={sol.id}
-                href={path(`/solutions/${solutionSlug(sol.id)}`)}
-                className="tile interactive group flex flex-col items-start"
-              >
-                <h3 className="text-title-3">{sol.name}</h3>
-                <p className="mt-2 flex-1 text-body text-label-secondary">{sol.description}</p>
-                <span className="link mt-4 text-body">
-                  {t('查看行业方案', 'View the plan')}
-                  <ChevronRight className="transition-transform duration-200 group-hover:translate-x-0.5" />
-                </span>
-              </Link>
+              <li key={sol.id} className="border-b border-separator">
+                <Link href={path(`/solutions/${solutionSlug(sol.id)}`)} className="group flex items-start justify-between gap-4 py-4">
+                  <span className="text-body transition-colors group-hover:text-link">{sol.name}</span>
+                  <ChevronRight className="mt-1 h-5 w-5 shrink-0 text-label-tertiary" aria-hidden="true" />
+                </Link>
+              </li>
             ))}
-          </div>
-        </section>
+          </ul>
+        </SectionRow>
 
-        {/* 收尾：引导到组合配置 */}
-        <section className="pt-[clamp(3.5rem,2rem+4vw,6rem)] text-center">
-          <h2 className="text-headline">
-            <span className="inline-block">{t('不确定从哪一项开始？', 'Not sure where to start?')}</span>
-          </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-intro text-label-secondary">
-            {t(
-              '常见的起点是“GEO + SEO 与建站”获客组合。组合后可以看到交付周期、阶段排期与交付物清单。',
-              'A common starting point is the "GEO + SEO and website" lead-generation package. Once combined, you can see the delivery timeline, phased schedule and deliverables list.'
-            )}
-          </p>
-          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+        <section aria-labelledby="services-next" className="tile mt-4 lg:flex lg:items-center lg:justify-between lg:gap-12">
+          <div>
+            <h2 id="services-next" className="text-title-1">
+              {t('不确定从哪一项开始？', 'Not sure where to start?')}
+            </h2>
+            <p className="mt-3 max-w-2xl text-body text-label-secondary">
+              {t(
+                '常见的起点是“独立站 + 谷歌 SEO + GEO”获客组合。方案规划会给出周期、阶段排期与交付物清单。',
+                'A common starting point is the website + Google SEO + GEO package. The planner shows the timeline, phases and deliverables.'
+              )}
+            </p>
+          </div>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:mt-0 lg:shrink-0">
             <button
               type="button"
-              onClick={() => onGoToConfigurator('package-acquisition')}
-              className="btn btn-primary btn-lg"
+              onClick={() => goToConfigurator({ packageType: 'package-acquisition' })}
+              className="btn btn-primary"
             >
-              {t('配置获客组合', 'Configure the lead package')}
+              {t('配置获客组合', 'Plan the package')}
             </button>
-            <Link href={path('/audit')} className="btn btn-secondary btn-lg">
-              {t('先申请 AI 可见性测评', 'Apply for the AI visibility audit first')}
+            <Link href={path('/audit')} className="btn btn-secondary">
+              {t('申请免费测评', 'Get a free audit')}
             </Link>
           </div>
         </section>

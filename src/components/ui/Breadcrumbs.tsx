@@ -10,12 +10,12 @@ export interface Crumb {
 }
 
 /** 面包屑：首页 › 栏目 › 当前页。对应的 BreadcrumbList 结构化数据由服务端页面输出 */
-export const Breadcrumbs: React.FC<{ items: Crumb[] }> = ({ items }) => {
+export const Breadcrumbs: React.FC<{ items: Crumb[]; align?: 'center' | 'start' }> = ({ items, align = 'center' }) => {
   const { t, path } = useLang();
   const all: Crumb[] = [{ label: t('首页', 'Home'), href: '/' }, ...items];
   return (
     <nav aria-label={t('面包屑', 'Breadcrumb')}>
-      <ol className="flex flex-wrap items-center justify-center gap-x-1 gap-y-1 text-caption text-label-secondary">
+      <ol className={`flex flex-wrap items-center gap-x-1 gap-y-1 text-caption text-label-secondary ${align === 'center' ? 'justify-center' : ''}`}>
         {all.map((item, i) => (
           <li key={`${item.label}-${i}`} className="flex items-center gap-1">
             {i > 0 && <ChevronRight className="h-4 w-4 text-label-tertiary" aria-hidden="true" />}

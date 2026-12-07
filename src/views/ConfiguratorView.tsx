@@ -40,7 +40,6 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
     geoAnnualContentCount: 60,
     inquiryChannels: ['官网在线窗口', '海外官方邮件', 'WhatsApp 业务号'],
     integratedSystems: ['企业微信', '标准CRM/Excel'],
-    needFdeOnsite: true,
     needPrivateDeploy: false,
   });
 

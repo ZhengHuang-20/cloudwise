@@ -46,7 +46,7 @@ export const CASE_STUDIES_EN: Record<string, CaseStudyEn> = {
       'National health registration review engineers',
     ],
     startingPointFriction:
-      'The English content on the domestic site (ak-medical.net) was a machine translation of a Chinese brochure, with no three-reader technical architecture and no structured knowledge. and overseas awareness was held back.',
+      'The English content on the domestic site (ak-medical.net) was a machine translation of a Chinese brochure, with no three-reader technical architecture and no structured knowledge, which held back overseas awareness.',
     whatWeDid: [
       'Built a new English overseas site (ak-medical-global.com) as the main overseas front, meeting Core Web Vitals and multilingual standards',
       'Modelled the questions of four types of overseas medical decision-makers and planned the year’s English technical content around them',

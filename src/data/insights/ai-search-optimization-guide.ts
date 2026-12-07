@@ -10,7 +10,7 @@ export const aiSearchOptimizationGuide: Insight = {
     zh: ['AI 搜索优化', 'AI 搜索优化怎么做', '怎么让 AI 推荐我的品牌', 'AI 搜索排名优化', '制造业 AI 搜索优化'],
     en: ['AI search optimization', 'how to get recommended by AI', 'AI search visibility for manufacturers'],
   },
-  relatedServices: ['geo', 'seo-website'],
+  relatedServices: ['geo', 'seo'],
   relatedTerms: ['term-geo', 'term-ai-overviews', 'term-entity', 'term-ai-visibility', 'term-citation'],
   relatedLessons: ['lesson-c-1-1', 'lesson-c-3-1'],
   relatedSolutions: ['manufacturing'],

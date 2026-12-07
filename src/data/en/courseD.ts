@@ -5,7 +5,7 @@ export const courseD: CourseEn = {
   subtitle:
     'Plan a high-conversion AI customer service: knowledge base building, multichannel access, automatic intent grading and a direct CRM connection to stop losses.',
   targetAudience: 'Deputy heads of export sales, overseas customer service managers, IT leads',
-  relatedService: 'AI customer service and system integration',
+  relatedService: 'AI customer service',
   heroCase: 'A US customer enquires at 03:12, and the details are written into the CRM automatically at 03:14',
   executiveModuleSummary:
     'It solves the pain of a 12-hour time-zone gap. The AI is not a cold keyword reply. It is a 24/7 export sales assistant that works from your knowledge base, understands technical terms and grades high-intent buyers.',

@@ -10,7 +10,7 @@ export const aiBuyerQuestions: Insight = {
     zh: ['海外买家会问 AI 什么', 'AI 采购问题', '海外买家 AI 提问', 'B2B 买家 AI 问题清单', 'AI 找供应商 问题'],
     en: ['questions buyers ask AI', 'B2B buyer AI prompts', 'AI procurement questions', 'how do buyers ask AI for suppliers'],
   },
-  relatedServices: ['geo', 'seo-website'],
+  relatedServices: ['geo', 'seo'],
   relatedTerms: ['term-ai-visibility', 'term-citation', 'term-geo'],
   relatedLessons: ['lesson-c-1-1', 'lesson-c-3-1'],
   relatedSolutions: ['manufacturing', 'solar-pv', 'energy-storage'],

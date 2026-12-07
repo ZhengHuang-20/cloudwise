@@ -1,9 +1,9 @@
 import type { Bi } from '../lib/i18n';
 import type { ServiceKey } from '../components/ui/serviceIdentity';
-import { SHOW_FDE } from '../lib/features';
 
 /**
- * 核心服务的说明（GEO、SEO 与建站、AI 客服）：服务页、服务详情页（/services/<slug>）、llms.txt 与 JSON-LD 共用。
+ * 核心服务的说明（GEO、外贸独立站、谷歌 SEO、AI 客服）：服务页、服务详情页（/services/<slug>）、llms.txt 与 JSON-LD 共用。
+ * GEO 包含社媒运营（不写平台名）；外贸独立站与谷歌 SEO 是一起规划、一起交付的，分成两页介绍（pairedWith 互相指向）。
  * 业务事实同时出现在 AI 顾问知识库（src/server/knowledge.ts）与课程数据里，改动时一并更新。站点不写任何价格。
  */
 
@@ -11,15 +11,17 @@ export interface Service {
   key: ServiceKey;
   /** 详情页地址 /services/<slug>，与课程页 /academy/<slug> 共用 */
   slug: string;
-  code: 'A' | 'B' | 'C' | 'D' | 'E';
+  code: 'A' | 'B' | 'C' | 'D';
   title: Bi;
   friction: Bi;
   oneLiner: Bi;
   desc: Bi;
   deliverables: Bi[];
   courseId: string;
-  /** 同一项服务对应多门课程时，其余课程的字母（SEO 与建站对应课程 A 与 B） */
+  /** 同一项服务对应多门课程时，其余课程的字母 */
   extraCourseCodes?: Service['code'][];
+  /** 与本项一起交付的服务（slug）：外贸独立站与谷歌 SEO 互相指向，详情页写明一起交付并互链 */
+  pairedWith?: string;
   caseName: Bi;
   judgement: Bi;
   /** 详情页的 <title> 与 description（含核心搜索词） */
@@ -35,6 +37,8 @@ export interface Service {
   proof?: Proof;
   /** 可选：详情页的完整说明（Markdown 子集，见 src/lib/markdown.ts，从 ## 开始），也进入 .md 页面与 llms-full.txt */
   guide?: Bi;
+  /** 可选：没有客户数据时，首屏用一段标明「示例」的流程说明这项服务（不是真实记录） */
+  example?: { title: Bi; steps: { time: string; text: Bi }[] };
 }
 
 export interface Proof {
@@ -42,12 +46,14 @@ export interface Proof {
   intro: Bi;
   period: Bi;
   stats: { value: string; label: Bi }[];
-  milestonesTitle: Bi;
-  milestones: { date: string; value: string }[];
+  milestonesTitle?: Bi;
+  milestones?: { date: string; value: string }[];
   notes: Bi[];
   source: Bi;
-  images: { src: string; width: number; height: number; alt: Bi }[];
+  images?: { src: string; width: number; height: number; alt: Bi }[];
   caseHref: string;
+  /** 一行出处（站点、数据来源、时间），服务页首屏的数据旁使用；必须与 source、period 一致 */
+  short: Bi;
   /** 可选：PageSpeed Insights（Lighthouse）的实验室测试分数，单次测试 */
   pagespeed?: {
     title: Bi;
@@ -68,8 +74,8 @@ export interface Engagement {
   note: Bi;
 }
 
-/** 顺序即展示顺序：GEO 与 FDE 是主推服务，排在最前（code 与课程字母保持不变） */
-const ALL_SERVICES: Service[] = [
+/** 顺序即展示顺序：GEO 是差异点，排在最前；外贸独立站与谷歌 SEO 相邻（code 与课程字母保持不变） */
+export const SERVICES: Service[] = [
   {
     key: 'geo',
     slug: 'geo',
@@ -81,13 +87,14 @@ const ALL_SERVICES: Service[] = [
       en: 'We organise your patents, certifications and engineering cases into public material that AI can verify and is willing to cite.',
     },
     desc: {
-      zh: '海外买家向 ChatGPT、Perplexity 或 Google AI 概览询问推荐供应商时，AI 会引用它能查到的公开资料。我们通过第三方学术索引、认证与评测机构、真实工程案例，整理你的证据链，提高被引用的机会。我们无法保证 AI 一定推荐你，所以每月用同一组问题复测并汇报。',
-      en: 'When overseas buyers ask ChatGPT, Perplexity or Google AI Overviews to recommend suppliers, the AI cites public material it can find. We build your evidence chain through third-party academic indexes, certification and testing bodies, and real engineering cases, which raises the chance of being cited. We cannot guarantee that AI will recommend you, so we re-test with the same question set every month and report back.',
+      zh: '海外买家向 ChatGPT、Perplexity 或 Google AI 概览询问推荐供应商时，AI 会引用它能查到的公开资料。我们通过第三方学术索引、认证与评测机构、真实工程案例整理你的证据链，并运营海外社媒账号，提高被引用的机会。我们无法保证 AI 一定推荐你，所以每月用同一组问题复测并汇报。',
+      en: 'When overseas buyers ask ChatGPT, Perplexity or Google AI Overviews to recommend suppliers, the AI cites public material it can find. We build your evidence chain through third-party academic indexes, certification and testing bodies, and real engineering cases, and run your overseas social media accounts, which raises the chance of being cited. We cannot guarantee that AI will recommend you, so we re-test with the same question set every month and report back.',
     },
     deliverables: [
       { zh: '整理海外决策者会问 AI 的问题（问题簇）', en: 'Map the questions overseas decision-makers ask AI (question clusters)' },
       { zh: '全年技术资料与第三方背书规划', en: 'Annual technical content and third-party endorsement plan' },
       { zh: '在行业媒体与评测报告中建立可被引用的公开来源', en: 'Citable public sources built in trade media and test reports' },
+      { zh: '社媒运营：在海外社交媒体上持续发布产品、认证与案例内容', en: 'Social media operation: regular posts of product, certification and case content on overseas social media' },
       { zh: '每月用固定问题集测试主流 AI 平台，并与竞品对比的月报', en: 'Monthly report testing major AI platforms with a fixed question set, compared against competitors' },
     ],
     courseId: 'C',
@@ -214,7 +221,7 @@ GEO 不是一次性交付。典型节奏是：第 1 周做基线测评、确认�
 | 2. 建模 | 梳理采购、工程师、合规、分销商各自会问 AI 的问题 | 问题簇清单，经你确认后固定下来 |
 | 3. 内容 | 把参数、认证、案例写成 AI 能直接引用的页面与技术文章 | 已发布的页面，参数为 HTML 表格，数字带出处 |
 | 4. 信源 | 在行业媒体、展会名录、认证机构数据库、协会目录建立可查证的第三方来源 | 第三方来源登记表（网址、日期、对应问题） |
-| 5. 口碑 | 统一各平台的公司信息，整理客户评价与工程案例，纠正错误信息 | 实体信息统一记录 |
+| 5. 口碑 | 运营海外社媒账号，统一各平台的公司信息，整理客户评价与工程案例，纠正错误信息 | 社媒发布记录与实体信息统一记录 |
 | 6. 监测 | 每月用同一组问题复测，与基线和竞品对比 | 月度复测报告，没有改善的指标也如实写 |
 
 完整的 90 天排期与验收方式见[90 天 GEO 试点交付什么](/insights/geo-90-day-pilot)，指标定义见[GEO 效果怎么衡量](/insights/how-to-measure-geo-results)。
@@ -231,7 +238,7 @@ GEO 不是一次性交付。典型节奏是：第 1 周做基线测评、确认�
 
 ## 和 SEO、独立站的关系
 
-AI 联网回答时，常常先检索搜索引擎的结果，所以页面要先能被收录、被读懂。官网如果是只在浏览器里渲染的单页应用，或者参数都在 PDF 和图片里，GEO 的第一步就是修这些。属于[海外独立站](/services/seo-website)或[外贸 SEO](/services/seo-website)范围的修复，我们可以一并完成；两者的区别见[GEO 和 SEO 有什么区别](/insights/geo-vs-seo)。
+AI 联网回答时，常常先检索搜索引擎的结果，所以页面要先能被收录、被读懂。官网如果是只在浏览器里渲染的单页应用，或者参数都在 PDF 和图片里，GEO 的第一步就是修这些。属于[外贸独立站](/services/website)或[谷歌 SEO](/services/seo)范围的修复，我们可以一并完成；两者的区别见[GEO 和 SEO 有什么区别](/insights/geo-vs-seo)。
 
 ## 什么情况下不建议做 GEO
 
@@ -294,7 +301,7 @@ Our own answers are in [how to choose a GEO agency](/geo-providers); a fuller qu
 | 2. Modelling | Map the questions procurement, engineers, compliance and distributors each ask AI | A question cluster list, fixed once you confirm it |
 | 3. Content | Turn parameters, certifications and cases into pages and technical articles AI can cite directly | Published pages with HTML parameter tables and sourced figures |
 | 4. Sources | Build verifiable third-party sources in trade media, trade-fair listings, certification databases and association directories | A third-party source register (URL, date, question served) |
-| 5. Reputation | Align company details across platforms, gather customer reviews and engineering cases, correct wrong information | A record of aligned entity details |
+| 5. Reputation | Run your overseas social media accounts, align company details across platforms, gather customer reviews and engineering cases, correct wrong information | A posting log and a record of aligned entity details |
 | 6. Monitoring | Re-test monthly with the same questions against the baseline and competitors | A monthly re-test report, including metrics that did not improve |
 
 The full 90-day schedule and acceptance method are in [what a 90-day GEO pilot delivers](/insights/geo-90-day-pilot), and the metrics in [how to measure GEO results](/insights/how-to-measure-geo-results).
@@ -311,7 +318,7 @@ Buyers in different industries ask different questions and check different evide
 
 ## How it relates to SEO and your website
 
-When AI answers with live search, it often retrieves search engine results first, so pages must be indexable and readable. If your site is a single-page app that only renders in the browser, or the parameters live in PDFs and images, fixing that is the first step of GEO. Fixes within a [website](/services/seo-website) or [export SEO](/services/seo-website) project can be done as part of the work; the difference between the two is in [GEO vs SEO](/insights/geo-vs-seo).
+When AI answers with live search, it often retrieves search engine results first, so pages must be indexable and readable. If your site is a single-page app that only renders in the browser, or the parameters live in PDFs and images, fixing that is the first step of GEO. Fixes within an [export website](/services/website) or [Google SEO](/services/seo) project can be done as part of the work; the difference between the two is in [GEO vs SEO](/insights/geo-vs-seo).
 
 ## When we do not recommend GEO
 
@@ -332,88 +339,135 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
     },
   },
   {
-    key: 'fde',
-    slug: 'fde',
-    code: 'E',
-    title: { zh: 'AI 驱动的三层建设（FDE 驻场）', en: 'AI-driven three-layer build (FDE on-site)' },
-    friction: { zh: '连不上', en: 'Not connected' },
-    oneLiner: {
-      zh: '带着 AI 下到业务一线，把经验写成标准，把标准装进系统，再让 AI 在系统上干活',
-      en: 'Go to the front line with AI: write experience down as standards, load the standards into systems, then let AI work on those systems.',
-    },
-    desc: {
-      zh: 'FDE（前线部署工程师）源自 Palantir，如今 OpenAI、Anthropic 也在用它跨越“演示惊艳、上线艰难”的鸿沟。多数外贸企业的流程写在老业务员的经验和微信里，直接上 AI 只能做出演示。FDE 驻场跟岗，用 AI 加速完成标准化、信息化、智能化三层建设，对业务结果负责，离场时把标准、系统、数据和会用的人一起留给企业。',
-      en: 'FDE (Forward Deployed Engineer) originated at Palantir, and OpenAI and Anthropic now use it to bridge the gap between an impressive demo and a launch that actually works. Most export businesses keep their processes in veteran salespeople\'s experience and in WeChat chats, so putting AI on top only produces a demo. FDE engineers work on site alongside your team and use AI to speed up three layers of build: standardisation, digitisation and intelligence. They are accountable for business results, and when they leave, the standards, systems, data and trained people stay with your company.',
-    },
-    deliverables: [
-      { zh: '从一个高价值场景切入，2 ~ 4 周跑通第一个闭环', en: 'Start from one high-value scenario and complete the first closed loop in 2 to 4 weeks' },
-      { zh: '每周一轮“观察-原型-试用-沉淀”，每周都有可用成果', en: 'One observe–prototype–trial–consolidate cycle each week, with usable output every week' },
-      { zh: '按层验收：规则经业务审定、数据自动入库、AI 达到评测指标', en: 'Accepted layer by layer: rules approved by the business, data stored automatically, AI meets evaluation targets' },
-      { zh: '源码、数据与文档归企业，同步培养内部 AI 骨干', en: 'Source code, data and documentation belong to your company, and internal AI leads are trained alongside' },
-    ],
-    courseId: 'E',
-    seo: {
-      title: { zh: 'FDE 驻场工程师：AI 驱动的标准化、信息化、智能化三层建设', en: 'Forward deployed engineers (FDE): a three-layer AI build' },
-      description: { zh: 'FDE 带着 AI 驻场业务一线，自下而上完成标准化、信息化、智能化三层建设，每周一轮“观察-原型-试用-沉淀”，离场时把标准、系统、数据和会用的人留给企业。', en: 'FDE engineers work on site with AI and build three layers from the bottom up: standardisation, digitisation and intelligence, with a weekly observe–prototype–trial–consolidate cycle. Standards, systems, data and trained people stay with you.' },
-    },
-    faqs: [
-      {
-        q: { zh: 'FDE 和驻场外包有什么不同？', en: 'How is an FDE different from on-site outsourcing?' },
-        a: { zh: '外包对需求文档负责，FDE 对业务结果负责，并要把能力留给企业：源码、数据、文档归企业，同时培养内部 AI 骨干。', en: 'Outsourcing is accountable for a requirements document; an FDE is accountable for business results and leaves the capability behind: source code, data and documentation belong to you, and internal AI leads are trained alongside.' },
-      },
-      {
-        q: { zh: '为什么不直接上 AI，而要先做标准化和信息化？', en: 'Why not go straight to AI instead of standardising and digitising first?' },
-        a: { zh: '没有清晰的规则和干净的数据，AI 只能做演示，上线后答错了没人兜底。没有标准化的智能化，只是把混乱自动化。', en: 'Without clear rules and clean data, AI can only produce a demo, and nobody catches its mistakes after launch. Intelligence without standardisation just automates the mess.' },
-      },
-      {
-        q: { zh: 'FDE 项目从哪里开始？', en: 'Where does an FDE project start?' },
-        a: { zh: '从一个高价值场景切入，例如询盘分级或报价，2 ~ 4 周跑通第一个闭环，再按层验收、逐步扩展。', en: 'From one high-value scenario, such as enquiry grading or quoting. The first closed loop runs in 2 to 4 weeks, then the work is accepted layer by layer and extended step by step.' },
-      },
-    ],
-    caseName: {
-      zh: '示例：一周内，询盘分级从凭经验判断变为 AI 按规则打标',
-      en: 'Example: within one week, enquiry grading moves from gut feel to AI tagging by rules',
-    },
-    judgement: {
-      zh: '没有标准化的智能化，只是把混乱自动化。AI 只会放大企业已有的秩序。',
-      en: 'Intelligence without standardisation just automates the mess. AI only amplifies the order a company already has.',
-    },
-  },
-  {
     key: 'site',
-    slug: 'seo-website',
+    slug: 'website',
     code: 'A',
-    title: { zh: '外贸 SEO 与独立站建设：让海外买家搜得到、看得懂', en: 'Export SEO and website development for Chinese manufacturers' },
-    friction: { zh: '看不见 · 读不懂', en: 'Invisible · Hard to read' },
+    title: { zh: '外贸独立站建设：让海外买家看得懂、信得过', en: 'Export website development: a site buyers can read and trust' },
+    friction: { zh: '读不懂', en: 'Hard to read' },
     oneLiner: {
-      zh: '用海外独立站承接买家，用外贸 SEO 让买家搜得到：先把官网做成能被收录、能被读懂的样子。',
-      en: 'An overseas website that receives buyers, and export SEO that lets buyers find it: first make your site indexable and readable.',
+      zh: '按采购、技术、合规三类读者建英文官网，参数、认证与案例都能核对；与谷歌 SEO 一起交付。',
+      en: 'An English website for procurement, technical and compliance readers, with specs, certifications and cases they can check. Delivered with Google SEO.',
     },
     desc: {
-      zh: '很多企业的英文站是中文画册直译，海外工程师找不到公差、标准编号和可下载的资料，买家搜相关词时也搜不到你。我们把建站与 SEO 放在一起做：先按采购、技术、合规三类读者组织页面，把制造能力整理成参数与公差、国际标准编号和可下载的工程资料；再按信息型、对比型、采购型意图建立核心词库，一个词对应一个页面。官网既是买家的落脚点，也是 Google 与 AI 识别你的来源，所以 SEO 与建站是 GEO 的底座。',
-      en: "Many companies' English sites are literal translations of Chinese brochures. Overseas engineers cannot find tolerances, standard numbers or downloadable material, and buyers searching for related terms never reach you. We do the website and SEO together: pages are organised for procurement, technical and compliance readers, and your manufacturing capability becomes parameters and tolerances, international standard numbers and downloadable engineering material; then we build a keyword library by informational, comparison and procurement intent, with one page per term. The website is both where buyers land and the source Google and AI use to recognise you, which is why SEO and the website are the foundation of GEO.",
+      zh: '很多企业的英文站是中文画册直译，海外工程师找不到公差、标准编号和可下载的资料，看完也不知道该不该联系你。我们按采购、技术、合规三类读者组织页面，把制造能力整理成参数与公差、国际标准编号和可下载的工程资料；正文直接写在页面 HTML 里，并内置结构化数据，Google 与不执行脚本的 AI 爬虫都能读到。官网既是买家的落脚点，也是 Google 与 AI 识别你的来源，所以它是谷歌 SEO 与 GEO 的底座。',
+      en: "Many companies' English sites are literal translations of Chinese brochures: overseas engineers cannot find tolerances, standard numbers or downloadable material, and leave without knowing whether to get in touch. We organise pages for procurement, technical and compliance readers, and turn your manufacturing capability into parameters and tolerances, international standard numbers and downloadable engineering material. The text sits in the page HTML with built-in structured data, so Google and AI crawlers that do not run scripts can read it. The website is where buyers land and the source Google and AI use to recognise you, which makes it the foundation of Google SEO and GEO.",
     },
     deliverables: [
       { zh: '按采购、技术、合规三类读者分流的页面结构', en: 'Page structure routed by procurement, technical and compliance readers' },
-      { zh: 'Core Web Vitals 优化，目标：海外主要地区 LCP ≤ 1.8 秒', en: 'Core Web Vitals tuning, target: LCP ≤ 1.8 seconds in key overseas regions' },
+      { zh: '参数与公差做成 HTML 表格，标准编号与工程资料可查、可下载', en: 'Parameters and tolerances as HTML tables, with standard numbers and engineering material to check and download' },
+      { zh: '正文写在页面 HTML 里，不执行脚本的 AI 爬虫也能读到', en: 'Text in the page HTML, readable by AI crawlers that do not run scripts' },
       { zh: 'Schema.org 结构化数据，便于搜索引擎与 AI 读取', en: 'Schema.org structured data for search engines and AI to read' },
-      { zh: '60 组外贸核心采购词，一词一页', en: '60 core procurement keyword groups, one page per term' },
-      { zh: '技术白皮书与工程规格主题内容', en: 'Technical white papers and engineering specification content' },
-      { zh: '行业协会与专业媒体的外部链接（不买卖链接）', en: 'Links from industry associations and trade media (no paid links)' },
-      { zh: '用 Search Console 与 GA4 追踪搜索表现、询盘来源与转化流失的位置', en: 'Search Console and GA4 tracking of search performance, enquiry sources and where conversions drop off' },
+      { zh: 'Core Web Vitals 优化，目标：海外主要地区 LCP ≤ 1.8 秒', en: 'Core Web Vitals tuning, target: LCP ≤ 1.8 seconds in key overseas regions' },
       { zh: '访客行为与表单线索同步到企业自己的 CRM', en: 'Visitor behaviour and form leads synced to your own CRM' },
     ],
     courseId: 'A',
-    extraCourseCodes: ['B'],
+    pairedWith: 'seo',
     seo: {
-      title: { zh: '外贸 SEO 与独立站建设：让海外买家在 Google 搜到并看懂你', en: 'Export SEO and website development for Chinese manufacturers' },
-      description: { zh: '为中国制造企业建海外独立站并做外贸 SEO：按采购、技术、合规三类读者组织页面，建立采购级词库，Core Web Vitals 达标并内置结构化数据。云端智荐', en: 'Overseas websites and export SEO for Chinese manufacturers: pages for procurement, technical and compliance readers, a keyword library and fast Core Web Vitals.' },
+      title: { zh: '外贸独立站建设：B2B 英文官网，买家与 AI 都能读懂', en: 'Export website development for Chinese B2B manufacturers' },
+      description: {
+        zh: '为外贸 B2B 企业建英文独立站：按采购、技术、合规三类读者组织页面，参数与认证可核对，内置结构化数据，与谷歌 SEO 一起规划、一起交付。云端智荐',
+        en: 'English B2B websites for Chinese exporters: pages for procurement, technical and compliance readers, checkable specs, structured data, delivered with Google SEO.',
+      },
     },
     proof: {
-      title: { zh: '案例数据：爱康医疗新建海外官网的 Google 搜索表现', en: 'Case data: Google Search performance of the new Aikang Medical overseas site' },
+      title: { zh: '爱康医疗新建的海外官网', en: 'The new Aikang Medical overseas site' },
       intro: {
-        zh: '爱康医疗（港股上市的骨科植入物企业）的国内官网英文内容是中文画册机翻，我们为其新建了英文海外官网 ak-medical-global.com。下面是该站在 Google Search Console 里的真实数据。',
-        en: 'Aikang Medical (a Hong Kong-listed orthopaedic implant maker) had a domestic site whose English content was machine-translated from a Chinese brochure, so we built a new English overseas site, ak-medical-global.com. Below is that site’s real data from Google Search Console.',
+        zh: '爱康医疗（港股上市的骨科植入物企业）的国内官网英文内容是中文画册机翻，我们为其新建了英文海外官网 ak-medical-global.com。下面是该站首页在 Google PageSpeed Insights 里的测试分数。',
+        en: 'Aikang Medical (a Hong Kong-listed orthopaedic implant maker) had a domestic site whose English content was machine-translated from a Chinese brochure, so we built a new English overseas site, ak-medical-global.com. Below are the home page scores from Google PageSpeed Insights.',
+      },
+      period: {
+        zh: '测试日期：2026-11-24，手机端与桌面端各测一次（实验室测试）',
+        en: 'Test date: 24 Nov 2026, one mobile and one desktop run (lab test)',
+      },
+      stats: [],
+      pagespeed: {
+        title: { zh: '官网首页的 PageSpeed Insights 测试（2026-11-24）', en: 'PageSpeed Insights test of the home page (24 Nov 2026)' },
+        columns: { mobile: { zh: '手机端', en: 'Mobile' }, desktop: { zh: '桌面端', en: 'Desktop' } },
+        rows: [
+          { label: { zh: '性能', en: 'Performance' }, mobile: '100', desktop: '100' },
+          { label: { zh: '无障碍', en: 'Accessibility' }, mobile: '100', desktop: '100' },
+          { label: { zh: '最佳实践', en: 'Best practices' }, mobile: '96', desktop: '96' },
+          { label: { zh: 'SEO', en: 'SEO' }, mobile: '100', desktop: '100' },
+        ],
+        note: {
+          zh: '分数会随网络与测试时间波动，不代表真实访客的体验数据；我们会定期复测。',
+          en: 'Scores vary with network and test time and are not field data from real visitors; we re-test regularly.',
+        },
+      },
+      notes: [
+        {
+          zh: '这是一个客户站点的单次测试，不代表其他企业会得到同样结果。该站上线后的 Google 搜索数据（Search Console）见谷歌 SEO 服务页。',
+          en: 'This is one test of one client site and does not mean other companies will get the same result. The site’s Google Search data (Search Console) is on the Google SEO service page.',
+        },
+      ],
+      source: {
+        zh: '来源：Google PageSpeed Insights（Lighthouse）对 www.ak-medical-global.com 首页的单次实验室测试截图，2026-11-24 手机端与桌面端各一次。',
+        en: 'Source: screenshots of one mobile and one desktop lab test of the www.ak-medical-global.com home page with Google PageSpeed Insights (Lighthouse), 24 Nov 2026.',
+      },
+      caseHref: '/cases/ak-medical',
+      short: {
+        zh: '爱康医疗海外官网首页，2026-11-24 单次测试',
+        en: 'Aikang Medical overseas site home page, one test, 24 Nov 2026',
+      },
+    },
+    faqs: [
+      {
+        q: { zh: '独立站和阿里巴巴国际站等平台店铺有什么区别？', en: 'How is an independent export website different from a marketplace store such as Alibaba.com?' },
+        a: { zh: '平台店铺借平台流量，规则由平台决定，客户数据也留在平台；独立站是企业自己的海外主阵地，访客与询盘数据归企业所有，也是 Google 和 AI 识别品牌实体的权威来源。两者可以并存，但独立站不能缺。', en: 'A marketplace store borrows the platform’s traffic: the platform sets the rules and keeps the customer data. An independent website is your own base overseas: visitor and enquiry data belong to you, and it is the authoritative source Google and AI use to recognise your brand. The two can coexist, but you cannot do without the website.' },
+      },
+      {
+        q: { zh: '什么是“三读者架构”？', en: 'What is the “three-reader architecture”?' },
+        a: { zh: '一个外贸网站同时写给三类读者：海外买家（采购、技术、合规负责人）、Google 搜索引擎和 AI 大模型。买家要能找到参数与资质，搜索引擎要能读懂页面结构，AI 要能引用可查证的事实。', en: 'An export website is written for three readers at once: overseas buyers (procurement, technical and compliance leads), the Google search engine, and AI models. Buyers need to find specs and credentials, search engines need to understand the page structure, and AI needs verifiable facts it can cite.' },
+      },
+      {
+        q: { zh: '网站上线后怎么验收？', en: 'How is the website accepted after launch?' },
+        a: { zh: '按交付标准逐项验收：三类读者的页面结构、海外主要地区的 Core Web Vitals、Schema 结构化数据校验、表单线索进入企业自己的 CRM。上线后接入 Search Console 与访问、线索数据看板。', en: 'Item by item against the deliverables: page structure for the three readers, Core Web Vitals in key overseas regions, Schema validation, and form leads reaching your own CRM. After launch, Search Console and a visit and lead dashboard are connected.' },
+      },
+    ],
+    caseName: {
+      zh: '爱康医疗：新建英文海外官网，首页 PageSpeed Insights 测试手机端与桌面端性能均为 100（2026-11-24，单次实验室测试）',
+      en: 'Aikang Medical: a new English overseas site whose home page scored 100 for performance on mobile and desktop in PageSpeed Insights (24 Nov 2026, single lab test)',
+    },
+    judgement: {
+      zh: '工程师核对不了的参数，不会被当作依据。所以先把能核对的东西摆出来。',
+      en: 'Parameters an engineer cannot verify will not be used as evidence. So publish what can be checked first.',
+    },
+  },
+  {
+    key: 'seo',
+    slug: 'seo',
+    code: 'B',
+    title: { zh: '谷歌 SEO 优化：让海外买家在 Google 搜到你', en: 'Google SEO for exporters: get found by overseas buyers' },
+    friction: { zh: '看不见', en: 'Invisible' },
+    oneLiner: {
+      zh: '按买家的搜索意图建核心词库，一个词对应一个页面；与外贸独立站一起交付。',
+      en: 'A keyword library built on buyer search intent, with one page per term. Delivered together with your export website.',
+    },
+    desc: {
+      zh: '海外采购和工程师找供应商时，常会在 Google 搜产品名、参数和标准编号；搜不到你，他们就不会知道你。我们按信息型、对比型、采购型意图建立核心词库，一个词对应一个页面，把技术资料写成能回答这些搜索的内容；再从行业协会与专业媒体获得外部链接（不买卖链接），用 Search Console 与 GA4 跟踪排名、点击、询盘来源和流失的位置。页面先被 Google 收录、排得上，AI 联网回答时也更容易找到并引用它。',
+      en: 'Overseas buyers and engineers looking for suppliers often search Google for product names, parameters and standard numbers; if they cannot find you, they will not know you exist. We build a core keyword library by informational, comparison and procurement intent, with one page per term, and write technical material that answers those searches. We earn links from industry associations and trade media (no paid links), and track rankings, clicks, enquiry sources and drop-off points in Search Console and GA4. Pages that Google indexes and ranks are also easier for AI to find and cite when it answers with live search.',
+    },
+    deliverables: [
+      { zh: '按信息型、对比型、采购型意图建立核心采购词库，一个词对应一个页面', en: 'A core procurement keyword library by informational, comparison and procurement intent, one page per term' },
+      { zh: '技术 SEO 缺陷清单与修复：收录、索引、内链与结构化数据', en: 'Technical SEO defect list and fixes: crawling, indexing, internal links and structured data' },
+      { zh: '技术白皮书与工程规格主题内容', en: 'Technical white papers and engineering specification content' },
+      { zh: '行业协会与专业媒体的外部链接（不买卖链接）', en: 'Links from industry associations and trade media (no paid links)' },
+      { zh: '用 Search Console 与 GA4 追踪搜索表现、询盘来源与转化流失的位置', en: 'Search Console and GA4 tracking of search performance, enquiry sources and where conversions drop off' },
+    ],
+    courseId: 'B',
+    pairedWith: 'website',
+    seo: {
+      title: { zh: '谷歌 SEO 优化：外贸 B2B 企业的 Google 搜索获客', en: 'Google SEO for Chinese B2B exporters' },
+      description: {
+        zh: '面向外贸 B2B 企业的谷歌 SEO：按采购意图建核心词库、一词一页，做技术 SEO 与行业外链（不买卖链接），用 Search Console 跟踪排名与询盘来源，与独立站一起交付。云端智荐',
+        en: 'Google SEO for Chinese B2B exporters: an intent-based keyword library with one page per term, technical SEO, industry links and Search Console tracking, delivered with your website.',
+      },
+    },
+    proof: {
+      title: { zh: '爱康医疗新建海外官网的 Google 搜索表现', en: 'Google Search performance of the new Aikang Medical overseas site' },
+      intro: {
+        zh: '我们为爱康医疗（港股上市的骨科植入物企业）新建了英文海外官网 ak-medical-global.com。下面是该站在 Google Search Console 里的真实数据。',
+        en: 'We built a new English overseas site, ak-medical-global.com, for Aikang Medical (a Hong Kong-listed orthopaedic implant maker). Below is that site’s real data from Google Search Console.',
       },
       period: {
         zh: '统计区间：2026-08-15 至 2026-11-13（Search Console「近 3 个月」），搜索类型：网页（文本）',
@@ -461,33 +515,15 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
         },
       ],
       caseHref: '/cases/ak-medical',
-      pagespeed: {
-        title: { zh: '官网首页的 PageSpeed Insights 测试（2026-11-24）', en: 'PageSpeed Insights test of the home page (24 Nov 2026)' },
-        columns: { mobile: { zh: '手机端', en: 'Mobile' }, desktop: { zh: '桌面端', en: 'Desktop' } },
-        rows: [
-          { label: { zh: '性能', en: 'Performance' }, mobile: '100', desktop: '100' },
-          { label: { zh: '无障碍', en: 'Accessibility' }, mobile: '100', desktop: '100' },
-          { label: { zh: '最佳实践', en: 'Best practices' }, mobile: '96', desktop: '96' },
-          { label: { zh: 'SEO', en: 'SEO' }, mobile: '100', desktop: '100' },
-        ],
-        note: {
-          zh: '来源：Google PageSpeed Insights（Lighthouse）对 www.ak-medical-global.com 首页的单次实验室测试，2026-11-24 手机端与桌面端各测一次。分数会随网络与测试时间波动，不代表真实访客的体验数据；我们会定期复测。',
-          en: 'Source: one lab test each of mobile and desktop on the home page of www.ak-medical-global.com with Google PageSpeed Insights (Lighthouse), 24 Nov 2026. Scores vary with network and test time and are not field data from real visitors; we re-test regularly.',
-        },
+      short: {
+        zh: '爱康医疗海外官网，Search Console，2026-08-15 至 11-13',
+        en: 'Aikang Medical overseas site, Search Console, 15 Aug to 13 Nov 2026',
       },
     },
     faqs: [
       {
-        q: { zh: 'SEO 和建站为什么放在一起做？', en: 'Why are SEO and the website done together?' },
+        q: { zh: '谷歌 SEO 和独立站为什么放在一起做？', en: 'Why are Google SEO and the website done together?' },
         a: { zh: '官网的页面结构决定了搜索引擎能不能收录、读懂它。先建好站再补 SEO，往往要返工页面；一起做，可以在建站时就按“一词一页”规划页面与内链，上线后直接接入 Search Console 追踪表现。', en: 'The structure of your pages decides whether search engines can index and understand them. Adding SEO after the site is built often means reworking pages. Done together, pages and internal links are planned around “one page per term” from the start, and Search Console tracking is connected at launch.' },
-      },
-      {
-        q: { zh: '独立站和阿里巴巴国际站等平台店铺有什么区别？', en: 'How is an independent export website different from a marketplace store such as Alibaba.com?' },
-        a: { zh: '平台店铺借平台流量，规则由平台决定，客户数据也留在平台；独立站是企业自己的海外主阵地，访客与询盘数据归企业所有，也是 Google 和 AI 识别品牌实体的权威来源。两者可以并存，但独立站不能缺。', en: 'A marketplace store borrows the platform’s traffic: the platform sets the rules and keeps the customer data. An independent website is your own base overseas: visitor and enquiry data belong to you, and it is the authoritative source Google and AI use to recognise your brand. The two can coexist, but you cannot do without the website.' },
-      },
-      {
-        q: { zh: '什么是“三读者架构”？', en: 'What is the “three-reader architecture”?' },
-        a: { zh: '一个外贸网站同时写给三类读者：海外买家（采购、技术、合规负责人）、Google 搜索引擎和 AI 大模型。买家要能找到参数与资质，搜索引擎要能读懂页面结构，AI 要能引用可查证的事实。', en: 'An export website is written for three readers at once: overseas buyers (procurement, technical and compliance leads), the Google search engine, and AI models. Buyers need to find specs and credentials, search engines need to understand the page structure, and AI needs verifiable facts it can cite.' },
       },
       {
         q: { zh: '为什么要“一个词对应一个页面”？', en: 'Why “one page per keyword”?' },
@@ -499,11 +535,7 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
       },
       {
         q: { zh: 'SEO 和 GEO 是什么关系？', en: 'How do SEO and GEO relate?' },
-        a: { zh: 'AI 联网回答问题时，检索的往往就是搜索引擎的结果。页面先被搜索引擎收录、排得上，AI 才更容易找到并引用它，所以 SEO 与建站是 GEO 的底座。', en: 'When AI answers with live search, it often retrieves search engine results. A page that is indexed and ranks well is easier for AI to find and cite, so SEO and the website are the foundation of GEO.' },
-      },
-      {
-        q: { zh: '网站上线后怎么验收？', en: 'How is the website accepted after launch?' },
-        a: { zh: '按交付标准逐项验收：三类读者的页面结构、海外主要地区的 Core Web Vitals、Schema 结构化数据校验、表单线索进入企业自己的 CRM。上线后接入 Search Console 与访问、线索数据看板。', en: 'Item by item against the deliverables: page structure for the three readers, Core Web Vitals in key overseas regions, Schema validation, and form leads reaching your own CRM. After launch, Search Console and a visit and lead dashboard are connected.' },
+        a: { zh: 'AI 联网回答问题时，检索的往往就是搜索引擎的结果。页面先被搜索引擎收录、排得上，AI 才更容易找到并引用它，所以独立站与谷歌 SEO 是 GEO 的底座。', en: 'When AI answers with live search, it often retrieves search engine results. A page that is indexed and ranks well is easier for AI to find and cite, so the website and Google SEO are the foundation of GEO.' },
       },
     ],
     caseName: {
@@ -511,8 +543,8 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
       en: 'Aikang Medical: the new overseas site had 272 clicks and 8,315 impressions on Google Search in 3 months (15 Aug to 13 Nov 2026, Search Console)',
     },
     judgement: {
-      zh: '买家搜不到你就不会知道你，工程师核对不了的参数不会被当作依据。所以先把能核对的东西摆出来，再让页面对得上买家搜的词。',
-      en: 'Buyers who cannot find you will never know you exist, and parameters an engineer cannot verify will not be used as evidence. So publish what can be checked first, then make your pages match what buyers search for.',
+      zh: '买家搜不到你，就不会知道你。所以页面要对得上买家搜的词。',
+      en: 'Buyers who cannot find you will never know you exist, so your pages must match what buyers search for.',
     },
   },
   {
@@ -558,10 +590,17 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
       zh: '示例：凌晨 03:12 收到欧美采购询问，03:14 完成回复并生成线索档案',
       en: 'Example: an overseas purchase enquiry arrives at 03:12, is answered by 03:14, and a lead record is created',
     },
+    example: {
+      title: { zh: '一次夜间询盘', en: 'A night-time enquiry' },
+      steps: [
+        { time: '03:12', text: { zh: '收到欧美采购询问', en: 'Purchase enquiry arrives' } },
+        { time: '03:14', text: { zh: '完成首次回复', en: 'First reply sent' } },
+        { time: '03:14', text: { zh: '生成线索档案', en: 'Lead record created' } },
+      ],
+    },
     judgement: {
       zh: '买家等不到回复，就会去问别人。所以第一次回复要快，而且要答对。',
       en: 'Buyers who do not get a reply go elsewhere. So the first reply must be fast, and it must be right.',
     },
   },
 ];
-export const SERVICES: Service[] = SHOW_FDE ? ALL_SERVICES : ALL_SERVICES.filter((svc) => svc.key !== 'fde');

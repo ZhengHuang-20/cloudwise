@@ -10,7 +10,7 @@ export const aiCrawlerLogs: Insight = {
     zh: ['AI 爬虫 日志', '怎么看 AI 爬虫访问', 'GPTBot 日志', 'AI 爬虫 UA', '网站日志 AI 抓取'],
     en: ['AI crawler logs', 'how to find GPTBot in server logs', 'AI crawler user agents', 'log analysis for AI crawlers'],
   },
-  relatedServices: ['geo', 'seo-website'],
+  relatedServices: ['geo', 'website'],
   relatedTerms: ['term-ai-crawlers', 'term-ai-visibility', 'term-indexnow'],
   relatedLessons: ['lesson-c-1-1', 'lesson-b-1-3'],
   relatedSolutions: ['manufacturing'],

@@ -1,11 +1,11 @@
 import type { MetadataRoute } from 'next';
 import { courseList } from '../src/data/coursesData';
 import { VIDEO_META, videoPoster } from '../src/data/videoMeta';
-import { absoluteUrl } from '../src/lib/site';
-import { allRoutes, findLesson, hasEnglish, isIndexable, localizePath, routeModified, routePath, type Route } from '../src/site/routes';
+import { SITE_LANG, absoluteUrl, pageUrl } from '../src/lib/site';
+import { allRoutes, findLesson, hasEnglish, isIndexable, routeModified, routePath, type Route } from '../src/site/routes';
 
 /**
- * sitemap.xml：全部可索引页面的中英文地址，带 hreflang 互指；课时页附带视频信息。
+ * sitemap.xml：当前站点语言的全部可索引页面（中文站列中文页，英文站列英文页），带指向另一个域名的 hreflang 互指；课时页附带视频信息。
  *
  * lastmod 是这里唯一起作用的“新鲜度”字段：取 routeModified（文章取 updatedAt，其他页面按类别取
  * src/lib/site.ts 的 PAGE_UPDATED），只在正文有实质改动时变化。Google 与 Bing 都只在 lastmod 持续准确时
@@ -42,14 +42,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       const path = routePath(route);
       const languages = hasEnglish(route)
         ? {
-            'zh-CN': absoluteUrl(localizePath(path, 'zh')),
-            en: absoluteUrl(localizePath(path, 'en')),
-            'x-default': absoluteUrl(localizePath(path, 'zh')),
+            'zh-CN': pageUrl(path, 'zh'),
+            en: pageUrl(path, 'en'),
+            'x-default': pageUrl(path, 'en'),
           }
         : undefined;
-      const langs = hasEnglish(route) ? (['zh', 'en'] as const) : (['zh'] as const);
+      // 每个站点的 sitemap 只列自己语言的页面（另一种语言的页面在另一个域名的 sitemap 里），hreflang 互相指向
+      const langs = SITE_LANG === 'en' ? (hasEnglish(route) ? (['en'] as const) : []) : (['zh'] as const);
       return langs.map((lang) => ({
-        url: absoluteUrl(localizePath(path, lang)),
+        url: pageUrl(path, lang),
         lastModified: routeModified(route),
         alternates: languages ? { languages } : undefined,
         // 视频是中文讲解，只挂在中文课时页上

@@ -1,59 +1,41 @@
 import React from 'react';
 import Link from 'next/link';
-import { FOOTER_EXTRA, NAV_GROUPS } from './navigation';
+import { FOOTER_COLUMNS } from './navigation';
 import { CONTACTS, formatPhone } from '../data/contactsData';
 import { useLang } from '../context/LanguageContext';
-import { COMPANY } from '../lib/site';
+import { COMPANY, ICP_RECORD, TAGLINE } from '../lib/site';
 
+/** 页脚：品牌与定位 + 4 列（服务 | 资源 | 公司 | 联系我们），底部一行是版权、地址与 ICP 备案号（配置后才显示） */
 export const Footer: React.FC = () => {
   const { t, tb, path } = useLang();
   return (
     <footer className="border-t border-separator bg-canvas">
       <div className="layout-wide py-12 md:py-16">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
-          <div className="col-span-2 md:col-span-1">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
+          <div className="col-span-2 md:col-span-4 lg:col-span-1">
             <p className="flex items-center gap-2 text-body font-semibold">
               <img src="/brand/logo-mark-64.webp" srcSet="/brand/logo-mark-64.webp 2x, /brand/logo-mark-96.webp 3x" alt="" width={32} height={28} className="h-7 w-auto" />
               {t('云端智荐', 'ChinGEO')}
             </p>
-            <p className="mt-2 max-w-60 text-caption text-label-secondary">
-              {t(
-                '专注中国 B2B 出海 GEO。让海外买家找到你，让 AI 推荐你、替你接住生意。',
-                'GEO specialist for Chinese B2B exporters. Help overseas buyers find you, let AI recommend you and take the enquiries.'
-              )}
-            </p>
+            <p className="mt-3 max-w-72 text-caption text-label-secondary">{tb(TAGLINE)}</p>
           </div>
 
-          {NAV_GROUPS.map((group) => (
-            <nav key={group.title.zh} aria-label={t(`页脚 · ${group.title.zh}`, `Footer · ${group.title.en}`)}>
-              <h2 className="text-caption font-semibold text-label">{tb(group.title)}</h2>
+          {FOOTER_COLUMNS.map((column) => (
+            <nav key={column.title.zh} aria-label={t(`页脚 · ${column.title.zh}`, `Footer · ${column.title.en}`)}>
+              <h2 className="text-caption font-semibold text-label">{tb(column.title)}</h2>
               <ul className="mt-3 space-y-2.5">
-                {group.items.map((item) => (
+                {column.items.map((item) => (
                   <li key={item.href}>
-                    <Link
-                      href={path(item.href)}
-                      className="text-caption text-label-secondary transition-colors hover:text-label"
-                    >
+                    <Link href={path(item.href)} className="text-caption text-label-secondary transition-colors hover:text-label">
                       {tb(item.fullLabel)}
                     </Link>
                   </li>
                 ))}
-                {group === NAV_GROUPS[NAV_GROUPS.length - 1] &&
-                  FOOTER_EXTRA.map((item) => (
-                    <li key={item.href}>
-                      <Link
-                        href={path(item.href)}
-                        className="text-caption text-label-secondary transition-colors hover:text-label"
-                      >
-                        {tb(item.label)}
-                      </Link>
-                    </li>
-                  ))}
               </ul>
             </nav>
           ))}
 
-          <section aria-labelledby="footer-contact" className="col-span-2 md:col-span-1">
+          <section aria-labelledby="footer-contact">
             <h2 id="footer-contact" className="text-caption font-semibold text-label">
               {t('联系我们', 'Contact us')}
             </h2>
@@ -68,24 +50,29 @@ export const Footer: React.FC = () => {
                   </a>
                 </li>
               ))}
+              <li className="text-caption">
+                <p className="text-label-secondary">{t('邮箱', 'Email')}</p>
+                <a href={`mailto:${COMPANY.email}`} className="link">
+                  {COMPANY.email}
+                </a>
+              </li>
             </ul>
           </section>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-separator pt-6 text-caption text-label-secondary md:flex-row md:items-center md:justify-between">
-          <div className="space-y-1">
-            <p>{t(`Copyright © 2024 ${COMPANY.legalName.zh}。保留所有权利。`, `Copyright © 2024 ChinGEO (${COMPANY.legalName.zh}). All rights reserved.`)}</p>
-            <p>
-              {tb(COMPANY.address.full)} ·{' '}
-              <a href={`mailto:${COMPANY.email}`} className="hover:text-label">
-                {COMPANY.email}
-              </a>
-              {' · '}
-              <Link href={path('/privacy')} className="hover:text-label">
-                {t('隐私政策', 'Privacy policy')}
-              </Link>
-            </p>
-          </div>
+        <div className="mt-12 space-y-1 border-t border-separator pt-6 text-caption text-label-secondary">
+          <p>{t(`Copyright © 2024 ${COMPANY.legalName.zh}。保留所有权利。`, `Copyright © 2024 ChinGEO (${COMPANY.legalName.zh}). All rights reserved.`)}</p>
+          <p>
+            {tb(COMPANY.address.full)}
+            {ICP_RECORD && (
+              <>
+                {' · '}
+                <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" className="hover:text-label">
+                  {ICP_RECORD}
+                </a>
+              </>
+            )}
+          </p>
         </div>
       </div>
     </footer>

@@ -1,6 +1,6 @@
 # 云端智荐 · 设计规范
 
-> 版本 1.0 · 2026-09
+> 版本 1.2 · 2026-12（第二期：服务页与案例页改为专题页模板，见 4.1.1）；1.1 · 2026-12（官网改版：导航、页脚、首页模板、引用角标与行动条，见 `docs/site-redesign-plan-2026-12.md`）；1.0 · 2026-09
 > 基准：Apple Human Interface Guidelines 的排版与交互规则 + WorkBuddy 式的浅色薄荷绿配色（2026-11 改版），针对简体中文排版与 B2B 出海售前场景做了取舍。
 > 实现：token 与组件类在 `src/index.css`，React 基础组件在 `src/components/ui/`。**本文档与这两处代码必须保持一致；改其一，同步改其余。**
 > 适用范围：第 0～9 节约束官网（营销页）。登录页与客户后台（`/login`、`/console/*`）改用 antd，规则见第 10 节。
@@ -10,7 +10,7 @@
 ## 0. 十条铁律（速查）
 
 1. **一屏一事。** 每个章节只讲一件事：一个标题、一段导语、最多两个行动按钮。
-2. **绿色只属于交互。** `link` 与 `accent` 只用于按钮、链接、焦点、选中态；品牌薄荷绿 `brand` 只做装饰。强调靠深色文字和字重，不靠绿色（唯一例外是首页 Hero 的第二行，见 2.1）。
+2. **绿色只属于交互。** `link` 与 `accent` 只用于按钮、链接、焦点、选中态；品牌薄荷绿 `brand` 只做装饰。强调靠深色文字和字重，不靠绿色（首页标题也一样，2026-12 起不再有例外）。
 3. **层级靠字号和灰度，不靠框。** 卡片内部用留白和分隔线组织信息，最多嵌套一层（`tile` → `well`）。
 4. **平面优先。** 卡片是白色 `surface` 加 1px `hairline` 细描边，不加阴影和渐变。毛玻璃材质只给悬浮层用。
 5. **只用 token。** 颜色、字号、圆角、缓动一律取自 `@theme`。不在组件里写 hex，也不写 `text-[13px]`。
@@ -115,17 +115,16 @@ canvas  #F5F7F6   页面画布（带一点绿的浅灰）
 
 状态徽标写法：`badge bg-success/15 text-success`（背景用同色 15% 透明度）。
 
-**服务识别色**：`ui/serviceIdentity.ts` 集中定义。以主色为锚点取一组冷暖色（青蓝、靛蓝、紫、绿、橙），在白底上都 ≥ 3 : 1。**只用在图标和小色点上**，不用于文字、按钮或大面积背景。
+**服务识别色**：`ui/serviceIdentity.ts` 集中定义。以主色为锚点取一组颜色（青蓝、靛蓝、紫、绿），在白底上都 ≥ 3 : 1。**只用在图标和小色点上**，不用于文字、按钮或大面积背景。
 
 | 服务 | 代号 | 图标 | Token | 值 |
 | --- | --- | --- | --- | --- |
-| 海外独立站 | A | Globe | `svc-site` | `#0b8fc9` |
-| 外贸 SEO | B | Search | `svc-seo` | `#4f6bed` |
-| 出海 GEO | C | Sparkles | `svc-geo` | `#8b5cf6` |
-| AI 智能客服 | D | Bot | `svc-chat` | `#00a06a` |
-| FDE 驻场 | E | Users | `svc-fde` | `#d0700a` |
+| 外贸独立站 | A | Globe | `svc-site` | `#0b8fc9` |
+| 谷歌 SEO | B | Search | `svc-seo` | `#4f6bed` |
+| GEO 优化（含社媒运营） | C | Sparkles | `svc-geo` | `#8b5cf6` |
+| AI 客服 | D | Bot | `svc-chat` | `#00a06a` |
 
-**首页 Hero 的绿字**：“让 AI 替你接住生意”这一行用纯色 `text-accent`。这是全站唯一一处把交互绿用在不可点击文字上，作为首屏的重点；其他地方的强调仍靠深色文字和字重。分享图 `public/og.png` 用同样的写法。
+**首页标题不用绿字**（2026-12 改版取消了原来第二行的 `text-accent`）：标题统一用正文色，首屏的重点交给右侧的 AI 回答示意图；单个词组变色强调是模板痕迹。分享图（`src/site/og.tsx` 的首页图）同样只用正文色，眉标用 `link`。
 
 **不用渐变文字，也不用背景光晕。** 渐变文字、内容背后的径向彩色光晕、模糊色块都是典型的 AI 生成痕迹（2026-11 按 unslop 审查移除，见第 11 节）。页面背景一律是纯色 `canvas`，绿色只出现在按钮、链接、选中态和数据里。
 
@@ -178,8 +177,8 @@ canvas  #F5F7F6   页面画布（带一点绿的浅灰）
 
 | 类 | 最大宽度 | 用途 |
 | --- | --- | --- |
-| `layout-wide` | 1216px | 卡片网格、工具页、页脚 |
-| `layout-text` | 1008px | 页头、首页 Hero 与评估工具 |
+| `layout-wide` | 1216px | 首页各区块、卡片网格、工具页、页脚 |
+| `layout-text` | 1008px | 页头与评估工具 |
 | `layout-reading` | 752px | 长文阅读 |
 
 左右边距：移动端 24px，≥ 768px 时 32px（已内置在容器类里）。
@@ -194,7 +193,7 @@ canvas  #F5F7F6   页面画布（带一点绿的浅灰）
 
 - 卡片间距：移动端 `gap-4`（16px），桌面 `gap-5`（20px）。
 - tile 内边距：24 → 40px，已内置在类里；card 为 24px；well 为 20px。
-- 首页服务区用 6 列 bento：前两张各占 3 列，后三张各占 2 列；FDE 隐藏、只有四项服务时为 2 × 2。
+- 首页服务区用 6 列 bento：三张服务卡各占 2 列；平板两列时第三张占满一行。
 - 工具页左右分栏为 7 : 5，结果栏在 `lg` 以上 `sticky top-20`。
 
 **断点**：`sm` 640 · `md` 768 · `lg` 1024（桌面导航出现）· `xl` 1280。
@@ -225,12 +224,12 @@ canvas  #F5F7F6   页面画布（带一点绿的浅灰）
 | 60 | Toast |
 | 70 | “跳到主要内容”链接 |
 
-阴影只用于弹窗、浮动按钮和 Toast 这类悬浮层，统一用带绿调的浅阴影（`rgb(18 38 30 / .14～.22)`），不用纯黑阴影。卡片不用阴影，靠白底与 hairline 描边和画布区分。
+阴影只用于弹窗、导航下拉菜单、浮动按钮和 Toast 这类悬浮层，统一用带绿调的浅阴影（`rgb(18 38 30 / .14～.22)`），不用纯黑阴影。卡片不用阴影，靠白底与 hairline 描边和画布区分。
 
 ### 2.6 动效
 
 - **缓动**：`ease-apple` = `cubic-bezier(0.28, 0.11, 0.32, 1)`，与 apple.com 一致。
-- **时长**：悬停与按下 200ms；组件状态切换 240–300ms；弹窗 360ms；滚动出现 900ms。
+- **时长**：悬停与按下 200ms；组件状态切换 240–300ms；弹窗与首屏进场 360ms。
 
 | 可用动画 | 类 / 组件 | 场景 |
 | --- | --- | --- |
@@ -238,12 +237,12 @@ canvas  #F5F7F6   页面画布（带一点绿的浅灰）
 | 弹窗浮起 | `animate-sheet-in` | Dialog（已内置） |
 | Toast 下落 | `animate-toast-in` | Toast（已内置） |
 | 侧栏滑入 | `animate-slide-in` | AI 顾问的 CRM 透视栏 |
-| 滚动出现 | `<Reveal>` | **仅**首页营销章节 |
+| 首屏进场 | `motion-safe:animate-sheet-in` | **仅**首页首屏的示意图，一次 |
 | 旋转 | `animate-spin` | 仅用于加载图标 |
 
 **禁止**：`animate-pulse` 呼吸点、弹跳、悬停上浮（`translateY`）、悬停缩放大卡片、发光阴影、按下缩放。
 
-`prefers-reduced-motion: reduce` 时，所有动画和过渡已在全局降为瞬时，`<Reveal>` 直接显示内容。
+`prefers-reduced-motion: reduce` 时，所有动画和过渡已在全局降为瞬时。滚动出现（原 `<Reveal>`）已在 2026-12 改版时删除：每个区块都淡入上移显得廉价，营销页只保留首屏一次进场。
 
 ### 2.7 图标
 
@@ -266,6 +265,7 @@ canvas  #F5F7F6   页面画布（带一点绿的浅灰）
 | 中性按钮 | `btn btn-neutral` | 灰色填充 | 工具性动作：复制、下载、邀请、标记完成 |
 | 文字链接 | `link` + `<ChevronRight />` | 绿字加 › | 第三个动作、“了解更多”、“查看全部” |
 | 图标按钮 | `btn-icon` | 36px 灰色圆形 | 关闭、账户、重播 |
+| 行动条按钮 | `btn btn-inverse` / `btn btn-outline-inverse` | 白底绿字 / 白色描边白字 | **只**放在实色绿底的行动条 `band-accent` 上（首页结尾），分别对应主按钮与次按钮 |
 
 | 尺寸 | 类 | 高度 | 字号 |
 | --- | --- | --- | --- |
@@ -332,6 +332,7 @@ canvas  #F5F7F6   页面画布（带一点绿的浅灰）
 - **进度或占比**：`<div className="meter"><span className={TONE_BG[tone]} style={{ width }} /></div>`，6px 高。
 - **键值对**：`<dl>` 配 `divide-y divide-separator`，键为 `text-label-secondary`，值右对齐。
 - **前后对比**：`47 → 95`，旧值用 `label-secondary`，新值用 `success`。
+- **带出处的客户数据**：用 `src/components/CaseData.tsx` 的三件套。`CiteStats`：标签在上（`text-caption` + 角标），数字贴底对齐（`text-title-1`，`sm` 起 `text-headline`），窄屏 4 列改 2 列；`Milestones`：带日期的里程碑（品牌绿圆点 + 细线，日期用 `shortDate`，不用 `Intl`）；`SourceNotes`：同一块底部的编号来源。数字只取 `docs/fact-check.md` 里已核实的数据。
 
 ### 3.8 弹窗 Dialog
 
@@ -349,9 +350,10 @@ canvas  #F5F7F6   页面画布（带一点绿的浅灰）
 
 ### 3.9 导航
 
-- **全局导航**：52px 高，毛玻璃。左侧品牌（点击回首页），中间 7 个 2–4 字的短标签，右侧依次为语言切换、登录（这两个是安静的文字链接 `.nav-text-link`，不做成按钮）、“预约诊断”小号主按钮、账户图标按钮。导航里只有这一个按钮。导航项、品牌与语言切换都是真实链接（`<a href>`），搜索引擎能顺着链接发现页面。当前页的标签为绿字（`link`），底部有 2px 绿色指示条（`accent`），并标注 `aria-current="page"`。
-- **移动端（< 1024px）**：汉堡按钮打开全屏菜单。菜单按“了解 / 决策”分组，条目为 24px 标题加一行说明，底部是全宽的主按钮和中性按钮。Esc 可关闭，打开时锁定背景滚动。
-- **页脚**：品牌简介加两组站点地图（“决策”组末尾附 AI 可见性测评与关于我们），底部一行放版权（因无法进行 ICP 备案，不展示备案号）。
+- **全局导航**（2026-12 改版）：52px 高，毛玻璃。左侧品牌（点击回首页）；中间依次为「服务 ▾」「案例」「行业方案」「资源 ▾」「关于」，一级共 5 项，短标签 2–5 个字；右侧依次为语言切换、登录（安静的文字链接 `.nav-text-link`，不做成按钮）、「免费测评」小号主按钮、账户图标按钮。导航里只有这一个按钮，固定在最右。导航项、品牌与语言切换都是真实链接（`<a href>`），搜索引擎能顺着链接发现页面。当前所在栏目为绿字（`link`），底部有 2px 绿色指示条（`accent`），当前页的链接标注 `aria-current="page"`。
+- **下拉菜单**：「服务 ▾」是 2 × 2 的四项服务（识别图标 + 名称 + 一句话），底部一行是「全部服务 · GEO 费用与合作方式 · 方案规划」；「资源 ▾」是单列（GEO 洞察、出海学院、术语百科、AI 平台优化、GEO 服务商怎么选）。鼠标悬停或点击打开；键盘用 Enter / 空格 / ↓ 打开，Esc 关闭并把焦点还给按钮，焦点移出或点击别处时关闭；按钮带 `aria-expanded` 与 `aria-controls`。面板是白色 `rounded-card` 加 hairline 描边和悬浮层阴影，关闭时 `visibility: hidden` 但仍在 HTML 里，爬虫能读到链接。
+- **移动端（< 1024px）**：汉堡按钮打开全屏菜单，顺序与桌面一致：下拉菜单展开成分组（条目为 21px 标题加一行说明，服务带识别图标），直达链接单独一行；底部是全宽的「申请免费测评」主按钮和若干中性按钮（预约诊断会、我的空间、客户登录、语言切换）。Esc 可关闭，打开时锁定背景滚动。
+- **页脚**：左侧品牌与一句话定位（`TAGLINE`），右侧 4 列：服务 | 资源 | 公司（关于、案例、行业方案、隐私）| 联系我们（联系人与邮箱）。每个地址在页脚只出现一次。底部一行放版权与地址；ICP 备案号只在配置了 `NEXT_PUBLIC_ICP_RECORD` 时显示（中文站阿里云部署），链接到工信部备案系统，不要写死或编造。
 - **品牌标识**：导航与页脚左上角都用公司 logo 的图形部分 `public/brand/logo-mark.png`（透明底，logo 绿 `#00A06A`，高 28px，`alt=""`）加深色（`label`）“云端智荐”文字（英文界面为 ChinGEO）。logo 绿介于品牌薄荷绿与交互绿之间，在白底上 3.4 : 1，作为图形够清楚；它是品牌资产，不受“绿色只属于交互”的限制。2026-11 由原来的品牌蓝 `#1479BE` 改为绿色，图形本身没变。favicon（`public/favicon.png`）、`apple-touch-icon.png` 与分享图 `public/og.png` 用同一图形同一颜色，改 logo 时三处一起换。
 - **地址**：每个页面有自己的路径（`/services/geo`，英文加 `/en`），在服务端渲染并输出独立的标题、描述与结构化数据；旧的 `#/tab` 链接会自动跳到对应路径。详情页在页头上方显示面包屑。
 - 导航数据只维护在 `src/components/navigation.ts` 一处。
@@ -374,6 +376,10 @@ canvas  #F5F7F6   页面画布（带一点绿的浅灰）
 - 分步加载：用列表逐项展示，已完成的打 `Check`（success），进行中的用旋转的 `Loader2`，未开始的用灰点。
 - 不做骨架屏，不做假进度条。
 
+### 3.14 引用角标
+
+`cite`：像 AI 回答里 [1][2] 的来源标记，品牌薄荷绿 18% 的浅底 + 正文色数字，14px，600。这是全站的标志性元素，对应我们卖的东西（让 AI 引用你），**只在三处使用**：首页首屏的 AI 回答示意图、案例数据的出处（首页、服务页、案例页，都用 `CaseData` 组件）、来源列表。每个角标都要在同一块内容底部有对应编号的来源说明；它是装饰，不可点击，不要拿来做编号列表或徽标。
+
 ---
 
 ## 4. 页面模板
@@ -388,10 +394,42 @@ PageHeader（eyebrow → h1 text-headline → intro → 分段控件 / 页内索
 
 - 每个页面只有一个 H1，由 `PageHeader` 输出。
 - 眉标就是页面的中文名（“方案规划”“出海学院”），不写英文。
+- 默认居中，用于列表与资源类页面；服务页与案例页用下面的专题页模板。
+
+### 4.1.1 专题页（服务、案例）
+
+2026-12 第二期改版，适用于 `/services`、`/services/<slug>`、`/cases`、`/cases/<slug>`。
+
+```
+PageHeader（传 aside：左 7 列 面包屑 → 眉标 → H1 → 导语 → 按钮；右 5 列 一块事实）
+  └─ layout-wide
+       ├─ SectionRow × N（上方细线；左 4 列 h2 + 一句说明，桌面端吸顶；右 8 列内容）
+       └─ 收尾行动条（tile：左侧 title-1 标题与一句话，右侧主按钮 + 次按钮）
+```
+
+- **首屏右侧只放一块事实，而且只用已核实的客户数据**：服务详情页按顺序取第一种——Search Console 数字、PageSpeed 单次测试分数、付费方式、标明「示例」的流程（`ServiceHeroFact`）；案例详情页用 `ProofFact`，还没有可公开数据的案例写目标市场与「效果数据待公开」，不拿交付内容充当成果；服务总览放「卡点 → 服务」索引；案例列表放服务过的企业。
+- **首屏字数不超过 120**：统计 `header.page-header` 里的可见文字，按 `<title>` 长度的口径加权（汉字与全角符号记 1，其他字符记 0.5），同时报告原始字数。英文页面按词数计，首屏不超过 60 个词（120 个汉字约合 70～80 个英文词，取更严的 60）。超出时先删导语、换短出处，不缩小字号。
+- 服务详情页的眉标只放服务的识别图标（`aria-hidden`，面包屑里已有服务名）；H1 在中文冒号后断行（`breakAfterColon`）。案例详情页的眉标是行业。
+- 节的顺序。服务详情：为什么要做 → 交付什么 → 案例数据 → 合作方式 → 详细说明 → 常见问题 → 继续了解。案例详情：起点 → 我们做了什么 → 结果（含数据口径与可以自己核对的链接）→ AI 回答记录 → 可以复用的经验 → 继续了解。没有内容的节整节不显示。
+- **长内容折叠，但不删**：服务的详细说明按 `##` 拆成 `<details>`（`splitSections`，第一节展开），常见问题用 `FaqList collapsible`。全文仍在首屏 HTML 里，`.md` 与 llms-full.txt 不受影响。
+- 案例页不放 Search Console 截图：客户还没有同意公开展示（`docs/fact-check.md`），`ServiceProof` 在案例页关掉截图、导语与「完整案例」链接。
+- 列表优先于卡片墙：服务、行业方案、课程、术语用带分隔线的行；卡片只留给首屏那块事实与收尾行动条。
+- 中文里拼接含拉丁字母的片段（服务名、“与谷歌 SEO 一起交付”）用 `zhJoin`（`src/lib/i18n.ts`），汉字与字母之间自动补空格。
 
 ### 4.2 首页
 
-Hero（eyebrow、`text-display` 标语、导语、两个按钮）→ AI 可见性测评 tile → 五项服务 bento → 售前工具（AI 可见性测评 · 方案规划 · 方案空间）→ 标杆案例 → 收尾行动区。营销章节用 `<Reveal>` 包裹，测评区不包。AI 可见性测评是站内唯一的自测工具，不单独成页。
+2026-12 改版（`docs/site-redesign-plan-2026-12.md` 第 4 节），8 个区块，可见文字 1,200 字以内，每块只做一件事，正文左对齐：
+
+1. **首屏**：眉标（定位）→ `text-display` 标题横跨（两行，用 `inline-block` 控制断行，不给某一行上绿色）→ 下方左 5 右 7：左侧一句导语与两个按钮（申请免费测评 / 预约诊断会），右侧是 AI 回答示意图（带「示例」徽标、引用角标与来源列表）。全页唯一的进场动效在这里。
+2. **服务过的企业**：白底横条，上面一行是小标题（左）与「腾讯 WorkBuddy 生态共建企业」徽标（右），下面一行只写企业名称（没有授权，不放 logo；`lg` 两端对齐排成一行）。
+3. **四项服务**：左侧标题与一句话，右侧 4 行列表（识别图标 + 名称 + 一句话 + ›），不用卡片墙。
+4. **为什么选我们**：3 列，顶部 2px 深色线，每列一个可核验的理由加一个链接。
+5. **怎么做**：4 步，全页只有这里用编号（圆圈数字，桌面端用细线连接）。
+6. **案例**：一个 `tile`，左侧案例说明与链接，右侧 3 个大数字、里程碑与带引用角标的出处。
+7. **最新文章**：3 篇，顶部分隔线，日期 + 标题。
+8. **常见问题**：左侧标题与链接，右侧 5 条折叠问答（`FaqList collapsible`）；最后是实色绿底的行动条 `band-accent`（居中，白字，按钮用 `btn-inverse` 与 `btn-outline-inverse`），全站只有首页结尾用这一次。
+
+测评表单只在 `/audit`，首页只放去那里的按钮。
 
 ### 4.3 工具页（方案规划）
 
@@ -405,14 +443,17 @@ Hero（eyebrow、`text-display` 标语、导语、两个按钮）→ AI 可见�
 
 ### 4.5 信息架构
 
-| 分组 | 页面（短标签 / 全称） |
+| 位置 | 页面 |
 | --- | --- |
-| 了解 | 服务 / 五项服务 · 案例 / 标杆案例 · 学院 / 出海学院 · 洞察 / GEO 洞察 · 术语 / 术语百科 |
-| 决策 | 规划 / 方案规划 · 方案空间 |
+| 服务 ▾ | GEO 优化 · 外贸独立站 · 谷歌 SEO · AI 客服；全部服务 · GEO 费用与合作方式 · 方案规划 |
+| 直达 | 案例（标杆案例）· 行业方案 · 关于 |
+| 资源 ▾ | GEO 洞察 · 出海学院 · 术语百科 · AI 平台优化 · GEO 服务商怎么选 |
+| 按钮 | 免费测评（`/audit`） |
+| 只在页脚 | 深圳 GEO 优化 · 隐私政策；方案空间从账户图标进入 |
 
 新增页面需要同时改动：`src/site/routes.ts`（路由）、`src/site/meta.ts`（标题与描述）、`src/site/RouteView.tsx`（渲染分支）、新的 view 文件（以 `PageHeader` 开头）；需要进导航时再改 `navigation.ts`。
 
-长文页（GEO 洞察文章、术语、课时）用 `layout-reading`：页头（面包屑 → 眉标 → H1）之后先放一个 `well well-accent`（浅绿底 + 品牌绿竖线）写“简短回答”，再放正文。文章正文由 `src/components/Markdown.tsx` 渲染（样式类 `prose-article`、表格 `prose-table`），常见问题用 `FaqList`（问答直接展示，不折叠）。
+长文页（GEO 洞察文章、术语、课时）用 `layout-reading`：页头（面包屑 → 眉标 → H1）之后先放一个 `well well-accent`（浅绿底 + 品牌绿竖线）写“简短回答”，再放正文。文章正文由 `src/components/Markdown.tsx` 渲染（样式类 `prose-article`、表格 `prose-table`），常见问题用 `FaqList`（问答直接展示，不折叠；首页与服务详情页用 `collapsible` 折叠）。回答里的站内链接写 Markdown，页面按链接渲染，FAQPage 结构化数据里输出纯文本（`stripInline`）。
 
 ---
 
@@ -423,16 +464,16 @@ Hero（eyebrow、`text-display` 标语、导语、两个按钮）→ AI 可见�
 | 场景 | 规则 | ✗ 之前 | ✓ 之后 |
 | --- | --- | --- | --- |
 | 眉标 | 中文页面名或章节名 | `OUR CORE SERVICES` | 核心服务 |
-| 标题 | 一句话讲一件事，末尾不加句号 | 云端智荐提供的四大出海核心服务。 | 五项服务，一套获客系统 |
+| 标题 | 一句话讲一件事，末尾不加句号 | 云端智荐提供的四大出海核心服务。 | 四项服务 |
 | 句号 | 标题、单句导语、弹窗说明、按钮、标签、提示与 Toast 末尾都不加句号；只有两句以上的段落保留句号 | 带着测评报告进会议，直奔实质方案。 | 带着测评报告进会议，直奔实质方案 |
 | 感叹号 | 界面文案（含 AI 顾问的开场白与兜底回复）不用感叹号 | 您好！我是… | 您好，我是… |
 | 按钮 | 动词开头，不超过 8 字 | 立即智能评估出海 GEO & SEO → | 开始评估 |
-| 英文 | 行业术语保留（GEO、SEO、CRM、FDE、AI），去掉装饰性括注 | 实时透视面板 (Live Inspector) | 实时透视 |
+| 英文 | 行业术语保留（GEO、SEO、CRM、AI），去掉装饰性括注 | 实时透视面板 (Live Inspector) | 实时透视 |
 | Toast | 不超过 20 字的陈述句 | 🎉 本课时已学完！学习进度已实时更新到您的出海档案。 | 本课时已学完，进度已更新 |
 | 数字 | 阿拉伯数字，与单位之间加空格 | 8~12周 | 8 ~ 12 周 |
-| 称呼 | 营销叙述（标语、标题、导语、服务介绍）用“你”，与品牌标语“让海外买家找到你”一致；交互与服务场景（表单、题目、AI 对话、预约、方案与合同）用“您” | 说说你的品类… | 说说您的品类… |
+| 称呼 | 营销叙述（标语、标题、导语、服务介绍）用“你”，与首页标题“让海外买家在 Google 和 AI 里找到你”一致；交互与服务场景（表单、题目、AI 对话、预约、方案与合同）用“您” | 说说你的品类… | 说说您的品类… |
 | 诚实 | 示例数据要标明是示例；题目数量等计数从数据计算 | 12 题（实际 8 题） | 共 {n} 题 |
-| 英文界面 | 与中文同一意思，句子短、动词在前；术语保留（GEO、SEO、CRM、FDE、AI）；眉标用句首大写而非全大写；按钮动词开头 | Please be informed that the audit has been completed | Your audit is ready |
+| 英文界面 | 与中文同一意思，句子短、动词在前；术语保留（GEO、SEO、CRM、AI）；眉标用句首大写而非全大写；按钮动词开头 | Please be informed that the audit has been completed | Your audit is ready |
 
 英文是中文的并列版本，不是替代品：每个新增文案都要有英文（`t(zh, en)` 或 `{ zh, en }`），英文不得用中文直译的句式。英文界面与中文一样，不写金额与价格。
 
@@ -488,6 +529,7 @@ Hero（eyebrow、`text-display` 标语、导语、两个按钮）→ AI 可见�
 7. 文案是否中英文都写了、动词开头、没有 emoji 和感叹号？
 8. 在 390px 与 1440px 两个宽度下截图检查过吗？
 9. `bun run lint` 与 `bun run build` 是否通过？
+10. 专题页首屏的可见文字是否在 120 字（英文 60 词）以内（口径见 4.1.1）？每个客户数字是否带角标，并在同一块底部写明来源系统与期间？
 
 ---
 
@@ -495,16 +537,20 @@ Hero（eyebrow、`text-display` 标语、导语、两个按钮）→ AI 可见�
 
 | 文件 | 内容 |
 | --- | --- |
-| `src/index.css` | `@theme` token（颜色、字号、圆角、缓动、动画）；base 层（字体、焦点、14px 兜底、减少动效）；组件类（layout、section、tile/card/well、btn、field、range、chip、choice、segmented、badge、avatar、meter、reveal、material） |
+| `src/index.css` | `@theme` token（颜色、字号、圆角、缓动、动画）；base 层（字体、焦点、14px 兜底、减少动效）；组件类（layout、section、tile/card/well、btn（含行动条上的 btn-inverse / btn-outline-inverse）、field、range、chip、choice、segmented、badge、cite、band-accent、avatar、meter、material） |
 | `src/components/ui/Dialog.tsx` | 弹窗外壳与 `DialogBody` |
 | `src/components/ui/SegmentedControl.tsx` | 分段控件 |
-| `src/components/ui/PageHeader.tsx` | 二级页页头 |
+| `src/components/ui/PageHeader.tsx` | 二级页页头（传 `aside` 为专题页页头）与 `breakAfterColon` |
+| `src/components/ui/SectionRow.tsx` | 专题页的一节：左侧标题、右侧内容 |
+| `src/components/ui/Breadcrumbs.tsx` | 面包屑（`align` 居中或左对齐） |
+| `src/components/CaseData.tsx` | 带出处的客户数据：`CiteStats`、`Milestones`、`SourceNotes`、`shortDate` |
+| `src/components/ServiceHeroFact.tsx` | 专题页首屏右侧的一块事实：`ServiceHeroFact`、`ProofFact` |
+| `src/components/ServiceProof.tsx` | 服务页与案例页的「案例数据」一节 |
 | `src/components/ui/Slider.tsx` | 带读数的滑块 |
 | `src/components/ui/ScoreRing.tsx` | 圆环得分 |
-| `src/components/ui/Reveal.tsx` | 滚动出现 |
 | `src/components/ui/tone.ts` | 分数 → 状态色 |
-| `src/components/ui/serviceIdentity.ts` | 五项服务的图标与识别色 |
-| `src/components/navigation.ts` | 导航分组与标签、`TabId` |
+| `src/components/ui/serviceIdentity.ts` | 服务的图标与识别色 |
+| `src/components/navigation.ts` | 顶部导航（`NAV_BAR`、`NAV_CTA`）、页脚 4 列（`FOOTER_COLUMNS`）与 `TabId` |
 | `src/components/Header.tsx` / `Footer.tsx` | 全局导航与页脚 |
 | `src/views/console/` | 后台（antd）：`ConsoleApp` 入口、`theme.ts` 主题、`ConsoleLayout` 外壳、`parts.tsx` 公共件，见第 10 节 |
 

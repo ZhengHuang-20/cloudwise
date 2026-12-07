@@ -10,7 +10,7 @@ export const geoVsSeo: Insight = {
     zh: ['GEO 和 SEO 的区别', 'GEO 是什么', '生成式引擎优化', '外贸企业先做 SEO 还是 GEO', 'AI 时代 SEO 还有用吗'],
     en: ['GEO vs SEO', 'generative engine optimization vs SEO', 'what is generative engine optimization', 'should exporters do SEO or GEO first', 'is SEO dead because of AI'],
   },
-  relatedServices: ['geo', 'seo-website'],
+  relatedServices: ['geo', 'seo'],
   relatedTerms: ['term-geo', 'term-eeat', 'term-aeo', 'term-citation'],
   relatedLessons: ['lesson-b-1-3', 'lesson-c-1-2'],
   relatedSolutions: ['manufacturing'],

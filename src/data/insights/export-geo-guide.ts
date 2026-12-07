@@ -10,7 +10,7 @@ export const exportGeoGuide: Insight = {
     zh: ['外贸 GEO 优化', '外贸 GEO 是什么', '外贸企业 AI 搜索优化', '外贸 GEO 服务商', '怎么让 AI 推荐外贸品牌'],
     en: ['export GEO optimization', 'GEO for exporters', 'AI search optimization for Chinese exporters', 'how to get recommended by AI'],
   },
-  relatedServices: ['geo', 'seo-website'],
+  relatedServices: ['geo', 'website'],
   relatedTerms: ['term-geo', 'term-ai-crawlers', 'term-entity', 'term-ai-visibility'],
   relatedLessons: ['lesson-c-1-1', 'lesson-c-3-1'],
   relatedSolutions: ['manufacturing'],
@@ -68,7 +68,7 @@ export const exportGeoGuide: Insight = {
 
 ## 从哪开始
 
-如果还没做过基线，可以先申请一次[免费的 AI 可见性测评](/audit)，问题清单可以直接用[海外买家会问 AI 的 30 个问题](/insights/ai-buyer-questions)；服务范围与做法见[出海 GEO 服务](/services/geo)，费用构成见[GEO 优化多少钱](/geo-pricing)；如果官网本身也需要修，按[外贸 SEO 与独立站](/services/seo-website)一起做。
+如果还没做过基线，可以先申请一次[免费的 AI 可见性测评](/audit)，问题清单可以直接用[海外买家会问 AI 的 30 个问题](/insights/ai-buyer-questions)；服务范围与做法见[出海 GEO 服务](/services/geo)，费用构成见[GEO 优化多少钱](/geo-pricing)；如果官网本身也需要修，按[外贸独立站](/services/website)与[谷歌 SEO](/services/seo)一起做。
 
 ## 参考资料
 
@@ -149,7 +149,7 @@ The first two come from monthly re-tests on a fixed question set; the last two f
 
 ## Where to start
 
-If you have no baseline yet, apply for the [free AI visibility audit](/audit); for the question list, use [the 30 questions overseas buyers ask AI](/insights/ai-buyer-questions). Scope and method are in [export GEO services](/services/geo), cost drivers in [how much GEO costs](/geo-pricing), and if the website itself needs work, it can be combined with [export SEO and website development](/services/seo-website).
+If you have no baseline yet, apply for the [free AI visibility audit](/audit); for the question list, use [the 30 questions overseas buyers ask AI](/insights/ai-buyer-questions). Scope and method are in [export GEO services](/services/geo), cost drivers in [how much GEO costs](/geo-pricing), and if the website itself needs work, it can be combined with our [export website](/services/website) and [Google SEO](/services/seo) work.
 
 ## Sources
 

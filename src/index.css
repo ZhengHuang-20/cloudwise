@@ -78,12 +78,11 @@
   --color-warning: #a35300;
   --color-danger: #c42a24;
 
-  /* 五项服务识别色：以主色为锚点的冷暖一组，只用于图标与小色点，不用于文字和大面积填充 */
+  /* 服务识别色：以主色为锚点的一组，只用于图标与小色点，不用于文字和大面积填充 */
   --color-svc-site: #0b8fc9;
   --color-svc-seo: #4f6bed;
   --color-svc-geo: #8b5cf6;
   --color-svc-chat: #00a06a;
-  --color-svc-fde: #d0700a;
 
   /* ---------- 圆角 ---------- */
   --radius-tile: 1.75rem; /* 28：页面级大面板 */
@@ -695,6 +694,58 @@
     white-space: nowrap;
   }
 
+  /*
+   * 引用角标：像 AI 回答里的 [1][2] 来源标记，全站唯一的标志性元素（DESIGN.md 3.14）。
+   * 只用在首页示意图、案例数据的出处与来源列表；品牌薄荷绿的浅底 + 正文色数字，属于装饰，不表示可点击。
+   */
+  .cite {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.375rem;
+    height: 1.375rem;
+    padding-inline: 0.3125rem;
+    margin-inline: 0.25rem 0.0625rem;
+    border-radius: 0.375rem;
+    background-color: color-mix(in srgb, var(--color-brand) 18%, transparent);
+    color: var(--color-label);
+    font-size: 0.875rem;
+    line-height: 1;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    vertical-align: 0.15em;
+  }
+
+  /*
+   * 实色绿底行动条（DESIGN.md 4.2）：全站只在首页结尾用一次。白字对 accent 4.7 : 1，
+   * 焦点环换成白色；按钮用白底绿字（btn-inverse）与白描边（btn-outline-inverse）。
+   */
+  .band-accent {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    border-radius: var(--radius-tile);
+  }
+  .band-accent :focus-visible {
+    outline-color: var(--color-on-accent);
+  }
+  .btn-inverse {
+    background-color: var(--color-surface);
+    color: var(--color-link);
+    font-weight: 600;
+  }
+  .btn-inverse:hover:not(:disabled) {
+    background-color: var(--color-accent-soft);
+  }
+  .btn-outline-inverse {
+    background-color: transparent;
+    border-color: rgb(255 255 255 / 0.72);
+    color: var(--color-on-accent);
+  }
+  .btn-outline-inverse:hover:not(:disabled) {
+    background-color: rgb(255 255 255 / 0.12);
+    border-color: var(--color-on-accent);
+  }
+
   /* ---------- 头像：字母组合，不使用图库人像；浅绿底 + 绿字 ---------- */
   .avatar {
     display: inline-flex;
@@ -720,28 +771,6 @@
     height: 100%;
     border-radius: inherit;
     transition: width 0.6s var(--ease-apple);
-  }
-
-  /* ---------- 滚动出现（ui/Reveal.tsx） ---------- */
-  /* 只在脚本可用时隐藏（app 根布局在 <html> 上加 js 类），关闭 JS 的访客与爬虫截图也能看到内容 */
-  .js .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  .reveal {
-    transition:
-      opacity 0.9s var(--ease-apple),
-      transform 0.9s var(--ease-apple);
-  }
-  .js .reveal.is-visible {
-    opacity: 1;
-    transform: none;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .js .reveal {
-      opacity: 1;
-      transform: none;
-    }
   }
 
   /* ---------- 长文排版（components/Markdown.tsx） ---------- */

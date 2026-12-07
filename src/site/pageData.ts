@@ -33,7 +33,7 @@ export interface InsightPage {
 }
 
 export interface PageData {
-  /** 文章列表（/insights 为全部；服务页、术语页为相关的最多 3 篇） */
+  /** 文章列表（/insights 为全部；首页为最新 3 篇；服务页、术语页为相关的最多 3 篇） */
   insights?: InsightSummary[];
   /** 文章页 */
   insight?: InsightPage;
@@ -54,6 +54,9 @@ const summary = (item: Insight, lang: Lang): InsightSummary => ({
 
 export function pageData(route: Route, lang: Lang): PageData {
   switch (route.kind) {
+    case 'home':
+      // INSIGHTS 已按发布日期从新到旧排序
+      return { insights: INSIGHTS.slice(0, 3).map((item) => summary(item, lang)) };
     case 'insights':
       return { insights: INSIGHTS.map((item) => summary(item, lang)) };
     case 'insight': {

@@ -15,12 +15,12 @@ import { PLATFORMS_PAGE } from '../data/platformsData';
 import { PRIVACY_PAGE } from '../data/privacyData';
 import { CITIES } from '../data/citiesData';
 import { SERVICE_COUNT_CN, SERVICE_COUNT_EN } from '../lib/features';
-import { BRAND, COMPANY, DISAMBIGUATION, SAME_AS, SITE_URL, TAGLINE, absoluteUrl } from '../lib/site';
+import { BRAND, COMPANY, DISAMBIGUATION, SAME_AS, SITE_URL, TAGLINE, absoluteUrl, pageUrl } from '../lib/site';
 import { absolutizeLinks, engagementLines, proofLines } from './markdown';
 import { routeMeta } from './meta';
-import { caseSlug, courseSlug, lessonPath, localizePath, solutionSlug, termSlug, type Route } from './routes';
+import { caseSlug, courseSlug, lessonPath, solutionSlug, termSlug, type Route } from './routes';
 
-const link = (path: string, lang: Lang) => absoluteUrl(localizePath(path, lang));
+const link = (path: string, lang: Lang) => pageUrl(path, lang);
 
 const entry = (title: string, path: string, note: string, lang: Lang) => `- [${title}](${link(path, lang)}): ${note}`;
 const desc = (route: Route, lang: Lang) => routeMeta(route, lang).description;
@@ -32,13 +32,13 @@ export function llmsTxt(): string {
     '',
     `> ${TAGLINE.zh}。${TAGLINE.en}.`,
     '',
-    `${BRAND.zh}（英文名 ${BRAND.en}，官网 ${SITE_URL.replace(/^https:\/\//, '')}）帮助中国制造企业让海外买家找得到、读得懂、信得过：提供${SERVICE_COUNT_CN}项服务、需提交申请的免费 AI 可见性测评、出海学院公开课与 SEO / GEO 实操文章。站点不公开任何价格，费用通过方案规划与诊断会沟通。中文页面无路径前缀，英文页面在 /en 下。`,
+    `${BRAND.zh}（英文名 ${BRAND.en}，官网 ${SITE_URL.replace(/^https:\/\//, '')}）是外贸 B2B 获客服务商，帮助外贸企业让海外买家在 Google 和 AI 里找得到、读得懂、信得过：提供${SERVICE_COUNT_CN}项服务（GEO 含社媒运营；外贸独立站与谷歌 SEO 一起交付）、需提交申请的免费 AI 可见性测评、出海学院公开课与 SEO / GEO 实操文章。站点不公开任何价格，费用通过方案规划与诊断会沟通。中文站 yunduanzhijian.com 与英文站 chingeo.com 内容对应、路径结构一致，两站都没有语言前缀。`,
     '',
     DISAMBIGUATION.zh,
     '',
     DISAMBIGUATION.en,
     '',
-    `每个页面都有 Markdown 版本：在页面地址后加 .md（首页为 /index.md），例如 ${absoluteUrl('/services/geo.md')}、${absoluteUrl('/en/glossary/geo.md')}。文章更新见 RSS：${absoluteUrl('/feed.xml')}（中文）、${absoluteUrl('/en/feed.xml')}（English）。`,
+    `每个页面都有 Markdown 版本：在页面地址后加 .md（首页为 /index.md），例如 ${pageUrl('/services/geo.md', 'zh')}、${pageUrl('/glossary/geo.md', 'en')}。文章更新见 RSS：${pageUrl('/feed.xml', 'zh')}（中文）、${pageUrl('/feed.xml', 'en')}（English）。`,
     '',
     '## AI 可见性测评的指标 Audit metrics',
     '- 以海外买家身份向 ChatGPT、Perplexity、Gemini 提出不带品牌名的采购问题（另加两个带品牌名的问题），统计：品牌提及率与平均排位、官网被引用率（回答来源中列出官网的比例）、品牌认知（直接问品牌时能否给出具体信息）、官网 AI 可读取性（爬虫权限、无脚本正文、结构化数据、sitemap、llms.txt），并列出回答中提到的其他品牌及次数。',
@@ -50,7 +50,7 @@ export function llmsTxt(): string {
     '- 同一事实以本文件列出的页面为准；页面内容有更新时以页面为准，本文件只做索引。',
     '',
     '## 联系与测评申请 Contact & Audit Application',
-    `- AI 可见性测评（免费，需提交申请）: ${absoluteUrl('/audit')}`,
+    `- AI 可见性测评（免费，需提交申请）: ${pageUrl('/audit', 'zh')}`,
     `- 企业邮箱: ${COMPANY.email}`,
     `- 公司全称: ${COMPANY.legalName.zh}`,
     ...CONTACTS.map((c) => `- ${c.title}：${c.name}，手机 ${c.phone}`),
@@ -97,7 +97,7 @@ export function llmsTxt(): string {
     '- Buyer questions that do not name the brand (plus two that do) are asked to ChatGPT, Perplexity and Gemini. The report covers brand mention rate and average position, citation rate (how often the website is listed as a source), brand knowledge, website AI readability (crawler access, text without scripts, structured data, sitemap, llms.txt), and the other brands the answers name.',
     '- One audit is a limited sample and AI answers vary, so the result is a baseline for later re-tests. No ranking or AI recommendation is guaranteed (/insights/ai-visibility-audit-methodology).',
     '### Contact & audit application',
-    `- Free AI visibility audit (by application): ${absoluteUrl('/audit')}`,
+    `- Free AI visibility audit (by application): ${pageUrl('/audit', 'en')}`,
     `- Email: ${COMPANY.email}`,
     '### Citation guidance',
     `- Chinese name: ${BRAND.zh}; English name: ${BRAND.en}; website: ${SITE_URL}`,
@@ -122,8 +122,8 @@ export function llmsTxt(): string {
     ...CITIES.map((c) => entry(pick(c.h1, 'en'), `/geo/${c.slug}`, pick(c.intro, 'en'), 'en')),
     '',
     '## Optional',
-    `- [全文版（中文）](${absoluteUrl('/llms-full.txt')}): 服务、案例、文章、术语与课程的完整正文`,
-    `- [Full text (English)](${absoluteUrl('/en/llms-full.txt')}): complete text of services, cases, articles, glossary and courses`,
+    `- [全文版（中文）](${pageUrl('/llms-full.txt', 'zh')}): 服务、案例、文章、术语与课程的完整正文`,
+    `- [Full text (English)](${pageUrl('/llms-full.txt', 'en')}): complete text of services, cases, articles, glossary and courses`,
     ...courseList(zh).flatMap((c) =>
       c.modules.flatMap((m) => m.lessons.map((l) => entry(l.title, lessonPath(l.id), l.summary, zh)))
     ),
@@ -141,7 +141,7 @@ export function llmsFullTxt(lang: Lang): string {
     '',
     t(
       `官网：${SITE_URL}。本文件是网站内容的全文版，从网站数据自动生成。站点不公开任何价格。`,
-      `Website: ${SITE_URL}/en. This file is the full-text version of the site, generated automatically from the site data. The site does not publish prices.`
+      `Website: ${SITE_URL}. This file is the full-text version of the site, generated automatically from the site data. The site does not publish prices.`
     ),
     '',
     pick(DISAMBIGUATION, lang),

@@ -1,26 +1,26 @@
 /**
- * 「GEO 洞察」的 RSS 订阅：/feed.xml（中文）与 /en/feed.xml（英文），构建时生成。
+ * 「GEO 洞察」的 RSS 订阅：/feed.xml（中文站是中文，英文站是英文），构建时生成。
  * 阅读器、Bing 与部分 AI 抓取方用它发现新文章；条目带开头的直接回答。
  */
 import type { Lang } from '../lib/i18n';
 import { AUTHORS } from '../data/authors';
 import { INSIGHTS, INSIGHT_TOPIC_LABEL } from '../data/insights';
-import { BRAND, absoluteUrl } from '../lib/site';
+import { BRAND, pageUrl } from '../lib/site';
 import { routeMeta } from './meta';
-import { localizePath } from './routes';
 
 const esc = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** YYYY-MM-DD（北京时间）→ RFC 822 */
 const rfc822 = (date: string) => new Date(`${date}T00:00:00+08:00`).toUTCString();
 
-export const feedPath = (lang: Lang) => (lang === 'en' ? '/en/feed.xml' : '/feed.xml');
+/** 两个站点的 RSS 都在 /feed.xml（中文站是中文，英文站是英文） */
+export const feedPath = (_lang?: Lang) => '/feed.xml';
 
 export function insightsFeed(lang: Lang): string {
   const meta = routeMeta({ kind: 'insights' }, lang);
-  const self = absoluteUrl(feedPath(lang));
+  const self = pageUrl(feedPath(lang), lang);
   const latest = INSIGHTS.reduce((max, i) => (i.updatedAt > max ? i.updatedAt : max), INSIGHTS[0]?.updatedAt ?? '2026-01-01');
   const items = INSIGHTS.map((i) => {
-    const url = absoluteUrl(localizePath(`/insights/${i.slug}`, lang));
+    const url = pageUrl(`/insights/${i.slug}`, lang);
     const content = i[lang];
     return [
       '    <item>',
@@ -39,7 +39,7 @@ export function insightsFeed(lang: Lang): string {
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">',
     '  <channel>',
     `    <title>${esc(`${BRAND[lang]} - ${meta.title}`)}</title>`,
-    `    <link>${absoluteUrl(localizePath('/insights', lang))}</link>`,
+    `    <link>${pageUrl('/insights', lang)}</link>`,
     `    <description>${esc(meta.description)}</description>`,
     `    <language>${lang === 'en' ? 'en' : 'zh-CN'}</language>`,
     `    <lastBuildDate>${rfc822(latest)}</lastBuildDate>`,

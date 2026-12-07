@@ -5,6 +5,7 @@
  * `category: 'Free'`（Google 的课程富结果要求写明免费还是付费），不带 price。
  */
 import { pick, type Lang } from '../lib/i18n';
+import { stripInline } from '../lib/markdown';
 import { caseList, solutionList } from '../data/caseStudiesData';
 import { courseList } from '../data/coursesData';
 import { glossaryList } from '../data/glossaryData';
@@ -15,11 +16,10 @@ import { PROVIDERS_PAGE } from '../data/providersData';
 import { PLATFORMS_PAGE } from '../data/platformsData';
 import { PRICING_PAGE } from '../data/pricingData';
 import { findCity } from '../data/citiesData';
-import { SHOW_FDE } from '../lib/features';
 import { VIDEO_META, videoPoster } from '../data/videoMeta';
 import { CONTACTS } from '../data/contactsData';
 import { AUTHORS, type AuthorId } from '../data/authors';
-import { ALTERNATE_NAMES, BILIBILI_VIDEOS, BRAND, COMPANY, DISAMBIGUATION, SAME_AS, SITE_URL, TAGLINE, absoluteUrl } from '../lib/site';
+import { ALTERNATE_NAMES, BILIBILI_VIDEOS, BRAND, COMPANY, DISAMBIGUATION, SAME_AS, SITE_URL, TAGLINE, absoluteUrl, pageUrl } from '../lib/site';
 import { routeMeta } from './meta';
 import { ogImagePath } from './ogPath';
 import {
@@ -46,10 +46,10 @@ type Json = Record<string, unknown>;
 const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 const personId = (id: AuthorId) => `${SITE_URL}/#${id}`;
-const GLOSSARY_SET_ID = (lang: Lang) => `${absoluteUrl(localizePath('/glossary', lang))}#termset`;
+const GLOSSARY_SET_ID = (lang: Lang) => `${pageUrl('/glossary', lang)}#termset`;
 
 const inLanguage = (lang: Lang) => (lang === 'en' ? 'en' : 'zh-CN');
-const url = (path: string, lang: Lang) => absoluteUrl(localizePath(path, lang));
+const url = (path: string, lang: Lang) => pageUrl(path, lang);
 const orgRef = { '@id': ORG_ID };
 
 function organization(lang: Lang): Json {
@@ -77,14 +77,15 @@ function organization(lang: Lang): Json {
     knowsLanguage: ['zh-CN', 'en'],
     // 只写真实提供的能力；不要单独写「GEO」（会和地理信息混淆），也不要写 sourcing 这类会把实体带偏的词
     knowsAbout: [
+      'B2B lead generation for exporters',
+      'B2B export websites',
+      'Search Engine Optimization (SEO)',
       'Generative Engine Optimization (GEO)',
       'Answer Engine Optimization (AEO)',
-      'Search Engine Optimization (SEO)',
       'AI search visibility',
+      'Social media management',
       'Structured data (JSON-LD)',
-      'B2B export websites',
       'AI customer service',
-      ...(SHOW_FDE ? ['Forward Deployed Engineering'] : []),
     ],
     // 创始人：完整的 Person 节点在关于页与文章页输出，这里带上姓名，保证单独读这个节点也成立
     founder: { '@type': 'Person', '@id': personId('founder'), name: pick(AUTHORS.founder.name, lang), url: url('/about', lang) },
@@ -184,7 +185,8 @@ const faqPage = (pageUrl: string, items: { q: string; a: string }[]): Json => ({
   mainEntity: items.map((item) => ({
     '@type': 'Question',
     name: item.q,
-    acceptedAnswer: { '@type': 'Answer', text: item.a },
+    // 数据里的答案可能带 [文字](/路径) 链接，结构化数据只要纯文本
+    acceptedAnswer: { '@type': 'Answer', text: stripInline(item.a) },
   })),
 });
 

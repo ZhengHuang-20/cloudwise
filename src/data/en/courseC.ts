@@ -5,7 +5,7 @@ export const courseC: CourseEn = {
   subtitle:
     'GEO training course: how AI picks suppliers, how to measure your position inside AI, and how to keep improving through a six-step loop.',
   targetAudience: 'Export decision-makers, marketing directors, heads of export sales',
-  relatedService: 'Export GEO',
+  relatedService: 'GEO',
   heroCase: 'Aikang Medical’s new overseas site: 272 Google Search clicks in 3 months',
   toolName: 'AI visibility audit',
   executiveModuleSummary:

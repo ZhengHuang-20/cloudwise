@@ -5,7 +5,7 @@ export const courseA: CourseEn = {
   subtitle:
     'Learn to plan an export website on your own: who it is written for, which pages it needs, which technical standards it must meet, and which numbers to watch after launch.',
   targetAudience: 'Export decision-makers, export directors, technical leads',
-  relatedService: 'Overseas websites',
+  relatedService: 'Export websites',
   heroCase: 'Aikang Medical overseas site (ak-medical-global.com)',
   toolName: 'AI visibility audit',
   executiveModuleSummary:

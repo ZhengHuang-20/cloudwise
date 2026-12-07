@@ -9,7 +9,6 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
 import { pick, type Lang } from '../lib/i18n';
-import { SHOW_FDE } from '../lib/features';
 import { BRAND, SITE_URL } from '../lib/site';
 import { routeMeta } from './meta';
 import { allRoutes, hasEnglish, isIndexable, localizePath, routePath, type Route } from './routes';
@@ -57,15 +56,16 @@ const SECTION: Partial<Record<Route['kind'], { zh: string; en: string }>> = {
   configurator: { zh: '方案规划', en: 'Plan builder' },
 };
 
-/** 首页 H1（src/views/HomeView.tsx），改首页标题时同步 */
+/** 首页的眉标与 H1（src/views/HomeView.tsx），改首页标题时同步 */
+const HOME_EYEBROW = { zh: '外贸 B2B 获客服务商', en: 'B2B lead generation for Chinese exporters' };
 const HOME_HEADLINE = [
-  { zh: '让海外买家找到你', en: 'Help overseas buyers find you' },
-  { zh: '让 AI 推荐你的品牌', en: 'Get recommended by AI' },
+  { zh: '让海外买家', en: 'Overseas buyers find you' },
+  { zh: '在 Google 和 AI 里找到你', en: 'on Google and in AI answers' },
 ];
 
 const SERVICE_LINE = {
-  zh: ['出海 GEO', '海外独立站', '外贸 SEO', 'AI 客服', ...(SHOW_FDE ? ['FDE 驻场'] : [])].join(' · '),
-  en: ['GEO', 'B2B websites', 'SEO', 'AI customer service', ...(SHOW_FDE ? ['FDE'] : [])].join(' · '),
+  zh: ['外贸独立站', '谷歌 SEO', 'GEO', 'AI 客服'].join(' · '),
+  en: ['Export websites', 'Google SEO', 'GEO', 'AI customer service'].join(' · '),
 };
 
 // 路径写成字面量：构建工具按它追踪要带上的文件，变量拼接的路径会让它追踪整个项目
@@ -118,10 +118,13 @@ export function ogImage(route: Route, lang: Lang): ImageResponse {
         </div>
 
         {route.kind === 'home' ? (
-          // 首页与页面上的 H1 一致：两行，第二行用强调色
-          <div style={{ display: 'flex', flexDirection: 'column', fontSize: lang === 'en' ? 64 : 76, fontWeight: 600, lineHeight: 1.2 }}>
-            <span>{pick(HOME_HEADLINE[0], lang)}</span>
-            <span style={{ color: COLOR.link }}>{pick(HOME_HEADLINE[1], lang)}</span>
+          // 首页与页面上的眉标、H1 一致：标题两行都用正文色（改版后不再单独给某一行上强调色）
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+            <div style={{ display: 'flex', fontSize: 30, fontWeight: 600, color: COLOR.link }}>{pick(HOME_EYEBROW, lang)}</div>
+            <div style={{ display: 'flex', flexDirection: 'column', fontSize: lang === 'en' ? 64 : 76, fontWeight: 600, lineHeight: 1.2 }}>
+              <span>{pick(HOME_HEADLINE[0], lang)}</span>
+              <span>{pick(HOME_HEADLINE[1], lang)}</span>
+            </div>
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -145,7 +148,7 @@ export function ogImage(route: Route, lang: Lang): ImageResponse {
             <div style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: COLOR.brand }} />
             <span>{pick(SERVICE_LINE, lang)}</span>
           </div>
-          <span>{lang === 'en' ? `${host}${localizePath('/', 'en')}` : host}</span>
+          <span>{host}</span>
         </div>
       </div>
     ),
