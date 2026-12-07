@@ -7,6 +7,24 @@ import { SHOW_FDE } from './features';
 /** 正式域名（不带结尾斜杠）。预览环境也输出正式域名的 canonical，避免预览地址被当成正式站点 */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://chingeo.com').replace(/\/+$/, '');
 
+/**
+ * 双域名：同一份代码部署两处，各管一种语言。
+ * - 中文站 yunduanzhijian.com（阿里云，国内访问与 ICP 备案）：中文在根路径；
+ * - 英文站 chingeo.com（Vercel）：英文在根路径。
+ * 两站路径结构一致，互为另一种语言的 hreflang 版本；每种语言只有一个规范地址（canonical）。
+ * 当前部署是哪一种由 SITE_LANG 决定：NEXT_PUBLIC_SITE_LANG 优先，否则看 SITE_URL 是不是中文站域名。
+ */
+export const LANG_ORIGIN = { zh: 'https://yunduanzhijian.com', en: 'https://chingeo.com' } as const;
+
+export const SITE_LANG: 'zh' | 'en' = (() => {
+  const set = process.env.NEXT_PUBLIC_SITE_LANG;
+  if (set === 'zh' || set === 'en') return set;
+  return SITE_URL === LANG_ORIGIN.zh || SITE_URL === 'https://www.yunduanzhijian.com' ? 'zh' : 'en';
+})();
+
+/** 某种语言版本页面的完整地址：语言所属域名 + 路径（两站路径结构一致，中英文都不带语言前缀）。跨站引用（hreflang、语言切换、llms.txt）用它 */
+export const pageUrl = (path: string, lang: 'zh' | 'en') => `${LANG_ORIGIN[lang]}${path === '/' ? '' : path}`;
+
 /** IndexNow 密钥：公开的，对应文件 public/<key>.txt（见 scripts/indexnow.ts）。换密钥要同时换文件名与内容 */
 export const INDEXNOW_KEY = 'f787532cd2eeb8ca71dccdac74ae3c37';
 

@@ -18,7 +18,7 @@ import { PRICING_PAGE } from '../data/pricingData';
 import { PRIVACY_PAGE } from '../data/privacyData';
 import { findCity } from '../data/citiesData';
 import { SERVICES, type Engagement, type Proof } from '../data/servicesData';
-import { BILIBILI_VIDEOS, BRAND, COMPANY, DISAMBIGUATION, OFFICIAL_ACCOUNTS, SITE_URL, TAGLINE, absoluteUrl } from '../lib/site';
+import { BILIBILI_VIDEOS, BRAND, COMPANY, DISAMBIGUATION, OFFICIAL_ACCOUNTS, SITE_LANG, SITE_URL, TAGLINE, absoluteUrl, pageUrl } from '../lib/site';
 import { routeMeta } from './meta';
 import {
   allRoutes,
@@ -48,7 +48,7 @@ export const hasMarkdown = (route: Route) => isIndexable(route) && route.kind !=
 /** Markdown 版本的地址（不带域名），例如 /services/geo.md、/en/index.md */
 export const markdownPath = (route: Route, lang: Lang) => {
   const path = routePath(route);
-  return `${localizePath(path === '/' ? '/index' : path, lang)}.md`.replace(/^\/en\.md$/, '/en/index.md');
+  return `${localizePath(path === '/' ? '/index' : path, lang)}.md`;
 };
 
 /** 构建时预渲染的全部 Markdown 页面（app/md-pages/[lang]/[[...slug]]） */
@@ -56,13 +56,14 @@ export const markdownStaticParams = () =>
   allRoutes()
     .filter(hasMarkdown)
     .flatMap((route) =>
-      (hasEnglish(route) ? (['zh', 'en'] as const) : (['zh'] as const)).map((lang) => ({
+      // 每个站点只生成自己语言的 Markdown 版本
+      (SITE_LANG === 'en' ? (hasEnglish(route) ? ['en' as const] : []) : ['zh' as const]).map((lang) => ({
         lang,
         slug: routePath(route).split('/').filter(Boolean),
       }))
     );
 
-const link = (path: string, lang: Lang) => absoluteUrl(localizePath(path, lang));
+const link = (path: string, lang: Lang) => pageUrl(path, lang);
 
 /** 正文里的站内相对链接改成绝对地址（静态文件不加语言前缀） */
 export const absolutizeLinks = (markdown: string, lang: Lang) =>
@@ -234,7 +235,7 @@ function body(route: Route, lang: Lang): string[] {
           `### ${s.name}`,
           '',
           s.description,
-          `页面：${absoluteUrl(localizePath(`/solutions/${solutionSlug(s.id)}`, lang))}`,
+          `页面：${pageUrl(`/solutions/${solutionSlug(s.id)}`, lang)}`,
           '',
         ]),
       ];
@@ -451,7 +452,7 @@ export function pageMarkdown(route: Route, lang: Lang): string | null {
     `- ${t('页面', 'Page')}: ${link(path, lang)}`,
     `- ${t('更新于', 'Updated')}: ${routeModified(route)}`,
     `- ${t('来源', 'Source')}: ${pick(BRAND, lang)}${lang === 'en' ? ` (${BRAND.zh})` : `（${BRAND.en}）`}`,
-    ...(hasEnglish(route) ? [`- ${t('English version', '中文版')}: ${absoluteUrl(markdownPath(route, other))}`] : []),
+    ...(hasEnglish(route) ? [`- ${t('English version', '中文版')}: ${pageUrl(markdownPath(route, other), other)}`] : []),
     '',
     ...body(route, lang),
     '',

@@ -19,7 +19,7 @@ import { SHOW_FDE } from '../lib/features';
 import { VIDEO_META, videoPoster } from '../data/videoMeta';
 import { CONTACTS } from '../data/contactsData';
 import { AUTHORS, type AuthorId } from '../data/authors';
-import { ALTERNATE_NAMES, BILIBILI_VIDEOS, BRAND, COMPANY, DISAMBIGUATION, SAME_AS, SITE_URL, TAGLINE, absoluteUrl } from '../lib/site';
+import { ALTERNATE_NAMES, BILIBILI_VIDEOS, BRAND, COMPANY, DISAMBIGUATION, SAME_AS, SITE_URL, TAGLINE, absoluteUrl, pageUrl } from '../lib/site';
 import { routeMeta } from './meta';
 import { ogImagePath } from './ogPath';
 import {
@@ -46,10 +46,10 @@ type Json = Record<string, unknown>;
 const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 const personId = (id: AuthorId) => `${SITE_URL}/#${id}`;
-const GLOSSARY_SET_ID = (lang: Lang) => `${absoluteUrl(localizePath('/glossary', lang))}#termset`;
+const GLOSSARY_SET_ID = (lang: Lang) => `${pageUrl('/glossary', lang)}#termset`;
 
 const inLanguage = (lang: Lang) => (lang === 'en' ? 'en' : 'zh-CN');
-const url = (path: string, lang: Lang) => absoluteUrl(localizePath(path, lang));
+const url = (path: string, lang: Lang) => pageUrl(path, lang);
 const orgRef = { '@id': ORG_ID };
 
 function organization(lang: Lang): Json {

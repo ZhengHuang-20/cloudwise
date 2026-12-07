@@ -33,7 +33,7 @@ import { join } from 'node:path';
 import sitemapRoute from '../app/sitemap';
 import robotsRoute from '../app/robots';
 import type { Lang } from '../src/lib/i18n';
-import { BRAND, INDEXNOW_KEY, SITE_URL, absoluteUrl } from '../src/lib/site';
+import { BRAND, INDEXNOW_KEY, SITE_LANG, SITE_URL, absoluteUrl, pageUrl } from '../src/lib/site';
 import { llmsFullTxt, llmsTxt } from '../src/site/llms';
 import { hasMarkdown, markdownPath, pageMarkdown } from '../src/site/markdown';
 import { routeMeta } from '../src/site/meta';
@@ -208,8 +208,9 @@ interface Page {
 
 const pages: Page[] = allRoutes().flatMap((route) => {
   const path = routePath(route);
-  const langs = hasEnglish(route) ? LANGS : (['zh'] as Lang[]);
-  return langs.map((lang) => ({ route, kind: route.kind, path, lang, url: absoluteUrl(localizePath(path, lang)) }));
+  // 双域名：每个部署只有自己语言的页面（中文站 / 英文站，见 SITE_LANG）；后台只在中文布局，英文站不审
+  const langs = (hasEnglish(route) ? LANGS : (['zh'] as Lang[])).filter((lang) => lang === SITE_LANG);
+  return langs.map((lang) => ({ route, kind: route.kind, path, lang, url: pageUrl(path, lang) }));
 });
 const indexable = pages.filter((page) => isIndexable(page.route));
 
@@ -417,9 +418,9 @@ function checkSitemap() {
     if (hasEnglish(page.route)) {
       const path = page.path;
       const want: Record<string, string> = {
-        'zh-CN': absoluteUrl(localizePath(path, 'zh')),
-        en: absoluteUrl(localizePath(path, 'en')),
-        'x-default': absoluteUrl(localizePath(path, 'zh')),
+        'zh-CN': pageUrl(path, 'zh'),
+        en: pageUrl(path, 'en'),
+        'x-default': pageUrl(path, 'en'),
       };
       if (!languages) error('sitemap/alternates-missing', `${entry.url} 缺少 hreflang 互指`);
       else {

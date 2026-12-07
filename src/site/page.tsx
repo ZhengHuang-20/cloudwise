@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import type { Lang } from '../lib/i18n';
-import { BRAND } from '../lib/site';
+import { BRAND, SITE_LANG, pageUrl } from '../lib/site';
 import { routeMeta } from './meta';
 import { allRoutes, hasEnglish, isIndexable, localizePath, resolveRoute, routePath, type Route } from './routes';
 import { pageSchema } from './schema';
@@ -18,16 +18,24 @@ import { ogImagePath } from './ogPath';
  * 文章数据由 pageData 按路由算好、作为 props 传入，客户端组件不直接引入文章数据（见 pageData.ts）。
  */
 
+/**
+ * 每个部署只提供自己那种语言的内容页（中文站 yunduanzhijian.com / 英文站 chingeo.com，见 SITE_LANG）。
+ * 后台（登录、客户后台）只有中文布局，两个站都要能打开，所以不属于“另一种语言”。
+ */
+const served = (lang: Lang, route: Route) => {
+  if (lang === 'en' && !hasEnglish(route)) return false;
+  return lang === SITE_LANG || !hasEnglish(route);
+};
+
 const resolve = (lang: Lang, slug?: string[]): Route | null => {
   const route = resolveRoute(slug ?? []);
-  if (!route || (lang === 'en' && !hasEnglish(route))) return null;
-  return route;
+  return route && served(lang, route) ? route : null;
 };
 
 /** 构建时预渲染的全部页面 */
 export const siteStaticParams = (lang: Lang) =>
   allRoutes()
-    .filter((route) => lang === 'zh' || hasEnglish(route))
+    .filter((route) => served(lang, route))
     .map((route) => ({ slug: routePath(route).split('/').filter(Boolean) }));
 
 export function siteMetadata(lang: Lang, slug?: string[]): Metadata {
@@ -48,7 +56,7 @@ export function siteMetadata(lang: Lang, slug?: string[]): Metadata {
     alternates: {
       canonical,
       languages: hasEnglish(route)
-        ? { 'zh-CN': localizePath(path, 'zh'), en: localizePath(path, 'en'), 'x-default': localizePath(path, 'zh') }
+        ? { 'zh-CN': pageUrl(path, 'zh'), en: pageUrl(path, 'en'), 'x-default': pageUrl(path, 'en') }
         : undefined,
       // 机器可读的替代版本：页面的 Markdown 全文与文章 RSS
       types: {

@@ -145,7 +145,7 @@ export function ogImage(route: Route, lang: Lang): ImageResponse {
             <div style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: COLOR.brand }} />
             <span>{pick(SERVICE_LINE, lang)}</span>
           </div>
-          <span>{lang === 'en' ? `${host}${localizePath('/', 'en')}` : host}</span>
+          <span>{host}</span>
         </div>
       </div>
     ),

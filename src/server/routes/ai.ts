@@ -213,12 +213,12 @@ function chatFallbackEn(r: ChatRequest) {
   let intent = 'MEDIUM';
   let intentReason = 'General business question';
   const services: string[] = [];
-  let next = 'Apply for the AI visibility audit at chingeo.com/en/audit; we run it and contact you with the report, then use the Project planner to match the right service package.';
-  const citations = ['Services (chingeo.com/en/services)', 'Export Academy (chingeo.com/en/academy)'];
+  let next = 'Apply for the AI visibility audit at chingeo.com/audit; we run it and contact you with the report, then use the Project planner to match the right service package.';
+  const citations = ['Services (chingeo.com/services)', 'Export Academy (chingeo.com/academy)'];
 
   if (has('contact', 'phone', 'call', 'human', 'account manager', 'talk to', 'speak to', 'wechat')) {
     const list = CONTACTS.map((c) => `- ${c.titleEn}: ${c.nameEn}, phone ${c.phone}`).join('\n');
-    answer = `You can contact our pre-sales team directly:\n${list}\n\nBefore calling, we suggest applying for the AI visibility audit at chingeo.com/en/audit; we run it and contact you with the report, so the conversation can be more specific.`;
+    answer = `You can contact our pre-sales team directly:\n${list}\n\nBefore calling, we suggest applying for the AI visibility audit at chingeo.com/audit; we run it and contact you with the report, so the conversation can be more specific.`;
     intent = 'HIGH';
     intentReason = 'Asked for contact details and wants to speak to a person';
     next = 'Call the contacts above directly, or book a 30-minute online diagnosis call.';
@@ -235,32 +235,32 @@ function chatFallbackEn(r: ChatRequest) {
     intent = 'MEDIUM';
     intentReason = 'Comparing GEO agencies and in the selection stage';
     services.push('Export GEO');
-    next = 'Open "How to choose a GEO agency" (chingeo.com/en/geo-providers) and check each criterion; apply for the free audit first if you need a baseline.';
-    citations.push('How to choose a GEO agency (chingeo.com/en/geo-providers)');
+    next = 'Open "How to choose a GEO agency" (chingeo.com/geo-providers) and check each criterion; apply for the free audit first if you need a baseline.';
+    citations.push('How to choose a GEO agency (chingeo.com/geo-providers)');
   } else if (has('industry', 'manufacturing', 'solar', 'storage', 'machinery', 'auto parts', 'pcb', 'medical', 'environmental')) {
     answer =
       'We publish GEO plans by industry, setting out what buyers in that industry ask AI and what verifiable evidence the website should prepare: manufacturing, solar, energy storage, machinery, auto parts, PCB and electronics, medical devices, and environmental and municipal engineering.\n\nTell me your product category and target market and I can point to the three kinds of evidence to fix first.';
     intent = 'MEDIUM';
     intentReason = 'Asking about GEO for a specific industry, evaluating options';
     services.push('Export GEO', 'Export SEO');
-    next = 'Open the industry plans (chingeo.com/en/solutions), pick your industry and see the evidence checklist and approach.';
-    citations.push('Industry plans (chingeo.com/en/solutions)');
+    next = 'Open the industry plans (chingeo.com/solutions), pick your industry and see the evidence checklist and approach.';
+    citations.push('Industry plans (chingeo.com/solutions)');
   } else if (has('audit', 'check', 'monitor', 'baseline', 'test', 'visibility check')) {
     answer =
       'The free AI visibility audit does two things: (1) asks ChatGPT, Perplexity and Gemini questions as an overseas buyer would, scoring mentions, citations and cited pages; (2) checks whether AI can read your website (AI crawlers, body text, structured data, sitemap). After you apply, our team runs the audit and contacts you with the report; results are not shown instantly on the page. The report works as a baseline for monthly re-tests.\n\nNote: AI answers vary, so one check is not a long-term result, and we do not promise rankings or guaranteed recommendations.';
     intent = 'MEDIUM';
     intentReason = 'Asking about AI visibility checks and baselines';
     services.push('AI visibility audit');
-    next = 'Open chingeo.com/en/audit, submit an application, and we will contact you with the baseline report.';
-    citations.push('AI visibility audit (chingeo.com/en/audit)');
+    next = 'Open chingeo.com/audit, submit an application, and we will contact you with the baseline report.';
+    citations.push('AI visibility audit (chingeo.com/audit)');
   } else if (has('geo', 'chatgpt', 'perplexity', 'gemini', 'visibility', 'recommend')) {
     answer =
       'GEO (generative engine optimisation) is our core service. Unlike traditional SEO, which only competes for positions in a results list, GEO raises the chance that ChatGPT, Perplexity, Gemini and other leading AI tools mention and cite your brand when they recommend suppliers to overseas buyers. Nobody can guarantee what an AI will answer, so we re-test a fixed set of questions every month and report the change.\n\nWe build the evidence chain through a six-step closed loop: diagnosis, modelling, content, sources, reputation and monitoring. Aikang Medical is an example: the new overseas site had 272 clicks from Google Search in 3 months (Search Console data, and the top query by clicks is a brand term). AI referral traffic is reported per the client’s own analytics; we do not promise specific numbers in a chat.\n\nIf you want the fee tied to results, GEO can be paid for per lead, with the KPIs agreed between us.';
     intent = 'HIGH';
     intentReason = 'Asked about the GEO service, with an intent to upgrade lead generation';
     services.push('Export GEO', 'Export SEO');
-    next = 'Apply for the AI visibility audit at chingeo.com/en/audit; we run it and contact you with the report.';
-    citations.push('Case study: Aikang Medical (chingeo.com/en/cases/ak-medical)');
+    next = 'Apply for the AI visibility audit at chingeo.com/audit; we run it and contact you with the report.';
+    citations.push('Case study: Aikang Medical (chingeo.com/cases/ak-medical)');
   } else if (has('enquir', 'inquir', 'crm', 'lead', 'overnight', 'after hours', 'missed', 'customer service')) {
     answer =
       'Overseas buyers are many hours away, and many enquiries arrive during the Chinese night. Traditional forms or manual replies usually wait until the next morning, and by then the buyer has already asked your competitors.\n\nChinGEO AI customer service works from your structured knowledge base (parameter sheets, certifications, engineering cases). At 3 a.m. it replies to technical questions in several languages, extracts order quantity and lead-time requirements, and writes them to your CRM and WeCom, so the salesperson can send an accurate quotation as soon as they start work.';
@@ -268,7 +268,7 @@ function chatFallbackEn(r: ChatRequest) {
     intentReason = 'Concerned about lost enquiries and conversion leakage, which points to an AI customer service opportunity';
     services.push('AI customer service and system integration');
     next = 'Use the Project planner to see the AI customer service timeline and deliverables, or book a 30-minute diagnosis call to see how an overnight enquiry is handled.';
-    citations.push('AI customer service (chingeo.com/en/services/ai-customer-service)');
+    citations.push('AI customer service (chingeo.com/services/ai-customer-service)');
   } else if (show && has('fde', 'on-site', 'onsite', 'forward deployed', 'engineer')) {
     answer =
       'An FDE (forward deployed engineer) originated at Palantir, and OpenAI and Anthropic now use the role to bring AI into real businesses. Consulting gives advice, outsourcing gives code, SaaS gives an account, while an FDE works alongside your front line and is accountable for business results.\n\nThe FDE builds in three layers from the bottom up:\n- Standardisation: write veteran salespeople’s experience, such as quoting and enquiry grading, as rules\n- Digitisation: load the rules into systems and connect your website, email, WhatsApp, CRM and ERP\n- Intelligence: let AI customer service, quoting assistants and other scenarios do real work on clean data\n\nEach week goes through one observe–prototype–trial–consolidate cycle. When the FDE leaves, the source code, data, documents and trained people stay with your company.';
