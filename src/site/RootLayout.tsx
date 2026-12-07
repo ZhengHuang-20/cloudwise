@@ -43,9 +43,6 @@ export const rootViewport: Viewport = {
   colorScheme: 'light',
 };
 
-// 脚本可用时给 <html> 加 js 类：.reveal 动画只在有脚本时先隐藏（src/index.css）
-const JS_FLAG = "document.documentElement.classList.add('js')";
-
 // 访问统计（public/cw.js）只在正式部署上报：本地开发与预览部署的域名不在站点登记里，上报会被拒绝
 const ANALYTICS_ON = process.env.VERCEL_ENV === 'production';
 
@@ -53,7 +50,6 @@ export function RootLayout({ lang, children }: { lang: Lang; children: React.Rea
   return (
     <html lang={lang === 'en' ? 'en' : 'zh-CN'} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: JS_FLAG }} />
         {ANALYTICS_ON && <script async src={`/cw.js?v=${process.env.CW_JS_VERSION}`} data-site={ANALYTICS_SITE_KEY} />}
         <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
         {/* 百度：声明页面同时适配 PC 与移动端；360 浏览器：按极速模式（webkit）渲染 */}

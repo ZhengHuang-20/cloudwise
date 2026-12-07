@@ -1,397 +1,433 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { ChevronRight, ListChecks, Lock, Radar } from 'lucide-react';
-import { Reveal } from '../components/ui/Reveal';
-import { SERVICE_IDENTITY, ServiceKey } from '../components/ui/serviceIdentity';
-import { SERVICE_COUNT_CN, SERVICE_COUNT_EN } from '../lib/features';
-import { Bi, useLang } from '../context/LanguageContext';
-import { VisibilityAudit } from './home/LazyVisibilityAudit';
-import { useSite } from '../site/SiteContext';
-import { SERVICES as SERVICE_DATA } from '../data/servicesData';
-import { HOME_FAQS } from '../data/homeFaqs';
+import { ChevronRight, Sparkles } from 'lucide-react';
+import { SERVICE_IDENTITY } from '../components/ui/serviceIdentity';
+import { NAV_SERVICES } from '../components/navigation';
 import { FaqList } from '../components/FaqList';
+import { SERVICE_COUNT_CN, SERVICE_COUNT_EN } from '../lib/features';
+import { COMPANY } from '../lib/site';
+import { Bi, useLang } from '../context/LanguageContext';
+import { useSite } from '../site/SiteContext';
+import type { InsightSummary } from '../site/pageData';
+import { HOME_FAQS } from '../data/homeFaqs';
+import { SERVED_COMPANIES } from '../data/clients';
 
-interface ServiceCard {
-  key: ServiceKey;
-  title: Bi;
-  desc: Bi;
-  link: Bi;
-}
+/**
+ * 首页（2026-12 改版，docs/site-redesign-plan-2026-12.md 第 4 节）：8 个区块、可见文字 1,200 字以内，每块只做一件事。
+ * 首屏 → 服务过的企业 → 四项服务 → 为什么选我们 → 怎么做 → 案例数据 → 最新文章 → 常见问题与行动条。
+ * 只有首屏示意图有一次进场动效；测评表单在 /audit，首页只放按钮。
+ * 所有说法都要能在 docs/fact-check.md 里找到「已核实」的出处，示意内容标明「示例」。
+ */
 
-// 顺序即展示顺序：GEO 是主推服务，排在最前
-const SERVICES: ServiceCard[] = [
+const WHY: { title: Bi; body: Bi; link: Bi; href: string }[] = [
   {
-    key: 'geo',
-    title: { zh: '出海 GEO 服务', en: 'Export GEO services' },
-    desc: {
-      zh: '海外采购商向 ChatGPT、Perplexity、Google AI 概览询问供应商时，提高你的品牌被引用的机会，并每月复测给你看。可以按线索付费，KPI 双方商定。',
-      en: 'When overseas buyers ask ChatGPT, Perplexity or Google AI Overviews for suppliers, we improve the chance your brand gets cited, and re-test every month so you can see the result. You can pay per lead, with KPIs agreed together.',
+    title: { zh: '每个数字都有出处', en: 'Every number has a source' },
+    body: {
+      zh: '案例数据写明来源和时间段；不写查不到出处的排名，也不承诺 AI 一定推荐你。',
+      en: 'Case figures name the source system and the period. We don’t quote rankings we can’t source, and we don’t promise that AI will recommend you.',
     },
-    link: { zh: '了解 GEO 信源方案', en: 'See the GEO source plan' },
+    link: { zh: '看案例数据', en: 'See the case data' },
+    href: '/cases/ak-medical',
   },
   {
-    key: 'site',
-    title: { zh: 'SEO 与建站', en: 'SEO and website' },
-    desc: {
-      zh: '海外独立站按采购、技术、合规三类读者设计，再用一词一页的核心词库做外贸 SEO。爱康医疗新建海外官网，Google 搜索近 3 个月有 272 次点击（Search Console 数据）。',
-      en: 'An overseas website designed for procurement, technical and compliance readers, plus export SEO with a one-page-per-term keyword library. The new Aikang Medical overseas site had 272 clicks from Google Search in 3 months (Search Console data).',
+    title: { zh: '网站、内容和账号归你', en: 'Your website, content and accounts stay yours' },
+    body: {
+      zh: '账号从第一天起用你的企业主体注册，合作结束提供交接清单，具体以合同为准。',
+      en: 'Accounts are registered under your company from day one, and you get a handover list when the work ends. The contract sets out the details.',
     },
-    link: { zh: '查看 SEO 与建站及案例数据', en: 'See SEO and website, with case data' },
+    link: { zh: '资产归属说明', en: 'Who owns what' },
+    href: '/insights/chingeo-asset-ownership',
   },
   {
-    key: 'chat',
-    title: { zh: 'AI 智能客服与系统对接', en: 'AI customer service and system integration' },
-    desc: {
-      zh: '依据企业自己的参数库，全天候用多语种解答公差、认证与交期；超出资料范围的问题转给销售；识别询盘意向并同步到 CRM。',
-      en: 'Answers multilingual questions about tolerances, certifications and lead times around the clock, based on your own product data. Questions beyond the material go to sales, and buying intent is synced to your CRM.',
+    title: { zh: '可以按线索付费', en: 'You can pay per lead' },
+    body: {
+      zh: 'GEO 可按服务付费，也可按有效线索付费；线索口径与 KPI 合作前商定。',
+      en: 'GEO can be paid for as a service or per valid lead. What counts as a lead, and the KPIs, are agreed before we start.',
     },
-    link: { zh: '了解 AI 客服', en: 'See AI customer service' },
-  },
-];
-
-// 售前工具：tab 为 'audit' 时滚动到首页的 AI 可见性测评，其余跳转到对应页面
-const TOOLS: {
-  tab: 'audit' | 'configurator' | 'deal-room';
-  icon: React.ComponentType<{ className?: string }>;
-  title: Bi;
-  desc: Bi;
-  link: Bi;
-}[] = [
-  {
-    tab: 'audit',
-    icon: Radar,
-    title: { zh: 'AI 可见性测评', en: 'AI visibility audit' },
-    desc: {
-      zh: '提交官网或品牌名，我们以海外买家身份向 AI 搜索提问，完成测评后联系你交付报告。',
-      en: 'Submit your website or brand name. We ask AI search engines questions as an overseas buyer would, then contact you with the completed report.',
-    },
-    link: { zh: '申请测评', en: 'Apply for the audit' },
-  },
-  {
-    tab: 'configurator',
-    icon: ListChecks,
-    title: { zh: '方案组合与交付规划', en: 'Package planning and delivery' },
-    desc: {
-      zh: '自由组合 GEO、SEO 与建站、AI 客服，实时得到交付周期、阶段排期与交付物清单。',
-      en: 'Combine GEO, SEO and website, and AI customer service, and get delivery timelines, phased schedules and deliverables instantly.',
-    },
-    link: { zh: '规划方案', en: 'Plan a project' },
-  },
-  {
-    tab: 'deal-room',
-    icon: Lock,
-    title: { zh: '专属方案空间', en: 'Dedicated project room' },
-    desc: {
-      zh: '保存的方案自动生成共享空间，双方在这里推进行动计划、答疑讨论与在线签约。',
-      en: 'Each saved plan gets a shared project room, where both sides track the action plan, answer questions and sign contracts online.',
-    },
-    link: { zh: '进入方案空间', en: 'Open the project room' },
+    link: { zh: '费用与合作方式', en: 'Cost and how we work' },
+    href: '/geo-pricing',
   },
 ];
 
-const CASES: {
-  /** 案例详情页 /cases/<slug> */
-  slug: string;
-  meta: Bi;
-  name: Bi;
-  stat: string;
-  statUnit: Bi;
-  statLabel: Bi;
-  desc: Bi;
-  pains: Bi;
-}[] = [
+const STEPS: { title: Bi; body: Bi }[] = [
   {
-    slug: 'ak-medical',
-    meta: { zh: '港股上市（1789.HK）· 骨科植入物', en: 'Hong Kong-listed (1789.HK) · orthopaedic implants' },
-    name: { zh: '爱康医疗', en: 'Aikang Medical' },
-    stat: '272',
-    statUnit: { zh: '次点击', en: 'clicks' },
-    statLabel: { zh: 'Google 搜索点击 · 新建海外官网近 3 个月（Search Console）', en: 'Google Search clicks · new overseas site, last 3 months (Search Console)' },
-    desc: {
-      zh: '新建英文海外官网，按 4 类海外医疗决策者的提问组织内容。近 3 个月 272 次 Google 搜索点击、8,315 次展示，点击最多的是品牌词。',
-      en: 'Built a new English overseas site and organised content around the questions of four types of overseas medical decision-makers. 272 Google Search clicks and 8,315 impressions in 3 months, mostly from brand terms.',
+    title: { zh: '测评基线', en: 'Baseline audit' },
+    body: {
+      zh: '以海外买家的身份向主流 AI 提问，记下你现在的位置。',
+      en: 'We ask the main AI assistants what an overseas buyer would ask, and record where you stand today.',
     },
-    pains: { zh: '读不懂 · 不被信', en: 'Hard to read · Not trusted' },
   },
   {
-    slug: 'tide-lion',
-    meta: { zh: '环保水务 · 雨水综合利用', en: 'Water environment · rainwater management' },
-    name: { zh: '泰宁科创', en: 'Taining Tech' },
-    stat: '60',
-    statUnit: { zh: '组', en: 'groups' },
-    statLabel: { zh: '英文核心词库 · 按欧美市政工程师的用词重建（交付内容）', en: 'English core keyword groups · rebuilt around how European and US municipal engineers search (deliverable)' },
-    desc: {
-      zh: '围绕英国 SuDS 规范建立 60 组英文核心词，编制英文合规指南，把国内工程经验整理成海外工程师能查证的资料；效果数据待客户授权后公开。',
-      en: 'Built 60 English core keyword groups around the UK SuDS standard, wrote an English compliance guide, and turned domestic engineering experience into material overseas engineers can verify. Results will be published once the client approves.',
+    title: { zh: '官网与内容', en: 'Website and content' },
+    body: {
+      zh: '做独立站与谷歌 SEO，把产品、认证和案例写成买家与 AI 都读得懂的页面。',
+      en: 'We build the website and run Google SEO, turning products, certifications and cases into pages buyers and AI can read.',
     },
-    pains: { zh: '看不见 · 接不住', en: "Invisible · Can't keep up" },
+  },
+  {
+    title: { zh: '站外信源与社媒', en: 'Third-party sources and social' },
+    body: {
+      zh: '在行业媒体、目录和海外社媒上建立可查证的第三方信息。',
+      en: 'We build checkable third-party information in trade media, directories and overseas social media.',
+    },
+  },
+  {
+    title: { zh: '复测与调整', en: 'Re-test and adjust' },
+    body: {
+      zh: '用同一组问题复测，对比变化，再决定下一步。',
+      en: 'We re-test with the same questions, compare what changed, then decide the next step.',
+    },
   },
 ];
 
-const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** 爱康医疗海外官网的 Search Console 数据（docs/fact-check.md「爱康医疗海外官网的 Google 搜索数据」，已核实） */
+const CASE_STATS: { value: string; label: Bi }[] = [
+  { value: '272', label: { zh: 'Google 搜索点击', en: 'Clicks' } },
+  { value: '8,315', label: { zh: '展示次数', en: 'Impressions' } },
+  { value: '8', label: { zh: '平均排名', en: 'Avg. position' } },
+];
 
-const serviceSlug = (key: ServiceKey) => SERVICE_DATA.find((svc) => svc.key === key)?.slug ?? '';
+/** Search Console「成就」：28 天点击次数达到的数值与日期（2026 年） */
+const CASE_MILESTONES: { value: string; date: string; label: Bi }[] = [
+  { value: '60', date: '2026-09-17', label: { zh: '9 月 17 日', en: '17 Sep' } },
+  { value: '70', date: '2026-09-20', label: { zh: '9 月 20 日', en: '20 Sep' } },
+  { value: '90', date: '2026-09-30', label: { zh: '9 月 30 日', en: '30 Sep' } },
+  { value: '100', date: '2026-11-04', label: { zh: '11 月 4 日', en: '4 Nov' } },
+];
 
-export const HomeView: React.FC = () => {
-  const auditInputRef = useRef<HTMLInputElement>(null);
-  const { t, tb, path } = useLang();
-  const { openBooking: openBookingModal, navigate } = useSite();
+/** 首屏示意图：一条 AI 回答，句末的引用角标指向「你的官网」。不是真实测评结果，标明「示例」 */
+const AnswerExample: React.FC = () => {
+  const { t } = useLang();
+  return (
+    <figure className="tile overflow-hidden p-0 motion-safe:animate-sheet-in">
+      <div className="flex items-center justify-between gap-4 border-b border-separator px-5 py-3.5 sm:px-6">
+        <span className="flex items-center gap-2 text-caption font-semibold">
+          <Sparkles className="h-4 w-4 text-brand" aria-hidden="true" />
+          {t('AI 回答', 'AI answer')}
+        </span>
+        <span className="badge">{t('示例', 'Example')}</span>
+      </div>
+      <div className="px-5 py-6 sm:px-6">
+        <p className="ml-auto w-fit max-w-[85%] rounded-card bg-canvas px-4 py-2.5 text-body">
+          {t('哪些中国工厂能做 IP67 防水连接器？', 'Which Chinese factories make IP67 waterproof connectors?')}
+        </p>
+        <p className="mt-5 text-body">
+          {t('可以重点看', 'Take a close look at')} <strong className="font-semibold">{t('你的公司', 'your company')}</strong>
+          {t('：官网公开了 IP67 测试报告和认证编号', ': its website publishes the IP67 test report and certificate numbers')}
+          <span className="cite">1</span>
+          {t('，行业目录里也查得到同样的信息', ', and the same details appear in an industry directory')}
+          <span className="cite">2</span>
+          {t('。', '.')}
+        </p>
+        <ol className="mt-5 space-y-2 border-t border-separator pt-4 text-caption text-label-secondary">
+          <li className="flex items-center gap-2">
+            <span className="cite">1</span>
+            {t('你的官网 · 产品与认证页', 'Your website · product and certification page')}
+          </li>
+          <li className="flex items-center gap-2">
+            <span className="cite">2</span>
+            {t('行业目录 · 供应商档案', 'Industry directory · supplier profile')}
+          </li>
+        </ol>
+      </div>
+      <figcaption className="sr-only">{t('示例：AI 在回答里引用你的官网', 'Example: an AI answer that cites your website')}</figcaption>
+    </figure>
+  );
+};
 
-  const scrollToAudit = () => {
-    document.getElementById('audit')?.scrollIntoView({
-      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-      block: 'start',
-    });
-    auditInputRef.current?.focus({ preventScroll: true });
-  };
+export const HomeView: React.FC<{ insights: InsightSummary[] }> = ({ insights }) => {
+  const { lang, t, tb, path } = useLang();
+  const { openBooking } = useSite();
 
   return (
     <div>
-      {/* ===================== Hero ===================== */}
-      <section className="layout-text pt-[clamp(4rem,2rem+6vw,7.5rem)] text-center">
-        <p className="eyebrow">{t('云端智荐 · 中国 B2B 出海 GEO 服务商', 'ChinGEO · GEO for Chinese B2B exporters')}</p>
+      {/* ===================== 1 首屏：标题横跨，下面左文右图 ===================== */}
+      <section className="layout-wide pt-[clamp(3.5rem,2rem+5vw,6.5rem)]">
+        <p className="eyebrow">{t('外贸 B2B 获客服务商', 'B2B lead generation for Chinese exporters')}</p>
         <h1 className="mt-4 text-display">
-          {t('让海外买家找到你', 'Help overseas buyers find you')}
-          <br />
-          <span className="text-accent">{t('让 AI 推荐你的品牌', 'Get recommended by AI')}</span>
-        </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-intro text-label-secondary">
-          {t(
-            `云端智荐（ChinGEO）是专注中国 B2B 出海 GEO（生成式引擎优化）的服务商，配套独立站、SEO、AI 客服。帮中国中型制造企业在 ChatGPT、Perplexity、Gemini 和 Google 里被海外买家找得到、读得懂、信得过，询盘来了有人接。`,
-            `ChinGEO is a GEO (generative engine optimization) specialist for Chinese B2B exporters, backed by websites, SEO and AI customer service. We help mid-sized Chinese manufacturers get found, understood and trusted by overseas buyers on ChatGPT, Perplexity, Gemini and Google, and answer every enquiry.`
+          {lang === 'zh' ? (
+            <>
+              <span className="inline-block">让海外买家</span>
+              <br />
+              <span className="inline-block">在 Google 和 AI 里</span>
+              <span className="inline-block">找到你</span>
+            </>
+          ) : (
+            <>
+              Overseas buyers find you <br className="hidden md:inline" />
+              on Google and in AI answers
+            </>
           )}
-        </p>
-        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-          <button type="button" onClick={scrollToAudit} className="btn btn-primary btn-lg">
-            {t('申请免费 AI 测评', 'Apply for a free AI audit')}
-          </button>
-          <button type="button" onClick={openBookingModal} className="btn btn-secondary btn-lg">
-            {t('预约诊断会', 'Book a diagnosis call')}
-          </button>
-        </div>
-      </section>
-
-      {/* ===================== 测评申请工具 ===================== */}
-      <section id="audit" className="scroll-mt-20 pt-16 md:pt-20">
-        <VisibilityAudit
-          inputRef={auditInputRef}
-          openBookingModal={openBookingModal}
-          onGoToConfigurator={() => navigate('/configurator')}
-        />
-      </section>
-
-      {/* ===================== 具体做什么：三张卡片各回答一个问题，便于读者与 AI 按段落引用 ===================== */}
-      <section className="section layout-wide">
-        <Reveal className="mx-auto max-w-4xl text-center">
-          <p className="eyebrow">{t('具体做什么', 'What the work involves')}</p>
-          <h2 className="mt-3 text-headline">{t('先测清现状，再补资料', 'Measure first, then fix the material')}</h2>
-        </Reveal>
-        <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
-          <Reveal className="tile flex flex-col items-start">
-            <span className="badge mb-4">{t('01 · 测评', '01 · Measure')}</span>
-            <h3 className="text-title-2">{t('以海外买家身份，看 AI 怎么回答', 'See how AI answers your buyers')}</h3>
-            <p className="mt-4 flex-1 text-body text-label-secondary">
+        </h1>
+        <div className="mt-10 grid items-start gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <p className="text-intro text-label-secondary">
               {t(
-                '向 ChatGPT、Perplexity、Gemini 提出不带品牌名的采购问题，记录你是否被提到、排第几、官网有没有被列为来源，以及 AI 在同一批问题里提到了哪些同行，作为之后复测的对照。',
-                'We ask ChatGPT, Perplexity and Gemini buyer questions that do not name your brand, and record whether you are mentioned, at what position, whether your website is cited as a source, and which other companies the answers name. The result is the baseline for later re-tests.'
+                '做外贸独立站、谷歌 SEO、GEO 与 AI 客服。先免费测一测：买家问 AI 时，会不会提到你。',
+                'We build export websites and run Google SEO, GEO and AI customer service. Start with a free check: when buyers ask AI, does it mention you?'
               )}
             </p>
-          </Reveal>
-          <Reveal className="tile flex flex-col items-start">
-            <span className="badge mb-4">{t('02 · 资料', '02 · Material')}</span>
-            <h3 className="text-title-2">{t('把专利、认证与参数写成能核对的资料', 'Turn patents, certificates and specs into checkable material')}</h3>
-            <p className="mt-4 flex-1 text-body text-label-secondary">
-              {t(
-                '官网做到不执行脚本也能读到正文，补齐结构化数据（JSON-LD）与 sitemap，把认证编号、测试报告与工程案例写成有出处、有日期的页面，方便 AI 与采购工程师查证。',
-                'We make sure the website text is readable without running scripts, add structured data (JSON-LD) and a sitemap, and write certificate numbers, test reports and project cases as dated pages with sources that AI and buyer engineers can check.'
-              )}
-            </p>
-          </Reveal>
-          <Reveal className="tile flex flex-col items-start">
-            <span className="badge mb-4">{t('03 · 底座', '03 · Foundation')}</span>
-            <h3 className="text-title-2">{t('SEO 与 GEO 一起规划', 'Plan SEO and GEO together')}</h3>
-            <p className="mt-4 flex-1 text-body text-label-secondary">
-              {t(
-                'SEO 争取搜索结果里的排名与点击，GEO 争取 AI 回答里的提及与引用。两者都依赖可抓取的官网和可查证的资料，所以一起规划；询盘进来后，用访问统计看它来自搜索、AI 助手还是其他渠道。',
-                'SEO competes for rankings and clicks in search results; GEO competes for mentions and citations inside AI answers. Both depend on a crawlable website and verifiable material, so we plan them together, and once enquiries arrive, analytics show whether they came from search, AI assistants or other channels.'
-              )}
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ===================== 核心服务 ===================== */}
-      <section className="section layout-wide">
-        <Reveal className="mx-auto max-w-4xl text-center">
-          <p className="eyebrow">{t('核心服务', 'Core services')}</p>
-          <h2 className="mt-3 text-headline">
-            <span className="inline-block">{t(`${SERVICE_COUNT_CN}项服务，`, `${SERVICE_COUNT_EN} services,`)}</span>
-            <span className="inline-block">{t('一套获客系统', 'one lead-generation system')}</span>
-          </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-intro text-label-secondary">
-            {t('每一项服务都写明：做什么、交什么、怎样验收', 'Every service states what we do, what you receive, and how it is accepted')}
-          </p>
-        </Reveal>
-
-        <Reveal className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-6">
-          {SERVICES.map((service, index) => {
-            const identity = SERVICE_IDENTITY[service.key];
-            const Icon = identity.icon;
-            // 三张各占 2 列；平板两列时第三张占满一行
-            const span = index === 2 ? 'md:col-span-2 lg:col-span-2' : 'lg:col-span-2';
-            return (
-              <Link
-                key={service.key}
-                href={path(`/services/${serviceSlug(service.key)}`)}
-                className={`tile interactive group flex flex-col items-start ${span}`}
-              >
-                <Icon className={`h-8 w-8 ${identity.text}`} />
-                <h3 className="mt-6 text-title-2">{tb(service.title)}</h3>
-                <p className="mt-3 flex-1 text-body text-label-secondary">{tb(service.desc)}</p>
-                <span className="link mt-6 text-body">
-                  {tb(service.link)}
-                  <ChevronRight className="transition-transform duration-200 group-hover:translate-x-0.5" />
-                </span>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
+              <Link href={path('/audit')} className="btn btn-primary btn-lg">
+                {t('申请免费测评', 'Get a free audit')}
               </Link>
-            );
-          })}
-        </Reveal>
-      </section>
-
-      {/* ===================== 售前工具 ===================== */}
-      <section className="section layout-wide pt-0">
-        <Reveal className="mx-auto max-w-4xl text-center">
-          <p className="eyebrow">{t('售前工具', 'Pre-sales tools')}</p>
-          <h2 className="mt-3 text-headline">
-            <span className="inline-block">{t('见销售之前，', 'Before a sales call,')}</span>
-            <span className="inline-block">{t('先看清问题与方案', 'see the problem and the plan clearly')}</span>
-          </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-intro text-label-secondary">
-            {t('面向出海决策人的自助工具，免注册，打开即用。', 'Self-serve tools for export decision-makers. No sign-up, open and use.')}
-          </p>
-        </Reveal>
-
-        <Reveal className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
-          {TOOLS.map((tool) => {
-            const Icon = tool.icon;
-            const body = (
-              <>
-                <Icon className="h-8 w-8 text-label" />
-                <h3 className="mt-6 text-title-2">{tb(tool.title)}</h3>
-                <p className="mt-3 flex-1 text-body text-label-secondary">{tb(tool.desc)}</p>
-                <span className="link mt-6 text-body">
-                  {tb(tool.link)}
-                  <ChevronRight className="transition-transform duration-200 group-hover:translate-x-0.5" />
-                </span>
-              </>
-            );
-            return tool.tab === 'audit' ? (
-              <button
-                key={tool.tab}
-                type="button"
-                onClick={scrollToAudit}
-                className="tile interactive group flex flex-col items-start"
-              >
-                {body}
+              <button type="button" onClick={openBooking} className="btn btn-secondary btn-lg">
+                {t('预约诊断会', 'Book a call')}
               </button>
-            ) : (
-              <Link
-                key={tool.tab}
-                href={path(`/${tool.tab}`)}
-                rel={tool.tab === 'deal-room' ? 'nofollow' : undefined}
-                className="tile interactive group flex flex-col items-start"
+            </div>
+          </div>
+          <div className="lg:col-span-7">
+            <AnswerExample />
+          </div>
+        </div>
+      </section>
+
+      {/* ===================== 2 服务过的企业（没有授权，不放 logo） ===================== */}
+      <section aria-labelledby="home-clients" className="mt-16 border-y border-separator bg-surface md:mt-24">
+        <div className="layout-wide py-7">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <h2 id="home-clients" className="text-caption font-semibold text-label-secondary">
+              {t('服务过的企业', 'Companies we have worked with')}
+            </h2>
+            <p className="badge">{tb(COMPANY.endorsement)}</p>
+          </div>
+          {/* 名称一行排开（lg 两端对齐），窄屏自然换行 */}
+          <ul className="mt-4 flex flex-wrap items-baseline gap-x-8 gap-y-2 lg:justify-between">
+            {SERVED_COMPANIES.map((company) => (
+              // 没有英文名的企业在英文页仍写中文名，标上语言，读屏软件才会按中文读
+              <li
+                key={company.name.zh}
+                lang={lang === 'en' && /[\u4e00-\u9fff]/.test(company.name.en) ? 'zh-CN' : undefined}
+                className="text-title-3 text-label-secondary"
               >
-                {body}
-              </Link>
-            );
-          })}
-        </Reveal>
+                {tb(company.name)}
+                {company.note && <span className="ml-2 text-caption font-normal">{tb(company.note)}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
-      {/* ===================== 标杆案例 ===================== */}
-      <section className="section layout-wide pt-0">
-        <Reveal className="mx-auto max-w-4xl text-center">
-          <p className="eyebrow">{t('标杆案例', 'Case studies')}</p>
-          <h2 className="mt-3 text-headline">
-            <span className="inline-block">{t('看制造企业怎样走向海外', 'See how manufacturers go overseas')}</span>
-          </h2>
-          <Link href={path('/cases')} className="link mt-5 text-intro">
-            {t('查看全部案例', 'View all cases')}
-            <ChevronRight />
-          </Link>
-        </Reveal>
-
-        <Reveal className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
-          {CASES.map((item) => (
-            <Link
-              key={item.name.zh}
-              href={path(`/cases/${item.slug}`)}
-              className="tile interactive group flex flex-col items-start"
-            >
-              <p className="text-caption text-label-secondary">{tb(item.meta)}</p>
-              <h3 className="mt-1 text-title-2">{tb(item.name)}</h3>
-              <p className="mt-8 text-headline tabular-nums">
-                {item.stat}
-                <span className="ml-1 text-title-3 text-label-secondary">{tb(item.statUnit)}</span>
-              </p>
-              <p className="mt-1 text-caption text-label-secondary">{tb(item.statLabel)}</p>
-              <p className="mt-6 flex-1 text-body text-label-secondary">{tb(item.desc)}</p>
-              <div className="mt-8 flex w-full flex-wrap items-center justify-between gap-3 border-t border-separator pt-5">
-                <span className="text-caption text-label-secondary">
-                  {t('对应卡点：', 'Pain point: ')}
-                  {tb(item.pains)}
-                </span>
-                <span className="link text-body">
-                  {t('阅读案例', 'Read the case')}
-                  <ChevronRight className="transition-transform duration-200 group-hover:translate-x-0.5" />
-                </span>
-              </div>
+      {/* ===================== 3 四项服务：列表，不用卡片墙 ===================== */}
+      <section aria-labelledby="home-services" className="section layout-wide">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <h2 id="home-services" className="text-headline">
+              {t(`${SERVICE_COUNT_CN}项服务`, `${SERVICE_COUNT_EN} services`)}
+            </h2>
+            <p className="mt-5 text-intro text-label-secondary">
+              {t('外贸独立站与谷歌 SEO 一起规划、一起交付。', 'Export websites and Google SEO are planned and delivered together.')}
+            </p>
+            <Link href={path('/services')} className="link mt-6 text-body">
+              {t('全部服务', 'All services')}
+              <ChevronRight />
             </Link>
+          </div>
+          <ul className="divide-y divide-separator border-y border-separator lg:col-span-8">
+            {NAV_SERVICES.map((item) => {
+              const identity = item.service ? SERVICE_IDENTITY[item.service] : undefined;
+              return (
+                <li key={item.href}>
+                  <Link href={path(item.href)} className="group flex items-start gap-5 py-6 sm:gap-6">
+                    {identity && <identity.icon className={`mt-0.5 h-7 w-7 shrink-0 ${identity.text}`} aria-hidden="true" />}
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-title-2 transition-colors group-hover:text-link">{tb(item.fullLabel)}</span>
+                      <span className="mt-1 block text-body text-label-secondary">{tb(item.desc)}</span>
+                    </span>
+                    <ChevronRight className="h-5 w-5 shrink-0 self-center text-label-secondary transition-colors group-hover:text-link" aria-hidden="true" />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      {/* ===================== 4 为什么选我们：3 条可核验的理由 ===================== */}
+      <section aria-labelledby="home-why" className="section layout-wide pt-0">
+        <h2 id="home-why" className="text-headline">
+          {t('为什么选我们', 'Why ChinGEO')}
+        </h2>
+        <ul className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
+          {WHY.map((item) => (
+            <li key={item.href} className="border-t-2 border-label pt-6">
+              <h3 className="text-title-3">{tb(item.title)}</h3>
+              <p className="mt-3 text-body text-label-secondary">{tb(item.body)}</p>
+              <Link href={path(item.href)} className="link mt-4 text-body">
+                {tb(item.link)}
+                <ChevronRight />
+              </Link>
+            </li>
           ))}
-        </Reveal>
+        </ul>
       </section>
 
-      {/* ===================== 常见问题 ===================== */}
-      <section className="section layout-reading pt-0">
-        <FaqList items={HOME_FAQS.map((f) => ({ q: tb(f.q), a: tb(f.a) }))} />
-        <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-body">
-          <Link href={path('/insights/geo-vs-seo')} className="link">
-            {t('GEO 与 SEO 的区别', 'GEO vs SEO')}
-            <ChevronRight />
-          </Link>
-          <Link href={path('/glossary')} className="link">
-            {t('术语百科', 'Glossary')}
-            <ChevronRight />
-          </Link>
-          <Link href={path('/about')} className="link">
-            {t('关于我们', 'About us')}
-            <ChevronRight />
-          </Link>
-        </p>
+      {/* ===================== 5 怎么做：全页只有这里用编号 ===================== */}
+      <section aria-labelledby="home-process" className="section layout-wide pt-0">
+        <h2 id="home-process" className="text-headline">
+          {t('怎么做', 'How the work runs')}
+        </h2>
+        <ol className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          {STEPS.map((step, index) => (
+            <li
+              key={step.title.zh}
+              className="relative flex gap-4 lg:block lg:pr-4 lg:after:absolute lg:after:left-14 lg:after:-right-2 lg:after:top-5 lg:after:h-px lg:after:bg-separator-strong lg:last:after:hidden"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-separator-strong bg-surface text-body font-semibold tabular-nums">
+                {index + 1}
+              </span>
+              <div className="pt-1.5 lg:pt-0">
+                <h3 className="text-title-3 lg:mt-5">{tb(step.title)}</h3>
+                <p className="mt-2 text-body text-label-secondary">{tb(step.body)}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      {/* ===================== 收尾行动 ===================== */}
-      <section className="section layout-text pt-0 text-center">
-        <Reveal>
-          <h2 className="text-headline">
-            <span className="inline-block">{t('先看清现状，', 'See where you stand,')}</span>
-            <span className="inline-block">{t('再决定做什么', 'then decide what to do')}</span>
+      {/* ===================== 6 案例：数字 + 出处（引用角标） ===================== */}
+      <section aria-labelledby="home-case" className="section layout-wide pt-0">
+        <div className="tile grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <p className="text-caption text-label-secondary">{t('案例 · 港股上市（1789.HK）· 骨科植入物', 'Case · HKEX-listed (1789) · orthopaedic implants')}</p>
+            <h2 id="home-case" className="mt-3 text-title-1">
+              {t('爱康医疗：新建英文海外官网', 'Aikang Medical: a new English website for overseas buyers')}
+            </h2>
+            <p className="mt-4 text-body text-label-secondary">
+              {t(
+                '新建海外官网 ak-medical-global.com 的 Google 搜索数据。',
+                'Google Search data for the new overseas site, ak-medical-global.com.'
+              )}
+            </p>
+            <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-body">
+              <Link href={path('/cases/ak-medical')} className="link">
+                {t('阅读案例', 'Read the case')}
+                <ChevronRight />
+              </Link>
+              <Link href={path('/cases')} className="link">
+                {t('全部案例', 'All cases')}
+                <ChevronRight />
+              </Link>
+            </p>
+          </div>
+
+          <div className="lg:col-span-7">
+            <dl className="grid grid-cols-3 gap-x-6 gap-y-4">
+              {CASE_STATS.map((stat) => (
+                <div key={stat.value} className="flex flex-col">
+                  <dt className="text-caption text-label-secondary">
+                    {tb(stat.label)}
+                    <span className="cite">1</span>
+                  </dt>
+                  {/* 标签在窄屏会折行，数字统一贴底对齐 */}
+                  <dd className="mt-auto pt-1 text-title-1 tabular-nums sm:text-headline">{stat.value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <p className="mt-8 text-caption text-label-secondary">
+              {t('28 天点击次数达到', '28-day clicks reached')}
+              <span className="cite">2</span>
+            </p>
+            <ol className="mt-3 grid grid-cols-4 border-t border-separator">
+              {CASE_MILESTONES.map((m) => (
+                <li key={m.date} className="relative pt-4">
+                  <span className="absolute -top-1 left-0 h-2 w-2 rounded-full bg-brand" aria-hidden="true" />
+                  <span className="block text-title-3 tabular-nums">{m.value}</span>
+                  <time dateTime={m.date} className="block text-caption text-label-secondary">
+                    {tb(m.label)}
+                  </time>
+                </li>
+              ))}
+            </ol>
+
+            <ol className="mt-8 space-y-2 border-t border-separator pt-4 text-caption text-label-secondary">
+              <li className="flex gap-2">
+                <span className="cite shrink-0">1</span>
+                <span>
+                  {t(
+                    'Search Console 效果报告，2026-08-15 至 2026-11-13，网页搜索；点击最多的是品牌词 ak medical。',
+                    'Search Console performance report, 15 Aug to 13 Nov 2026, web search. The top query by clicks is the brand term “ak medical”.'
+                  )}
+                </span>
+              </li>
+              <li className="flex gap-2">
+                <span className="cite shrink-0">2</span>
+                <span>{t('Search Console 成就通知。', 'Search Console achievements.')}</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================== 7 最新 3 篇文章 ===================== */}
+      {insights.length > 0 && (
+        <section aria-labelledby="home-insights" className="section layout-wide pt-0">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 id="home-insights" className="text-headline">
+              {t('最新文章', 'Latest articles')}
+            </h2>
+            <Link href={path('/insights')} className="link text-body">
+              {t('全部文章', 'All articles')}
+              <ChevronRight />
+            </Link>
+          </div>
+          <ul className="mt-10 grid gap-8 md:grid-cols-3 md:gap-6">
+            {insights.map((item) => (
+              <li key={item.slug} className="border-t border-separator pt-5">
+                <time dateTime={item.publishedAt} className="block text-caption tabular-nums text-label-secondary">
+                  {item.publishedAt}
+                </time>
+                <h3 className="mt-2 text-title-3">
+                  <Link href={path(`/insights/${item.slug}`)} className="transition-colors hover:text-link">
+                    {item.title}
+                  </Link>
+                </h3>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* ===================== 8 常见问题（折叠）+ 行动条 ===================== */}
+      <section aria-labelledby="home-faq" className="section layout-wide pt-0">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <h2 id="home-faq" className="text-headline">
+              {t('常见问题', 'FAQ')}
+            </h2>
+            <p className="mt-6 flex flex-col items-start gap-2 text-body">
+              <Link href={path('/insights/geo-vs-seo')} className="link">
+                {t('GEO 与 SEO 的区别', 'GEO vs SEO')}
+                <ChevronRight />
+              </Link>
+              <Link href={path('/about')} className="link">
+                {t('关于我们', 'About us')}
+                <ChevronRight />
+              </Link>
+            </p>
+          </div>
+          <FaqList collapsible hideTitle className="lg:col-span-8" items={HOME_FAQS.map((f) => ({ q: tb(f.q), a: tb(f.a) }))} />
+        </div>
+      </section>
+
+      <section aria-labelledby="home-cta" className="layout-wide pb-[clamp(4.5rem,2.5rem+6vw,8.75rem)]">
+        <div className="band-accent px-6 py-14 text-center md:px-12 md:py-20">
+          <h2 id="home-cta" className="text-headline text-on-accent">
+            {t('先看看 AI 怎么回答你的买家', 'See how AI answers your buyers')}
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-intro text-label-secondary">
-            {t(
-              '先申请免费的 AI 可见性测评；拿到报告后想人工解读，就预约 30 分钟诊断会，会后给出书面的改进清单。',
-              'Apply for the free AI visibility audit first. For a human read-through, book a 30-minute diagnosis call and receive a written improvement list afterwards.'
-            )}
+          <p className="mx-auto mt-4 max-w-xl text-intro">
+            {t('测评免费。提交官网或品牌名，顾问测完后联系你交付报告。', 'The audit is free. Send your website or brand name, and a consultant will contact you with the report.')}
           </p>
-          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
-            <button type="button" onClick={scrollToAudit} className="btn btn-primary btn-lg">
-              {t('申请 AI 可见性测评', 'Apply for the AI visibility audit')}
-            </button>
-            <button type="button" onClick={openBookingModal} className="btn btn-secondary btn-lg">
-              {t('预约 30 分钟诊断会', 'Book a 30-minute diagnosis call')}
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+            <Link href={path('/audit')} className="btn btn-inverse btn-lg">
+              {t('申请免费测评', 'Get a free audit')}
+            </Link>
+            <button type="button" onClick={openBooking} className="btn btn-outline-inverse btn-lg">
+              {t('预约诊断会', 'Book a call')}
             </button>
           </div>
-        </Reveal>
+        </div>
       </section>
     </div>
   );
