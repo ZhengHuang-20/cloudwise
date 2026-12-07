@@ -99,7 +99,7 @@ export const COURSES: Course[] = [
     totalModules: 8,
     totalLessons: 32,
     durationHours: 12,
-    relatedService: '海外独立站建站',
+    relatedService: '外贸独立站',
     frictionPoint: '读不懂',
     heroCase: '爱康医疗海外新官网 (ak-medical-global.com)',
     relatedTool: {
@@ -248,7 +248,7 @@ export const COURSES: Course[] = [
     totalModules: 8,
     totalLessons: 31,
     durationHours: 11,
-    relatedService: '外贸 SEO 优化',
+    relatedService: '谷歌 SEO',
     frictionPoint: '看不见',
     heroCase: '泰宁科创 60 组英文核心词库与 SuDS 英国规范',
     relatedTool: {
@@ -338,7 +338,7 @@ export const COURSES: Course[] = [
     totalModules: 10,
     totalLessons: 36,
     durationHours: 14,
-    relatedService: '出海 GEO 优化',
+    relatedService: 'GEO 优化',
     frictionPoint: '不被信',
     heroCase: '爱康医疗新建海外官网：近 3 个月 272 次 Google 搜索点击',
     relatedTool: {
@@ -472,7 +472,7 @@ export const COURSES: Course[] = [
     totalModules: 9,
     totalLessons: 34,
     durationHours: 12,
-    relatedService: 'AI 智能客服及系统对接',
+    relatedService: 'AI 客服',
     frictionPoint: '接不住',
     heroCase: '凌晨 03:12 美国客户询价，03:14 自动写入 CRM',
     executiveModuleSummary: '解决 12 小时跨时区时差痛点。AI 不是冷冰冰的关键词回复，而是基于企业知识库、能听懂专业术语、能分级高意向的 7×24 小时出海金牌销售助理。',

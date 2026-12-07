@@ -30,8 +30,8 @@ export const CITIES: CityPageContent[] = [
         en: 'GEO agency in Shenzhen for manufacturers',
       },
       description: {
-        zh: '云端智荐总部位于深圳罗湖，专注中国 B2B 出海 GEO。面向深圳、东莞、广州、佛山等珠三角制造企业，提供 GEO 服务、行业方案与免费 AI 可见性测评；站内不公开价格。',
-        en: 'ChinGEO is headquartered in Luohu, Shenzhen, and specialises in GEO for Chinese B2B exporters across Shenzhen, Dongguan, Guangzhou and Foshan. Free AI visibility check available.',
+        zh: '云端智荐总部位于深圳罗湖，是外贸 B2B 获客服务商。面向深圳、东莞、广州、佛山等珠三角制造企业，提供 GEO 服务、行业方案与免费 AI 可见性测评；站内不公开价格。',
+        en: 'ChinGEO, a B2B lead generation agency headquartered in Luohu, Shenzhen, offers GEO for exporters across Shenzhen, Dongguan, Guangzhou and Foshan. Free AI visibility check available.',
       },
     },
     h1: {
@@ -59,7 +59,7 @@ AI 依据的是它能检索到的公开资料。如果官网的资料 AI 读不�
 
 - 总部位于深圳市罗湖区（${COMPANY.address.full.zh}）；
 - 项目以线上协作为主，需要时安排会议沟通，具体节奏在诊断会上确定；
-- 服务：出海 GEO（核心）、外贸 SEO 与独立站、外贸 AI 客服；
+- 服务：GEO 优化（含社媒运营）、外贸独立站与谷歌 SEO（一起交付）、AI 客服；
 - 行业方案：[制造业](/solutions/manufacturing)、[光伏](/solutions/solar-pv)、[储能](/solutions/energy-storage)、[机械设备](/solutions/machinery)、[汽车零部件](/solutions/auto-parts)、[PCB 与电子制造](/solutions/pcb-electronics)、[医疗器械](/solutions/medical)、[环保市政工程](/solutions/environmental)。
 
 ## 从深圳开始的典型路径
@@ -67,7 +67,7 @@ AI 依据的是它能检索到的公开资料。如果官网的资料 AI 读不�
 1. 先申请[免费的 AI 可见性测评](/audit)，拿到基线：品牌在 ChatGPT、Perplexity、Gemini 里有没有被提到、引用了哪些网页；
 2. 预约诊断会，确认目标市场、产品线与资料情况；
 3. 按[90 天 GEO 试点](/insights/geo-90-day-pilot)推进，每月用同一组问题复测并汇报变化；
-4. 需要同时修官网的，按[外贸 SEO 与独立站](/services/seo-website)的方式一起做。
+4. 需要同时修官网的，按[外贸独立站](/services/website)与[谷歌 SEO](/services/seo)的方式一起做。
 
 ## 区域与市场覆盖
 
@@ -90,7 +90,7 @@ AI works from public material it can retrieve. If your website cannot be read by
 
 - Headquartered in Luohu District, Shenzhen (${COMPANY.address.full.en});
 - Projects are run online by default, with meetings arranged when needed; the rhythm is agreed at the diagnosis call;
-- Services: export GEO (core), export SEO and B2B websites, and multilingual AI customer service;
+- Services: GEO (including social media), export websites and Google SEO (delivered together), and multilingual AI customer service;
 - Industry plans: [manufacturing](/solutions/manufacturing), [solar](/solutions/solar-pv), [energy storage](/solutions/energy-storage), [machinery](/solutions/machinery), [auto parts](/solutions/auto-parts), [PCB and electronics](/solutions/pcb-electronics), [medical devices](/solutions/medical) and [environmental engineering](/solutions/environmental).
 
 ## A typical path from Shenzhen
@@ -98,7 +98,7 @@ AI works from public material it can retrieve. If your website cannot be read by
 1. Apply for the [free AI visibility audit](/audit) for a baseline: is the brand mentioned by ChatGPT, Perplexity and Gemini, and which pages are cited;
 2. Book a diagnosis call to confirm target markets, product lines and available material;
 3. Run a [90-day GEO pilot](/insights/geo-90-day-pilot), re-testing the same question set monthly and reporting changes;
-4. If the website also needs work, combine it with [export SEO and website development](/services/seo-website).
+4. If the website also needs work, combine it with our [export website](/services/website) and [Google SEO](/services/seo) work.
 
 ## Service area and markets
 

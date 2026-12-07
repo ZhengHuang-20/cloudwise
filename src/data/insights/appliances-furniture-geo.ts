@@ -10,7 +10,7 @@ export const appliancesFurnitureGeo: Insight = {
     zh: ['家电出海 GEO', '家具出海 AI 搜索', '家电出口 营销', '家具出口 独立站', '消费品出海 GEO'],
     en: ['home appliances export marketing', 'furniture export SEO GEO', 'consumer goods AI search visibility', 'appliance manufacturer AI recommendations'],
   },
-  relatedServices: ['geo', 'seo-website'],
+  relatedServices: ['geo', 'website'],
   relatedTerms: ['term-ai-visibility', 'term-geo', 'term-eeat'],
   relatedLessons: ['lesson-c-1-1', 'lesson-b-1-3'],
   relatedSolutions: ['manufacturing'],

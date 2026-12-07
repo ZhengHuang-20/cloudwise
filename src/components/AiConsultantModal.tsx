@@ -51,8 +51,8 @@ export const AiConsultantModal: React.FC = () => {
     id: 'welcome',
     sender: 'assistant',
     text: t(
-      `您好，我是云端智荐官方 AI 售前顾问。\n\n我们专为中国出海企业打通“GEO、SEO 与建站、AI 客服”，覆盖从获客到转化的各个环节。您可以向我询问技术方案、爱康医疗实战案例、交付周期与实施路径，或告诉我您目前的出海痛点。`,
-      `Hello, and welcome. I am the official AI pre-sales advisor for ChinGEO.\n\nWe connect ${SERVICE_COUNT_EN.toLowerCase()} services for Chinese companies going global: GEO, SEO and website, AI customer service and system integration, covering every step from lead generation to conversion. Ask me about technical plans, the Aikang Medical case, delivery timelines and implementation paths, or tell me about the export challenges you face today.`
+      `您好，我是云端智荐官方 AI 售前顾问。\n\n云端智荐是外贸 B2B 获客服务商，做外贸独立站、谷歌 SEO、GEO 与 AI 客服，让海外买家在 Google 和 AI 里找到你。您可以向我询问技术方案、爱康医疗实战案例、交付周期与实施路径，或告诉我您目前的海外获客难题。`,
+      `Hello, and welcome. I am the official AI pre-sales advisor for ChinGEO.\n\nChinGEO is a B2B lead generation agency for Chinese exporters. Our ${SERVICE_COUNT_EN.toLowerCase()} services are export websites, Google SEO, GEO and AI customer service, so overseas buyers find you on Google and in AI answers. Ask me about technical plans, the Aikang Medical case, delivery timelines and implementation paths, or tell me about the lead generation challenges you face today.`
     ),
     timestamp: 'now',
     intent: 'LOW',
@@ -306,7 +306,7 @@ export const AiConsultantModal: React.FC = () => {
               {[
                 [t('企业', 'Company'), user?.companyName || t('未知企业', 'Unknown company')],
                 [t('阶段', 'Stage'), t('待判定', 'To be decided')],
-                [t('推荐服务', 'Recommended services'), latestAiMessage?.recommendedServices?.join(' + ') || t('出海 GEO 优化', 'Export GEO')],
+                [t('推荐服务', 'Recommended services'), latestAiMessage?.recommendedServices?.join(' + ') || t('GEO 优化', 'GEO')],
               ].map(([label, value]) => (
                 <div key={label} className="flex justify-between gap-4 py-3 text-body">
                   <dt className="shrink-0 text-label-secondary">{label}</dt>

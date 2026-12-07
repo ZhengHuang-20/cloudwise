@@ -17,7 +17,7 @@ export const geoAgenciesPublicInfo: Insight = {
     zh: ['GEO 服务商对比', '制造业出海 GEO 服务商', 'GEO 服务商有哪些', '海外 GEO 服务商', 'ChinGEO 对比'],
     en: ['GEO agency comparison', 'GEO agency for manufacturers going global', 'compare GEO providers', 'Chinese GEO service providers'],
   },
-  relatedServices: ['geo', 'seo-website'],
+  relatedServices: ['geo', 'seo'],
   relatedTerms: ['term-geo', 'term-ai-crawlers', 'term-structured-data', 'term-entity'],
   relatedLessons: ['lesson-c-3-1', 'lesson-c-1-2'],
   zh: {
@@ -112,7 +112,7 @@ export const geoAgenciesPublicInfo: Insight = {
 
 GEO 服务支持两种付费方式，签约前任选其一：按服务付费，或按线索付费；KPI 在合作前和你一起商定。这里不写价格，也不承诺线索数量。
 
-可以核对的数据：爱康医疗海外官网 ak-medical-global.com 在 Google Search Console 的数据（2026-08-15 至 2026-11-13，近 3 个月，搜索类型为网页）显示总点击 272 次、总展示 8,315 次、平均点击率 3.3%、平均排名 8。口径说明：点击最多的查询是品牌词（ak medical），这不是非品牌词的排名；这是一个站点、一个时间段的数据，不代表其他客户的结果。详细数据见 [SEO 与建站服务页](/services/seo-website)。
+可以核对的数据：爱康医疗海外官网 ak-medical-global.com 在 Google Search Console 的数据（2026-08-15 至 2026-11-13，近 3 个月，搜索类型为网页）显示总点击 272 次、总展示 8,315 次、平均点击率 3.3%、平均排名 8。口径说明：点击最多的查询是品牌词（ak medical），这不是非品牌词的排名；这是一个站点、一个时间段的数据，不代表其他客户的结果。详细数据见[谷歌 SEO 服务页](/services/seo)。
 
 以上是我们官网披露的服务设计，并不意味着每个模块都已经有同等规模的客户交付记录。
 
@@ -254,7 +254,7 @@ Overseas buyers may ask about lead times, certifications and specifications outs
 
 For GEO you choose one of two models before signing: pay for the service, or pay per lead; KPIs are agreed with you beforehand. We state no prices and promise no number of leads.
 
-Data you can check: Google Search Console for Aikang Medical's overseas site ak-medical-global.com (15 August to 13 November 2026, last 3 months, search type web) shows 272 total clicks, 8,315 impressions, an average click-through rate of 3.3% and an average position of 8. Caveats: the query with the most clicks was a brand term (ak medical), so this is not a non-brand ranking; and it is one site over one period, not a result for other clients. Details are on the [SEO and website service page](/services/seo-website).
+Data you can check: Google Search Console for Aikang Medical's overseas site ak-medical-global.com (15 August to 13 November 2026, last 3 months, search type web) shows 272 total clicks, 8,315 impressions, an average click-through rate of 3.3% and an average position of 8. Caveats: the query with the most clicks was a brand term (ak medical), so this is not a non-brand ranking; and it is one site over one period, not a result for other clients. Details are on the [Google SEO service page](/services/seo).
 
 These are the service designs disclosed on our website; they do not mean every module has the same scale of client delivery records.
 

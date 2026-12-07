@@ -32,7 +32,7 @@ export function llmsTxt(): string {
     '',
     `> ${TAGLINE.zh}。${TAGLINE.en}.`,
     '',
-    `${BRAND.zh}（英文名 ${BRAND.en}，官网 ${SITE_URL.replace(/^https:\/\//, '')}）帮助中国制造企业让海外买家找得到、读得懂、信得过：提供${SERVICE_COUNT_CN}项服务、需提交申请的免费 AI 可见性测评、出海学院公开课与 SEO / GEO 实操文章。站点不公开任何价格，费用通过方案规划与诊断会沟通。中文站 yunduanzhijian.com 与英文站 chingeo.com 内容对应、路径结构一致，两站都没有语言前缀。`,
+    `${BRAND.zh}（英文名 ${BRAND.en}，官网 ${SITE_URL.replace(/^https:\/\//, '')}）是外贸 B2B 获客服务商，帮助外贸企业让海外买家在 Google 和 AI 里找得到、读得懂、信得过：提供${SERVICE_COUNT_CN}项服务（GEO 含社媒运营；外贸独立站与谷歌 SEO 一起交付）、需提交申请的免费 AI 可见性测评、出海学院公开课与 SEO / GEO 实操文章。站点不公开任何价格，费用通过方案规划与诊断会沟通。中文站 yunduanzhijian.com 与英文站 chingeo.com 内容对应、路径结构一致，两站都没有语言前缀。`,
     '',
     DISAMBIGUATION.zh,
     '',

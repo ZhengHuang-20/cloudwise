@@ -132,7 +132,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         id: 'prop-sample-01',
         title: t('某医疗智造企业 · 获客增长与 GEO 专项方案', 'Sample medical manufacturer · lead growth and GEO project'),
         date: new Date().toLocaleDateString(),
-        services: [t('海外独立站建站', 'Overseas websites'), t('出海 GEO 优化', 'Export GEO'), t('外贸 SEO 优化', 'Export SEO')],
+        services: [t('外贸独立站', 'Export websites'), t('GEO 优化', 'GEO'), t('谷歌 SEO', 'Google SEO')],
         timeline: t('10 ~ 12 周', '10 ~ 12 weeks'),
         shareId: 'ak-med-draft-2026',
         details: {

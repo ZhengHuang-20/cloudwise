@@ -29,8 +29,8 @@ export const ServicesView: React.FC = () => {
         eyebrow={t(`${SERVICE_COUNT_CN}项服务`, `${SERVICE_COUNT_EN} services`)}
         title={t(`${SERVICE_COUNT_CN}项核心服务，各解决一类卡点`, `${SERVICE_COUNT_EN} core services, each solving a bottleneck`)}
         intro={t(
-          `${SERVICE_COUNT_CN}项核心服务共用同一套企业资料：出海 GEO、SEO 与建站、AI 客服，内容可以互相复用。每项都写明做什么、交什么，以及我们已有的案例数据。`,
-          'The core services share one set of company material: export GEO, SEO and website, and AI customer service. Content is reused across them, and each one states what we do, what you receive and the case data we already have.'
+          `${SERVICE_COUNT_CN}项服务共用同一套企业资料：GEO（含社媒运营）、外贸独立站、谷歌 SEO 与 AI 客服，内容可以互相复用，其中独立站与谷歌 SEO 一起交付。每项都写明做什么、交什么，以及我们已有的案例数据。`,
+          'The services share one set of company material: GEO (including social media), export websites, Google SEO and AI customer service. Content is reused across them, and the website and Google SEO are delivered together. Each one states what we do, what you receive and the case data we already have.'
         )}
       >
         {/* 页内索引 */}
@@ -157,8 +157,8 @@ export const ServicesView: React.FC = () => {
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-intro text-label-secondary">
             {t(
-              '常见的起点是“GEO + SEO 与建站”获客组合。组合后可以看到交付周期、阶段排期与交付物清单。',
-              'A common starting point is the "GEO + SEO and website" lead-generation package. Once combined, you can see the delivery timeline, phased schedule and deliverables list.'
+              '常见的起点是“独立站 + 谷歌 SEO + GEO”获客组合。组合后可以看到交付周期、阶段排期与交付物清单。',
+              'A common starting point is the "website + Google SEO + GEO" lead-generation package. Once combined, you can see the delivery timeline, phased schedule and deliverables list.'
             )}
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">

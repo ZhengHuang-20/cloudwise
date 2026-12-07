@@ -28,6 +28,11 @@ export const ServiceDetailView: React.FC<{ slug: string; insights?: InsightSumma
     term.relatedLessonId ? codes.includes(courseCodeForLesson(term.relatedLessonId)) : false
   );
   const name = t(identity.name, identity.nameEn);
+  // 外贸独立站与谷歌 SEO 一起交付：详情页写明，并链到另一页
+  const paired = svc.pairedWith ? findService(svc.pairedWith) : undefined;
+  const pairedName = paired ? t(SERVICE_IDENTITY[paired.key].name, SERVICE_IDENTITY[paired.key].nameEn) : '';
+  // 中文里拉丁字母与汉字之间留一个空格（“谷歌 SEO 一起规划”）
+  const gap = (word: string) => (/[A-Za-z0-9]$/.test(word) ? `${word} ` : word);
 
   return (
     <div>
@@ -56,6 +61,15 @@ export const ServiceDetailView: React.FC<{ slug: string; insights?: InsightSumma
             <span className="font-semibold text-label">{t('我们的判断　', 'Our view: ')}</span>
             {tb(svc.judgement)}
           </blockquote>
+          {paired && (
+            <p className="mt-6 text-body">
+              {t(`${gap(name)}与${gap(pairedName)}一起规划、一起交付。`, `${name} and ${pairedName} are planned and delivered together. `)}
+              <Link href={path(`/services/${paired.slug}`)} className="link">
+                {t(`查看${pairedName}`, `See ${pairedName}`)}
+                <ChevronRight />
+              </Link>
+            </p>
+          )}
 
           <h2 className="mt-12 text-title-2">{t('交付标准', 'Deliverables')}</h2>
           <ul className="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2">
@@ -135,8 +149,8 @@ export const ServiceDetailView: React.FC<{ slug: string; insights?: InsightSumma
             <h2 className="mt-2 text-title-3">{t('组合服务，查看周期与交付物', 'Combine services and see timelines and deliverables')}</h2>
             <p className="mt-2 flex-1 text-body text-label-secondary">
               {t(
-                '常见的起点是“SEO 与建站 + GEO”获客组合。方案规划会按规模给出阶段排期与交付物清单。',
-                'A common starting point is the "SEO and website + GEO" lead package. The planner gives a phased schedule and deliverables list for your scale.'
+                '常见的起点是“独立站 + 谷歌 SEO + GEO”获客组合。方案规划会按规模给出阶段排期与交付物清单。',
+                'A common starting point is the "website + Google SEO + GEO" lead package. The planner gives a phased schedule and deliverables list for your scale.'
               )}
             </p>
             <button

@@ -10,7 +10,7 @@ export const geoAnnualChecklist: Insight = {
     zh: ['GEO 检查清单', '2027 GEO 规划', 'AI 可见性 年度计划', 'GEO 怎么做 全年', '出海 GEO 计划'],
     en: ['GEO checklist', 'annual AI visibility plan', 'GEO roadmap for exporters', 'AI search yearly plan'],
   },
-  relatedServices: ['geo', 'seo-website'],
+  relatedServices: ['geo', 'seo'],
   relatedTerms: ['term-ai-visibility', 'term-geo', 'term-citation'],
   relatedLessons: ['lesson-c-3-1', 'lesson-c-10-2'],
   relatedSolutions: ['manufacturing'],

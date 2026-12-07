@@ -10,7 +10,7 @@ export const aiAnswerAccuracy: Insight = {
     zh: ['AI 回答 品牌信息错误', 'ChatGPT 说错了', '修正 AI 错误信息', 'AI 品牌描述不准确', 'AI 信息纠错'],
     en: ['AI gives wrong information about my brand', 'how to fix wrong AI answers', 'AI brand accuracy', 'correct AI misinformation'],
   },
-  relatedServices: ['geo', 'seo-website'],
+  relatedServices: ['geo', 'website'],
   relatedTerms: ['term-ai-visibility', 'term-citation', 'term-entity'],
   relatedLessons: ['lesson-c-1-1', 'lesson-c-3-1'],
   relatedSolutions: ['manufacturing'],

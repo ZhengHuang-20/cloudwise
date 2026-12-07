@@ -6,6 +6,7 @@
  */
 import { pick, type Lang } from '../lib/i18n';
 import { caseList, ENGAGED_COMPANIES, ENGAGED_COMPANIES_NOTE, solutionList } from '../data/caseStudiesData';
+import { SERVED_COMPANIES } from '../data/clients';
 import { CONTACTS } from '../data/contactsData';
 import { courseList } from '../data/coursesData';
 import { AUTHORS } from '../data/authors';
@@ -84,10 +85,10 @@ export const proofLines = (p: Proof, lang: Lang, h: string) => {
     '',
     pick(p.period, lang),
     '',
-    ...p.stats.map((x) => `- ${pick(x.label, lang)}${sep}${x.value}`),
-    '',
-    `${pick(p.milestonesTitle, lang)}${sep}${p.milestones.map((m) => `${m.value}（${m.date}）`).join(lang === 'en' ? ', ' : '、')}`,
-    '',
+    ...(p.stats.length ? [...p.stats.map((x) => `- ${pick(x.label, lang)}${sep}${x.value}`), ''] : []),
+    ...(p.milestonesTitle && p.milestones
+      ? [`${pick(p.milestonesTitle, lang)}${sep}${p.milestones.map((m) => `${m.value}（${m.date}）`).join(lang === 'en' ? ', ' : '、')}`, '']
+      : []),
     ...p.notes.flatMap((n) => [`- ${pick(n, lang)}`]),
     '',
     pick(p.source, lang),
@@ -131,6 +132,11 @@ function body(route: Route, lang: Lang): string[] {
         '',
         `## ${t('服务', 'Services')}`,
         ...SERVICES.map((s) => entry(pick(s.title, lang), `/services/${s.slug}`, pick(s.oneLiner, lang), lang)),
+        '',
+        `## ${t('服务过的企业', 'Companies we have worked with')}`,
+        ...SERVED_COMPANIES.map((c) => `- ${pick(c.name, lang)}${c.note ? t(`（${pick(c.note, lang)}）`, ` (${pick(c.note, lang)})`) : ''}`),
+        '',
+        pick(COMPANY.endorsement, lang),
         '',
         `## ${t('工具', 'Tools')}`,
         entry(t('AI 可见性测评（免费，提交申请）', 'AI visibility audit (free, by application)'), '/audit', desc({ kind: 'audit' }), lang),

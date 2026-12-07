@@ -24,8 +24,8 @@ export const AboutView: React.FC = () => {
         eyebrow={t('关于我们', 'About us')}
         title={t(`${BRAND.zh}（${BRAND.en}）`, `${BRAND.en} (${BRAND.zh})`)}
         intro={t(
-          `${BRAND.zh}是专注中国 B2B 出海 GEO 的服务商，用${SERVICE_COUNT_CN}项核心服务（GEO、SEO 与建站、AI 客服），帮助制造企业让海外买家找得到、读得懂、信得过，询盘来了有人接。`,
-          `${BRAND.en} is a GEO specialist for Chinese B2B exporters. Through ${SERVICE_COUNT_EN.toLowerCase()} core services (GEO, SEO and website, AI customer service), we help manufacturers get found, read and trusted by overseas buyers, and answer every enquiry.`
+          `${BRAND.zh}是外贸 B2B 获客服务商，用${SERVICE_COUNT_CN}项服务（GEO、外贸独立站、谷歌 SEO、AI 客服），帮助外贸企业让海外买家在 Google 和 AI 里找得到、读得懂、信得过，询盘来了有人接。`,
+          `${BRAND.en} is a B2B lead generation agency for Chinese exporters. Through ${SERVICE_COUNT_EN.toLowerCase()} services (GEO, export websites, Google SEO and AI customer service), we help exporters get found, read and trusted by overseas buyers on Google and in AI answers, and answer every enquiry.`
         )}
       />
 

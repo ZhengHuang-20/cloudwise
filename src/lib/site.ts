@@ -24,6 +24,12 @@ export const SITE_LANG: 'zh' | 'en' = (() => {
 /** 某种语言版本页面的完整地址：语言所属域名 + 路径（两站路径结构一致，中英文都不带语言前缀）。跨站引用（hreflang、语言切换、llms.txt）用它 */
 export const pageUrl = (path: string, lang: 'zh' | 'en') => `${LANG_ORIGIN[lang]}${path === '/' ? '' : path}`;
 
+/**
+ * ICP 备案号：只有配置了 NEXT_PUBLIC_ICP_RECORD（如「粤ICP备XXXXXXXX号-1」，以管局下发的为准）才在页脚显示，
+ * 并链接到工信部备案系统。只在中文站（阿里云）部署配置；不要写死在代码里，也不要在拿到备案号之前填任何值。
+ */
+export const ICP_RECORD = (process.env.NEXT_PUBLIC_ICP_RECORD ?? '').trim();
+
 /** IndexNow 密钥：公开的，对应文件 public/<key>.txt（见 scripts/indexnow.ts）。换密钥要同时换文件名与内容 */
 export const INDEXNOW_KEY = 'f787532cd2eeb8ca71dccdac74ae3c37';
 
@@ -34,21 +40,23 @@ export const BRAND = {
 
 /**
  * 一句话定位：页面描述、Organization schema、llms.txt 共用。
- * 定位已定为「专注中国 B2B 出海 GEO 的服务商」，未经用户明确要求不要修改措辞，也不要改回“AI 售前支持系统”。
+ * 定位已定为「外贸 B2B 获客服务商」（2026-12-07 用户选定，替换原来的「专注中国 B2B 出海 GEO 的服务商」）：
+ * 外贸独立站、谷歌 SEO、GEO（含社媒运营）与 AI 客服，让海外买家在 Google 和 AI 里找到你；独立站与 SEO 一起交付。
+ * 未经用户明确要求不要修改措辞，也不要改回“AI 售前支持系统”或只做 GEO 的说法。
  */
 export const TAGLINE = {
-  zh: '专注中国 B2B 出海 GEO 的服务商：让 ChatGPT、Perplexity、Gemini 等 AI 推荐你的品牌，并配套独立站、SEO 与 AI 客服',
-  en: 'GEO specialist for Chinese B2B exporters: get your brand recommended by ChatGPT, Perplexity and Gemini, backed by websites, SEO and AI customer service',
+  zh: '外贸 B2B 获客服务商：做外贸独立站、谷歌 SEO、GEO 与 AI 客服，让海外买家在 Google 和 AI 里找到你',
+  en: 'B2B lead generation for Chinese exporters: export websites, Google SEO, GEO and AI customer service that help overseas buyers find you on Google and in AI answers',
 };
 
 /**
  * 实体消歧：品牌名里的 GEO 容易被理解成地理信息，ChinGEO 也和测绘展会 ChinterGEO、中国地质工程集团等名称相近，
  * 英文名还和北京的云智慧（Cloudwise）相近。Organization.disambiguatingDescription、llms.txt 与关于页共用这段话，
- * 帮助搜索引擎与 AI 把本站识别成一家 GEO 服务商。全网资料的统一写法见 docs/entity-profiles.md。
+ * 帮助搜索引擎与 AI 把本站识别成一家外贸获客服务商。全网资料的统一写法见 docs/entity-profiles.md。
  */
 export const DISAMBIGUATION = {
-  zh: '云端智荐（ChinGEO）是位于深圳的中国 B2B 出海 GEO 服务商，这里的 GEO 指生成式引擎优化（Generative Engine Optimization），不是地理信息。云端智荐与测绘地理信息展会 ChinterGEO、中国地质工程集团（China Geo-Engineering）以及北京的 IT 运维公司云智慧（Cloudwise）均无关联。',
-  en: 'ChinGEO (云端智荐) is a Shenzhen-based GEO agency for Chinese B2B exporters. GEO here means generative engine optimization, not geography or geospatial data. ChinGEO is not affiliated with the ChinterGEO surveying and mapping exhibition, China Geo-Engineering Corporation, or the Beijing IT operations company Cloudwise (云智慧).',
+  zh: '云端智荐（ChinGEO）是位于深圳的外贸 B2B 获客服务商，做外贸独立站、谷歌 SEO、GEO 与 AI 客服。名称里的 GEO 指生成式引擎优化（Generative Engine Optimization），不是地理信息。云端智荐与测绘地理信息展会 ChinterGEO、中国地质工程集团（China Geo-Engineering）以及北京的 IT 运维公司云智慧（Cloudwise）均无关联。',
+  en: 'ChinGEO (云端智荐) is a Shenzhen-based B2B lead generation agency for Chinese exporters, working on export websites, Google SEO, GEO and AI customer service. GEO in the name means generative engine optimization, not geography or geospatial data. ChinGEO is not affiliated with the ChinterGEO surveying and mapping exhibition, China Geo-Engineering Corporation, or the Beijing IT operations company Cloudwise (云智慧).',
 };
 
 /** 品牌的其他写法（Organization.alternateName）：各平台资料出现的写法都列在这里，帮助 AI 把它们归到同一个实体 */
@@ -124,9 +132,9 @@ export const BILIBILI_VIDEOS: Record<string, string> = {
  */
 export const PAGE_UPDATED = {
   /** 首页 */
-  home: '2026-12-04',
+  home: '2026-12-07',
   /** 服务列表与服务详情页 */
-  services: '2026-12-03',
+  services: '2026-12-07',
   /** 案例列表、案例详情与行业方案页 */
   cases: '2026-12-03',
   /** GEO 服务商选型页（/geo-providers） */
@@ -136,7 +144,7 @@ export const PAGE_UPDATED = {
   /** GEO 费用与合作方式页（/geo-pricing） */
   pricing: '2026-12-03',
   /** 区域页（/geo/<城市>） */
-  cities: '2026-11-29',
+  cities: '2026-12-07',
   /** 学院、课程与课时页 */
   academy: '2026-12-07',
   /** 「GEO 洞察」列表页自身的文案（不含文章） */
@@ -146,7 +154,7 @@ export const PAGE_UPDATED = {
   /** AI 可见性测评页 */
   audit: '2026-12-04',
   /** 关于页 */
-  about: '2026-12-04',
+  about: '2026-12-07',
   /** 方案规划页（/configurator）与方案空间 */
   configurator: '2026-12-07',
 } as const;

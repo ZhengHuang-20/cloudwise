@@ -5,7 +5,7 @@ export const courseB: CourseEn = {
   subtitle:
     'Understand and run an export SEO project: Google standards, keyword mapping, the E-E-A-T quality framework and how to measure results.',
   targetAudience: 'Export general managers, overseas market directors, brand operators',
-  relatedService: 'Export SEO',
+  relatedService: 'Google SEO',
   heroCase: 'Taining Tech: 60 English core keyword groups and the UK SuDS standard',
   toolName: 'AI visibility audit',
   executiveModuleSummary:

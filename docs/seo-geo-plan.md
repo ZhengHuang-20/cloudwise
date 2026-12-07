@@ -113,7 +113,7 @@
 |---|---|---|---|
 | 首页 | `/` | `/en` | ✅ |
 | 服务总览 | `/services` | `/en/services` | ✅ |
-| 单项服务（3 个） | `/services/geo`、`/seo-website`、`/ai-customer-service`（旧的 `/website`、`/seo` 与已停止的 `/fde` 永久跳转） | 同上加 `/en` | ✅ |
+| 单项服务（4 个） | `/services/geo`、`/website`、`/seo`、`/ai-customer-service`（外贸独立站与谷歌 SEO 一起交付、两页互链；2026-11 合并时用过的 `/seo-website` 与已停止的 `/fde` 永久跳转） | 同上加 `/en` | ✅ |
 | 案例列表 / 详情 | `/cases`、`/cases/ak-medical`、`/cases/tide-lion` | 同上 | ✅ |
 | 行业方案 | `/solutions/medical`、`/solutions/environmental` | 同上 | ✅ |
 | 学院 / 课程 / 单节课 | `/academy`、`/academy/geo`、`/academy/geo/c-1-1` | 同上 | ✅ |

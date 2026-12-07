@@ -16,24 +16,30 @@ export const ServiceProof: React.FC<{ proof: Proof; showImages?: boolean }> = ({
       <p className="mt-4 text-body text-label-secondary">{tb(proof.intro)}</p>
       <p className="mt-3 text-caption text-label-secondary">{tb(proof.period)}</p>
 
-      <dl className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
-        {proof.stats.map((stat) => (
-          <div key={stat.value} className="well">
-            <dd className="text-title-1 font-semibold tabular-nums">{stat.value}</dd>
-            <dt className="mt-1 text-caption text-label-secondary">{tb(stat.label)}</dt>
-          </div>
-        ))}
-      </dl>
+      {proof.stats.length > 0 && (
+        <dl className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+          {proof.stats.map((stat) => (
+            <div key={stat.value} className="well">
+              <dd className="text-title-1 font-semibold tabular-nums">{stat.value}</dd>
+              <dt className="mt-1 text-caption text-label-secondary">{tb(stat.label)}</dt>
+            </div>
+          ))}
+        </dl>
+      )}
 
-      <h3 className="mt-8 text-title-3">{tb(proof.milestonesTitle)}</h3>
-      <ul className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
-        {proof.milestones.map((m) => (
-          <li key={m.date} className="well">
-            <span className="block text-title-2 font-semibold tabular-nums">{m.value}</span>
-            <span className="mt-1 block text-caption text-label-secondary tabular-nums">{m.date}</span>
-          </li>
-        ))}
-      </ul>
+      {proof.milestonesTitle && proof.milestones && (
+        <>
+          <h3 className="mt-8 text-title-3">{tb(proof.milestonesTitle)}</h3>
+          <ul className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+            {proof.milestones.map((m) => (
+              <li key={m.date} className="well">
+                <span className="block text-title-2 font-semibold tabular-nums">{m.value}</span>
+                <span className="mt-1 block text-caption text-label-secondary tabular-nums">{m.date}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
 
       {proof.pagespeed && (
         <div className="mt-8">
@@ -68,7 +74,7 @@ export const ServiceProof: React.FC<{ proof: Proof; showImages?: boolean }> = ({
         ))}
       </ul>
 
-      {showImages && (
+      {showImages && proof.images && (
         <div className="mt-8 grid gap-4 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           {proof.images.map((img) => (
             <a key={img.src} href={img.src} target="_blank" rel="noopener" className="block overflow-hidden rounded-card border border-hairline">

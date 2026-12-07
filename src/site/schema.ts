@@ -76,12 +76,14 @@ function organization(lang: Lang): Json {
     knowsLanguage: ['zh-CN', 'en'],
     // 只写真实提供的能力；不要单独写「GEO」（会和地理信息混淆），也不要写 sourcing 这类会把实体带偏的词
     knowsAbout: [
+      'B2B lead generation for exporters',
+      'B2B export websites',
+      'Search Engine Optimization (SEO)',
       'Generative Engine Optimization (GEO)',
       'Answer Engine Optimization (AEO)',
-      'Search Engine Optimization (SEO)',
       'AI search visibility',
+      'Social media management',
       'Structured data (JSON-LD)',
-      'B2B export websites',
       'AI customer service',
     ],
     // 创始人：完整的 Person 节点在关于页与文章页输出，这里带上姓名，保证单独读这个节点也成立

@@ -16,7 +16,7 @@ export const aiSearchSelfTestDecision: Insight = {
       'how AI recommends suppliers',
     ],
   },
-  relatedServices: ['geo', 'seo-website'],
+  relatedServices: ['geo', 'seo'],
   relatedTerms: ['term-geo', 'term-zero-click', 'term-ai-visibility'],
   relatedLessons: ['lesson-c-1-1'],
   relatedSolutions: ['manufacturing'],

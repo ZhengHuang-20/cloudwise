@@ -10,7 +10,7 @@ export const exportWebsiteNoInquiry: Insight = {
     zh: ['外贸独立站没有询盘', '外贸网站没流量', '独立站没询盘怎么办', '外贸官网没有客户', '独立站要不要重做'],
     en: ['export website not generating enquiries', 'B2B website no leads', 'should I rebuild my export website'],
   },
-  relatedServices: ['seo-website', 'geo'],
+  relatedServices: ['website', 'seo', 'geo'],
   relatedTerms: ['term-core-web-vitals', 'term-eeat', 'term-geo'],
   relatedLessons: ['lesson-a-1-1', 'lesson-b-1-3'],
   relatedSolutions: ['manufacturing'],
@@ -81,7 +81,7 @@ export const exportWebsiteNoInquiry: Insight = {
 
 如果只想先做一件事：查收录 + 查首页标题。两件事半小时能做完，却能判断大半问题。
 
-需要更系统的诊断，可以申请[免费的 AI 可见性测评](/audit)；建站与 SEO 的做法见[外贸 SEO 与独立站](/services/seo-website)；AI 搜索入口的做法见[AI 搜索优化怎么做](/insights/ai-search-optimization-guide)。
+需要更系统的诊断，可以申请[免费的 AI 可见性测评](/audit)；建站与 SEO 的做法见[外贸独立站](/services/website)与[谷歌 SEO](/services/seo)；AI 搜索入口的做法见[AI 搜索优化怎么做](/insights/ai-search-optimization-guide)。
 
 ## 参考资料
 
@@ -175,7 +175,7 @@ Overseas buyers increasingly ask AI before looking for suppliers. If AI answers 
 
 If you only do one thing: check indexing and check the homepage title. Half an hour tells you most of the story.
 
-For a more systematic diagnosis, apply for the [free AI visibility audit](/audit); website and SEO work is covered in [export SEO and website development](/services/seo-website); the AI search angle is in [how to do AI search optimization](/insights/ai-search-optimization-guide).
+For a more systematic diagnosis, apply for the [free AI visibility audit](/audit); website and SEO work is covered in [export websites](/services/website) and [Google SEO](/services/seo); the AI search angle is in [how to do AI search optimization](/insights/ai-search-optimization-guide).
 
 ## Sources
 

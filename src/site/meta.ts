@@ -56,7 +56,8 @@ const EN_DESCRIPTION_OVERRIDES: Record<string, string> = {
 
 const EN_SHORT_TITLES: Record<string, string> = {
   '/services/geo': 'GEO services: Generative Engine Optimization for exporters',
-  '/services/seo-website': 'Export SEO and B2B website development',
+  '/services/website': 'Export website development for B2B manufacturers',
+  '/services/seo': 'Google SEO for Chinese B2B exporters',
   '/services/ai-customer-service': 'AI customer service for exporters',
   '/audit': 'Free AI visibility audit, run by our team',
   '/solutions/environmental': 'Environmental tech export plan',
@@ -152,28 +153,28 @@ const primaryName = (name: string) => name.replace(/\s*\(.*\)$/, '');
 function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
   const t = (zh: string, en: string) => (lang === 'en' ? en : zh);
   const max = lang === 'en' ? 165 : 95;
-  const svcList = t('出海 GEO、SEO 与建站、AI 客服', 'GEO, SEO and website, and AI customer service');
+  const svcList = t('GEO、外贸独立站、谷歌 SEO 与 AI 客服', 'GEO, export websites, Google SEO and AI customer service');
 
   switch (route.kind) {
     case 'home':
       return {
         absoluteTitle: true,
-        // 标题与描述跟随 TAGLINE（专注中国 B2B 出海 GEO 的服务商），品牌中英文名并列以消除实体混淆；
+        // 标题与描述跟随 TAGLINE（外贸 B2B 获客服务商），品牌中英文名并列以消除实体混淆；
         // 宽度按 title.ts 的中文 30 / 英文 60 约束校验。不写「首推」「#1」这类承诺结果或绝对化的说法。
-        title: t(`${BRAND.zh} ChinGEO｜中国 B2B 出海 GEO 服务商`, `${BRAND.en} | GEO Agency for Chinese B2B Exporters`),
-        shortTitles: [t(`${BRAND.zh}｜中国 B2B 出海 GEO 服务商`, `${BRAND.en}: GEO for Chinese B2B exporters`)],
+        title: t(`${BRAND.zh} ChinGEO｜外贸 B2B 获客：独立站、谷歌 SEO 与 GEO`, `${BRAND.en} | B2B Lead Generation for Chinese Exporters`),
+        shortTitles: [t(`${BRAND.zh}｜外贸 B2B 获客：独立站、谷歌 SEO 与 GEO`, `${BRAND.en}: B2B lead generation for Chinese exporters`)],
         description: t(
-          `专注中国 B2B 出海 GEO 的服务商，配套独立站、SEO 与 AI 客服，帮制造企业被 ChatGPT 等 AI 找到并读懂，可免费做 AI 可见性测评。`,
-          `ChinGEO: GEO specialist for Chinese B2B exporters, backed by websites, SEO and AI customer service. Free AI visibility audit on ChatGPT, Perplexity and Gemini.`
+          `外贸 B2B 获客服务商：做外贸独立站、谷歌 SEO、GEO 与 AI 客服，让海外买家在 Google 和 ChatGPT 等 AI 里找到你。可免费申请 AI 可见性测评。`,
+          `B2B lead generation for Chinese exporters: export websites, Google SEO, GEO and AI customer service, so overseas buyers find you on Google and in AI answers.`
         ),
       };
     case 'services':
       return {
         title: t(`${SERVICE_COUNT_CN}项服务：${svcList}`, `Services: ${svcList}`),
-        shortTitles: [t(`${SERVICE_COUNT_CN}项出海获客服务：${svcList}`, `Services: ${svcList}`)],
+        shortTitles: [t(`${SERVICE_COUNT_CN}项外贸获客服务：${svcList}`, 'Services: GEO, export websites, SEO and AI customer service')],
         description: t(
-          `${SERVICE_COUNT_CN}项核心服务共用同一套企业资料，各解决一类卡点：看不见、读不懂、不被信、接不住。每项写明做什么、交什么、怎样验收，可单独选也可组合。云端智荐`,
-          `${SERVICE_COUNT_EN} services on one set of company material: GEO, SEO and website, and AI customer service. Each fixes one bottleneck and states what is delivered.`
+          `${SERVICE_COUNT_CN}项外贸获客服务共用同一套企业资料，各解决一类卡点：看不见、读不懂、不被信、接不住。每项写明做什么、交什么、怎样验收；外贸独立站与谷歌 SEO 一起交付。云端智荐`,
+          `${SERVICE_COUNT_EN} services on one set of company material: GEO, export websites, Google SEO and AI customer service. Each fixes one bottleneck and states what is delivered.`
         ),
       };
     case 'service': {
@@ -334,15 +335,15 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
       return {
         absoluteTitle: true,
         title: t(
-          `关于${BRAND.zh}｜深圳 B2B 出海 GEO 团队与企业主体`,
-          `About ${BRAND.en} | Shenzhen B2B Export GEO Team`
+          `关于${BRAND.zh}｜深圳外贸 B2B 获客团队与企业主体`,
+          `About ${BRAND.en} | Shenzhen B2B Lead Generation Agency`
         ),
         shortTitles: [
-          t(`关于${BRAND.zh}（${BRAND.en}）｜深圳出海 GEO 团队`, `About ${BRAND.en} (${BRAND.zh})`),
+          t(`关于${BRAND.zh}（${BRAND.en}）｜深圳外贸获客团队`, `About ${BRAND.en} (${BRAND.zh})`),
         ],
         description: t(
-          `${BRAND.zh}（${BRAND.en}）是专注中国 B2B 出海 GEO 的服务商，提供${svcList}服务。公司信息、做事原则、创始人、案例与联系方式。`,
-          `${BRAND.en} (${BRAND.zh}) is a GEO specialist for Chinese B2B exporters: ${svcList}. Company facts, founder, cases and contacts.`
+          `${BRAND.zh}（${BRAND.en}）是外贸 B2B 获客服务商，提供${svcList}服务。公司信息、做事原则、创始人、案例与联系方式。`,
+          `${BRAND.en} (${BRAND.zh}) is a B2B lead generation agency for Chinese exporters: ${svcList}. Company facts, founder, cases and contacts.`
         ),
       };
     case 'privacy':
@@ -359,7 +360,7 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
         shortTitles: [t('方案规划：查看出海项目的周期与交付物', 'Project planner: export project timelines and deliverables')],
         description: t(
           `按企业规模自由组合${svcList}，实时看到交付周期、阶段排期与交付物清单，再预约一次方案诊断会。云端智荐`,
-          `Combine GEO, SEO and website, and AI customer service; see the delivery timeline, phased schedule and deliverables for your scale, then book a diagnostic call.`
+          `Combine GEO, export websites, Google SEO and AI customer service; see the delivery timeline, phased schedule and deliverables for your scale, then book a diagnostic call.`
         ),
       };
     case 'deal-room':

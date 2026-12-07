@@ -10,7 +10,7 @@ export const searchConsoleAiClicks: Insight = {
     zh: ['Search Console 生成式 AI 报告', 'AI 搜索点击', 'AI 点击率', 'AI 查询组 展示份额', 'GEO 怎么做'],
     en: ['Search Console generative AI report', 'AI search clicks', 'AI Overviews clicks', 'AI query groups impression share', 'how to measure GEO'],
   },
-  relatedServices: ['geo', 'seo-website'],
+  relatedServices: ['geo', 'seo'],
   relatedTerms: ['term-ai-visibility', 'term-ai-overviews', 'term-zero-click'],
   relatedLessons: ['lesson-c-3-1'],
   relatedSolutions: ['manufacturing'],
@@ -91,7 +91,7 @@ export const searchConsoleAiClicks: Insight = {
   },
   en: {
     title: 'Google now reports AI search clicks: how to read the 4 new metrics',
-    seoTitle: "How to read Google's 4 new AI search metrics",
+    seoTitle: 'How to read Google’s 4 new AI search metrics',
     description:
       'Google added clicks and CTR to Search Console generative AI reports on 1 Dec 2026, plus query groups, impression share, platform reports and property groups.',
     answer:

@@ -35,19 +35,13 @@ const nextConfig = {
   env: { CW_JS_VERSION },
   // 每个内容页的 Markdown 版本（src/site/markdown.ts）：/services/geo.md → app/md-pages/zh/services/geo
   async redirects() {
-    // SEO 与建站合并为一项服务：旧的两个服务页地址永久跳转到合并后的页面
-    const seoWebsite = ['/services/website', '/services/seo'].map((source) => ({
-      source,
-      destination: '/services/seo-website',
-      permanent: true,
-    }));
-    // .md 版本也要跟着跳：rewrites 会把 *.md 交给 md-pages 渲染，旧地址会变成 404，
-    // 而 AI 爬虫/智能体可能已经缓存了旧 .md 链接
-    const mergedMd = ['/services/website.md', '/services/seo.md'].map((source) => ({
-      source,
-      destination: '/services/seo-website.md',
-      permanent: true,
-    }));
+    // 「SEO 与建站」曾合并成一页（/services/seo-website），2026-12 又拆回外贸独立站（/services/website）与谷歌 SEO（/services/seo）两页：
+    // 合并期的地址永久跳转到外贸独立站页（该页写明与谷歌 SEO 一起交付并链到 SEO 页）。
+    // .md 版本也要跟着跳：rewrites 会把 *.md 交给 md-pages 渲染，旧地址会变成 404，而 AI 爬虫/智能体可能已经缓存了旧 .md 链接
+    const seoWebsite = [
+      ['/services/seo-website', '/services/website'],
+      ['/services/seo-website.md', '/services/website.md'],
+    ].map(([source, destination]) => ({ source, destination, permanent: true }));
     // 已下线的 FDE 驻场服务（服务页、课程 E 与术语页）：已被收录的旧地址永久跳转到对应的列表页，不留 404。
     // 课时页的 .md 也被 /academy/fde/:lesson 匹配（参数含扩展名）
     const retired = [
@@ -85,7 +79,6 @@ const nextConfig = {
       ...indexAlias,
       enPrefix,
       ...seoWebsite,
-      ...mergedMd,
       ...retired,
     ];
   },
