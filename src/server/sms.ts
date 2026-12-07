@@ -1,16 +1,57 @@
 /**
  * 短信发送：阿里云短信服务（Dysmsapi 2017-05-25 SendSms，RPC 风格 + HMAC-SHA1 签名，不依赖 SDK）。
- * 只在服务端使用；AccessKey 只来自环境变量。签名与模板要先在阿里云控制台申请并审核通过。
+ * 只在服务端使用；凭证优先来自 ECS 实例角色的 STS 临时凭证，其次才是环境变量里的静态 AK。
+ * 签名与模板要先在阿里云控制台申请并审核通过。
  */
 import { createHmac, randomUUID } from 'node:crypto';
 import { config } from './config';
 
 export type SmsResult = { ok: true; bizId: string } | { ok: false; error: string };
 
-/** AccessKey、签名、新线索模板都配齐才算可用 */
+/** 实例角色或静态 AK、签名、新线索模板都配齐才算可用 */
 export function smsConfigured(): boolean {
   const c = config();
-  return !!(c.aliyunAccessKeyId && c.aliyunAccessKeySecret && c.smsSignName && c.smsTemplateLead);
+  const credentials = !!c.aliyunSmsRole || !!(c.aliyunAccessKeyId && c.aliyunAccessKeySecret);
+  return !!(credentials && c.smsSignName && c.smsTemplateLead);
+}
+
+/** ECS 元数据服务返回的 STS 临时凭证 */
+type StsCredentials = {
+  AccessKeyId: string;
+  AccessKeySecret: string;
+  SecurityToken: string;
+  Expiration: string;
+};
+
+let cachedSts: { credentials: StsCredentials; expiresAt: number } | undefined;
+
+/**
+ * 从 ECS 实例元数据取 RAM 角色的 STS 临时凭证，提前 5 分钟过期以避免用到临近失效的凭证。
+ * 只在阿里云 ECS 上可用；取不到时返回 null，调用方再回退到静态 AK（若配置了）。
+ */
+async function stsCredentials(): Promise<StsCredentials | null> {
+  const role = config().aliyunSmsRole;
+  if (!role) return null;
+  if (cachedSts && cachedSts.expiresAt > Date.now()) return cachedSts.credentials;
+  const url = `http://100.100.100.200/latest/meta-data/ram/security-credentials/${encodeURIComponent(role)}`;
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(3000), cache: 'no-store' });
+    if (!res.ok) throw new Error(`metadata http ${res.status}`);
+    const data = (await res.json()) as StsCredentials & { Code?: string; Expiration?: string };
+    if (data.Code && data.Code !== 'Success') throw new Error(`metadata ${data.Code}`);
+    if (!data.AccessKeyId || !data.AccessKeySecret || !data.SecurityToken) throw new Error('metadata 凭证不完整');
+    const expires = Date.parse(data.Expiration ?? '');
+    cachedSts = {
+      credentials: data,
+      // 元数据返回的过期时间不可靠时，按 1 小时缓存，避免每次发送都请求
+      expiresAt: Number.isFinite(expires) ? expires - 5 * 60_000 : Date.now() + 55 * 60_000,
+    };
+    return data;
+  } catch (err) {
+    console.warn('[sms] ECS 实例角色凭证获取失败：', err instanceof Error ? err.message : String(err));
+    cachedSts = undefined;
+    return null;
+  }
 }
 
 /** 阿里云 RPC 签名要求的编码：在 encodeURIComponent 基础上再编码 ! ' ( ) * */
@@ -53,12 +94,16 @@ const HINTS: Record<string, string> = {
 export async function sendSms(phone: string, params: Record<string, string>, templateCode?: string): Promise<SmsResult> {
   const c = config();
   if (!smsConfigured()) return { ok: false, error: '短信服务未配置' };
+  const sts = await stsCredentials();
+  const accessKeyId = sts?.AccessKeyId ?? c.aliyunAccessKeyId;
+  const accessKeySecret = sts?.AccessKeySecret ?? c.aliyunAccessKeySecret;
+  if (!accessKeyId || !accessKeySecret) return { ok: false, error: '短信服务凭证不可用（实例角色凭证获取失败且未配置静态 AK）' };
   const p: Record<string, string> = {
-    AccessKeyId: c.aliyunAccessKeyId,
+    AccessKeyId: accessKeyId,
     Action: 'SendSms',
     Format: 'JSON',
     PhoneNumbers: phone,
-    RegionId: 'cn-hangzhou',
+    RegionId: c.aliyunRegionId,
     SignName: c.smsSignName,
     SignatureMethod: 'HMAC-SHA1',
     SignatureNonce: randomUUID(),
@@ -68,7 +113,9 @@ export async function sendSms(phone: string, params: Record<string, string>, tem
     Timestamp: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
     Version: '2017-05-25',
   };
-  const body = new URLSearchParams({ ...p, Signature: signRpc(p, c.aliyunAccessKeySecret) });
+  // 实例角色取到的临时凭证必须带 SecurityToken 一起参与签名
+  if (sts?.SecurityToken) p.SecurityToken = sts.SecurityToken;
+  const body = new URLSearchParams({ ...p, Signature: signRpc(p, accessKeySecret) });
   try {
     const res = await fetch(`https://${c.smsEndpoint}/`, {
       method: 'POST',

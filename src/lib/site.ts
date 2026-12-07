@@ -66,8 +66,11 @@ export const COMPANY = {
   endorsement: { zh: '腾讯 WorkBuddy 生态共建企业', en: 'Tencent WorkBuddy ecosystem co-builder' },
 };
 
-/** 官网自己的访问统计站点标识（公开，写在页面的 cw.js 标签里），对应客户后台「站点与授权」中的官网 */
-export const ANALYTICS_SITE_KEY = 'sk_b7b2303ec24b731047210b7e';
+/**
+ * 官网自己的访问统计站点标识（公开，写在页面的 cw.js 标签里）。
+ * 默认保持 chingeo.com 的原 key，Vercel 部署无需改动；国内站用 CW_ANALYTICS_SITE_KEY 覆盖。
+ */
+export const ANALYTICS_SITE_KEY = process.env.CW_ANALYTICS_SITE_KEY || 'sk_b7b2303ec24b731047210b7e';
 
 /** Microsoft Clarity 的项目 ID（公开，写在页面脚本里），在 Bing Webmaster Tools 里为 chingeo.com 创建，见 src/site/Clarity.tsx */
 export const CLARITY_PROJECT_ID = 'zhipeemm3k';

@@ -94,9 +94,13 @@ export interface Config {
   openrouterGemini: string;
   openrouterEffort: string;
 
-  /** 阿里云短信（新线索提醒）。四项都配齐才会发送 */
+  /** 阿里云短信（新线索提醒）。实例角色或静态 AK + 签名 + 模板，配齐才会发送 */
   aliyunAccessKeyId: string;
   aliyunAccessKeySecret: string;
+  /** ECS 实例绑定的 RAM 角色名：优先走元数据服务取 STS 临时凭证，不落长期 AK */
+  aliyunSmsRole: string;
+  /** 短信 RPC 的 RegionId，默认取本机元数据里的地域 */
+  aliyunRegionId: string;
   smsSignName: string;
   smsTemplateLead: string;
   /** 可选：线索分配短信专用模板（含 ${sitename} ${customer} ${target} 三个变量）；未配置时复用新线索模板 */
@@ -151,6 +155,8 @@ export function config(): Config {
 
     aliyunAccessKeyId: env('ALIYUN_ACCESS_KEY_ID'),
     aliyunAccessKeySecret: env('ALIYUN_ACCESS_KEY_SECRET'),
+    aliyunSmsRole: env('ALIYUN_SMS_ROLE'),
+    aliyunRegionId: env('ALIYUN_REGION_ID', 'cn-hangzhou'),
     smsSignName: env('ALIYUN_SMS_SIGN_NAME'),
     smsTemplateLead: env('ALIYUN_SMS_TEMPLATE_LEAD'),
     smsTemplateAssign: env('ALIYUN_SMS_TEMPLATE_ASSIGN'),
