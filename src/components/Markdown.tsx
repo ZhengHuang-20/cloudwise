@@ -105,3 +105,6 @@ export const Markdown: React.FC<{ source: string; className?: string }> = ({ sou
     })}
   </div>
 );
+
+/** 行内 Markdown（加粗与链接），常见问题的答案等短文本使用 */
+export { Inline as MarkdownInline };

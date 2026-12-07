@@ -4,6 +4,7 @@ import { ChevronRight, Sparkles } from 'lucide-react';
 import { SERVICE_IDENTITY } from '../components/ui/serviceIdentity';
 import { NAV_SERVICES } from '../components/navigation';
 import { FaqList } from '../components/FaqList';
+import { CiteStats, Milestones, SourceNotes } from '../components/CaseData';
 import { SERVICE_COUNT_CN, SERVICE_COUNT_EN } from '../lib/features';
 import { COMPANY } from '../lib/site';
 import { Bi, useLang } from '../context/LanguageContext';
@@ -312,50 +313,29 @@ export const HomeView: React.FC<{ insights: InsightSummary[] }> = ({ insights })
           </div>
 
           <div className="lg:col-span-7">
-            <dl className="grid grid-cols-3 gap-x-6 gap-y-4">
-              {CASE_STATS.map((stat) => (
-                <div key={stat.value} className="flex flex-col">
-                  <dt className="text-caption text-label-secondary">
-                    {tb(stat.label)}
-                    <span className="cite">1</span>
-                  </dt>
-                  {/* 标签在窄屏会折行，数字统一贴底对齐 */}
-                  <dd className="mt-auto pt-1 text-title-1 tabular-nums sm:text-headline">{stat.value}</dd>
-                </div>
-              ))}
-            </dl>
+            <CiteStats items={CASE_STATS.map((stat) => ({ value: stat.value, label: tb(stat.label), cite: 1 }))} />
 
-            <p className="mt-8 text-caption text-label-secondary">
-              {t('28 天点击次数达到', '28-day clicks reached')}
-              <span className="cite">2</span>
-            </p>
-            <ol className="mt-3 grid grid-cols-4 border-t border-separator">
-              {CASE_MILESTONES.map((m) => (
-                <li key={m.date} className="relative pt-4">
-                  <span className="absolute -top-1 left-0 h-2 w-2 rounded-full bg-brand" aria-hidden="true" />
-                  <span className="block text-title-3 tabular-nums">{m.value}</span>
-                  <time dateTime={m.date} className="block text-caption text-label-secondary">
-                    {tb(m.label)}
-                  </time>
-                </li>
-              ))}
-            </ol>
+            <div className="mt-8">
+              <Milestones
+                title={t('28 天点击次数达到', '28-day clicks reached')}
+                cite={2}
+                items={CASE_MILESTONES.map((m) => ({ value: m.value, date: m.date, label: tb(m.label) }))}
+              />
+            </div>
 
-            <ol className="mt-8 space-y-2 border-t border-separator pt-4 text-caption text-label-secondary">
-              <li className="flex gap-2">
-                <span className="cite shrink-0">1</span>
-                <span>
-                  {t(
+            <SourceNotes
+              className="mt-8"
+              items={[
+                {
+                  cite: 1,
+                  text: t(
                     'Search Console 效果报告，2026-08-15 至 2026-11-13，网页搜索；点击最多的是品牌词 ak medical。',
                     'Search Console performance report, 15 Aug to 13 Nov 2026, web search. The top query by clicks is the brand term “ak medical”.'
-                  )}
-                </span>
-              </li>
-              <li className="flex gap-2">
-                <span className="cite shrink-0">2</span>
-                <span>{t('Search Console 成就通知。', 'Search Console achievements.')}</span>
-              </li>
-            </ol>
+                  ),
+                },
+                { cite: 2, text: t('Search Console 成就通知。', 'Search Console achievements.') },
+              ]}
+            />
           </div>
         </div>
       </section>

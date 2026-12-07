@@ -1,6 +1,6 @@
 # 云端智荐 · 设计规范
 
-> 版本 1.1 · 2026-12（官网改版：导航、页脚、首页模板、引用角标与行动条，见 `docs/site-redesign-plan-2026-12.md`）；1.0 · 2026-09
+> 版本 1.2 · 2026-12（第二期：服务页与案例页改为专题页模板，见 4.1.1）；1.1 · 2026-12（官网改版：导航、页脚、首页模板、引用角标与行动条，见 `docs/site-redesign-plan-2026-12.md`）；1.0 · 2026-09
 > 基准：Apple Human Interface Guidelines 的排版与交互规则 + WorkBuddy 式的浅色薄荷绿配色（2026-11 改版），针对简体中文排版与 B2B 出海售前场景做了取舍。
 > 实现：token 与组件类在 `src/index.css`，React 基础组件在 `src/components/ui/`。**本文档与这两处代码必须保持一致；改其一，同步改其余。**
 > 适用范围：第 0～9 节约束官网（营销页）。登录页与客户后台（`/login`、`/console/*`）改用 antd，规则见第 10 节。
@@ -332,6 +332,7 @@ canvas  #F5F7F6   页面画布（带一点绿的浅灰）
 - **进度或占比**：`<div className="meter"><span className={TONE_BG[tone]} style={{ width }} /></div>`，6px 高。
 - **键值对**：`<dl>` 配 `divide-y divide-separator`，键为 `text-label-secondary`，值右对齐。
 - **前后对比**：`47 → 95`，旧值用 `label-secondary`，新值用 `success`。
+- **带出处的客户数据**：用 `src/components/CaseData.tsx` 的三件套。`CiteStats`：标签在上（`text-caption` + 角标），数字贴底对齐（`text-title-1`，`sm` 起 `text-headline`），窄屏 4 列改 2 列；`Milestones`：带日期的里程碑（品牌绿圆点 + 细线，日期用 `shortDate`，不用 `Intl`）；`SourceNotes`：同一块底部的编号来源。数字只取 `docs/fact-check.md` 里已核实的数据。
 
 ### 3.8 弹窗 Dialog
 
@@ -377,7 +378,7 @@ canvas  #F5F7F6   页面画布（带一点绿的浅灰）
 
 ### 3.14 引用角标
 
-`cite`：像 AI 回答里 [1][2] 的来源标记，品牌薄荷绿 18% 的浅底 + 正文色数字，14px，600。这是全站的标志性元素，对应我们卖的东西（让 AI 引用你），**只在三处使用**：首页首屏的 AI 回答示意图、案例数据的出处、来源列表。每个角标都要在同一块内容底部有对应编号的来源说明；它是装饰，不可点击，不要拿来做编号列表或徽标。
+`cite`：像 AI 回答里 [1][2] 的来源标记，品牌薄荷绿 18% 的浅底 + 正文色数字，14px，600。这是全站的标志性元素，对应我们卖的东西（让 AI 引用你），**只在三处使用**：首页首屏的 AI 回答示意图、案例数据的出处（首页、服务页、案例页，都用 `CaseData` 组件）、来源列表。每个角标都要在同一块内容底部有对应编号的来源说明；它是装饰，不可点击，不要拿来做编号列表或徽标。
 
 ---
 
@@ -393,6 +394,27 @@ PageHeader（eyebrow → h1 text-headline → intro → 分段控件 / 页内索
 
 - 每个页面只有一个 H1，由 `PageHeader` 输出。
 - 眉标就是页面的中文名（“方案规划”“出海学院”），不写英文。
+- 默认居中，用于列表与资源类页面；服务页与案例页用下面的专题页模板。
+
+### 4.1.1 专题页（服务、案例）
+
+2026-12 第二期改版，适用于 `/services`、`/services/<slug>`、`/cases`、`/cases/<slug>`。
+
+```
+PageHeader（传 aside：左 7 列 面包屑 → 眉标 → H1 → 导语 → 按钮；右 5 列 一块事实）
+  └─ layout-wide
+       ├─ SectionRow × N（上方细线；左 4 列 h2 + 一句说明，桌面端吸顶；右 8 列内容）
+       └─ 收尾行动条（tile：左侧 title-1 标题与一句话，右侧主按钮 + 次按钮）
+```
+
+- **首屏右侧只放一块事实，而且只用已核实的客户数据**：服务详情页按顺序取第一种——Search Console 数字、PageSpeed 单次测试分数、付费方式、标明「示例」的流程（`ServiceHeroFact`）；案例详情页用 `ProofFact`，还没有可公开数据的案例写目标市场与「效果数据待公开」，不拿交付内容充当成果；服务总览放「卡点 → 服务」索引；案例列表放服务过的企业。
+- **首屏字数不超过 120**：统计 `header.page-header` 里的可见文字，按 `<title>` 长度的口径加权（汉字与全角符号记 1，其他字符记 0.5），同时报告原始字数。英文页面按词数计，首屏不超过 60 个词（120 个汉字约合 70～80 个英文词，取更严的 60）。超出时先删导语、换短出处，不缩小字号。
+- 服务详情页的眉标只放服务的识别图标（`aria-hidden`，面包屑里已有服务名）；H1 在中文冒号后断行（`breakAfterColon`）。案例详情页的眉标是行业。
+- 节的顺序。服务详情：为什么要做 → 交付什么 → 案例数据 → 合作方式 → 详细说明 → 常见问题 → 继续了解。案例详情：起点 → 我们做了什么 → 结果（含数据口径与可以自己核对的链接）→ AI 回答记录 → 可以复用的经验 → 继续了解。没有内容的节整节不显示。
+- **长内容折叠，但不删**：服务的详细说明按 `##` 拆成 `<details>`（`splitSections`，第一节展开），常见问题用 `FaqList collapsible`。全文仍在首屏 HTML 里，`.md` 与 llms-full.txt 不受影响。
+- 案例页不放 Search Console 截图：客户还没有同意公开展示（`docs/fact-check.md`），`ServiceProof` 在案例页关掉截图、导语与「完整案例」链接。
+- 列表优先于卡片墙：服务、行业方案、课程、术语用带分隔线的行；卡片只留给首屏那块事实与收尾行动条。
+- 中文里拼接含拉丁字母的片段（服务名、“与谷歌 SEO 一起交付”）用 `zhJoin`（`src/lib/i18n.ts`），汉字与字母之间自动补空格。
 
 ### 4.2 首页
 
@@ -431,7 +453,7 @@ PageHeader（eyebrow → h1 text-headline → intro → 分段控件 / 页内索
 
 新增页面需要同时改动：`src/site/routes.ts`（路由）、`src/site/meta.ts`（标题与描述）、`src/site/RouteView.tsx`（渲染分支）、新的 view 文件（以 `PageHeader` 开头）；需要进导航时再改 `navigation.ts`。
 
-长文页（GEO 洞察文章、术语、课时）用 `layout-reading`：页头（面包屑 → 眉标 → H1）之后先放一个 `well well-accent`（浅绿底 + 品牌绿竖线）写“简短回答”，再放正文。文章正文由 `src/components/Markdown.tsx` 渲染（样式类 `prose-article`、表格 `prose-table`），常见问题用 `FaqList`（问答直接展示，不折叠；只有首页用 `collapsible` 折叠）。
+长文页（GEO 洞察文章、术语、课时）用 `layout-reading`：页头（面包屑 → 眉标 → H1）之后先放一个 `well well-accent`（浅绿底 + 品牌绿竖线）写“简短回答”，再放正文。文章正文由 `src/components/Markdown.tsx` 渲染（样式类 `prose-article`、表格 `prose-table`），常见问题用 `FaqList`（问答直接展示，不折叠；首页与服务详情页用 `collapsible` 折叠）。回答里的站内链接写 Markdown，页面按链接渲染，FAQPage 结构化数据里输出纯文本（`stripInline`）。
 
 ---
 
@@ -507,6 +529,7 @@ PageHeader（eyebrow → h1 text-headline → intro → 分段控件 / 页内索
 7. 文案是否中英文都写了、动词开头、没有 emoji 和感叹号？
 8. 在 390px 与 1440px 两个宽度下截图检查过吗？
 9. `bun run lint` 与 `bun run build` 是否通过？
+10. 专题页首屏的可见文字是否在 120 字（英文 60 词）以内（口径见 4.1.1）？每个客户数字是否带角标，并在同一块底部写明来源系统与期间？
 
 ---
 
@@ -517,7 +540,12 @@ PageHeader（eyebrow → h1 text-headline → intro → 分段控件 / 页内索
 | `src/index.css` | `@theme` token（颜色、字号、圆角、缓动、动画）；base 层（字体、焦点、14px 兜底、减少动效）；组件类（layout、section、tile/card/well、btn（含行动条上的 btn-inverse / btn-outline-inverse）、field、range、chip、choice、segmented、badge、cite、band-accent、avatar、meter、material） |
 | `src/components/ui/Dialog.tsx` | 弹窗外壳与 `DialogBody` |
 | `src/components/ui/SegmentedControl.tsx` | 分段控件 |
-| `src/components/ui/PageHeader.tsx` | 二级页页头 |
+| `src/components/ui/PageHeader.tsx` | 二级页页头（传 `aside` 为专题页页头）与 `breakAfterColon` |
+| `src/components/ui/SectionRow.tsx` | 专题页的一节：左侧标题、右侧内容 |
+| `src/components/ui/Breadcrumbs.tsx` | 面包屑（`align` 居中或左对齐） |
+| `src/components/CaseData.tsx` | 带出处的客户数据：`CiteStats`、`Milestones`、`SourceNotes`、`shortDate` |
+| `src/components/ServiceHeroFact.tsx` | 专题页首屏右侧的一块事实：`ServiceHeroFact`、`ProofFact` |
+| `src/components/ServiceProof.tsx` | 服务页与案例页的「案例数据」一节 |
 | `src/components/ui/Slider.tsx` | 带读数的滑块 |
 | `src/components/ui/ScoreRing.tsx` | 圆环得分 |
 | `src/components/ui/tone.ts` | 分数 → 状态色 |

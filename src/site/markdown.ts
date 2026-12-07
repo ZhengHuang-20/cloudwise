@@ -79,7 +79,7 @@ const bullets = (items: string[]) => items.map((item) => `- ${item}`);
 export const proofLines = (p: Proof, lang: Lang, h: string) => {
   const sep = lang === 'en' ? ': ' : '：';
   return [
-    `${h} ${pick(p.title, lang)}`,
+    `${h} ${lang === 'en' ? 'Case data: ' : '案例数据：'}${pick(p.title, lang)}`,
     '',
     pick(p.intro, lang),
     '',

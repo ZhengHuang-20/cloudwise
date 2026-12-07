@@ -44,7 +44,7 @@
 
 ## 爱康医疗海外官网的 Google 搜索数据（`ak-medical-global.com`）
 
-出现位置：`src/data/servicesData.ts` 的 SEO 与建站服务 `proof`、服务页、首页卡片、导航展开面板、AI 顾问知识库；截图在 `public/cases/ak-medical/`。
+出现位置：`src/data/servicesData.ts` 的 SEO 与建站服务 `proof`、服务页（含服务总览 `/services` 的「案例数据」）、案例列表与爱康医疗案例页（2026-12-07 起直接引用上述 `proof`，不放截图）、首页卡片、导航展开面板、AI 顾问知识库；截图在 `public/cases/ak-medical/`，目前只在谷歌 SEO 服务页展示。
 
 | 说法 | 出处 | 状态 |
 |---|---|---|

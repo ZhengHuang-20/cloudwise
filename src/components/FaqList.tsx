@@ -1,10 +1,12 @@
 import React from 'react';
 import { ChevronDown } from 'lucide-react';
 import { useLang } from '../context/LanguageContext';
+import { MarkdownInline } from './Markdown';
 
 /**
  * 常见问题。默认问答全部直接展示（不折叠），方便读者扫读，也方便搜索引擎与 AI 摘录；
- * collapsible 时用原生 <details> 折叠（首页用，答案仍在 HTML 里）。结构化数据由服务端页面输出。
+ * collapsible 时用原生 <details> 折叠（首页与服务页用，答案仍在 HTML 里）。答案支持行内 Markdown（加粗、链接）。
+ * 结构化数据由服务端页面输出（去掉 Markdown 标记）。
  */
 export const FaqList: React.FC<{ items: { q: string; a: string }[]; className?: string; collapsible?: boolean; hideTitle?: boolean }> = ({
   items,
@@ -31,7 +33,9 @@ export const FaqList: React.FC<{ items: { q: string; a: string }[]; className?: 
                 {item.q}
                 <ChevronDown className="mt-1 h-5 w-5 shrink-0 text-label-secondary transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
               </summary>
-              <p className="-mt-1 pb-5 text-body text-label-secondary">{item.a}</p>
+              <p className="-mt-1 pb-5 text-body text-label-secondary">
+                <MarkdownInline text={item.a} />
+              </p>
             </details>
           ))}
         </div>
@@ -40,7 +44,9 @@ export const FaqList: React.FC<{ items: { q: string; a: string }[]; className?: 
           {items.map((item) => (
             <div key={item.q} className="py-5">
               <dt className="text-title-3">{item.q}</dt>
-              <dd className="mt-2 text-body text-label-secondary">{item.a}</dd>
+              <dd className="mt-2 text-body text-label-secondary">
+                <MarkdownInline text={item.a} />
+              </dd>
             </div>
           ))}
         </dl>

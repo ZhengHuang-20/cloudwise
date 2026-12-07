@@ -37,6 +37,8 @@ export interface Service {
   proof?: Proof;
   /** 可选：详情页的完整说明（Markdown 子集，见 src/lib/markdown.ts，从 ## 开始），也进入 .md 页面与 llms-full.txt */
   guide?: Bi;
+  /** 可选：没有客户数据时，首屏用一段标明「示例」的流程说明这项服务（不是真实记录） */
+  example?: { title: Bi; steps: { time: string; text: Bi }[] };
 }
 
 export interface Proof {
@@ -50,6 +52,8 @@ export interface Proof {
   source: Bi;
   images?: { src: string; width: number; height: number; alt: Bi }[];
   caseHref: string;
+  /** 一行出处（站点、数据来源、时间），服务页首屏的数据旁使用；必须与 source、period 一致 */
+  short: Bi;
   /** 可选：PageSpeed Insights（Lighthouse）的实验室测试分数，单次测试 */
   pagespeed?: {
     title: Bi;
@@ -338,11 +342,11 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
     key: 'site',
     slug: 'website',
     code: 'A',
-    title: { zh: '外贸独立站建设：让海外买家看得懂、信得过', en: 'Export website development: a B2B site overseas buyers can read and trust' },
+    title: { zh: '外贸独立站建设：让海外买家看得懂、信得过', en: 'Export website development: a site buyers can read and trust' },
     friction: { zh: '读不懂', en: 'Hard to read' },
     oneLiner: {
-      zh: '按采购、技术、合规三类读者建英文官网，参数、认证与案例都放在能核对的位置。与谷歌 SEO 一起规划、一起交付。',
-      en: 'An English website built for procurement, technical and compliance readers, with parameters, certifications and cases where they can be checked. Planned and delivered together with Google SEO.',
+      zh: '按采购、技术、合规三类读者建英文官网，参数、认证与案例都能核对；与谷歌 SEO 一起交付。',
+      en: 'An English website for procurement, technical and compliance readers, with specs, certifications and cases they can check. Delivered with Google SEO.',
     },
     desc: {
       zh: '很多企业的英文站是中文画册直译，海外工程师找不到公差、标准编号和可下载的资料，看完也不知道该不该联系你。我们按采购、技术、合规三类读者组织页面，把制造能力整理成参数与公差、国际标准编号和可下载的工程资料；正文直接写在页面 HTML 里，并内置结构化数据，Google 与不执行脚本的 AI 爬虫都能读到。官网既是买家的落脚点，也是 Google 与 AI 识别你的来源，所以它是谷歌 SEO 与 GEO 的底座。',
@@ -366,7 +370,7 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
       },
     },
     proof: {
-      title: { zh: '案例数据：爱康医疗新建的海外官网', en: 'Case data: the new Aikang Medical overseas site' },
+      title: { zh: '爱康医疗新建的海外官网', en: 'The new Aikang Medical overseas site' },
       intro: {
         zh: '爱康医疗（港股上市的骨科植入物企业）的国内官网英文内容是中文画册机翻，我们为其新建了英文海外官网 ak-medical-global.com。下面是该站首页在 Google PageSpeed Insights 里的测试分数。',
         en: 'Aikang Medical (a Hong Kong-listed orthopaedic implant maker) had a domestic site whose English content was machine-translated from a Chinese brochure, so we built a new English overseas site, ak-medical-global.com. Below are the home page scores from Google PageSpeed Insights.',
@@ -401,6 +405,10 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
         en: 'Source: screenshots of one mobile and one desktop lab test of the www.ak-medical-global.com home page with Google PageSpeed Insights (Lighthouse), 24 Nov 2026.',
       },
       caseHref: '/cases/ak-medical',
+      short: {
+        zh: '爱康医疗海外官网首页，2026-11-24 单次测试',
+        en: 'Aikang Medical overseas site home page, one test, 24 Nov 2026',
+      },
     },
     faqs: [
       {
@@ -432,8 +440,8 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
     title: { zh: '谷歌 SEO 优化：让海外买家在 Google 搜到你', en: 'Google SEO for exporters: get found by overseas buyers' },
     friction: { zh: '看不见', en: 'Invisible' },
     oneLiner: {
-      zh: '按买家的搜索意图建核心词库，一个词对应一个页面。与外贸独立站一起规划、一起交付，上线即接入 Search Console。',
-      en: 'A core keyword library built around buyer search intent, with one page per term. Planned and delivered together with your export website, with Search Console connected at launch.',
+      zh: '按买家的搜索意图建核心词库，一个词对应一个页面；与外贸独立站一起交付。',
+      en: 'A keyword library built on buyer search intent, with one page per term. Delivered together with your export website.',
     },
     desc: {
       zh: '海外采购和工程师找供应商时，常会在 Google 搜产品名、参数和标准编号；搜不到你，他们就不会知道你。我们按信息型、对比型、采购型意图建立核心词库，一个词对应一个页面，把技术资料写成能回答这些搜索的内容；再从行业协会与专业媒体获得外部链接（不买卖链接），用 Search Console 与 GA4 跟踪排名、点击、询盘来源和流失的位置。页面先被 Google 收录、排得上，AI 联网回答时也更容易找到并引用它。',
@@ -456,7 +464,7 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
       },
     },
     proof: {
-      title: { zh: '案例数据：爱康医疗新建海外官网的 Google 搜索表现', en: 'Case data: Google Search performance of the new Aikang Medical overseas site' },
+      title: { zh: '爱康医疗新建海外官网的 Google 搜索表现', en: 'Google Search performance of the new Aikang Medical overseas site' },
       intro: {
         zh: '我们为爱康医疗（港股上市的骨科植入物企业）新建了英文海外官网 ak-medical-global.com。下面是该站在 Google Search Console 里的真实数据。',
         en: 'We built a new English overseas site, ak-medical-global.com, for Aikang Medical (a Hong Kong-listed orthopaedic implant maker). Below is that site’s real data from Google Search Console.',
@@ -507,6 +515,10 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
         },
       ],
       caseHref: '/cases/ak-medical',
+      short: {
+        zh: '爱康医疗海外官网，Search Console，2026-08-15 至 11-13',
+        en: 'Aikang Medical overseas site, Search Console, 15 Aug to 13 Nov 2026',
+      },
     },
     faqs: [
       {
@@ -577,6 +589,14 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
     caseName: {
       zh: '示例：凌晨 03:12 收到欧美采购询问，03:14 完成回复并生成线索档案',
       en: 'Example: an overseas purchase enquiry arrives at 03:12, is answered by 03:14, and a lead record is created',
+    },
+    example: {
+      title: { zh: '一次夜间询盘', en: 'A night-time enquiry' },
+      steps: [
+        { time: '03:12', text: { zh: '收到欧美采购询问', en: 'Purchase enquiry arrives' } },
+        { time: '03:14', text: { zh: '完成首次回复', en: 'First reply sent' } },
+        { time: '03:14', text: { zh: '生成线索档案', en: 'Lead record created' } },
+      ],
     },
     judgement: {
       zh: '买家等不到回复，就会去问别人。所以第一次回复要快，而且要答对。',

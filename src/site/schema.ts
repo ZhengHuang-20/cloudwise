@@ -5,6 +5,7 @@
  * `category: 'Free'`（Google 的课程富结果要求写明免费还是付费），不带 price。
  */
 import { pick, type Lang } from '../lib/i18n';
+import { stripInline } from '../lib/markdown';
 import { caseList, solutionList } from '../data/caseStudiesData';
 import { courseList } from '../data/coursesData';
 import { glossaryList } from '../data/glossaryData';
@@ -184,7 +185,8 @@ const faqPage = (pageUrl: string, items: { q: string; a: string }[]): Json => ({
   mainEntity: items.map((item) => ({
     '@type': 'Question',
     name: item.q,
-    acceptedAnswer: { '@type': 'Answer', text: item.a },
+    // 数据里的答案可能带 [文字](/路径) 链接，结构化数据只要纯文本
+    acceptedAnswer: { '@type': 'Answer', text: stripInline(item.a) },
   })),
 });
 
