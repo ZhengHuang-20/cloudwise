@@ -3,7 +3,7 @@
 > **2026-11-29 修订：下一阶段的主方案改为 [`docs/seo-geo-master-plan-2026-11.md`](./seo-geo-master-plan-2026-11.md)**（中文主战场：百度 + 必应中国 + 中文 AI；行业垂直词；站外权威优先）。本文件保留，作为技术底座与历史决策记录。
 >
 > 状态：第一阶段（技术底座）与第二阶段的页面框架已实现（见 §0）；内容扩充与站外 GEO 持续进行。日期：2026-10-08。
-> 目标：让搜索引擎（Google、Bing、百度）和生成式引擎（ChatGPT、Perplexity、Gemini / AI Overviews、Copilot、DeepSeek、豆包、Kimi、元宝）都能**读到、读懂、愿意引用**本站，在「出海 GEO / SEO / 独立站 / AI 客服 / FDE」相关问题里稳定出现。
+> 目标：让搜索引擎（Google、Bing、百度）和生成式引擎（ChatGPT、Perplexity、Gemini / AI Overviews、Copilot、DeepSeek、豆包、Kimi、元宝）都能**读到、读懂、愿意引用**本站，在「出海 GEO / SEO / 独立站 / AI 客服」相关问题里稳定出现。
 
 ---
 
