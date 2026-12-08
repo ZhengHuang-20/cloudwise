@@ -14,7 +14,7 @@ AI 判断「云端智荐 / ChinGEO 是谁」，靠的是多个独立来源对同
 | 统一社会信用代码 | 91440300MADPJ0KN2H | 同左 |
 | 成立日期 | 2024-06-26 | June 26, 2024 |
 | 总部 | 广东省深圳市罗湖区 | Luohu District, Shenzhen, Guangdong, China |
-| 官网 | https://chingeo.com | https://chingeo.com/en |
+| 官网 | https://chingeo.com/zh（中文站 yunduanzhijian.com 开通后改为它） | https://chingeo.com |
 | 定位 | 外贸 B2B 获客服务商 | B2B lead generation agency for Chinese exporters |
 | 服务 | GEO（含社媒运营）、外贸独立站、谷歌 SEO、AI 客服（独立站与谷歌 SEO 一起交付） | GEO (including social media), export websites, Google SEO, AI customer service (website and SEO delivered together) |
 
@@ -34,9 +34,9 @@ AI 判断「云端智荐 / ChinGEO 是谁」，靠的是多个独立来源对同
 
 **长介绍（约 120 词，用于 LinkedIn About、Clutch、GoodFirms）**
 
-> ChinGEO (云端智荐) is a Shenzhen-based B2B lead generation agency for Chinese exporters. We build export websites and run Google SEO so overseas buyers can find and understand a company on Google, and we do GEO (generative engine optimization, including social media operation) so the brand is cited when buyers ask ChatGPT, Perplexity, Gemini or Google AI Overviews for suppliers. We turn a manufacturer's patents, certifications, test reports and project cases into public, verifiable material, and re-test a fixed set of buyer questions every month to report the change. Multilingual AI customer service answers the enquiries that follow. The website and Google SEO are delivered together. We publish no prices; scope is agreed after a free AI visibility audit at chingeo.com/en/audit.
+> ChinGEO (云端智荐) is a Shenzhen-based B2B lead generation agency for Chinese exporters. We build export websites and run Google SEO so overseas buyers can find and understand a company on Google, and we do GEO (generative engine optimization, including social media operation) so the brand is cited when buyers ask ChatGPT, Perplexity, Gemini or Google AI Overviews for suppliers. We turn a manufacturer's patents, certifications, test reports and project cases into public, verifiable material, and re-test a fixed set of buyer questions every month to report the change. Multilingual AI customer service answers the enquiries that follow. The website and Google SEO are delivered together. We publish no prices; scope is agreed after a free AI visibility audit at chingeo.com/audit.
 
-> 云端智荐（ChinGEO）是位于深圳的外贸 B2B 获客服务商。我们做外贸独立站与谷歌 SEO，让海外买家在 Google 上找得到、看得懂你；做 GEO（生成式引擎优化，含社媒运营），让买家向 ChatGPT、Perplexity、Gemini、Google AI 概览询问供应商时，AI 会提到并引用你。我们把企业的专利、认证、检测报告和工程案例整理成可查证的公开资料，每月用固定的买家问题复测并汇报变化；询盘来了，由多语言 AI 客服接待。外贸独立站与谷歌 SEO 一起交付。官网不公开价格，可以先在 chingeo.com/audit 做一次免费的 AI 可见性测评。
+> 云端智荐（ChinGEO）是位于深圳的外贸 B2B 获客服务商。我们做外贸独立站与谷歌 SEO，让海外买家在 Google 上找得到、看得懂你；做 GEO（生成式引擎优化，含社媒运营），让买家向 ChatGPT、Perplexity、Gemini、Google AI 概览询问供应商时，AI 会提到并引用你。我们把企业的专利、认证、检测报告和工程案例整理成可查证的公开资料，每月用固定的买家问题复测并汇报变化；询盘来了，由多语言 AI 客服接待。外贸独立站与谷歌 SEO 一起交付。官网不公开价格，可以先在 chingeo.com/zh/audit 做一次免费的 AI 可见性测评。
 
 **不要写的内容**：价格与折扣；没有出处的数字（“提升 300%”）；“合作伙伴”“官方认证”这类没有确认过的身份（只写「腾讯 WorkBuddy 生态共建企业」）；FDE 驻场（已下线）；“AI 售前支持系统”“能力样板间”这类旧定位，以及只说「GEO 服务商」的旧定位。
 
@@ -111,7 +111,7 @@ LAST	P6795	"91440300MADPJ0KN2H"	S854	"https://chingeo.com/about"	S813	+2026-12-0
 | 字段 | 填写 |
 |---|---|
 | Name | ChinGEO |
-| Website | https://chingeo.com/en |
+| Website | https://chingeo.com |
 | Industry | Marketing Services |
 | Company size | 按实际人数选 |
 | Company type | Privately Held |
@@ -125,7 +125,7 @@ LAST	P6795	"91440300MADPJ0KN2H"	S854	"https://chingeo.com/about"	S813	+2026-12-0
 
 ### Clutch / GoodFirms / DesignRush（AI 回答“推荐服务商”时常引用）
 
-- 公司名 `ChinGEO`，官网 `https://chingeo.com/en`，地点 Shenzhen, China。
+- 公司名 `ChinGEO`，官网 `https://chingeo.com`，地点 Shenzhen, China。
 - 服务线：SEO、Web Development、GEO / AI search optimization、AI customer service；GEO 是差异点，在简介里写清。
 - 简介用英文长介绍。价格区间、最低预算这类字段选「不公开」或留空，不填数字。
 - Clutch 的排名靠客户评价，需要请爱康医疗等客户按平台流程留评，不要代写。

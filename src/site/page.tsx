@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import type { Lang } from '../lib/i18n';
-import { BRAND, SITE_LANG, pageUrl } from '../lib/site';
+import { BRAND, SITE_MODE, absoluteUrl, pageUrl } from '../lib/site';
 import { routeMeta } from './meta';
-import { allRoutes, hasEnglish, isIndexable, localizePath, resolveRoute, routePath, type Route } from './routes';
+import { allRoutes, hasEnglish, isIndexable, resolveRoute, routePath, type Route } from './routes';
 import { pageSchema } from './schema';
 import { TITLE_LIMIT, fitTitle, titleWidth } from './title';
 import { hasMarkdown, markdownPath } from './markdown';
@@ -13,37 +13,48 @@ import { pageData } from './pageData';
 import { ogImagePath } from './ogPath';
 
 /**
- * 官网页面的服务端入口：app/(zh)/[[...slug]] 与 app/(en)/en/[[...slug]] 都只是转发到这里。
+ * 官网页面的服务端入口：app/(zh)/[[...slug]]、app/(zh)/zh/[[...slug]] 与 app/(en)/en/[[...slug]] 都只是转发到这里。
  * 解析路由 → 输出 metadata 与 JSON-LD → 由 RouteView（客户端组件，服务端预渲染）渲染页面。
  * 文章数据由 pageData 按路由算好、作为 props 传入，客户端组件不直接引入文章数据（见 pageData.ts）。
  */
 
 /**
- * 每个部署只提供自己那种语言的内容页（中文站 yunduanzhijian.com / 英文站 chingeo.com，见 SITE_LANG）。
- * 后台（登录、客户后台）只有中文布局，两个站都要能打开，所以不属于“另一种语言”。
+ * 页面所在的物理位置：
+ * - root：根路径。双语站里是英文页面（经 rewrites 指到 /en）与后台，仅中文站里是全部中文页面；
+ * - zh-prefix：双语站里的 /zh/ 前缀，中文内容页都在这里。
  */
-const served = (lang: Lang, route: Route) => {
-  if (lang === 'en' && !hasEnglish(route)) return false;
-  return lang === SITE_LANG || !hasEnglish(route);
+export type Place = 'root' | 'zh-prefix';
+
+/**
+ * 每个部署、每个位置提供哪些页面（见 src/lib/site.ts 的 SITE_MODE）：
+ * - 双语站 chingeo.com：英文内容页在英文根路径；中文内容页在 /zh/ 前缀下；后台（登录、客户后台）没有英文版，
+ *   只在中文根布局下，不加前缀；
+ * - 仅中文站 yunduanzhijian.com：全部中文页面在根路径，不提供英文页面，也不提供 /zh/ 前缀。
+ */
+const served = (lang: Lang, route: Route, place: Place) => {
+  if (SITE_MODE === 'zh-only') return lang === 'zh' && place === 'root';
+  if (lang === 'en') return hasEnglish(route);
+  return place === 'zh-prefix' ? hasEnglish(route) : !hasEnglish(route);
 };
 
-const resolve = (lang: Lang, slug?: string[]): Route | null => {
+const resolve = (lang: Lang, slug: string[] | undefined, place: Place): Route | null => {
   const route = resolveRoute(slug ?? []);
-  return route && served(lang, route) ? route : null;
+  return route && served(lang, route, place) ? route : null;
 };
 
 /** 构建时预渲染的全部页面 */
-export const siteStaticParams = (lang: Lang) =>
+export const siteStaticParams = (lang: Lang, place: Place = 'root') =>
   allRoutes()
-    .filter((route) => served(lang, route))
+    .filter((route) => served(lang, route, place))
     .map((route) => ({ slug: routePath(route).split('/').filter(Boolean) }));
 
-export function siteMetadata(lang: Lang, slug?: string[]): Metadata {
-  const route = resolve(lang, slug);
+export function siteMetadata(lang: Lang, slug: string[] | undefined, place: Place = 'root'): Metadata {
+  const route = resolve(lang, slug, place);
   if (!route) return {};
   const meta = routeMeta(route, lang);
   const path = routePath(route);
-  const canonical = localizePath(path, lang);
+  // 规范地址：内容页是该语言的规范地址（见 pageUrl）；后台没有语言版本，就是根路径下的自己
+  const canonical = hasEnglish(route) ? pageUrl(path, lang) : absoluteUrl(path);
   const candidates = [meta.title, ...(meta.shortTitles ?? [])];
   const title = meta.absoluteTitle
     ? { absolute: candidates.find((text) => titleWidth(text, lang) <= TITLE_LIMIT[lang]) ?? candidates[candidates.length - 1] }
@@ -85,8 +96,8 @@ const JsonLd = ({ data }: { data: unknown }) => (
   <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />
 );
 
-export function SitePage({ lang, slug }: { lang: Lang; slug?: string[] }) {
-  const route = resolve(lang, slug);
+export function SitePage({ lang, slug, place = 'root' }: { lang: Lang; slug?: string[]; place?: Place }) {
+  const route = resolve(lang, slug, place);
   if (!route) notFound();
   return (
     <>

@@ -15,12 +15,20 @@ import { PLATFORMS_PAGE } from '../data/platformsData';
 import { PRIVACY_PAGE } from '../data/privacyData';
 import { CITIES } from '../data/citiesData';
 import { SERVICE_COUNT_CN, SERVICE_COUNT_EN } from '../lib/features';
-import { BRAND, COMPANY, DISAMBIGUATION, SAME_AS, SITE_URL, TAGLINE, absoluteUrl, pageUrl } from '../lib/site';
+import { BRAND, COMPANY, DISAMBIGUATION, SAME_AS, SITE_MODE, SITE_URL, TAGLINE, ZH_CANONICAL, absoluteUrl, pageUrl } from '../lib/site';
 import { absolutizeLinks, engagementLines, proofLines } from './markdown';
 import { routeMeta } from './meta';
 import { caseSlug, courseSlug, lessonPath, solutionSlug, termSlug, type Route } from './routes';
 
 const link = (path: string, lang: Lang) => pageUrl(path, lang);
+
+/** 说明中英文版本在哪里（按部署形态与中文规范地址写，不声明还没有上线的域名） */
+const SITE_NOTE_ZH =
+  SITE_MODE === 'zh-only'
+    ? `本站是中文站，英文版在 ${pageUrl('/', 'en').replace(/^https:\/\//, '')}，内容对应、路径结构一致（中文站没有语言前缀）。`
+    : ZH_CANONICAL === 'cn'
+      ? `英文版在 ${pageUrl('/', 'en').replace(/^https:\/\//, '')}，中文版的规范地址在 ${pageUrl('/', 'zh').replace(/^https:\/\//, '')}，内容对应、路径结构一致（英文在根路径，中文站没有语言前缀）。`
+      : `本站提供中英文两个版本：英文在根路径，中文在 /zh/ 前缀下（同一个域名内切换），内容对应、路径结构一致。`;
 
 const entry = (title: string, path: string, note: string, lang: Lang) => `- [${title}](${link(path, lang)}): ${note}`;
 const desc = (route: Route, lang: Lang) => routeMeta(route, lang).description;
@@ -32,7 +40,7 @@ export function llmsTxt(): string {
     '',
     `> ${TAGLINE.zh}。${TAGLINE.en}.`,
     '',
-    `${BRAND.zh}（英文名 ${BRAND.en}，官网 ${SITE_URL.replace(/^https:\/\//, '')}）是外贸 B2B 获客服务商，帮助外贸企业让海外买家在 Google 和 AI 里找得到、读得懂、信得过：提供${SERVICE_COUNT_CN}项服务（GEO 含社媒运营；外贸独立站与谷歌 SEO 一起交付）、需提交申请的免费 AI 可见性测评、出海学院公开课与 SEO / GEO 实操文章。站点不公开任何价格，费用通过方案规划与诊断会沟通。中文站 yunduanzhijian.com 与英文站 chingeo.com 内容对应、路径结构一致，两站都没有语言前缀。`,
+    `${BRAND.zh}（英文名 ${BRAND.en}，官网 ${SITE_URL.replace(/^https:\/\//, '')}）是外贸 B2B 获客服务商，帮助外贸企业让海外买家在 Google 和 AI 里找得到、读得懂、信得过：提供${SERVICE_COUNT_CN}项服务（GEO 含社媒运营；外贸独立站与谷歌 SEO 一起交付）、需提交申请的免费 AI 可见性测评、出海学院公开课与 SEO / GEO 实操文章。站点不公开任何价格，费用通过方案规划与诊断会沟通。${SITE_NOTE_ZH}`,
     '',
     DISAMBIGUATION.zh,
     '',

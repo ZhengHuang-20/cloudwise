@@ -3,9 +3,10 @@ import { langHref, localizePath, splitLocale } from '../site/locale';
 import { pick, type Bi, type Lang } from '../lib/i18n';
 
 /**
- * 官网的界面语言（中文 / English）。语言由域名决定：中文站 yunduanzhijian.com、英文站 chingeo.com，各自语言都在根路径，
- * 由 app/(zh) 与 app/(en) 两个根布局分别传入（英文站用 next.config.mjs 的 rewrites 把根路径指到 /en）。文案用 t(zh, en) 取值，结构化数据用 { zh, en } 对象配合 tb() 取值，
- * 站内链接用 path('/services')。后台（登录与客户后台）只有中文。
+ * 官网的界面语言（中文 / English）。双语站 chingeo.com：英文在根路径，中文在 /zh/ 前缀下（同一个域名内切换）；
+ * 仅中文站 yunduanzhijian.com：只有中文，在根路径。语言由 app/(zh) 与 app/(en) 两个根布局分别传入
+ * （英文页面用 next.config.mjs 的 rewrites 把根路径指到 /en）。文案用 t(zh, en) 取值，结构化数据用 { zh, en } 对象配合 tb() 取值，
+ * 站内链接用 path('/services')（中文页面在双语站里会自动带 /zh 前缀）。后台（登录与客户后台）只有中文。
  */
 export type { Lang, Bi } from '../lib/i18n';
 export { pick } from '../lib/i18n';
@@ -19,13 +20,13 @@ interface LanguageValue {
   setLang: (lang: Lang) => void;
   t: (zh: string, en: string) => string;
   tb: (text: Bi) => string;
-  /** 站内路径（两站都不带语言前缀） */
+  /** 站内路径（双语站里的中文页面自动加 /zh 前缀） */
   path: (p: string) => string;
 }
 
 const LanguageContext = createContext<LanguageValue | null>(null);
 
-/** 另一种语言下的当前页面地址（另一个域名的同一页面，保留查询参数与锚点） */
+/** 另一种语言下的当前页面地址（双语站里是同一个域名下的另一种语言路径，保留查询参数与锚点） */
 export const switchLanguageHref = (next: Lang) => {
   const { path } = splitLocale(window.location.pathname);
   return langHref(path, next) + window.location.search + window.location.hash;

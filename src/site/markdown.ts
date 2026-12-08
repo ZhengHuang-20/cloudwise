@@ -19,7 +19,7 @@ import { PRICING_PAGE } from '../data/pricingData';
 import { PRIVACY_PAGE } from '../data/privacyData';
 import { findCity } from '../data/citiesData';
 import { SERVICES, type Engagement, type Proof } from '../data/servicesData';
-import { BILIBILI_VIDEOS, BRAND, COMPANY, DISAMBIGUATION, OFFICIAL_ACCOUNTS, SITE_LANG, SITE_URL, TAGLINE, absoluteUrl, pageUrl } from '../lib/site';
+import { BILIBILI_VIDEOS, BRAND, COMPANY, DISAMBIGUATION, OFFICIAL_ACCOUNTS, SITE_MODE, SITE_URL, TAGLINE, absoluteUrl, pageUrl } from '../lib/site';
 import { routeMeta } from './meta';
 import {
   allRoutes,
@@ -46,7 +46,7 @@ import {
 /** 有 Markdown 版本的页面：可索引的内容页（方案规划是纯交互工具，没有正文） */
 export const hasMarkdown = (route: Route) => isIndexable(route) && route.kind !== 'configurator';
 
-/** Markdown 版本的地址（不带域名），例如 /services/geo.md、/en/index.md */
+/** Markdown 版本的站内路径（不带域名），例如 /services/geo.md、/index.md；双语站里的中文版带 /zh 前缀：/zh/services/geo.md */
 export const markdownPath = (route: Route, lang: Lang) => {
   const path = routePath(route);
   return `${localizePath(path === '/' ? '/index' : path, lang)}.md`;
@@ -57,8 +57,8 @@ export const markdownStaticParams = () =>
   allRoutes()
     .filter(hasMarkdown)
     .flatMap((route) =>
-      // 每个站点只生成自己语言的 Markdown 版本
-      (SITE_LANG === 'en' ? (hasEnglish(route) ? ['en' as const] : []) : ['zh' as const]).map((lang) => ({
+      // 双语站生成两种语言的 Markdown 版本（中文版经 rewrites 对外显示在 /zh/ 前缀下），仅中文站只生成中文版
+      (SITE_MODE === 'bilingual' ? (hasEnglish(route) ? (['en', 'zh'] as const) : []) : (['zh'] as const)).map((lang) => ({
         lang,
         slug: routePath(route).split('/').filter(Boolean),
       }))
@@ -458,7 +458,7 @@ export function pageMarkdown(route: Route, lang: Lang): string | null {
     `- ${t('页面', 'Page')}: ${link(path, lang)}`,
     `- ${t('更新于', 'Updated')}: ${routeModified(route)}`,
     `- ${t('来源', 'Source')}: ${pick(BRAND, lang)}${lang === 'en' ? ` (${BRAND.zh})` : `（${BRAND.en}）`}`,
-    ...(hasEnglish(route) ? [`- ${t('English version', '中文版')}: ${pageUrl(markdownPath(route, other), other)}`] : []),
+    ...(hasEnglish(route) ? [`- ${t('English version', '中文版')}: ${pageUrl(`${path === '/' ? '/index' : path}.md`, other)}`] : []),
     '',
     ...body(route, lang),
     '',

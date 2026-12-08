@@ -12,8 +12,8 @@
  * 推送失败只打日志，不影响部署。
  */
 import nextEnv from '@next/env';
-import { INDEXNOW_KEY, SITE_URL, absoluteUrl } from '../src/lib/site';
-import { allRoutes, hasEnglish, isIndexable, localizePath, routeModified, routePath } from '../src/site/routes';
+import { INDEXNOW_KEY, SITE_MODE, SITE_URL, listsLang, pageUrl } from '../src/lib/site';
+import { allRoutes, hasEnglish, isIndexable, routeModified, routePath } from '../src/site/routes';
 
 nextEnv.loadEnvConfig(process.cwd());
 
@@ -26,9 +26,9 @@ const current = new Map(
     .flatMap((route) => {
       const path = routePath(route);
       const modified = routeModified(route);
-      return (hasEnglish(route) ? (['zh', 'en'] as const) : (['zh'] as const)).map(
-        (lang) => [absoluteUrl(localizePath(path, lang)), modified] as const
-      );
+      // 只推规范地址在本站的页面：双语站推英文页（ZH_CANONICAL=self 时含 /zh/ 中文页），中文站推中文页
+      const langs = (SITE_MODE === 'zh-only' ? ['zh'] : hasEnglish(route) ? ['en', 'zh'] : []) as ('en' | 'zh')[];
+      return langs.filter(listsLang).map((lang) => [pageUrl(path, lang), modified] as const);
     })
 );
 

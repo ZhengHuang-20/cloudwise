@@ -33,7 +33,7 @@ import { join } from 'node:path';
 import sitemapRoute from '../app/sitemap';
 import robotsRoute from '../app/robots';
 import type { Lang } from '../src/lib/i18n';
-import { BRAND, INDEXNOW_KEY, SITE_LANG, SITE_URL, absoluteUrl, pageUrl } from '../src/lib/site';
+import { BRAND, INDEXNOW_KEY, SITE_MODE, SITE_URL, absoluteUrl, listsLang, pageUrl } from '../src/lib/site';
 import { llmsFullTxt, llmsTxt } from '../src/site/llms';
 import { hasMarkdown, markdownPath, pageMarkdown } from '../src/site/markdown';
 import { routeMeta } from '../src/site/meta';
@@ -100,8 +100,10 @@ const graphOf = (schema: unknown): Json[] => {
 };
 const typeOf = (node: Json): string => String(node['@type'] ?? '');
 const today = new Date().toISOString().slice(0, 10);
+// ZH_CANONICAL=cn 时中文页的规范地址在中文站，hreflang / url 指向它也算“自己的站点”
+const SITE_ORIGINS = [...new Set([SITE_URL, new URL(pageUrl('/', 'zh')).origin, new URL(pageUrl('/', 'en')).origin])];
 const isAbsoluteOnSite = (url: string) =>
-  url === SITE_URL || url.startsWith(`${SITE_URL}/`) || url.startsWith(`${SITE_URL}#`);
+  SITE_ORIGINS.some((origin) => url === origin || url.startsWith(`${origin}/`) || url.startsWith(`${origin}#`));
 
 /** 收集 {@id} 这种纯引用节点，用来验证引用目标真的存在于同一个 @graph 里 */
 const collectRefs = (value: unknown, out: string[] = []): string[] => {
@@ -208,11 +210,13 @@ interface Page {
 
 const pages: Page[] = allRoutes().flatMap((route) => {
   const path = routePath(route);
-  // 双域名：每个部署只有自己语言的页面（中文站 / 英文站，见 SITE_LANG）；后台只在中文布局，英文站不审
-  const langs = (hasEnglish(route) ? LANGS : (['zh'] as Lang[])).filter((lang) => lang === SITE_LANG);
+  // 双语站（chingeo.com）：有英文版的页面英文 + /zh/ 中文；仅中文站（yunduanzhijian.com）：全部中文页（含后台）。双语站不审后台
+  const langs: Lang[] = SITE_MODE === 'zh-only' ? ['zh'] : hasEnglish(route) ? LANGS : [];
   return langs.map((lang) => ({ route, kind: route.kind, path, lang, url: pageUrl(path, lang) }));
 });
 const indexable = pages.filter((page) => isIndexable(page.route));
+/** 规范地址在本站、需要出现在 sitemap 与 llms.txt 里的页面（ZH_CANONICAL=cn 时 /zh/ 页的规范地址在中文站，不列） */
+const listed = indexable.filter((page) => listsLang(page.lang));
 
 // ---------------------------------------------------------------------------
 // 1. 路由表自洽
@@ -392,7 +396,7 @@ function checkSitemap() {
       videos?: unknown;
     }[]
   );
-  const expected = new Map(indexable.map((page) => [page.url, page]));
+  const expected = new Map(listed.map((page) => [page.url, page]));
   const seen = new Set<string>();
 
   for (const entry of entries) {
@@ -536,7 +540,7 @@ function checkLlms() {
   const text = llmsTxt();
   const links = new Set([...text.matchAll(linkPattern)].map((match) => match[1]));
 
-  for (const page of indexable) {
+  for (const page of listed) {
     const kinds = page.lang === 'zh' ? LLMS_ZH_KINDS : LLMS_EN_KINDS;
     if (!kinds.includes(page.kind)) continue;
     if (links.has(page.url)) continue;
@@ -549,7 +553,7 @@ function checkLlms() {
     }
   }
 
-  for (const lang of LANGS) {
+  for (const lang of LANGS.filter((l) => SITE_MODE === 'bilingual' || l === 'zh')) {
     const full = llmsFullTxt(lang);
     if (full.length < 5000) error('llms-full/too-short', `llms-full.txt（${lang}）只有 ${full.length} 字符`);
     const relative = relativeLinks(full);
@@ -630,7 +634,7 @@ async function checkLive(base: string) {
   if (sitemapXml) {
     if (!sitemapXml.ok) error('live/sitemap-status', `/sitemap.xml 返回 ${sitemapXml.status}`);
     const locs = [...sitemapXml.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].trim());
-    const generated = new Set(indexable.map((page) => page.url));
+    const generated = new Set(listed.map((page) => page.url));
     const missing = [...generated].filter((url) => !locs.includes(url));
     const extra = locs.filter((url) => !generated.has(url));
     if (missing.length) error('live/sitemap-missing', `线上 sitemap 缺 ${missing.length} 条，例如 ${missing[0]}`);
@@ -805,7 +809,7 @@ function gscSample(): Page[] {
   const wanted: Route['kind'][] = ['home', 'service', 'insight', 'term', 'lesson'];
   const picked: Page[] = [];
   for (const kind of wanted) {
-    const page = indexable.find((item) => item.kind === kind && item.lang === 'zh');
+    const page = listed.find((item) => item.kind === kind);
     if (page) picked.push(page);
   }
   return picked;
@@ -868,7 +872,7 @@ async function checkGsc() {
     const web = ours.contents?.find((content) => content.type === 'web');
     const submitted = Number(web?.submitted ?? 0);
     const indexed = Number(web?.indexed ?? 0);
-    const expectedCount = indexable.length;
+    const expectedCount = listed.length;
     if (submitted > 0 && submitted !== expectedCount) {
       warn('gsc/sitemap-count', `sitemap 提交 ${submitted} 条，代码侧可索引 ${expectedCount} 页（上一次构建或已过期缓存？）`);
     }

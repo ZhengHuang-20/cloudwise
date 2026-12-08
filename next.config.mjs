@@ -11,14 +11,16 @@ const isPreview = process.env.VERCEL_ENV === 'preview';
 // 正式域名（与 src/lib/site.ts 的 SITE_URL 同口径；next.config 不能 import TS 模块，这里直接读环境变量）
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://chingeo.com').replace(/\/+$/, '');
 
-// 双域名：同一份代码部署两处，中文站 yunduanzhijian.com（中文在根路径）与英文站 chingeo.com（英文在根路径）。
-// 与 src/lib/site.ts 的 SITE_LANG / LANG_ORIGIN 同口径（next.config 不能 import TS 模块）
+// 双域名：同一份代码部署两处。英文站 chingeo.com 是双语站（英文在根路径，中文在 /zh/ 前缀下，同一个域名内切换），
+// 中文站 yunduanzhijian.com 仅中文（中文在根路径）。
+// 与 src/lib/site.ts 的 SITE_LANG / SITE_MODE / LANG_ORIGIN 同口径（next.config 不能 import TS 模块）
 const LANG_ORIGIN = { zh: 'https://yunduanzhijian.com', en: 'https://chingeo.com' };
 const SITE_LANG = ['zh', 'en'].includes(process.env.NEXT_PUBLIC_SITE_LANG ?? '')
   ? process.env.NEXT_PUBLIC_SITE_LANG
   : SITE_URL === LANG_ORIGIN.zh || SITE_URL === 'https://www.yunduanzhijian.com'
     ? 'zh'
     : 'en';
+const BILINGUAL = SITE_LANG === 'en';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -80,12 +82,20 @@ const nextConfig = {
       destination: SITE_LANG === 'en' ? '/:path*' : `${LANG_ORIGIN.en}/:path*`,
       permanent: true,
     };
+    // 仅中文站没有 /zh/ 前缀（中文本来就在根路径）：chingeo.com/zh/... 的习惯地址在这里跳到根路径的同一页面（含 .md）
+    const zhPrefixOnZhOnly = BILINGUAL
+      ? []
+      : [
+          { source: '/zh', destination: '/', permanent: true },
+          { source: '/zh/:path*', destination: '/:path*', permanent: true },
+        ];
     // /index 会被 Next 当成首页渲染（带指回首页的 canonical），这里直接 308 到首页，避免出现重复 URL
     const indexAlias = [{ source: '/index', destination: '/', permanent: true }];
     return [
       wwwToApex,
       ...indexAlias,
       enPrefix,
+      ...zhPrefixOnZhOnly,
       ...seoWebsite,
       ...retired,
       ...retiredInsights,
@@ -93,6 +103,13 @@ const nextConfig = {
   },
   async rewrites() {
     return [
+      // 双语站的中文页面在 /zh/ 前缀下：它们的 Markdown 版本要先于下面的通配规则匹配
+      ...(BILINGUAL
+        ? [
+            { source: '/zh/index.md', destination: '/md-pages/zh' },
+            { source: '/zh/:path*.md', destination: '/md-pages/zh/:path*' },
+          ]
+        : []),
       { source: '/index.md', destination: `/md-pages/${SITE_LANG}` },
       { source: '/:path*.md', destination: `/md-pages/${SITE_LANG}/:path*` },
       // 英文站：英文页面物理上在 app/(en)/en 下，对外在根路径。后台（/login、/console）、接口、分享图与静态文件不改写
@@ -100,7 +117,8 @@ const nextConfig = {
       ...(SITE_LANG === 'en'
         ? [
             { source: '/', destination: '/en' },
-            { source: '/:path((?!login|console|api|og|md-pages|_next).*)', destination: '/en/:path' },
+            // /zh/ 前缀是中文页面（app/(zh)/zh），不能被改写成英文
+            { source: '/:path((?!login|console|api|og|md-pages|_next|zh$|zh/).*)', destination: '/en/:path' },
           ]
         : []),
     ];
