@@ -37,7 +37,7 @@
 
 | 词 | 承接页面 | 状态 |
 |---|---|---|
-| AI search traffic drop / SEO 流量被 AI 截流 | `/insights/search-console-ai-clicks`、`/insights/google-ai-overviews-b2b`、`/glossary/zero-click` | 已覆盖 |
+| AI search traffic drop / SEO 流量被 AI 截流 | `/insights/google-ai-overviews-b2b`（`/insights/search-console-ai-clicks` 已于 2026-12-08 下架）、`/glossary/zero-click` | 已覆盖 |
 | fix AI brand hallucination / wrong brand info in ChatGPT / AI 胡说、张冠李戴 | `/insights/ai-answer-accuracy` | 已覆盖 |
 | increase brand mentions in AI / AI 提及率 | `/insights/how-to-measure-geo-results`、`/glossary/ai-visibility` | 已覆盖 |
 | improve AI share of voice / AI 声量份额 | `/glossary/ai-share-of-voice` | **本次新增**：定义、算法、与 Bing 引用份额 / Search Console 展示份额的口径区别 |
