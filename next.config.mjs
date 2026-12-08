@@ -53,6 +53,14 @@ const nextConfig = {
       ['/glossary/fde', '/glossary'],
       ['/glossary/fde.md', '/glossary.md'],
     ].map(([source, destination]) => ({ source, destination, permanent: true }));
+    // 2026-12 下架的同行向文章（读者主要是同行与开发者，不是采购方）：已被收录的旧地址永久跳转到文章列表，不留 404。
+    // 中英文站路径相同，同一条规则两边都生效；.md 版本也要跟着跳（rewrites 会把 *.md 交给 md-pages 渲染，旧地址会变 404）。
+    const retiredInsights = ['ai-crawler-logs', 'llms-txt-guide', 'search-console-ai-clicks']
+      .flatMap((slug) => [
+        [`/insights/${slug}`, '/insights'],
+        [`/insights/${slug}.md`, '/insights.md'],
+      ])
+      .map(([source, destination]) => ({ source, destination, permanent: true }));
     // 域级规范化：www 与裸域曾并存，导致权重分散、搜索引擎在两组主机名间来回切换。
     // 全站 301 把 www.<本站域名> 永久收敛到裸域（chingeo.com 或 yunduanzhijian.com），与每页的自指向 canonical 同口径。
     // has.host 用正则匹配主机名；预览部署的 host 不含 www.chingeo.com，不受影响。
@@ -80,6 +88,7 @@ const nextConfig = {
       enPrefix,
       ...seoWebsite,
       ...retired,
+      ...retiredInsights,
     ];
   },
   async rewrites() {

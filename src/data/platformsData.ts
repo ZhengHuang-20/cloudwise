@@ -81,7 +81,7 @@ Perplexity 的回答会列出引用的网页，这让它成为观察「AI 在你
 
 ### Google AI 概览与 AI 模式：没有单独的「AI 优化」，先把 SEO 做对
 
-Google 的口径很明确：AI 概览与 AI 模式基于现有的搜索排名系统，页面能被索引、能显示摘要即可参与，不需要特殊的结构化数据；同一份优化指南还写明可以忽略内容切块、llms.txt 这类文件和不真实的提及。效果看 Search Console 的生成式 AI 报告，报告怎么读见 [Search Console 公布 AI 搜索点击数](/insights/search-console-ai-clicks)与 [Google AI 概览引用哪些网页](/insights/google-ai-overviews-b2b)。
+Google 的口径很明确：AI 概览与 AI 模式基于现有的搜索排名系统，页面能被索引、能显示摘要即可参与，不需要特殊的结构化数据；同一份优化指南还写明可以忽略内容切块、llms.txt 这类文件和不真实的提及。效果看 Search Console 的生成式 AI 报告；Google AI 概览会引用哪些网页，见 [Google AI 概览引用哪些网页](/insights/google-ai-overviews-b2b)。
 
 ### Gemini：先被 Google 收录，再决定 Google-Extended
 
@@ -164,7 +164,7 @@ Perplexity lists the pages it cites, which makes it a window onto who AI cites i
 
 ### Google AI Overviews and AI Mode: there is no separate "AI optimization", get SEO right first
 
-Google is explicit: AI Overviews and AI Mode are built on existing Search ranking systems, a page that can be indexed and shown with a snippet is eligible, and no special structured data is needed. The same guide says you can ignore content chunking, files such as llms.txt and inauthentic mentions. Measure results in the Search Console generative AI report; see [Search Console now reports AI search clicks](/insights/search-console-ai-clicks) and [which pages Google AI Overviews cite](/insights/google-ai-overviews-b2b).
+Google is explicit: AI Overviews and AI Mode are built on existing Search ranking systems, a page that can be indexed and shown with a snippet is eligible, and no special structured data is needed. The same guide says you can ignore content chunking, files such as llms.txt and inauthentic mentions. Measure results in the Search Console generative AI report; for which pages Google AI Overviews cite, see [which pages Google AI Overviews cite](/insights/google-ai-overviews-b2b).
 
 ### Gemini: be indexed by Google, then decide on Google-Extended
 
