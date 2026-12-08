@@ -1,11 +1,12 @@
 import type { MetadataRoute } from 'next';
 import { courseList } from '../src/data/coursesData';
 import { VIDEO_META, videoPoster } from '../src/data/videoMeta';
-import { SITE_LANG, absoluteUrl, pageUrl } from '../src/lib/site';
+import { absoluteUrl, listsLang, pageUrl } from '../src/lib/site';
 import { allRoutes, findLesson, hasEnglish, isIndexable, routeModified, routePath, type Route } from '../src/site/routes';
 
 /**
- * sitemap.xml：当前站点语言的全部可索引页面（中文站列中文页，英文站列英文页），带指向另一个域名的 hreflang 互指；课时页附带视频信息。
+ * sitemap.xml：规范地址在本站的全部可索引页面（双语站 chingeo.com 列英文页，以及中文规范地址仍在本站时（ZH_CANONICAL=self）的 /zh/ 中文页；
+ * 仅中文站 yunduanzhijian.com 列中文页），带 hreflang 互指；课时页附带视频信息。
  *
  * lastmod 是这里唯一起作用的“新鲜度”字段：取 routeModified（文章取 updatedAt，其他页面按类别取
  * src/lib/site.ts 的 PAGE_UPDATED），只在正文有实质改动时变化。Google 与 Bing 都只在 lastmod 持续准确时
@@ -47,8 +48,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
             'x-default': pageUrl(path, 'en'),
           }
         : undefined;
-      // 每个站点的 sitemap 只列自己语言的页面（另一种语言的页面在另一个域名的 sitemap 里），hreflang 互相指向
-      const langs = SITE_LANG === 'en' ? (hasEnglish(route) ? (['en'] as const) : []) : (['zh'] as const);
+      // sitemap 只列规范地址在本站的页面（规范地址在另一个域名的页面列在那个域名的 sitemap 里），hreflang 互相指向
+      const langs = (['en', 'zh'] as const).filter((lang) => listsLang(lang) && (lang === 'zh' || hasEnglish(route)));
       return langs.map((lang) => ({
         url: pageUrl(path, lang),
         lastModified: routeModified(route),

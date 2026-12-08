@@ -6,14 +6,14 @@ import { clientIP, json, readJSON, route, str } from '../http';
 import { limits } from '../ratelimit';
 import { systemKnowledge } from '../knowledge';
 import { SERVICE_COUNT_CN, SERVICE_COUNT_EN } from '../../lib/features';
-import { LANG_ORIGIN } from '../../lib/site';
+import { pageUrl } from '../../lib/site';
 import { CONTACTS } from '../../data/contactsData';
 
 const orDefault = (s: string, def: string) => (s ? s : def);
 
-/** 回答里提到的站内页面：中文回答指向中文站，英文回答指向英文站（双域名，见 src/lib/site.ts 的 LANG_ORIGIN） */
-const ZH = LANG_ORIGIN.zh.replace(/^https:\/\//, '');
-const EN = LANG_ORIGIN.en.replace(/^https:\/\//, '');
+/** 回答里提到的站内页面：中文回答指向中文版（规范地址见 src/lib/site.ts 的 pageUrl），英文回答指向英文站 */
+const ZH = pageUrl('/', 'zh').replace(/^https:\/\//, '');
+const EN = pageUrl('/', 'en').replace(/^https:\/\//, '');
 
 /** 模型输出是合法的 JSON 对象时原样透传，保留模型返回的全部字段 */
 function asJSONObject(text: string): string | null {

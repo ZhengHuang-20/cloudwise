@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { splitLocale } from '../site/locale';
 import { ChevronDown, ChevronRight, Menu, User, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useLang } from '../context/LanguageContext';
@@ -181,8 +182,8 @@ export const Header: React.FC<HeaderProps> = ({ openBookingModal, openMySpaceMod
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { user } = useAuth();
   const { t, tb, path } = useLang();
-  // 英文站的页面物理上在 /en 下，按不带前缀的地址判断当前页
-  const pathname = (usePathname() ?? '/').replace(/^\/en(?=\/|$)/, '') || '/';
+  // 按不带语言前缀的地址判断当前页（双语站里中文页面在 /zh/ 前缀下）
+  const pathname = splitLocale(usePathname() ?? '/').path;
 
   useEffect(() => {
     if (!isMenuOpen) return;

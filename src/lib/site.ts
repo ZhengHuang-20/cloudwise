@@ -7,11 +7,11 @@
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://chingeo.com').replace(/\/+$/, '');
 
 /**
- * 双域名：同一份代码部署两处，各管一种语言。
- * - 中文站 yunduanzhijian.com（阿里云，国内访问与 ICP 备案）：中文在根路径；
- * - 英文站 chingeo.com（Vercel）：英文在根路径。
- * 两站路径结构一致，互为另一种语言的 hreflang 版本；每种语言只有一个规范地址（canonical）。
- * 当前部署是哪一种由 SITE_LANG 决定：NEXT_PUBLIC_SITE_LANG 优先，否则看 SITE_URL 是不是中文站域名。
+ * 双域名、同一份代码部署两处：
+ * - 英文站 chingeo.com（Vercel，双语站）：英文在根路径、默认语言；访客点「中文」留在同一个域名，进入 /zh/ 前缀下的中文页面；
+ * - 中文站 yunduanzhijian.com（阿里云，国内访问与 ICP 备案，仅中文站）：只有中文，在根路径，不显示语言切换。
+ * 当前部署是哪一种由 SITE_LANG（根路径的语言）决定：NEXT_PUBLIC_SITE_LANG 优先，否则看 SITE_URL 是不是中文站域名。
+ * SITE_LANG 为 en 时是双语站（SITE_MODE = bilingual），为 zh 时是仅中文站（SITE_MODE = zh-only）。
  */
 export const LANG_ORIGIN = { zh: 'https://yunduanzhijian.com', en: 'https://chingeo.com' } as const;
 
@@ -21,8 +21,39 @@ export const SITE_LANG: 'zh' | 'en' = (() => {
   return SITE_URL === LANG_ORIGIN.zh || SITE_URL === 'https://www.yunduanzhijian.com' ? 'zh' : 'en';
 })();
 
-/** 某种语言版本页面的完整地址：语言所属域名 + 路径（两站路径结构一致，中英文都不带语言前缀）。跨站引用（hreflang、语言切换、llms.txt）用它 */
-export const pageUrl = (path: string, lang: 'zh' | 'en') => `${LANG_ORIGIN[lang]}${path === '/' ? '' : path}`;
+export type SiteMode = 'bilingual' | 'zh-only';
+export const SITE_MODE: SiteMode = SITE_LANG === 'en' ? 'bilingual' : 'zh-only';
+
+/** 双语站里中文页面的路径前缀（英文在根路径，没有前缀） */
+export const ZH_PREFIX = '/zh';
+
+/**
+ * 中文页面的规范地址放在哪里（只影响双语站 chingeo.com；仅中文站的中文页面永远以自己为规范地址）：
+ * - self（默认）：中文站 yunduanzhijian.com 还没有上线（备案未完成）时，chingeo.com/zh/ 是中文的唯一线上版本，
+ *   它自己就是规范地址，可以被收录，hreflang 互指指向它；
+ * - cn：yunduanzhijian.com 上线后，把 chingeo.com 部署的 NEXT_PUBLIC_ZH_CANONICAL 设为 cn 并重新部署，
+ *   中文的规范地址统一指向国内域名，chingeo.com/zh/ 只是给访客切换用的页面（canonical 指向国内域名，不进 sitemap 与 llms.txt），避免重复内容。
+ */
+export const ZH_CANONICAL: 'self' | 'cn' = process.env.NEXT_PUBLIC_ZH_CANONICAL === 'cn' ? 'cn' : 'self';
+
+/** 某种语言版本的规范地址的前缀部分（域名 + 路径前缀，不带结尾斜杠） */
+const pageBase = (lang: 'zh' | 'en') => {
+  if (lang === 'en') return LANG_ORIGIN.en;
+  return SITE_MODE === 'zh-only' || ZH_CANONICAL === 'cn' ? LANG_ORIGIN.zh : `${LANG_ORIGIN.en}${ZH_PREFIX}`;
+};
+
+/**
+ * 某种语言版本页面的规范地址（完整地址）。hreflang、canonical、JSON-LD、llms.txt、RSS 用它；
+ * 站内链接用 localizePath（相对路径），语言切换用 langHref。
+ */
+export const pageUrl = (path: string, lang: 'zh' | 'en') => `${pageBase(lang)}${path === '/' ? '' : path}`;
+
+/**
+ * 本部署的 sitemap、llms.txt 要不要列出某种语言的页面（只列规范地址在本站的语言）：
+ * 双语站列英文；中文只在 ZH_CANONICAL=self 时列。仅中文站只列中文。
+ */
+export const listsLang = (lang: 'zh' | 'en') =>
+  SITE_MODE === 'zh-only' ? lang === 'zh' : lang === 'en' || ZH_CANONICAL === 'self';
 
 /**
  * ICP 备案号：只有配置了 NEXT_PUBLIC_ICP_RECORD（如「粤ICP备XXXXXXXX号-1」，以管局下发的为准）才在页脚显示，

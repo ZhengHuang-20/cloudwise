@@ -1,23 +1,24 @@
 /**
- * 「GEO 洞察」的 RSS 订阅：/feed.xml（中文站是中文，英文站是英文），构建时生成。
+ * 「GEO 洞察」的 RSS 订阅：/feed.xml（英文站是英文，中文站是中文），双语站的中文版在 /zh/feed.xml，构建时生成。
  * 阅读器、Bing 与部分 AI 抓取方用它发现新文章；条目带开头的直接回答。
  */
 import type { Lang } from '../lib/i18n';
 import { AUTHORS } from '../data/authors';
 import { INSIGHTS, INSIGHT_TOPIC_LABEL } from '../data/insights';
 import { BRAND, pageUrl } from '../lib/site';
+import { localizePath } from './locale';
 import { routeMeta } from './meta';
 
 const esc = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** YYYY-MM-DD（北京时间）→ RFC 822 */
 const rfc822 = (date: string) => new Date(`${date}T00:00:00+08:00`).toUTCString();
 
-/** 两个站点的 RSS 都在 /feed.xml（中文站是中文，英文站是英文） */
-export const feedPath = (_lang?: Lang) => '/feed.xml';
+/** RSS 的站内路径：根路径的 /feed.xml 是该部署默认语言的（英文站是英文，中文站是中文）；双语站里的中文版是 /zh/feed.xml */
+export const feedPath = (lang?: Lang) => localizePath('/feed.xml', lang);
 
 export function insightsFeed(lang: Lang): string {
   const meta = routeMeta({ kind: 'insights' }, lang);
-  const self = pageUrl(feedPath(lang), lang);
+  const self = pageUrl('/feed.xml', lang);
   const latest = INSIGHTS.reduce((max, i) => (i.updatedAt > max ? i.updatedAt : max), INSIGHTS[0]?.updatedAt ?? '2026-01-01');
   const items = INSIGHTS.map((i) => {
     const url = pageUrl(`/insights/${i.slug}`, lang);
