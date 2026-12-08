@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Analytics } from '@vercel/analytics/next';
 import type { Lang } from '../lib/i18n';
-import { ANALYTICS_SITE_KEY, BRAND, SITE_URL } from '../lib/site';
+import { ANALYTICS_SITE_KEY, BRAND, SITE_LANG, SITE_URL } from '../lib/site';
 import { SiteShell } from './SiteShell';
 import { Clarity } from './Clarity';
 import '../index.css';
@@ -11,12 +11,14 @@ import '../index.css';
  * 两种语言各有自己的 <html lang>，切换语言是整页跳转。
  */
 
-// 站长平台的验证码：在 Vercel 环境变量里配置，改了要重新部署
+// 站长平台的验证码：环境变量优先，改了要重新部署。
+// 百度验证码是中文站专属：默认只在 yunduanzhijian.com（SITE_LANG=zh）输出，Vercel 上的英文站不受影响。
 const env = (name: string) => process.env[name] || undefined;
+const baiduVerification = env('BAIDU_SITE_VERIFICATION') || (SITE_LANG === 'zh' ? 'codeva-YEOQKwZQHg' : undefined);
 const verificationOther = Object.fromEntries(
   [
     ['msvalidate.01', env('BING_SITE_VERIFICATION')],
-    ['baidu-site-verification', env('BAIDU_SITE_VERIFICATION')],
+    ['baidu-site-verification', baiduVerification],
     ['bytedance-verification-code', env('TOUTIAO_SITE_VERIFICATION')],
     ['360-site-verification', env('SO360_SITE_VERIFICATION')],
     ['sogou_site_verification', env('SOGOU_SITE_VERIFICATION')],
