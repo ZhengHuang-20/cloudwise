@@ -24,7 +24,7 @@ export const PROVIDERS_PAGE: ProvidersPageContent = {
     },
     description: {
       zh: '选 GEO 服务商别只看榜单和承诺：从方法论与验收口径、证据链、是否承诺排名、资产归属、可复测基线、第三方来源六条标准逐项核对，并说明我们自己的做法。',
-      en: 'How to choose a GEO agency: check method and acceptance criteria, verifiable evidence, result guarantees, asset ownership, a re-testable baseline and third-party sources.',
+      en: 'How to choose a GEO agency: check method and acceptance criteria, evidence, result guarantees, asset ownership, a re-testable baseline and third-party sources.',
     },
   },
   h1: {

@@ -10,7 +10,6 @@ import { SERVICES } from '../data/servicesData';
 import { glossaryList } from '../data/glossaryData';
 import { courseList } from '../data/coursesData';
 import { caseList, solutionList } from '../data/caseStudiesData';
-import { SERVICE_IDENTITY } from '../components/ui/serviceIdentity';
 import { AUTHORS } from '../data/authors';
 import { caseSlug, lessonPath, solutionSlug, termSlug } from '../site/links';
 import type { InsightPage } from '../site/pageData';
@@ -29,6 +28,8 @@ export const InsightView: React.FC<{ insight: InsightPage }> = ({ insight }) => 
     .flatMap((c) => c.modules.flatMap((m) => m.lessons))
     .filter((lesson) => insight.relatedLessons.includes(lesson.id));
   const solutions = solutionList(lang).filter((s) => insight.relatedSolutions.includes(solutionSlug(s.id)));
+  // 延伸阅读的顺序按离成交的远近：服务 → 行业方案 → 案例 → 术语 → 课程。服务的锚文本用服务页的完整标题
+  // （「出海 GEO 服务：让 AI 引用你的资料」），比只写服务名更能说明链接指向的是什么。
   // 标杆案例内链：让「洞察 → 案例 → 免费测评」形成三跳路径，锚文本用真实结果口径，缩短点击深度
   const cases = caseList(lang);
 
@@ -77,22 +78,10 @@ export const InsightView: React.FC<{ insight: InsightPage }> = ({ insight }) => 
               {t('延伸阅读', 'Further reading')}
             </h2>
             <ul className="mt-5 space-y-3 text-body">
-              {cases.map((c) => (
-                <li key={c.id}>
-                  <Link href={path(`/cases/${caseSlug(c.id)}`)} className="link">
-                    {t('案例：', 'Case: ')}
-                    {c.clientName}
-                    {t(' — ', ' — ')}
-                    {c.results.directOutcome}
-                    <ChevronRight />
-                  </Link>
-                </li>
-              ))}
               {services.map((svc) => (
                 <li key={svc.slug}>
                   <Link href={path(`/services/${svc.slug}`)} className="link">
-                    {t('服务：', 'Service: ')}
-                    {t(SERVICE_IDENTITY[svc.key].name, SERVICE_IDENTITY[svc.key].nameEn)}
+                    {tb(svc.title)}
                     <ChevronRight />
                   </Link>
                 </li>
@@ -102,6 +91,17 @@ export const InsightView: React.FC<{ insight: InsightPage }> = ({ insight }) => 
                   <Link href={path(`/solutions/${solutionSlug(solution.id)}`)} className="link">
                     {t('行业方案：', 'Industry plan: ')}
                     {solution.name}
+                    <ChevronRight />
+                  </Link>
+                </li>
+              ))}
+              {cases.map((c) => (
+                <li key={c.id}>
+                  <Link href={path(`/cases/${caseSlug(c.id)}`)} className="link">
+                    {t('案例：', 'Case: ')}
+                    {c.clientName}
+                    {t(' — ', ' — ')}
+                    {c.results.directOutcome}
                     <ChevronRight />
                   </Link>
                 </li>

@@ -13,7 +13,7 @@ import { courseList } from '../data/coursesData';
 import { glossaryList } from '../data/glossaryData';
 import { zhJoin } from '../lib/i18n';
 import { splitSections } from '../lib/markdown';
-import { courseCodeForLesson, courseSlug, findService, termSlug } from '../site/links';
+import { courseSlug, findService, serviceForTerm, termSlug } from '../site/links';
 import type { InsightSummary } from '../site/pageData';
 import { useSite } from '../site/SiteContext';
 
@@ -35,10 +35,8 @@ export const ServiceDetailView: React.FC<{ slug: string; insights?: InsightSumma
 
   const codes: string[] = [svc.code, ...(svc.extraCourseCodes ?? [])];
   const courses = courseList(lang).filter((c) => codes.includes(c.code));
-  // 术语按「相关课时」归到课程，课程与服务一一对应（课程 C ↔ 服务 C）
-  const terms = glossaryList(lang).filter((term) =>
-    term.relatedLessonId ? codes.includes(courseCodeForLesson(term.relatedLessonId)) : false
-  );
+  // 术语按「相关课时」归到课程、没有课时的按分类归到服务（links.ts 的 serviceForTerm，与术语页同一口径）
+  const terms = glossaryList(lang).filter((term) => serviceForTerm(term)?.slug === svc.slug);
   const sections = svc.guide ? splitSections(tb(svc.guide)) : [];
 
   // 外贸独立站与谷歌 SEO 一起交付：写明，并链到另一页

@@ -23,7 +23,7 @@ export const PRICING_PAGE: PricingPageContent = {
     },
     description: {
       zh: 'GEO 优化多少钱没有统一报价：费用取决于目标市场、产品线与官网现状。本文说明两种合作方式、费用构成、钱该花在哪、不该花在哪，以及怎么验收；站内不公开价格。',
-      en: 'GEO pricing is not a fixed quote: it depends on target markets, product lines and site readiness. How the two models work, where budget helps, and how acceptance works.',
+      en: 'GEO has no fixed quote: cost depends on target markets, product lines and site readiness. Here is how the two payment models work and where budget helps most.',
     },
   },
   h1: {

@@ -77,6 +77,9 @@ const nextConfig = {
     };
     // 两个站点的语言都在根路径，不再有 /en 前缀：英文站把旧的 /en/... 永久跳到根路径（保住已收录英文页的权重），
     // 中文站上的 /en/... 跳到英文站同一路径（.md 版本也走同一条规则）
+    // /en 本身（旧的英文首页，曾被收录）单独写一条：通配规则在 path 为空时，next start（自托管、本地）会把
+    // 目标拼成空字符串，返回 Location 为空的 308；Vercel 的路由层虽然会补成 /，但不能依赖平台差异
+    const enRoot = { source: '/en', destination: SITE_LANG === 'en' ? '/' : `${LANG_ORIGIN.en}/`, permanent: true };
     const enPrefix = {
       source: '/en/:path*',
       destination: SITE_LANG === 'en' ? '/:path*' : `${LANG_ORIGIN.en}/:path*`,
@@ -94,6 +97,7 @@ const nextConfig = {
     return [
       wwwToApex,
       ...indexAlias,
+      enRoot,
       enPrefix,
       ...zhPrefixOnZhOnly,
       ...seoWebsite,

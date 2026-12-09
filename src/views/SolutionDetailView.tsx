@@ -6,17 +6,28 @@ import { useLang } from '../context/LanguageContext';
 import { PageHeader } from '../components/ui/PageHeader';
 import { FaqList } from '../components/FaqList';
 import { Markdown } from '../components/Markdown';
-import { caseSlug, findSolution } from '../site/links';
+import { SERVICES } from '../data/servicesData';
+import { caseSlug, findSolution, solutionSlug } from '../site/links';
+import type { InsightSummary } from '../site/pageData';
 import { useSite } from '../site/SiteContext';
 import { splitName } from './CasesView';
 
+/**
+ * 行业方案由哪些服务交付：GEO 是方案的主体，方案里「官网要放哪些可核验的证据」由外贸独立站承接
+ * （与谷歌 SEO 一起交付，服务页里写明并互链）。顺序即展示顺序。
+ */
+const DELIVERED_BY = ['geo', 'website'];
+
 /** 行业方案详情页 /solutions/<slug> */
-export const SolutionDetailView: React.FC<{ slug: string }> = ({ slug }) => {
-  const { t, lang, path } = useLang();
+export const SolutionDetailView: React.FC<{ slug: string; insights?: InsightSummary[] }> = ({ slug, insights = [] }) => {
+  const { t, tb, lang, path } = useLang();
   const { openBooking } = useSite();
   const id = findSolution(slug)!.id;
-  const sol = solutionList(lang).find((s) => s.id === id)!;
+  const solutions = solutionList(lang);
+  const sol = solutions.find((s) => s.id === id)!;
+  const others = solutions.filter((s) => s.id !== id);
   const relatedCase = caseList(lang).find((c) => c.id === sol.relatedCaseId);
+  const services = DELIVERED_BY.map((key) => SERVICES.find((svc) => svc.slug === key)).filter((svc) => svc !== undefined);
 
   return (
     <div>
@@ -111,11 +122,83 @@ export const SolutionDetailView: React.FC<{ slug: string }> = ({ slug }) => {
           </Link>
         )}
 
+        {/* 继续了解：方案由哪些服务交付、费用怎么算、对应的行业文章与其他行业方案。
+            行业方案是离成交最近的页面之一，这里把它和服务页、费用页、行业文章连起来，不让它成为只进不出的孤页 */}
+        <section className="tile" aria-labelledby="sol-more">
+          <h2 id="sol-more" className="text-title-2">
+            {t('继续了解', 'Learn more')}
+          </h2>
+          <div className="mt-6 space-y-10">
+            <div>
+              <h3 className="text-caption font-semibold text-label-secondary">{t('交付这套方案的服务', 'Services that deliver this plan')}</h3>
+              <ul className="mt-3 space-y-3 text-body">
+                {services.map((svc) => (
+                  <li key={svc.slug}>
+                    <Link href={path(`/services/${svc.slug}`)} className="link">
+                      {tb(svc.title)}
+                      <ChevronRight />
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link href={path('/geo-pricing')} className="link">
+                    {t('GEO 费用与合作方式：按服务付费或按线索付费', 'GEO cost and how we work: pay per service or pay per lead')}
+                    <ChevronRight />
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            {insights.length > 0 && (
+              <div>
+                <h3 className="text-caption font-semibold text-label-secondary">{t('相关文章', 'Related articles')}</h3>
+                <ul className="mt-3 divide-y divide-separator border-y border-separator">
+                  {insights.map((item) => (
+                    <li key={item.slug}>
+                      <Link href={path(`/insights/${item.slug}`)} className="group flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-6">
+                        <time dateTime={item.publishedAt} className="shrink-0 text-caption text-label-secondary tabular-nums">
+                          {item.publishedAt}
+                        </time>
+                        <span className="text-body transition-colors group-hover:text-link">{item.title}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div>
+              <h3 className="text-caption font-semibold text-label-secondary">{t('其他行业方案', 'Other industry plans')}</h3>
+              <ul className="mt-3 grid gap-x-8 gap-y-3 text-body sm:grid-cols-2">
+                {others.map((other) => (
+                  <li key={other.id}>
+                    <Link href={path(`/solutions/${solutionSlug(other.id)}`)} className="link">
+                      {other.name}
+                      <ChevronRight />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
         <section className="pt-[clamp(3.5rem,2rem+4vw,6rem)] text-center">
           <h2 className="text-headline">{t('同行业，聊聊你的情况', 'Same industry? Tell us about your situation')}</h2>
-          <button type="button" onClick={openBooking} className="btn btn-primary btn-lg mt-9">
-            {t('预约诊断会', 'Book a diagnosis call')}
-          </button>
+          <p className="mx-auto mt-4 max-w-xl text-body text-label-secondary">
+            {t(
+              '想先看看 AI 现在怎么介绍你，可以申请免费的 AI 可见性测评，由顾问完成后交付报告。',
+              'To see how AI describes you today first, apply for the free AI visibility audit; our team runs it and delivers the report.'
+            )}
+          </p>
+          <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <button type="button" onClick={openBooking} className="btn btn-primary btn-lg">
+              {t('预约诊断会', 'Book a diagnosis call')}
+            </button>
+            <Link href={path('/audit')} className="btn btn-secondary btn-lg">
+              {t('申请免费测评', 'Apply for the audit')}
+            </Link>
+          </div>
         </section>
       </div>
     </div>

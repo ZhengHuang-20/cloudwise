@@ -366,7 +366,7 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
       title: { zh: '外贸独立站建设：B2B 英文官网，买家与 AI 都能读懂', en: 'Export website development for Chinese B2B manufacturers' },
       description: {
         zh: '为外贸 B2B 企业建英文独立站：按采购、技术、合规三类读者组织页面，参数与认证可核对，内置结构化数据，与谷歌 SEO 一起规划、一起交付。云端智荐',
-        en: 'English B2B websites for Chinese exporters: pages for procurement, technical and compliance readers, checkable specs, structured data, delivered with Google SEO.',
+        en: 'English B2B websites for exporters: pages for procurement, engineering and compliance readers, checkable specs and structured data, delivered with Google SEO.',
       },
     },
     proof: {
@@ -459,8 +459,8 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
     seo: {
       title: { zh: '谷歌 SEO 优化：外贸 B2B 企业的 Google 搜索获客', en: 'Google SEO for Chinese B2B exporters' },
       description: {
-        zh: '面向外贸 B2B 企业的谷歌 SEO：按采购意图建核心词库、一词一页，做技术 SEO 与行业外链（不买卖链接），用 Search Console 跟踪排名与询盘来源，与独立站一起交付。云端智荐',
-        en: 'Google SEO for Chinese B2B exporters: an intent-based keyword library with one page per term, technical SEO, industry links and Search Console tracking, delivered with your website.',
+        zh: '外贸 B2B 谷歌 SEO：按采购意图建词库、一词一页，做技术 SEO 与行业外链（不买卖链接），用 Search Console 跟踪排名与询盘来源，与独立站一起交付。',
+        en: 'Google SEO for Chinese B2B exporters: an intent-based keyword library with one page per term, technical SEO, industry links and Search Console tracking.',
       },
     },
     proof: {
@@ -570,7 +570,7 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
     courseId: 'D',
     seo: {
       title: { zh: '外贸 AI 智能客服：7×24 小时多语种接待海外询盘', en: 'AI customer service for exporters: 24/7 multilingual replies' },
-      description: { zh: '基于企业自己的参数与资质知识库，AI 客服用多语种回答公差、认证、交期问题，抽取询盘信息、判断意向，并推送到企业微信与 CRM，超出范围转人工。', en: 'AI customer service built on your own parameter and certification knowledge base: multilingual answers on tolerances, certifications and lead times, enquiry extraction and intent grading, pushed to WeCom and your CRM, with hand-off to sales.' },
+      description: { zh: '基于企业自己的参数与资质知识库，AI 客服用多语种回答公差、认证、交期问题，抽取询盘信息、判断意向，并推送到企业微信与 CRM，超出范围转人工。', en: 'Multilingual AI customer service built on your own specs and certifications: it answers tolerance, certificate and lead-time questions, then hands off to sales.' },
     },
     faqs: [
       {

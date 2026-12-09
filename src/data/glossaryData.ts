@@ -38,8 +38,8 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     term: 'E-E-A-T 质量框架',
     englishTerm: 'Experience, Expertise, Authoritativeness, Trustworthiness',
     category: 'SEO/GEO',
-    questionTitle: '什么是 Google E-E-A-T 质量评估框架？',
-    oneLineDefinition: 'Google 质量评估指南里用来评价内容可信度的框架，即：真实经验 (Experience)、专业水准 (Expertise)、行业权威度 (Authoritativeness) 与最高核心原则——可信赖度 (Trustworthiness)。',
+    questionTitle: '什么是 E-E-A-T？外贸 B2B 网站怎样证明自己可信？',
+    oneLineDefinition: 'E-E-A-T 是 Google 质量评估指南里评价内容可信度的框架：真实经验 (Experience)、专业水准 (Expertise)、行业权威度 (Authoritativeness) 与最核心的可信赖度 (Trustworthiness)。外贸 B2B 网站要用认证编号、检测报告、工程案例与署名作者把这几项写成买家能核对的证据。',
     detailedExplanation: `在出海 B2B 工业品与医疗领域，海外采购属于重大商业决策。Google 的质量评估会参考 E-E-A-T 信号。企业必须在网站上展示具备真实手术经验或工程应用的项目照片、技术作者的认证背景、国际权威检测实验室的报告，以及严密的隐私与防伪政策。`,
     realWorldExample: '示例：一家雨水管理企业把国内工程项目的设计参数与运行数据写成英文技术报告，逐条标注对应的英国 SuDS 规范条款，并署上工程师姓名与资质，方便海外工程师核对。',
     commonPitfalls: [
@@ -55,7 +55,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     englishTerm: 'Core Web Vitals',
     category: '技术底座',
     questionTitle: '什么是 Core Web Vitals？为什么外贸站必须过关？',
-    oneLineDefinition: 'Google 衡量网页用户体验的三大硬性技术指标，涵盖最大内容绘制时间 (LCP)、下一次交互延迟 (INP) 和累积布局偏移 (CLS)。',
+    oneLineDefinition: 'Core Web Vitals 是 Google 衡量网页体验的三项指标：最大内容绘制时间 (LCP)、下一次交互延迟 (INP) 与累积布局偏移 (CLS)。对外贸 B2B 网站，它衡量海外买家打开产品页、询盘页要等多久，页面稳不稳。',
     detailedExplanation: `对于出海网站而言，买家分布在欧美、中东等不同大洲。如果服务器仅部署在国内或未经全球 CDN 优化，海外访问可能明显变慢。Google 把页面体验（含 Core Web Vitals）作为排名参考之一：速度差会影响体验，也可能影响排名，但不是唯一因素。`,
     realWorldExample: '通过静态渲染与全球 Anycast CDN 边缘加速，将海外平均首屏 LCP 控制在 1.8 秒以内。',
     commonPitfalls: [
@@ -143,7 +143,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     englishTerm: 'Structured Data (Schema.org, JSON-LD)',
     category: '技术底座',
     questionTitle: '什么是结构化数据（Schema 与 JSON-LD）？外贸站该加哪些？',
-    oneLineDefinition: '结构化数据是写在网页代码里、给机器读的说明：用 Schema.org 的词汇、通常以 JSON-LD 格式，声明这个页面讲的是哪家公司、哪款产品、哪篇文章。它帮助搜索引擎与 AI 准确理解页面。',
+    oneLineDefinition: '结构化数据是写在网页代码里、给机器读的说明：用 Schema.org 的词汇、通常以 JSON-LD 格式，声明这个页面讲的是哪家公司、哪款产品、哪篇文章。外贸 B2B 网站用它把公司主体、产品型号与认证写清楚，帮助 Google 与 AI 准确识别你。',
     detailedExplanation: `Schema.org 是 Google、微软、雅虎与 Yandex 在 2011 年共同发起的词汇表，定义了 Organization、Product、Article、FAQPage 等几百种类型；JSON-LD 是把这些信息写进页面的一种格式，也是 Google 推荐的写法。外贸 B2B 站最值得加的是：全站的 Organization（公司全称、地址、联系方式、官方账号）、产品页的 Product（型号、规格、认证，B2B 不标价时可以不写价格）、文章的 Article（作者与发布、更新日期）、层级导航的 BreadcrumbList，以及有问答内容时的 FAQPage。两条规则要守住：标记的内容必须和页面上看得见的内容一致；加了标记只代表有资格展示富结果，不保证一定展示。各 AI 平台如何使用结构化数据并没有全部公开，可以确定的是，它让“页面讲的是谁”这件事不再靠猜。`,
     realWorldExample: '本站每个页面都在服务端输出 JSON-LD：全站有 Organization 与 WebSite，服务页是 Service 加 FAQPage，文章是 Article 加作者 Person，术语页是 DefinedTerm，课时页带 VideoObject。',
     commonPitfalls: [
@@ -179,7 +179,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     questionTitle: '什么是 hreflang？多语言外贸站怎么写才不出错？',
     oneLineDefinition: 'hreflang 是告诉搜索引擎“同一内容有哪些语言或地区版本”的标注，让德国买家搜到德语页、美国买家搜到英语页。它的作用是把正确的版本展示给对的人，不直接提升排名。',
     detailedExplanation: `hreflang 可以写在三个位置：页面 head 里的 link 标签、HTTP 响应头，或 sitemap.xml，选一种并保持一致即可。值由语言代码（ISO 639-1，如 en、de、zh）加可选的地区代码（ISO 3166-1，如 en-GB、zh-CN）组成，另有 x-default 表示没有匹配版本时的默认页面。写对有三条硬规则。一是互相指向：A 页声明了 B 页，B 页也必须声明 A 页，否则标注会被忽略。二是每个页面要包含指向自己的那一条。三是指向的地址必须是可以正常访问、可被收录的规范地址，不能指向跳转页或被 noindex 的页面。hreflang 主要被 Google 与 Yandex 使用；它不合并内容，只在几个版本之间做替换，所以每个语言版本自身的内容质量仍然要过关。`,
-    realWorldExample: '本站中文页面无路径前缀、英文页面在 /en 下，每个页面的 head 与 sitemap 都声明 zh-CN、en 与 x-default 三条 hreflang，并且两种语言互相指向。',
+    realWorldExample: '在 chingeo.com 上，英文页面在根路径、中文页面在 /zh/ 下，每个页面的 head 与 sitemap 都声明 zh-CN、en 与 x-default 三条 hreflang，两种语言互相指向，x-default 指向英文页。',
     commonPitfalls: [
       '只在英文页上写了指向德语页的标注，德语页没有回指，整组标注失效。',
       '地区代码写错，比如用 en-UK（正确是 en-GB），或只写地区不写语言。',
@@ -195,9 +195,9 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     englishTerm: 'IndexNow',
     category: '技术底座',
     questionTitle: '什么是 IndexNow？为什么它对 ChatGPT 搜索也有用？',
-    oneLineDefinition: 'IndexNow 是网站主动通知搜索引擎“这些页面新增或更新了”的开放协议，由微软 Bing 与 Yandex 在 2021 年发起。提交后搜索引擎可以更快来抓取，而不用等爬虫自己发现。',
+    oneLineDefinition: 'IndexNow 是网站主动通知搜索引擎“这些页面新增或更新了”的开放协议，由微软 Bing 与 Yandex 在 2021 年发起。外贸网站新发布的产品页、案例页可以更快被 Bing 抓取，而 Bing 的索引也是 ChatGPT 搜索的来源之一。',
     detailedExplanation: `用法很简单：生成一个密钥，把同名的文本文件放在网站根目录证明你拥有这个网站，然后把变化的网址用一次 HTTP 请求提交，一次最多 10000 个。提交给任何一家参与的搜索引擎，其余参与方都会收到通知，目前包括 Bing、Yandex、Naver、Seznam 等。Google 没有采用 IndexNow，仍然依靠 sitemap 与自身的抓取。它对 GEO 有意义，是因为 Bing 的索引不只服务 Bing：微软 Copilot 使用它，ChatGPT 搜索也把 Bing 作为索引来源之一。新站或更新不频繁的站点，爬虫来得慢，主动推送可以缩短从发布到被收录的时间。它只是通知，不保证收录，页面本身的质量仍然决定结果。`,
-    realWorldExample: '本站每次正式部署完成后，构建脚本会把全部可索引页面的地址通过 IndexNow 推送出去，密钥文件放在网站根目录。',
+    realWorldExample: '本站每次正式部署完成后，构建脚本把新增、更新与删除的页面地址（与线上 sitemap 的 lastmod 对比得出）通过 IndexNow 推送出去，密钥文件放在网站根目录。',
     commonPitfalls: [
       '以为提交了就一定被收录。IndexNow 只是告诉搜索引擎“来看看”，收不收由内容决定。',
       '把没有变化的页面每天重复提交。协议要求只提交新增、更新或删除的网址。',

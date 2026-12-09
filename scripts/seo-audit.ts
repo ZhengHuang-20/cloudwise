@@ -146,7 +146,8 @@ const EXPECTED_TYPES: Partial<Record<Route['kind'], string[]>> = {
   service: ['WebPage', 'Service', 'FAQPage', 'BreadcrumbList'],
   cases: ['CollectionPage', 'ItemList', 'BreadcrumbList'],
   case: ['WebPage', 'Article', 'BreadcrumbList'],
-  solution: ['WebPage', 'Article', 'BreadcrumbList'],
+  // 行业方案页 2026-12-09 由 Article 改为 Service（提供方 + 面向的企业），有常见问题时另带 FAQPage
+  solution: ['WebPage', 'Service', 'BreadcrumbList'],
   academy: ['CollectionPage', 'ItemList', 'BreadcrumbList'],
   course: ['WebPage', 'Course', 'BreadcrumbList'],
   lesson: ['WebPage', 'LearningResource', 'BreadcrumbList'],

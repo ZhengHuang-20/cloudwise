@@ -19,10 +19,9 @@ const TOTAL_LESSONS = COURSES.reduce(
 );
 
 // 课程标题形如「GEO——让 AI 在答案里说出你的名字」
-export const splitTitle = (title: string) => {
-  const [short, tagline] = title.split('——');
-  return { short, tagline: tagline || short };
-};
+// 与结构化数据的面包屑共用（src/lib/labels.ts），这里转出，保持原有引用不变
+export { splitTitle } from '../lib/labels';
+import { splitTitle } from '../lib/labels';
 
 // 角色名取第一个词：「决策者（董事长…）」→「决策者」，「Decision-makers (chairman…)」→「Decision-makers」
 const roleLabel = (targetRole: string) => targetRole.split(/[（(]/)[0].split(/[、,]/)[0].trim();

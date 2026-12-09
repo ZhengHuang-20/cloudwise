@@ -30,6 +30,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 bun install
 bun run dev          # next dev，默认 http://localhost:3000
 bun run lint         # tsc --noEmit —— 唯一的静态检查，没有 ESLint/Prettier
+bun run test         # 单元测试（node:test + tsx，tests/*.test.ts）
+bun run seo:audit    # SEO/GEO 静态检查（标题与描述长度、重复、结构化数据类型等）
+bun run seo:qa -- --base=http://localhost:3000   # 抓取已启动的站点：canonical、hreflang、跳转、FAQ 与面包屑是否和页面一致
 bun run build        # 先跑数据库迁移（未配置数据库时跳过），再 next build
 bun run start        # next start（需先 build）
 bun run db:migrate   # 只跑迁移（db/migrations/*.sql）
@@ -38,7 +41,7 @@ bun run audit-stats [--since YYYY-MM-DD --until YYYY-MM-DD --min 5 --out 文件]
 ```
 
 - **改代码前先把 main 拉到本地**：开始修改本地代码前，先 `git pull origin main` 同步远程 main（当前不在 main 时先 `git checkout main && git pull`，再切回功能分支 merge），确认没有冲突再动手；`git status` 有未提交改动时先 commit 或 stash，不要直接 pull。
-- 项目**没有测试框架和测试用例**；改动后用 `bun run lint` + `bun run build` 验证，涉及 API 时启动后 `curl localhost:3000/api/health`。UI 改动还应在 390px 与 1440px 两个宽度下截图检查（环境里有全局 Playwright，页面直接用路径打开，如 `http://localhost:3000/services/geo`）。涉及页面结构时再用 `curl` 看一眼服务端 HTML：正文、`<title>`、canonical、hreflang 与 JSON-LD 都应该在里面。
+- 单元测试在 `tests/`（`node:test` + `tsx`，不另装测试框架），覆盖标题与描述的收敛（`src/site/title.ts`、`description.ts`）、跳转规则（`next.config.mjs`）、多语言地址、面包屑与结构化数据、内链映射和 `scripts/qa-checks.ts`。改了这些逻辑或新增工具函数时补测试；改动后用 `bun run lint` + `bun run test` + `bun run build` 验证，涉及 API 时启动后 `curl localhost:3000/api/health`。UI 改动还应在 390px 与 1440px 两个宽度下截图检查（环境里有全局 Playwright，页面直接用路径打开，如 `http://localhost:3000/services/geo`）。涉及页面结构时再用 `curl` 看一眼服务端 HTML：正文、`<title>`、canonical、hreflang 与 JSON-LD 都应该在里面。
 - **类型检查只靠 `bun run lint`**：仓库用 TypeScript 7（原生编译器，没有 JS API），Next 构建期的类型检查无法使用，所以 `next.config.mjs` 设了 `typescript.ignoreBuildErrors`。`tsconfig.json` 的 `strict` 要显式保留为 `true`（Next 首次构建会尝试写成 false，TS 7 在 strict=false 下反而会报一批函数参数类型错误）。
 - `bun.lock` 是 `lockfileVersion: 2`（bun 1.4+ 生成）。增删依赖要用 bun ≥ 1.4；旧版 bun（如 1.3）会把整个 lockfile 重写成旧格式，这种改动不要提交。
 - 环境变量：复制 `.env.example` 为 `.env.local`（`.env*` 已被 gitignore；Next 与 `scripts/*.ts` 都会读取）。所有变量均可缺省：不配 `GEMINI_API_KEY` 时 AI 接口走确定性 fallback，不配 `DATABASE_URL` 时账号/后台接口返回 503。本地数据库可以用 Neon 的开发分支，也可以用本机 Postgres（`postgresql://user@127.0.0.1:5432/cloudwise`）。
