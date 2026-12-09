@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { breadcrumbMismatch, canonicalOf, faqQuestionsNotVisible, visibleBreadcrumbs, visibleText } from '../scripts/qa-checks';
+import { breadcrumbMismatch, canonicalOf, faqQuestionsNotVisible, htmlLang, visibleBreadcrumbs, visibleText } from '../scripts/qa-checks';
 
 const ld = (data: unknown) => `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
 const nav = (...labels: string[]) =>
@@ -45,5 +45,13 @@ describe('qa-checks', () => {
     assert.equal(canonicalOf('<link rel="canonical" href="https://chingeo.com/services"/>'), 'https://chingeo.com/services');
     assert.equal(canonicalOf('<link href="https://chingeo.com/zh/services" rel="canonical"/>'), 'https://chingeo.com/zh/services');
     assert.equal(canonicalOf('<p>none</p>'), '');
+  });
+});
+
+describe('htmlLang', () => {
+  it('读出 <html lang>，用来区分仅中文站与双语站', () => {
+    assert.equal(htmlLang('<!DOCTYPE html><html lang="zh-CN" class="x"><head>'), 'zh-CN');
+    assert.equal(htmlLang('<html class="x" lang="en">'), 'en');
+    assert.equal(htmlLang('<p>none</p>'), '');
   });
 });

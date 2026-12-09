@@ -18,7 +18,21 @@ import { PRICING_PAGE } from '../data/pricingData';
 import { findCity } from '../data/citiesData';
 import { VIDEO_META, videoPoster } from '../data/videoMeta';
 import { AUTHORS, type AuthorId } from '../data/authors';
-import { ALTERNATE_NAMES, BILIBILI_VIDEOS, BRAND, COMPANY, DISAMBIGUATION, SAME_AS, SITE_URL, TAGLINE, absoluteUrl, pageUrl } from '../lib/site';
+import {
+  ALTERNATE_NAMES,
+  BILIBILI_VIDEOS,
+  BRAND,
+  COMPANY,
+  DISAMBIGUATION,
+  LANG_ORIGIN,
+  SAME_AS,
+  SITE_MODE,
+  SITE_URL,
+  TAGLINE,
+  ZH_CANONICAL,
+  absoluteUrl,
+  pageUrl,
+} from '../lib/site';
 import { routeMeta } from './meta';
 import { splitName, splitTitle } from '../lib/labels';
 import { SERVICE_IDENTITY } from '../components/ui/serviceIdentity';
@@ -52,6 +66,13 @@ const GLOSSARY_SET_ID = (lang: Lang) => `${pageUrl('/glossary', lang)}#termset`;
 const inLanguage = (lang: Lang) => (lang === 'en' ? 'en' : 'zh-CN');
 const url = (path: string, lang: Lang) => pageUrl(path, lang);
 const orgRef = { '@id': ORG_ID };
+
+/**
+ * 两个官网是同一家公司：中文站 yunduanzhijian.com（ICP 备案，面向国内）与英文站 chingeo.com。
+ * 每个站的 Organization 都用自己的域名（@id、url），再在 sameAs 里写上另一个站，让搜索引擎与 AI 把两者认成同一个实体。
+ * 中文站还没上线（chingeo.com 的 ZH_CANONICAL 仍是 self）时不写它，避免指向打不开的地址。
+ */
+export const SISTER_SITE: string | null = SITE_MODE === 'zh-only' ? LANG_ORIGIN.en : ZH_CANONICAL === 'cn' ? LANG_ORIGIN.zh : null;
 
 function organization(lang: Lang): Json {
   return {
@@ -98,7 +119,7 @@ function organization(lang: Lang): Json {
       areaServed: 'CN',
       availableLanguage: ['zh-CN', 'en'],
     },
-    sameAs: SAME_AS,
+    sameAs: SISTER_SITE ? [SISTER_SITE, ...SAME_AS] : SAME_AS,
   };
 }
 

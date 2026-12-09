@@ -13,7 +13,7 @@
  * 本脚本在部署后抓真实 HTML，验证「线上实际输出」是否正确。两者互补。
  */
 
-import { breadcrumbMismatch, canonicalOf, faqQuestionsNotVisible } from './qa-checks';
+import { breadcrumbMismatch, canonicalOf, faqQuestionsNotVisible, htmlLang } from './qa-checks';
 
 const argv = process.argv.slice(2);
 const arg = (name: string, fallback: string) => {
@@ -147,6 +147,13 @@ const REDIRECTS: [from: string, to: string][] = [
   ['/insights/llms-txt-guide', '/insights'],
 ];
 
+/** 仅中文站（yunduanzhijian.com）另有的跳转：chingeo.com 习惯的 /zh 前缀跳回根路径；/en 系列跳到 chingeo.com，只核对跳转本身 */
+const ZH_ONLY_REDIRECTS: [from: string, to: string][] = [
+  ['/zh', '/'],
+  ['/zh/services', '/services'],
+  ['/zh/services/geo.md', '/services/geo.md'],
+];
+
 const checkRedirect = async ([from, to]: [string, string]) => {
   let url = `${base}${from}`;
   for (let hop = 0; hop < 5; hop++) {
@@ -184,7 +191,9 @@ const checkQueryCanonical = async () => {
 
 const main = async () => {
   const started = Date.now();
-  await mapLimit(REDIRECTS, checkRedirect);
+  // 站点模式按首页的 <html lang> 判断，不依赖运行本脚本时的环境变量
+  const zhOnly = htmlLang((await fetchHtml(`${base}/`)).text).startsWith('zh');
+  await mapLimit(zhOnly ? [...REDIRECTS, ...ZH_ONLY_REDIRECTS] : REDIRECTS, checkRedirect);
   await checkQueryCanonical();
   const urls = await pageUrls();
   const targets = limit > 0 ? urls.slice(0, limit) : urls;
@@ -215,6 +224,7 @@ const main = async () => {
   const warns = issues.filter((i) => i.level === 'warn');
   const summary = {
     base,
+    mode: zhOnly ? 'zh-only' : 'bilingual',
     pages: targets.length,
     internalLinks: internalLinks.size,
     errors: errors.length,
@@ -226,7 +236,7 @@ const main = async () => {
   if (asJson) {
     console.log(JSON.stringify(summary, null, 2));
   } else {
-    console.log(`检查 ${base}`);
+    console.log(`检查 ${base}（${zhOnly ? '仅中文站' : '双语站'}）`);
     console.log(`· 页面：${targets.length}；站内链接：${internalLinks.size}；用时 ${summary.seconds}s`);
     for (const issue of issues.slice(0, 50)) console.log(`${issue.level === 'error' ? '✗' : '⚠'} [${issue.rule}] ${issue.page}：${issue.detail}`);
     console.log('');

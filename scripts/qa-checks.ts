@@ -64,3 +64,6 @@ export function breadcrumbMismatch(html: string): { visible: string[]; jsonLd: s
 /** <link rel="canonical"> 的地址 */
 export const canonicalOf = (html: string) =>
   decodeHtml(/<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"/i.exec(html)?.[1] ?? /<link\b[^>]*href="([^"]+)"[^>]*rel="canonical"/i.exec(html)?.[1] ?? '');
+
+/** 页面 <html lang>：仅中文站（yunduanzhijian.com）首页是 zh-CN，双语站（chingeo.com）首页是 en */
+export const htmlLang = (html: string) => /<html\b[^>]*\blang="([^"]+)"/i.exec(html)?.[1] ?? '';
