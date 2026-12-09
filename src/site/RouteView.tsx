@@ -58,7 +58,7 @@ export function RouteView({ route, data }: { route: Route; data: PageData }) {
     case 'solutions':
       return <SolutionsView />;
     case 'solution':
-      return <SolutionDetailView slug={route.slug} />;
+      return <SolutionDetailView slug={route.slug} insights={data.insights} />;
     case 'providers':
       return <ProvidersView />;
     case 'platforms':

@@ -10,6 +10,7 @@ import { courseList } from '../data/coursesData';
 import { glossaryList } from '../data/glossaryData';
 import { COURSE_COUNT_CN, COURSE_COUNT_EN, SERVICE_COUNT_CN, SERVICE_COUNT_EN } from '../lib/features';
 import { BRAND } from '../lib/site';
+import { fitDescription } from './description';
 import { PROVIDERS_PAGE } from '../data/providersData';
 import { PRICING_PAGE } from '../data/pricingData';
 import { PLATFORMS_PAGE } from '../data/platformsData';
@@ -52,6 +53,18 @@ const EN_DESCRIPTION_OVERRIDES: Record<string, string> = {
     'SEO aims to rank on the results page; GEO aims to be quoted as a recommended option inside the AI answer. This lesson explains how the two work together.',
   '/academy/website/a-1-4':
     'The cost structure of an export website, the two-to-three-month delivery rhythm and five acceptance criteria, so an owner can decide in fifteen minutes.',
+  // 案例页的自动描述是「直接成果 + 目标市场」，会在出处括号中间被截断；这里只用 docs/fact-check.md 已核实的数字，
+  // 并保留来源系统与期间（真实性红线第 2 条）
+  '/cases/ak-medical':
+    'Aikang Medical’s new English site, ak-medical-global.com, had 272 clicks and 8,315 impressions on Google Search, 15 Aug to 13 Nov 2026 (Search Console).',
+  '/cases/tide-lion':
+    'Taining Tech: 60 English core keyword groups, compliance guides and a selection handbook against the UK SuDS standard, and multilingual AI customer service.',
+};
+
+/** 中文 meta description 的手工版本（按路由路径），用法同 EN_DESCRIPTION_OVERRIDES */
+const ZH_DESCRIPTION_OVERRIDES: Record<string, string> = {
+  '/cases/ak-medical':
+    '爱康医疗新建英文官网，2026-08-15 至 11-13 Google 搜索 272 次点击、8,315 次展示（Search Console，品牌词点击最多）。',
 };
 
 const EN_SHORT_TITLES: Record<string, string> = {
@@ -60,7 +73,7 @@ const EN_SHORT_TITLES: Record<string, string> = {
   '/services/seo': 'Google SEO for Chinese B2B exporters',
   '/services/ai-customer-service': 'AI customer service for exporters',
   '/audit': 'Free AI visibility audit, run by our team',
-  '/solutions/environmental': 'Environmental tech export plan',
+  '/solutions/environmental': 'Environmental tech export plan: utilities and EPCs',
   '/solutions/manufacturing': 'GEO for Chinese manufacturers and factories',
   '/solutions/solar-pv': 'GEO for solar manufacturers and exporters',
   '/solutions/energy-storage': 'GEO for energy storage and battery exporters',
@@ -113,34 +126,6 @@ const fillToMin = (text: string, min: number, ...fills: string[]) => {
   return out;
 };
 
-/**
- * 把描述收敛到搜索结果摘要的长度：中文 65～85 字、英文 140～160 字符。
- * 超长时先在句末断开（不加省略号），句子仍超过上限时按英文单词 / 中文字符截断并加省略号。
- * 过短时原样返回，由内容层补足——这里不硬凑。
- */
-const fitDescription = (text: string, lang: Lang) => {
-  const min = lang === 'en' ? 140 : 65;
-  const max = lang === 'en' ? 160 : 85;
-  const clean = text.replace(/\s+/g, ' ').trim();
-  const width = (value: string) => [...value].length;
-  if (width(clean) <= max) return clean;
-  let atSentence = -1;
-  for (const match of clean.matchAll(/[。！？!?]|\.(?=\s|$)/g)) {
-    const end = (match.index ?? 0) + match[0].length;
-    if (width(clean.slice(0, end)) <= max) atSentence = end;
-  }
-  if (atSentence > 0 && width(clean.slice(0, atSentence)) >= min) return clean.slice(0, atSentence).trim();
-  let cut = clean.slice(0, max - 1);
-  if (lang === 'en') {
-    const space = cut.lastIndexOf(' ');
-    if (space > max * 0.6) cut = cut.slice(0, space);
-  } else {
-    // 中文描述里可能夹着英文词（如 Authoritativeness），别把单词截一半
-    cut = cut.replace(/[A-Za-z0-9]+$/, '');
-  }
-  return `${cut.replace(/[\s（(（,，、;；:：]+$/u, '')}…`;
-};
-
 /** 课时标题去掉开头的编号（如「1.1 」），编号对搜索没有帮助 */
 const stripNumber = (title: string) => title.replace(/^\d+(\.\d+)*\s+/, '');
 
@@ -185,8 +170,8 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
       return {
         title: t('出海案例：爱康医疗、泰宁科创的 GEO 与 SEO 实战', 'Case studies: GEO and SEO results for Chinese exporters'),
         description: t(
-          '爱康医疗、泰宁科创的出海实战拆解：起点、做了什么、结果与数据口径，以及医疗器械、环保工程两个行业的出海方案、买家问题与内容清单。云端智荐',
-          'How Aikang Medical and Taining Tech went overseas: the starting point, what we did, the results and the data basis, plus two industry export plans.'
+          '爱康医疗、泰宁科创的出海实战拆解：起点、做了什么、结果与数据口径，以及制造业、光伏、储能、机械设备、医疗器械等 8 个行业的出海方案。云端智荐',
+          'How Aikang Medical and Taining Tech went overseas: the starting point, what we did, the results and the data basis, plus GEO plans for eight industries.'
         ),
       };
     case 'case': {
@@ -204,7 +189,7 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
         shortTitles: [t('行业方案：制造业出海 GEO', 'Industry plans: GEO by sector')],
         description: t(
           '按行业组织的出海 GEO 方案：制造业、光伏、储能、机械设备、汽车零部件、PCB 电子、医疗器械与环保市政工程。写清这类企业该准备哪些可核验的资料、我们怎么做。',
-          'GEO industry plans for manufacturing, solar, storage, machinery, auto parts, PCB, medical devices and environmental engineering: what to prepare and how we work.'
+          'GEO plans for eight sectors: manufacturing, solar, storage, machinery, auto parts, PCB, medical devices and environmental engineering, with what to prepare.'
         ),
       };
     case 'solution': {
@@ -271,8 +256,8 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
         title: t('GEO 洞察：出海 SEO 与 GEO 的方法、数据与实操', 'GEO insights: methods, data and practice for export SEO and GEO'),
         shortTitles: [t('GEO 洞察：出海 SEO 与 GEO 实操文章', 'GEO insights: export SEO and GEO methods and data')],
         description: t(
-          '写给出海企业决策者与市场负责人的 SEO、GEO 实操文章：GEO 与 SEO 的区别、AI 可见性怎么测、llms.txt 怎么写。云端智荐',
-          'Practical SEO and GEO articles for export decision-makers and marketing leads: GEO vs SEO, how to measure AI visibility, and how to write llms.txt.'
+          '写给出海企业决策者与市场负责人的 SEO、GEO 实操文章：GEO 与 SEO 的区别、AI 可见性怎么测、怎么选 GEO 服务商，以及光伏、储能、机械等行业的做法。',
+          'Practical SEO and GEO articles for export decision-makers: GEO vs SEO, how to measure AI visibility, how to choose a GEO agency, and guides by industry.'
         ),
       };
     case 'insight': {
@@ -343,7 +328,7 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
         ],
         description: t(
           `${BRAND.zh}（${BRAND.en}）是外贸 B2B 获客服务商，提供${svcList}服务。公司信息、做事原则、创始人、案例与联系方式。`,
-          `${BRAND.en} (${BRAND.zh}) is a B2B lead generation agency for Chinese exporters: ${svcList}. Company facts, founder, cases and contacts.`
+          `${BRAND.en} (${BRAND.zh}) is a Shenzhen B2B lead generation agency for Chinese exporters: ${svcList}. Company facts.`
         ),
       };
     case 'privacy':
@@ -351,7 +336,7 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
         title: t(`隐私政策与数据使用说明｜${BRAND.zh}`, `Privacy policy and data use | ${BRAND.en}`),
         description: t(
           `${BRAND.zh}（${BRAND.en}）如何收集、使用与保护您通过本网站提交的信息：免费 AI 可见性测评、预约咨询与客户后台的数据处理方式，以及您的权利与企业联系邮箱。`,
-          `How ${BRAND.en} (${BRAND.zh}) collects, uses and protects the information you submit: the free AI visibility audit, bookings, the client console, your rights and our company email.`
+          `How ${BRAND.en} collects, uses and protects what you submit: the free AI visibility audit, bookings and the client console, plus your rights and our company email.`
         ),
       };
     case 'configurator':
@@ -360,7 +345,7 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
         shortTitles: [t('方案规划：查看出海项目的周期与交付物', 'Project planner: export project timelines and deliverables')],
         description: t(
           `按企业规模自由组合${svcList}，实时看到交付周期、阶段排期与交付物清单，再预约一次方案诊断会。云端智荐`,
-          `Combine GEO, export websites, Google SEO and AI customer service; see the delivery timeline, phased schedule and deliverables for your scale, then book a diagnostic call.`
+          `Combine GEO, export websites, Google SEO and AI customer service, and see the delivery timeline, phases and deliverables for your company, then book a call.`
         ),
       };
     case 'deal-room':
@@ -376,7 +361,7 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
 export function routeMeta(route: Route, lang: Lang): PageMeta {
   const base = baseMeta(route, lang);
   const path = routePath(route);
-  const override = lang === 'en' ? EN_DESCRIPTION_OVERRIDES[path] : undefined;
+  const override = (lang === 'en' ? EN_DESCRIPTION_OVERRIDES : ZH_DESCRIPTION_OVERRIDES)[path];
   const meta: PageMeta = { ...base, metaDescription: fitDescription(override ?? base.description, lang) };
   if (lang !== 'en') return meta;
   const short = EN_SHORT_TITLES[path];

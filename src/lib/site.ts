@@ -169,7 +169,7 @@ export const PAGE_UPDATED = {
   /** 案例列表与案例详情页 */
   cases: '2026-12-07',
   /** 行业方案列表与行业方案页（2026-12-07 从 cases 拆出，日期沿用方案正文最后一次修改） */
-  solutions: '2026-12-04',
+  solutions: '2026-12-09',
   /** GEO 服务商选型页（/geo-providers） */
   providers: '2026-11-29',
   /** AI 平台优化专项页（/ai-platforms） */
@@ -183,7 +183,7 @@ export const PAGE_UPDATED = {
   /** 「GEO 洞察」列表页自身的文案（不含文章） */
   insights: '2026-11-20',
   /** 术语列表与术语页 */
-  glossary: '2026-12-03',
+  glossary: '2026-12-09',
   /** AI 可见性测评页 */
   audit: '2026-12-04',
   /** 关于页 */

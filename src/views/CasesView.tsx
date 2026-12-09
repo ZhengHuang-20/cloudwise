@@ -11,10 +11,9 @@ import { caseSlug, solutionSlug } from '../site/links';
 import { useSite } from '../site/SiteContext';
 
 // 数据里的客户名形如「爱康医疗 (AK Medical)」，展示时拆成主名与英文名
-export const splitName = (name: string) => {
-  const match = name.match(/^(.*?)\s*\((.*)\)$/);
-  return match ? { primary: match[1], secondary: match[2] } : { primary: name, secondary: '' };
-};
+// 拆名函数与结构化数据的面包屑共用（src/lib/labels.ts），这里转出，保持原有引用不变
+export { splitName } from '../lib/labels';
+import { splitName } from '../lib/labels';
 
 /**
  * 某个案例可以引用的客户数据：服务数据里 caseHref 指向它的 proof（docs/fact-check.md 已核实），

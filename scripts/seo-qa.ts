@@ -13,6 +13,8 @@
  * 本脚本在部署后抓真实 HTML，验证「线上实际输出」是否正确。两者互补。
  */
 
+import { breadcrumbMismatch, canonicalOf, faqQuestionsNotVisible, htmlLang } from './qa-checks';
+
 const argv = process.argv.slice(2);
 const arg = (name: string, fallback: string) => {
   const hit = argv.find((a) => a === `--${name}` || a.startsWith(`--${name}=`));
@@ -98,7 +100,14 @@ const checkPage = async (url: string) => {
   const h1Count = (html.match(/<h1[\s>]/gi) ?? []).length;
   if (h1Count !== 1) error(path, 'h1', `H1 数量为 ${h1Count}`);
 
-  if (!/rel="canonical"/i.test(html)) error(path, 'canonical', '缺少 canonical');
+  const canonical = canonicalOf(html);
+  if (!canonical) error(path, 'canonical', '缺少 canonical');
+  else if (/[?#]/.test(canonical)) error(path, 'canonical-query', `canonical 带了查询参数或锚点：${canonical}`);
+
+  // 结构化数据要与页面可见内容一致：FAQ 问题在正文里看得到，面包屑名称与页面上的面包屑一致
+  for (const question of faqQuestionsNotVisible(html)) error(path, 'faq-not-visible', `FAQPage 的问题不在页面正文里：「${question.slice(0, 60)}」`);
+  const crumbs = breadcrumbMismatch(html);
+  if (crumbs) error(path, 'breadcrumb-mismatch', `页面：${crumbs.visible.join(' › ')}；JSON-LD：${crumbs.jsonLd.join(' › ')}`);
 
   for (const block of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try {
@@ -121,8 +130,71 @@ const checkPage = async (url: string) => {
 const titleOf = new Map<string, string>();
 const posixTitleKey = (path: string) => path.replace(/^\/en(?=\/|$)/, '') || '/';
 
+/**
+ * 旧地址与常见变体的跳转：必须是永久跳转（301/308）、Location 非空，最终落到 200 的规范地址。
+ * 期望目标是站内路径；跳到另一个域名（仅中文站把 /en 交给英文站）时只核对跳转本身。
+ */
+const REDIRECTS: [from: string, to: string][] = [
+  ['/en', '/'],
+  ['/en/', '/'],
+  ['/en/services', '/services'],
+  ['/index', '/'],
+  ['/services/', '/services'],
+  ['/services/seo-website', '/services/website'],
+  ['/services/fde', '/services'],
+  ['/academy/fde', '/academy'],
+  ['/glossary/fde', '/glossary'],
+  ['/insights/llms-txt-guide', '/insights'],
+];
+
+/** 仅中文站（yunduanzhijian.com）另有的跳转：chingeo.com 习惯的 /zh 前缀跳回根路径；/en 系列跳到 chingeo.com，只核对跳转本身 */
+const ZH_ONLY_REDIRECTS: [from: string, to: string][] = [
+  ['/zh', '/'],
+  ['/zh/services', '/services'],
+  ['/zh/services/geo.md', '/services/geo.md'],
+];
+
+const checkRedirect = async ([from, to]: [string, string]) => {
+  let url = `${base}${from}`;
+  for (let hop = 0; hop < 5; hop++) {
+    const res = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(TIMEOUT_MS) });
+    if (res.status === 200) {
+      const final = new URL(url);
+      if (final.origin === new URL(base).origin && final.pathname !== to) error(from, 'redirect-target', `落到 ${final.pathname}，期望 ${to}`);
+      if (hop === 0) error(from, 'redirect-missing', '没有跳转，直接返回 200');
+      return;
+    }
+    if (![301, 308].includes(res.status)) {
+      error(from, 'redirect-status', `第 ${hop + 1} 跳返回 HTTP ${res.status}，期望 301/308`);
+      return;
+    }
+    const location = res.headers.get('location') ?? '';
+    if (!location) {
+      error(from, 'redirect-empty-location', `第 ${hop + 1} 跳的 Location 为空`);
+      return;
+    }
+    const next = new URL(location, url);
+    if (next.origin !== new URL(base).origin) return; // 跨域交给另一个站点，跳转本身合格
+    url = next.href;
+  }
+  error(from, 'redirect-loop', '超过 5 次跳转');
+};
+
+/** 带跟踪参数访问时 canonical 不能带参数（Next 的 metadata canonical 是静态的，这里防回归） */
+const checkQueryCanonical = async () => {
+  const path = '/services?utm_source=seo-qa&gclid=seo-qa';
+  const { status, text } = await fetchHtml(`${base}${path}`);
+  if (status !== 200) return error(path, 'status', `HTTP ${status}`);
+  const canonical = canonicalOf(text);
+  if (!canonical || /[?#]/.test(canonical)) error(path, 'canonical-query', `canonical 为「${canonical}」，应是不带参数的规范地址`);
+};
+
 const main = async () => {
   const started = Date.now();
+  // 站点模式按首页的 <html lang> 判断，不依赖运行本脚本时的环境变量
+  const zhOnly = htmlLang((await fetchHtml(`${base}/`)).text).startsWith('zh');
+  await mapLimit(zhOnly ? [...REDIRECTS, ...ZH_ONLY_REDIRECTS] : REDIRECTS, checkRedirect);
+  await checkQueryCanonical();
   const urls = await pageUrls();
   const targets = limit > 0 ? urls.slice(0, limit) : urls;
 
@@ -152,6 +224,7 @@ const main = async () => {
   const warns = issues.filter((i) => i.level === 'warn');
   const summary = {
     base,
+    mode: zhOnly ? 'zh-only' : 'bilingual',
     pages: targets.length,
     internalLinks: internalLinks.size,
     errors: errors.length,
@@ -163,7 +236,7 @@ const main = async () => {
   if (asJson) {
     console.log(JSON.stringify(summary, null, 2));
   } else {
-    console.log(`检查 ${base}`);
+    console.log(`检查 ${base}（${zhOnly ? '仅中文站' : '双语站'}）`);
     console.log(`· 页面：${targets.length}；站内链接：${internalLinks.size}；用时 ${summary.seconds}s`);
     for (const issue of issues.slice(0, 50)) console.log(`${issue.level === 'error' ? '✗' : '⚠'} [${issue.rule}] ${issue.page}：${issue.detail}`);
     console.log('');

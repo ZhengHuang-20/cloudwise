@@ -8,6 +8,7 @@
     "build": "tsx scripts/migrate.ts && next build && tsx scripts/indexnow.ts",
     "start": "next start --port 3000",
     "lint": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
     "db:migrate": "tsx scripts/migrate.ts",
     "create-admin": "tsx scripts/create-admin.ts",
     "audit-stats": "tsx scripts/audit-stats.ts",

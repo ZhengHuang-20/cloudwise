@@ -33,7 +33,7 @@ export interface InsightPage {
 }
 
 export interface PageData {
-  /** 文章列表（/insights 为全部；首页为最新 3 篇；服务页、术语页为相关的最多 3 篇） */
+  /** 文章列表（/insights 为全部；首页为最新 3 篇；服务页、术语页、行业方案页为相关的最多 3 篇） */
   insights?: InsightSummary[];
   /** 文章页 */
   insight?: InsightPage;
@@ -51,6 +51,16 @@ const summary = (item: Insight, lang: Lang): InsightSummary => ({
   title: item[lang].title,
   description: item[lang].description,
 });
+
+/**
+ * 行业方案页的「相关文章」：relatedSolutions 写了这个方案的文章，只挂这一个方案的（行业专文）排在前面，
+ * 同等时按发布日期从新到旧（INSIGHTS 本身已按日期排序，sort 是稳定的）。最多 3 篇。
+ * 文章 → 方案的链接早已存在，这里补上反方向，让行业方案页与对应的行业文章互链。
+ */
+export const insightsForSolution = (slug: string, limit = 3): Insight[] =>
+  INSIGHTS.filter((item) => (item.relatedSolutions ?? []).includes(slug))
+    .sort((a, b) => (a.relatedSolutions?.length ?? 0) - (b.relatedSolutions?.length ?? 0))
+    .slice(0, limit);
 
 export function pageData(route: Route, lang: Lang): PageData {
   switch (route.kind) {
@@ -84,6 +94,8 @@ export function pageData(route: Route, lang: Lang): PageData {
           .slice(0, 3)
           .map((item) => summary(item, lang)),
       };
+    case 'solution':
+      return { insights: insightsForSolution(route.slug).map((item) => summary(item, lang)) };
     case 'term': {
       const id = findTerm(route.slug)?.id;
       return {

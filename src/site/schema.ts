@@ -18,8 +18,24 @@ import { PRICING_PAGE } from '../data/pricingData';
 import { findCity } from '../data/citiesData';
 import { VIDEO_META, videoPoster } from '../data/videoMeta';
 import { AUTHORS, type AuthorId } from '../data/authors';
-import { ALTERNATE_NAMES, BILIBILI_VIDEOS, BRAND, COMPANY, DISAMBIGUATION, SAME_AS, SITE_URL, TAGLINE, absoluteUrl, pageUrl } from '../lib/site';
+import {
+  ALTERNATE_NAMES,
+  BILIBILI_VIDEOS,
+  BRAND,
+  COMPANY,
+  DISAMBIGUATION,
+  LANG_ORIGIN,
+  SAME_AS,
+  SITE_MODE,
+  SITE_URL,
+  TAGLINE,
+  ZH_CANONICAL,
+  absoluteUrl,
+  pageUrl,
+} from '../lib/site';
 import { routeMeta } from './meta';
+import { splitName, splitTitle } from '../lib/labels';
+import { SERVICE_IDENTITY } from '../components/ui/serviceIdentity';
 import { ogImagePath } from './ogPath';
 import {
   courseSlug,
@@ -50,6 +66,13 @@ const GLOSSARY_SET_ID = (lang: Lang) => `${pageUrl('/glossary', lang)}#termset`;
 const inLanguage = (lang: Lang) => (lang === 'en' ? 'en' : 'zh-CN');
 const url = (path: string, lang: Lang) => pageUrl(path, lang);
 const orgRef = { '@id': ORG_ID };
+
+/**
+ * 两个官网是同一家公司：中文站 yunduanzhijian.com（ICP 备案，面向国内）与英文站 chingeo.com。
+ * 每个站的 Organization 都用自己的域名（@id、url），再在 sameAs 里写上另一个站，让搜索引擎与 AI 把两者认成同一个实体。
+ * 中文站还没上线（chingeo.com 的 ZH_CANONICAL 仍是 self）时不写它，避免指向打不开的地址。
+ */
+export const SISTER_SITE: string | null = SITE_MODE === 'zh-only' ? LANG_ORIGIN.en : ZH_CANONICAL === 'cn' ? LANG_ORIGIN.zh : null;
 
 function organization(lang: Lang): Json {
   return {
@@ -96,7 +119,7 @@ function organization(lang: Lang): Json {
       areaServed: 'CN',
       availableLanguage: ['zh-CN', 'en'],
     },
-    sameAs: SAME_AS,
+    sameAs: SISTER_SITE ? [SISTER_SITE, ...SAME_AS] : SAME_AS,
   };
 }
 
@@ -130,50 +153,83 @@ function website(lang: Lang): Json {
   };
 }
 
-/** 面包屑（与页面上的 Breadcrumbs 组件对应） */
-function crumbs(route: Route, lang: Lang): { name: string; path: string }[] {
+/**
+ * 面包屑：名称与页面上 Breadcrumbs 组件显示的文字逐项一致（结构化数据要与可见内容一致，
+ * scripts/seo-qa.ts 的 breadcrumb-mismatch 规则会核对）。当前页用页面上的短名，而不是 <title> 里的长标题；
+ * 没有可见面包屑的一级页面（服务、案例、学院等）用与详情页中间层一致的栏目名。
+ */
+export function crumbs(route: Route, lang: Lang): { name: string; path: string }[] {
   const t = (zh: string, en: string) => (lang === 'en' ? en : zh);
   const home = { name: t('首页', 'Home'), path: '/' };
-  const here = { name: routeMeta(route, lang).title, path: routePath(route) };
+  const path = routePath(route);
+  const here = (name: string) => ({ name, path });
+  const services = { name: t('服务', 'Services'), path: '/services' };
+  const academy = { name: t('出海学院', 'Export Academy'), path: '/academy' };
   switch (route.kind) {
     case 'home':
       return [];
-    case 'service':
-      return [home, { name: t('服务', 'Services'), path: '/services' }, here];
-    case 'case':
-      return [home, { name: t('案例', 'Cases'), path: '/cases' }, here];
+    case 'services':
+      return [home, here(services.name)];
+    case 'service': {
+      const identity = SERVICE_IDENTITY[findService(route.slug)!.key];
+      return [home, services, here(t(identity.name, identity.nameEn))];
+    }
+    case 'cases':
+      return [home, here(t('案例', 'Cases'))];
+    case 'case': {
+      const id = findCase(route.slug)!.id;
+      const c = caseList(lang).find((item) => item.id === id)!;
+      return [home, { name: t('案例', 'Cases'), path: '/cases' }, here(splitName(c.clientName).primary)];
+    }
     case 'solutions':
-      return [home, { name: t('服务', 'Services'), path: '/services' }, here];
-    case 'solution':
-      return [
-        home,
-        { name: t('服务', 'Services'), path: '/services' },
-        { name: t('行业方案', 'Industry plans'), path: '/solutions' },
-        here,
-      ];
+      return [home, services, here(t('行业方案', 'Industry plans'))];
+    case 'solution': {
+      const id = findSolution(route.slug)!.id;
+      const s = solutionList(lang).find((item) => item.id === id)!;
+      return [home, services, { name: t('行业方案', 'Industry plans'), path: '/solutions' }, here(s.name)];
+    }
     case 'providers':
+      return [home, services, here(pick(PROVIDERS_PAGE.h1, lang))];
     case 'platforms':
+      return [home, services, here(pick(PLATFORMS_PAGE.h1, lang))];
     case 'pricing':
+      return [home, services, here(pick(PRICING_PAGE.h1, lang))];
     case 'city':
-      return [home, { name: t('服务', 'Services'), path: '/services' }, here];
-    case 'course':
-      return [home, { name: t('出海学院', 'Export Academy'), path: '/academy' }, here];
+      return [home, services, here(pick(findCity(route.slug)!.city, lang))];
+    case 'academy':
+      return [home, here(academy.name)];
+    case 'course': {
+      const id = findCourse(route.slug)!.id;
+      const course = courseList(lang).find((c) => c.id === id)!;
+      return [home, academy, here(splitTitle(course.title).short)];
+    }
     case 'lesson': {
       const found = findLesson(route.course, route.slug)!;
       const course = courseList(lang).find((c) => c.id === found.course.id)!;
-      return [
-        home,
-        { name: t('出海学院', 'Export Academy'), path: '/academy' },
-        { name: course.title.split('——')[0], path: `/academy/${route.course}` },
-        here,
-      ];
+      const lesson = course.modules.flatMap((m) => m.lessons).find((l) => l.id === found.lesson.id)!;
+      return [home, academy, { name: splitTitle(course.title).short, path: `/academy/${route.course}` }, here(lesson.title)];
     }
+    case 'insights':
+      return [home, here(t('GEO 洞察', 'GEO insights'))];
     case 'insight':
-      return [home, { name: t('GEO 洞察', 'GEO insights'), path: '/insights' }, here];
-    case 'term':
-      return [home, { name: t('术语百科', 'Glossary'), path: '/glossary' }, here];
+      return [home, { name: t('GEO 洞察', 'GEO insights'), path: '/insights' }, here(findInsight(route.slug)![lang].title)];
+    case 'glossary':
+      return [home, here(t('术语百科', 'Glossary'))];
+    case 'term': {
+      const id = findTerm(route.slug)!.id;
+      const term = glossaryList(lang).find((item) => item.id === id)!;
+      return [home, { name: t('术语百科', 'Glossary'), path: '/glossary' }, here(term.term)];
+    }
+    case 'audit':
+      return [home, here(t('AI 可见性测评', 'AI visibility audit'))];
+    case 'about':
+      return [home, here(t(`关于${BRAND.zh}`, `About ${BRAND.en}`))];
+    case 'privacy':
+      return [home, here(t('隐私政策', 'Privacy policy'))];
+    case 'configurator':
+      return [home, here(t('方案规划', 'Project planner'))];
     default:
-      return [home, here];
+      return [home, here(routeMeta(route, lang).title)];
   }
 }
 
@@ -287,19 +343,23 @@ function mainEntities(route: Route, lang: Lang, pageUrl: string): Json[] {
     case 'solution': {
       const id = findSolution(route.slug)!.id;
       const s = solutionList(lang).find((item) => item.id === id)!;
+      // 行业方案页讲的是「我们为这个行业提供的服务」：用 Service 表述（提供方、面向的企业、服务类型），
+      // 比不带发布日期的 Article 更准确，也把「云端智荐提供光伏 GEO」这层关系直接写给搜索引擎与 AI。
+      // 页面没有写价格，这里也不输出 offers。
       return [
         {
-          '@type': 'Article',
-          '@id': `${pageUrl}#article`,
-          headline: s.name,
+          '@type': 'Service',
+          '@id': `${pageUrl}#service`,
+          name: s.name,
           description: s.description,
-          articleSection: lang === 'en' ? 'Industry solutions' : '行业方案',
-          dateModified: routeModified(route),
-          image: absoluteUrl(ogImagePath(route, lang)),
-          author: orgRef,
-          publisher: orgRef,
-          inLanguage: inLanguage(lang),
-          mainEntityOfPage: pageUrl,
+          serviceType: lang === 'en' ? 'Generative Engine Optimization (GEO) for B2B exporters' : '外贸 B2B 企业的 GEO（生成式引擎优化）',
+          category: lang === 'en' ? 'Industry plan' : '行业方案',
+          provider: orgRef,
+          areaServed: 'Worldwide',
+          audience: { '@type': 'BusinessAudience', name: lang === 'en' ? 'Chinese manufacturers going global' : '出海的中国制造企业' },
+          // 方案对应的通用服务页：把行业方案和 GEO 服务连起来（完整的 Service 节点在 /services/geo）
+          isRelatedTo: { '@type': 'Service', name: lang === 'en' ? 'GEO services' : 'GEO 优化服务', url: url('/services/geo', lang) },
+          url: pageUrl,
         },
         ...(s.faqs?.length ? [faqPage(pageUrl, s.faqs)] : []),
       ];

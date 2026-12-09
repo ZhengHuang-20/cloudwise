@@ -146,7 +146,7 @@ export const SOLUTIONS_EN: Record<string, SolutionEn> = {
     description:
       'Helps international contractors, overseas municipal planning institutes and water agencies find you, and trust you, when they select suppliers.',
     seo: {
-      title: 'Environmental tech and municipal engineering export plan',
+      title: 'Environmental tech export plan: reach water utilities and EPCs',
       description:
         'Help municipal water utilities, EPC contractors and ESG teams find and trust you: the standards and delivery questions they ask, and content that answers them.',
     },
@@ -248,7 +248,7 @@ See where you stand with a [free AI visibility audit](/audit); more detail by in
     seo: {
       title: 'GEO for solar manufacturers and exporters',
       description:
-        'A GEO plan for solar companies: publish IEC, UL and grid certifications by country, PAN / OND files, performance and warranty terms as citable content, with third-party sources.',
+        'A GEO plan for solar makers: publish IEC, UL and grid certificates by country, PAN / OND files and warranty terms as citable content, plus third-party sources.',
     },
     guide: `## What overseas buyers ask AI
 
@@ -316,7 +316,7 @@ Apply for a [free AI visibility audit](/audit); more detail in [GEO for solar mo
     seo: {
       title: 'GEO for energy storage and battery exporters',
       description:
-        'A GEO plan for storage companies: publish safety test evidence, battery passport fields, cycle life and warranty terms as citable content, with third-party sources.',
+        'A GEO plan for storage companies: publish safety tests, battery passport fields, cycle life and warranty terms as citable content, with third-party sources.',
     },
     guide: `## What overseas buyers ask AI
 
@@ -384,7 +384,7 @@ Apply for a [free AI visibility audit](/audit); more detail in [GEO for energy s
     seo: {
       title: 'GEO for machinery and machine tool exporters',
       description:
-        'A GEO plan for machinery companies: publish CE and Machinery Regulation statements, accuracy test conditions, service and spare parts, and third-party sources AI can check.',
+        'A GEO plan for machinery makers: publish CE and Machinery Regulation statements, accuracy test conditions, service and spare parts, and third-party sources.',
     },
     guide: `## What overseas buyers ask AI
 
@@ -452,7 +452,7 @@ Apply for a [free AI visibility audit](/audit); more detail in [GEO for machiner
     seo: {
       title: 'GEO for auto parts and aftermarket suppliers',
       description:
-        'A GEO plan for auto parts companies: publish OE cross references, fitment data, IATF 16949 and E-mark certifications as citable content, plus industry directories.',
+        'A GEO plan for auto parts makers: publish OE cross references, fitment data, IATF 16949 and E-mark certifications as citable content, plus directory listings.',
     },
     guide: `## What overseas buyers ask AI
 

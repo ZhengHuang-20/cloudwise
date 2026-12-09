@@ -4,7 +4,7 @@ import { ChevronRight, X } from 'lucide-react';
 import { PageHeader } from '../components/ui/PageHeader';
 import { glossaryList, GLOSSARY_CATEGORY_EN } from '../data/glossaryData';
 import { useLang } from '../context/LanguageContext';
-import { findTerm, lessonPath, serviceForLesson, termSlug } from '../site/links';
+import { findTerm, lessonPath, serviceForTerm, termSlug } from '../site/links';
 import type { InsightSummary } from '../site/pageData';
 import { InsightCard } from './InsightsView';
 
@@ -17,8 +17,8 @@ export const TermView: React.FC<{ slug: string; insights?: InsightSummary[] }> =
   const id = findTerm(slug)!.id;
   const terms = glossaryList(lang);
   const term = terms.find((item) => item.id === id)!;
-  // 术语按 relatedLessonId 归到课程，课程与服务一一对应（与 ServiceDetailView 同一口径）
-  const relatedService = term.relatedLessonId ? serviceForLesson(term.relatedLessonId) : undefined;
+  // 术语对应的服务：先看相关课时，没有时按分类兜底（与 ServiceDetailView 同一口径，见 links.ts 的 serviceForTerm）
+  const relatedService = serviceForTerm(term);
   const linkFor = (name: string) =>
     terms.find(
       (item) =>

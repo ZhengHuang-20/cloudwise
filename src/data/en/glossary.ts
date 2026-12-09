@@ -27,9 +27,9 @@ export const GLOSSARY_EN: Record<string, GlossaryEn> = {
   },
   'term-eeat': {
     term: 'E-E-A-T quality framework',
-    questionTitle: 'What is Google’s E-E-A-T quality framework?',
+    questionTitle: 'What is E-E-A-T, and how does a B2B export site show trust?',
     oneLineDefinition:
-      'The framework in Google’s quality rater guidelines for judging how credible content is: Experience, Expertise, Authoritativeness and Trustworthiness, with trustworthiness as the core principle above the rest.',
+      'E-E-A-T is the framework in Google’s quality rater guidelines for judging how credible content is: Experience, Expertise, Authoritativeness and Trustworthiness, with trust at the core. A B2B export site shows it through certificate numbers, test reports, project cases and named authors that buyers can check.',
     detailedExplanation:
       'In export B2B industrial and medical fields, overseas procurement is a major commercial decision, and Google’s quality assessment takes E-E-A-T signals into account. Companies need to show on their websites project photos from real surgical or engineering use, the credentials of technical authors, reports from internationally recognised testing laboratories, and strict privacy and anti-counterfeit policies.',
     realWorldExample:
@@ -43,7 +43,7 @@ export const GLOSSARY_EN: Record<string, GlossaryEn> = {
     term: 'Core Web Vitals (core page performance metrics)',
     questionTitle: 'What are Core Web Vitals, and why must an export website pass them?',
     oneLineDefinition:
-      'Google’s three hard technical metrics for page experience: Largest Contentful Paint (LCP), Interaction to Next Paint (INP) and Cumulative Layout Shift (CLS).',
+      'Core Web Vitals are Google’s three page-experience metrics: Largest Contentful Paint (LCP), Interaction to Next Paint (INP) and Cumulative Layout Shift (CLS). For a B2B export site, they measure how long overseas buyers wait on product and enquiry pages, and how stable those pages are.',
     detailedExplanation:
       'For an export website, buyers are spread across Europe, the Middle East and other regions. If the server sits only in China, or is not optimised with a global CDN, visits from overseas can be noticeably slow. Google treats page experience, including Core Web Vitals, as one reference for rankings. A speed gap affects the experience and can affect rankings, but it is not the only factor.',
     realWorldExample:
@@ -121,7 +121,7 @@ export const GLOSSARY_EN: Record<string, GlossaryEn> = {
     term: 'Structured data (Schema / JSON-LD)',
     questionTitle: 'What is structured data (Schema and JSON-LD), and what should an export site add?',
     oneLineDefinition:
-      'Structured data is a machine-readable description written into a page’s code. Using the Schema.org vocabulary, usually in JSON-LD format, it states which company, product or article the page is about, so search engines and AI can understand the page accurately.',
+      'Structured data is a machine-readable description written into a page’s code. Using the Schema.org vocabulary, usually in JSON-LD format, it states which company, product or article the page is about. A B2B export site uses it to spell out its company, models and certifications for Google and AI.',
     detailedExplanation:
       'Schema.org is a vocabulary founded in 2011 by Google, Microsoft, Yahoo and Yandex. It defines hundreds of types such as Organization, Product, Article and FAQPage. JSON-LD is one format for writing that information into a page, and the one Google recommends. For a B2B export site the most valuable types are: a site-wide Organization (legal name, address, contact details, official accounts); Product on product pages (model, specifications, certifications; the price can be left out when B2B prices are not published); Article on articles (author, publication and update dates); BreadcrumbList for the navigation hierarchy; and FAQPage where the page has questions and answers. Two rules matter. The markup must match what is visible on the page. And markup only makes a page eligible for rich results; it does not guarantee them. How each AI platform uses structured data has not been fully disclosed, but one thing is certain: it means "who is this page about" no longer has to be guessed.',
     realWorldExample:
@@ -157,7 +157,7 @@ export const GLOSSARY_EN: Record<string, GlossaryEn> = {
     detailedExplanation:
       'hreflang can be declared in three places: link tags in the page head, HTTP response headers, or sitemap.xml. Pick one and keep it consistent. A value is a language code (ISO 639-1, such as en, de, zh) plus an optional region code (ISO 3166-1, such as en-GB, zh-CN), and x-default marks the fallback page when no version matches. Three rules are strict. Annotations must be reciprocal: if page A declares page B, page B must declare page A, or the pair is ignored. Each page must include an entry pointing to itself. And every URL must be a canonical address that loads normally and can be indexed, not a redirect or a noindex page. hreflang is used mainly by Google and Yandex. It does not merge content; it only swaps between versions, so each language version still has to be good enough on its own.',
     realWorldExample:
-      'On this site Chinese pages have no path prefix and English pages sit under /en. Each page declares three hreflang entries (zh-CN, en and x-default) in both the head and the sitemap, and the two languages point to each other.',
+      'On chingeo.com, English pages sit at the root and Chinese pages under /zh/. Each page declares three hreflang entries (zh-CN, en and x-default) in both the head and the sitemap, the two languages point to each other, and x-default points to the English page.',
     commonPitfalls: [
       'Adding an annotation on the English page that points to the German page, with no return link from the German page, which invalidates the set.',
       'Getting the region code wrong, such as en-UK (the correct code is en-GB), or giving a region with no language.',
@@ -170,11 +170,11 @@ export const GLOSSARY_EN: Record<string, GlossaryEn> = {
     term: 'IndexNow (URL submission protocol)',
     questionTitle: 'What is IndexNow, and why does it matter for ChatGPT search too?',
     oneLineDefinition:
-      'IndexNow is an open protocol that lets a website tell search engines which pages are new or updated. Microsoft Bing and Yandex launched it in 2021. After a submission, search engines can crawl the pages sooner without waiting to discover them.',
+      'IndexNow is an open protocol, launched by Microsoft Bing and Yandex in 2021, that lets a website tell search engines which pages are new or updated. For an export site, new product and case pages reach Bing sooner, and Bing’s index is one of the sources ChatGPT search uses.',
     detailedExplanation:
       'It is simple to use. Generate a key, place a text file with the same name at the root of the site to prove ownership, then submit the changed URLs in one HTTP request, up to 10,000 at a time. A submission to any participating search engine is shared with the others, which currently include Bing, Yandex, Naver and Seznam. Google has not adopted IndexNow and still relies on sitemaps and its own crawling. It matters for GEO because Bing’s index serves more than Bing: Microsoft Copilot uses it, and ChatGPT search uses Bing as one of its index sources. For a new site, or one that changes rarely, crawlers arrive slowly, and active submission shortens the time from publishing to being indexed. It is only a notification and does not guarantee indexing; the quality of the page still decides the outcome.',
     realWorldExample:
-      'After each production deployment of this site, the build script submits every indexable URL through IndexNow. The key file sits at the root of the site.',
+      'After each production deployment of this site, the build script submits the URLs that were added, updated or removed (found by comparing with the live sitemap’s lastmod) through IndexNow. The key file sits at the root of the site.',
     commonPitfalls: [
       'Assuming a submitted URL will be indexed. IndexNow only says "come and look"; the content decides the rest.',
       'Resubmitting unchanged pages every day. The protocol asks for URLs that were added, updated or deleted.',
