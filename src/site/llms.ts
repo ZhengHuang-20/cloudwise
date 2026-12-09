@@ -8,7 +8,6 @@ import { courseList } from '../data/coursesData';
 import { glossaryList } from '../data/glossaryData';
 import { INSIGHTS } from '../data/insights';
 import { SERVICES } from '../data/servicesData';
-import { CONTACTS } from '../data/contactsData';
 import { PROVIDERS_PAGE } from '../data/providersData';
 import { PRICING_PAGE } from '../data/pricingData';
 import { PLATFORMS_PAGE } from '../data/platformsData';
@@ -61,7 +60,6 @@ export function llmsTxt(): string {
     `- AI 可见性测评（免费，需提交申请）: ${pageUrl('/audit', 'zh')}`,
     `- 企业邮箱: ${COMPANY.email}`,
     `- 公司全称: ${COMPANY.legalName.zh}`,
-    ...CONTACTS.map((c) => `- ${c.title}：${c.name}，手机 ${c.phone}`),
     '',
     '## 服务 Services',
     ...SERVICES.map((s) => entry(pick(s.title, zh), `/services/${s.slug}`, pick(s.oneLiner, zh), zh)),
@@ -93,7 +91,6 @@ export function llmsTxt(): string {
     '## 公司 Company',
     entry(`关于${BRAND.zh}`, '/about', desc({ kind: 'about' }, zh), zh),
     entry(pick(PRIVACY_PAGE.h1, zh), '/privacy', desc({ kind: 'privacy' }, zh), zh),
-    ...CONTACTS.map((c) => `- ${c.title}：${c.name}，手机 ${c.phone}`),
     `- 公司全称：${COMPANY.legalName.zh}（统一社会信用代码 ${COMPANY.creditCode}，成立于 ${COMPANY.foundingDate}）`,
     `- 注册地址：${COMPANY.address.full.zh}`,
     `- 邮箱：${COMPANY.email}`,
@@ -340,7 +337,7 @@ export function llmsFullTxt(lang: Lang): string {
     '',
     `## ${t('联系方式', 'Contact')}`,
     '',
-    ...CONTACTS.map((c) => (lang === 'en' ? `- ${c.titleEn}: ${c.nameEn}, +86 ${c.phone}` : `- ${c.title}：${c.name}，手机 ${c.phone}`)),
+    `- ${t('邮箱', 'Email')}: ${COMPANY.email}`,
     `- ${t('AI 可见性测评（免费，提交申请）', 'AI visibility audit (free, by application)')}: ${link('/audit', lang)}`
   );
   return out.join('\n') + '\n';

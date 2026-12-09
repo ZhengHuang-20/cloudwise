@@ -6,8 +6,7 @@ import { clientIP, json, readJSON, route, str } from '../http';
 import { limits } from '../ratelimit';
 import { systemKnowledge } from '../knowledge';
 import { SERVICE_COUNT_CN, SERVICE_COUNT_EN } from '../../lib/features';
-import { pageUrl } from '../../lib/site';
-import { CONTACTS } from '../../data/contactsData';
+import { COMPANY, pageUrl } from '../../lib/site';
 
 const orDefault = (s: string, def: string) => (s ? s : def);
 
@@ -121,11 +120,10 @@ function chatFallback(r: ChatRequest) {
   const citations = [`服务介绍（${ZH}/services）`, `出海学院（${ZH}/academy）`];
 
   if (has('联系', '电话', '手机', '人工', '客户经理', '负责人', '微信')) {
-    const list = CONTACTS.map((c) => `- ${c.title}：${c.name}，手机 ${c.phone}`).join('\n');
-    answer = `您可以直接联系我们的售前同事：\n${list}\n\n电话沟通前，建议先在 /audit 提交“AI 可见性测评”申请，我们完成测评后把报告一起看，沟通会更有针对性。`;
+    answer = `您可以发邮件到 ${COMPANY.email}，或在 /audit 提交“AI 可见性测评”申请、预约 30 分钟线上诊断会，我们会通过您留下的手机号联系您。\n\n建议先提交测评申请，我们完成测评后把报告一起看，沟通会更有针对性。`;
     intent = 'HIGH';
     intentReason = '主动索要联系方式，希望与人工售前沟通';
-    next = '直接致电上方联系人，或预约 30 分钟线上诊断会。';
+    next = '发邮件给我们，或预约 30 分钟线上诊断会。';
   } else if (has('多少钱', '价格', '费用', '预算', '报价', '收费', '付费', '按效果', 'kpi')) {
     answer = `我们不在线上提供统一报价。GEO、独立站、SEO、AI 客服的投入取决于产品 SKU 规模、目标市场与语种数量、年度内容量以及需要打通的企业系统，每家企业差异很大。\n\nGEO 服务有两种付费方式，任选其一：按服务周期和交付内容付费，或按官网收到的有效线索付费（线索按全站统计，什么算有效线索在合作开始前双方约定）。无论选哪种，衡量效果的 KPI 都由双方商定，先用测评做基线，之后每月复测汇报。按线索付费不代表保证线索数量。\n\n建议分两步：先用站内“方案规划”组合服务，查看交付周期、阶段排期与交付物清单；再预约 30 分钟诊断会，由架构师结合实测结果出具定制方案。`;
     intent = 'HIGH';
@@ -209,11 +207,10 @@ function chatFallbackEn(r: ChatRequest) {
   const citations = [`Services (${EN}/services)`, `Export Academy (${EN}/academy)`];
 
   if (has('contact', 'phone', 'call', 'human', 'account manager', 'talk to', 'speak to', 'wechat')) {
-    const list = CONTACTS.map((c) => `- ${c.titleEn}: ${c.nameEn}, phone ${c.phone}`).join('\n');
-    answer = `You can contact our pre-sales team directly:\n${list}\n\nBefore calling, we suggest applying for the AI visibility audit at ${EN}/audit; we run it and contact you with the report, so the conversation can be more specific.`;
+    answer = `You can email us at ${COMPANY.email}, or apply for the AI visibility audit at ${EN}/audit or book a 30-minute online diagnosis call; we will contact you at the phone number you leave.\n\nWe suggest applying for the audit first; we run it and go through the report with you, so the conversation can be more specific.`;
     intent = 'HIGH';
     intentReason = 'Asked for contact details and wants to speak to a person';
-    next = 'Call the contacts above directly, or book a 30-minute online diagnosis call.';
+    next = 'Email us, or book a 30-minute online diagnosis call.';
   } else if (has('price', 'cost', 'budget', 'quote', 'how much', 'fee', 'pricing', 'pay per', 'per lead', 'kpi')) {
     answer = `We do not publish a standard price online. The investment for GEO, websites, SEO and AI customer service depends on the number of products, target markets and languages, the annual content volume and the company systems to be integrated, and it varies widely from company to company.\n\nGEO can be paid for in either of two ways: for an agreed service period and deliverables, or per valid lead received by your website (leads are counted across the whole site, and what counts as a valid lead is agreed before the work starts). Either way, the KPIs are agreed between us: we set a baseline with the audit and re-test monthly. Paying per lead is not a guarantee of a number of leads.\n\nTwo steps: use the Project planner on this site to combine services and review timelines and deliverables, then book a 30-minute diagnosis call so an architect can prepare a tailored plan based on real test results.`;
     intent = 'HIGH';
