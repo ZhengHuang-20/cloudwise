@@ -7,7 +7,6 @@
 import { pick, type Lang } from '../lib/i18n';
 import { caseList, ENGAGED_COMPANIES, ENGAGED_COMPANIES_NOTE, solutionList } from '../data/caseStudiesData';
 import { SERVED_COMPANIES } from '../data/clients';
-import { CONTACTS } from '../data/contactsData';
 import { courseList } from '../data/coursesData';
 import { AUTHORS } from '../data/authors';
 import { glossaryList } from '../data/glossaryData';
@@ -431,9 +430,6 @@ function body(route: Route, lang: Lang): string[] {
         `## ${t('创始人', 'Founder')}`,
         `${pick(founder.name, lang)}${t('，', ', ')}${pick(founder.title, lang)}${t('。', '. ')}${pick(founder.intro, lang)}`,
         '',
-        `## ${t('联系方式', 'Contact')}`,
-        ...CONTACTS.map((c) => (lang === 'en' ? `- ${c.titleEn}: ${c.nameEn}, +86 ${c.phone}` : `- ${c.title}：${c.name}，手机 ${c.phone}`)),
-        '',
         `## ${t('官方账号', 'Official accounts')}`,
         ...OFFICIAL_ACCOUNTS.map((a) => `- ${pick(a.label, lang)}: ${a.url}`),
       ];
@@ -471,7 +467,7 @@ export function pageMarkdown(route: Route, lang: Lang): string | null {
     '',
     `- ${t('AI 可见性测评（免费，提交申请）', 'AI visibility audit (free, by application)')}: ${link('/audit', lang)}`,
     `- ${t('全站导读', 'Site guide for LLMs')}: ${absoluteUrl('/llms.txt')}`,
-    ...CONTACTS.map((c) => (lang === 'en' ? `- ${c.titleEn}: ${c.nameEn}, +86 ${c.phone}` : `- ${c.title}：${c.name}，手机 ${c.phone}`)),
+    `- ${t('邮箱', 'Email')}: ${COMPANY.email}`,
   ];
   // 标题后补空行，连续空行压成一行
   return (

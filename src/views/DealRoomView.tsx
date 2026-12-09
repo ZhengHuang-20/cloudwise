@@ -3,7 +3,7 @@ import { CheckCircle2, Circle, Lock } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { Bi, useLang } from '../context/LanguageContext';
 import { SegmentedControl } from '../components/ui/SegmentedControl';
-import { CONTACTS, formatPhone } from '../data/contactsData';
+import { SALES_TEAM } from '../data/salesTeam';
 
 type DealTab = 'overview' | 'plan' | 'qa' | 'contract';
 
@@ -197,7 +197,7 @@ export const DealRoomView: React.FC<{ onGoToBooking: () => void }> = ({ onGoToBo
               <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-separator pt-8 sm:grid-cols-3">
                 {[
                   { label: t('交付周期', 'Delivery timeline'), value: activeProposal?.timeline || t('8 ~ 12 周', '8 ~ 12 weeks') },
-                  { label: t('对接人', 'Contacts'), value: CONTACTS.map((c) => t(c.name, c.nameEn)).join(' · ') },
+                  { label: t('对接人', 'Contacts'), value: SALES_TEAM.map((c) => t(c.name, c.nameEn)).join(' · ') },
                   { label: t('交付模式', 'Delivery model'), value: t('敏捷迭代', 'Agile iteration') },
                 ].map((stat) => (
                   <div key={stat.label}>
@@ -213,8 +213,8 @@ export const DealRoomView: React.FC<{ onGoToBooking: () => void }> = ({ onGoToBo
                 {t('售前对接', 'Pre-sales contacts')}
               </h2>
               <ul className="mt-6 space-y-5">
-                {CONTACTS.map((member) => (
-                  <li key={member.phone} className="flex items-center gap-4">
+                {SALES_TEAM.map((member) => (
+                  <li key={member.nameEn} className="flex items-center gap-4">
                     <span
                       aria-hidden="true"
                       className="avatar h-11 w-11 text-caption"
@@ -224,9 +224,6 @@ export const DealRoomView: React.FC<{ onGoToBooking: () => void }> = ({ onGoToBo
                     <div className="min-w-0">
                       <p className="text-body font-semibold">{t(member.name, member.nameEn)}</p>
                       <p className="text-caption text-label-secondary">{t(member.title, member.titleEn)}</p>
-                      <a href={`tel:${member.phone}`} className="link text-caption tabular-nums">
-                        {formatPhone(member.phone)}
-                      </a>
                     </div>
                   </li>
                 ))}

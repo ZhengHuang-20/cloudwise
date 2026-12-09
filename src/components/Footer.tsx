@@ -1,7 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
 import { FOOTER_COLUMNS } from './navigation';
-import { CONTACTS, formatPhone } from '../data/contactsData';
 import { useLang } from '../context/LanguageContext';
 import { COMPANY, ICP_RECORD, TAGLINE } from '../lib/site';
 
@@ -40,16 +39,6 @@ export const Footer: React.FC = () => {
               {t('联系我们', 'Contact us')}
             </h2>
             <ul className="mt-3 space-y-3">
-              {CONTACTS.map((c) => (
-                <li key={c.phone} className="text-caption">
-                  <p className="text-label-secondary">
-                    {t(c.title, c.titleEn)} · {t(c.name, c.nameEn)}
-                  </p>
-                  <a href={`tel:${c.phone}`} className="link tabular-nums">
-                    {formatPhone(c.phone)}
-                  </a>
-                </li>
-              ))}
               <li className="text-caption">
                 <p className="text-label-secondary">{t('邮箱', 'Email')}</p>
                 <a href={`mailto:${COMPANY.email}`} className="link">

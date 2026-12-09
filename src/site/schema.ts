@@ -17,7 +17,6 @@ import { PLATFORMS_PAGE } from '../data/platformsData';
 import { PRICING_PAGE } from '../data/pricingData';
 import { findCity } from '../data/citiesData';
 import { VIDEO_META, videoPoster } from '../data/videoMeta';
-import { CONTACTS } from '../data/contactsData';
 import { AUTHORS, type AuthorId } from '../data/authors';
 import { ALTERNATE_NAMES, BILIBILI_VIDEOS, BRAND, COMPANY, DISAMBIGUATION, SAME_AS, SITE_URL, TAGLINE, absoluteUrl, pageUrl } from '../lib/site';
 import { routeMeta } from './meta';
@@ -90,14 +89,13 @@ function organization(lang: Lang): Json {
     // 创始人：完整的 Person 节点在关于页与文章页输出，这里带上姓名，保证单独读这个节点也成立
     founder: { '@type': 'Person', '@id': personId('founder'), name: pick(AUTHORS.founder.name, lang), url: url('/about', lang) },
     areaServed: ['CN', 'Worldwide'],
-    contactPoint: CONTACTS.map((c) => ({
+    contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'sales',
-      name: lang === 'en' ? `${c.nameEn}, ${c.titleEn}` : `${c.name}（${c.title}）`,
-      telephone: `+86-${c.phone}`,
+      email: COMPANY.email,
       areaServed: 'CN',
       availableLanguage: ['zh-CN', 'en'],
-    })),
+    },
     sameAs: SAME_AS,
   };
 }

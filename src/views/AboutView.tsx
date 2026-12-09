@@ -4,7 +4,6 @@ import { ChevronRight } from 'lucide-react';
 import { PageHeader } from '../components/ui/PageHeader';
 import { SERVICE_IDENTITY } from '../components/ui/serviceIdentity';
 import { useLang } from '../context/LanguageContext';
-import { CONTACTS, formatPhone } from '../data/contactsData';
 import { FOUNDER } from '../data/founder';
 import { SERVICES } from '../data/servicesData';
 import { caseList } from '../data/caseStudiesData';
@@ -182,18 +181,7 @@ export const AboutView: React.FC = () => {
           <h2 id="contact-title" className="text-title-2">
             {t('联系我们', 'Contact us')}
           </h2>
-          <ul className="mt-6 grid gap-5 sm:grid-cols-2">
-            {CONTACTS.map((c) => (
-              <li key={c.phone}>
-                <p className="text-caption text-label-secondary">{t(c.title, c.titleEn)}</p>
-                <p className="mt-1 text-body">{t(c.name, c.nameEn)}</p>
-                <a href={`tel:${c.phone}`} className="link tabular-nums">
-                  {formatPhone(c.phone)}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 text-caption text-label-secondary">
+          <p className="mt-6 text-caption text-label-secondary">
             {t('邮箱：', 'Email: ')}
             <a href={`mailto:${COMPANY.email}`} className="link">
               {COMPANY.email}

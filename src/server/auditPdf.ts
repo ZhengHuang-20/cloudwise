@@ -6,7 +6,7 @@
 import path from 'node:path';
 import PDFDocument from 'pdfkit';
 import type { AuditReport } from './audit';
-import { CONTACTS, formatPhone } from '../data/contactsData';
+import { CONTACTS, formatPhone } from './salesReps';
 import { COMPANY, SITE_URL } from '../lib/site';
 
 const FONT_DIR = path.join(process.cwd(), 'assets', 'og');

@@ -214,7 +214,7 @@ export const isNavMenu = (entry: NavItem | NavMenu): entry is NavMenu => 'items'
 /** 导航栏最右侧唯一的按钮 */
 export const NAV_CTA = ITEM.audit;
 
-/** 页脚 4 列中的前 3 列（第 4 列是联系人，来自 contactsData.ts） */
+/** 页脚 4 列中的前 3 列（第 4 列是企业邮箱） */
 export const FOOTER_COLUMNS: { title: Bi; items: NavItem[] }[] = [
   { title: { zh: '服务', en: 'Services' }, items: [...NAV_SERVICES, ITEM.city, ITEM.pricing, ITEM.audit] },
   { title: { zh: '资源', en: 'Resources' }, items: [...MENU_RESOURCES.items, ITEM.configurator] },

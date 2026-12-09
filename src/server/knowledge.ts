@@ -3,11 +3,10 @@
  * 改服务或案例时要一并更新。
  */
 
-import { CONTACTS } from '../data/contactsData';
 import { SERVICE_COUNT_CN } from '../lib/features';
-import { pageUrl } from '../lib/site';
+import { COMPANY, pageUrl } from '../lib/site';
 
-const CONTACT_KNOWLEDGE = CONTACTS.map((c) => `- ${c.title}：${c.name}，手机 ${c.phone}`).join('\n');
+const CONTACT_KNOWLEDGE = `- 企业邮箱：${COMPANY.email}`;
 
 /** lang：访客的界面语言。站内链接指向同语言版本的规范地址（见 src/lib/site.ts 的 pageUrl） */
 export function systemKnowledge(lang: 'zh' | 'en' = 'zh'): string {
@@ -50,9 +49,9 @@ export function systemKnowledge(lang: 'zh' | 'en' = 'zh'): string {
 - 出海学院课程：${u('/academy')}
 规则：客户问「怎么做」时，先给结论，再给一个最相关的站内链接；不要一次抛出多个链接，也不要把链接当作回答本身。
 
-【联系方式】（只能使用以下联系人和号码，不要编造其他电话、邮箱、微信或地址）：
+【联系方式】（网站不公开电话与联系人手机号；只能使用以下邮箱，不要编造或透露任何电话、微信或地址）：
 ${CONTACT_KNOWLEDGE}
-客户要联系人工、留电话或询问联系方式时，直接给出以上联系人；也可以引导其预约 30 分钟线上诊断会。
+客户要联系人工、留电话或询问联系方式时，给出以上邮箱，并引导其在 /audit 提交测评申请或预约 30 分钟线上诊断会（我们会通过其留下的手机号联系）；不要提供任何电话号码。
 
 【你的任务与风格】：
 1. 用专业、客观、严谨、有洞察力的语气回答外贸决策者（老板、外贸总监、IT 负责人）。

@@ -21,7 +21,7 @@ import { Download } from 'lucide-react';
 import { AuditResult } from '../home/AuditResult';
 import type { AuditJob } from '../../lib/audit';
 import { api, formatTime } from '../../lib/api';
-import { CONTACTS } from '../../data/contactsData';
+import { SALES_TEAM } from '../../data/salesTeam';
 import { CHANNEL_LABEL, countryName, prettyPath } from './labels';
 import { PageTitle } from './parts';
 import { LEAD_BADGE, LEAD_STATUS, LEAD_STATUSES, type Lead, type Site } from './types';
@@ -34,8 +34,8 @@ interface Page {
 
 const statusOptions = LEAD_STATUSES.map((s) => ({ value: s, label: <Badge status={LEAD_BADGE[s]} text={LEAD_STATUS[s]} /> }));
 
-/** 可分配的销售代表：来自对外联系人名单（src/data/contactsData.ts） */
-const REP_OPTIONS = CONTACTS.map((c) => ({ value: c.phone, label: `${c.name} · ${c.title}` }));
+/** 可分配的销售代表：来自销售团队名单（src/data/salesTeam.ts，不含手机号） */
+const REP_OPTIONS = SALES_TEAM.map((c) => ({ value: c.nameEn, label: `${c.name} · ${c.title}` }));
 
 const StatusSelect: React.FC<{ value: Lead['status']; onChange: (s: Lead['status']) => void; borderless?: boolean }> = ({
   value,
@@ -281,11 +281,11 @@ export const LeadsPanel: React.FC<{ site: Site }> = ({ site }) => {
   };
 
   /** 把线索分配给销售代表：成功后写入归属并给他发一条短信 */
-  const assign = async (lead: Lead, repPhone: string) => {
+  const assign = async (lead: Lead, rep: string) => {
     try {
       const r = await api<{ assignee: { name: string; title: string; phone: string }; sms: { ok: boolean; error: string } }>(
         `/api/sites/${site.id}/leads/${lead.id}/assign`,
-        { method: 'POST', body: { repPhone } },
+        { method: 'POST', body: { rep } },
       );
       setData((d) =>
         d && {
