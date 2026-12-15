@@ -2,9 +2,10 @@ import type { Insight } from './types';
 
 /**
  * 2026-12-15：定制化 SEO / GEO 与批量化生产（批量发稿、模板铺页）的区别。
- * 起因是近期来沟通的企业常拿「按篇数、按页数」的方案与我们对比；负责人要求写一篇说明差异的文章。
+ * 起因：负责人反馈，近期沟通的客户认为定制化 SEO / GEO 与批量化生产差别很大，更愿意选择定制化的做法，要求写一篇说明差异的文章。
  * 写作约束：
- * - 不写「客户更愿意选择定制」之类的说法：没有可核对的统计口径，只写方法与检验标准；
+ * - 「客户更倾向定制」只作为口述观察写在开头，明确写出没有统计口径、不代表行业整体，不写比例、人数或「更受欢迎」的结论；
+ *   2026-12-15 查过公开资料，没有找到直接比较「定制与批量服务选择偏好」的调查，相邻数据（Gartner 的买家调研）本环境打不开原页，未核对，没有写入；
  * - 外部出处只用 geo-agency-selection 里已核对过的几条（Google 垃圾内容政策、Google 生成式 AI 优化指南、Gartner），
  *   改动其中的数字或链接时两篇一起核对；
  * - 第六节面向「替多家工厂做出口的外贸公司」，只写判断与做法，不描述任何现有客户；
@@ -35,6 +36,8 @@ export const customVsBulkGeoSeo: Insight = {
 批量化是先定产量（每月多少篇、多少个页面），再找内容去填；定制化是先查这家企业的现状和买家问题，再决定做什么，产量只是结果。拿到一份提案，核对五点就能分辨：**起点、资料来源、页面设计、验收方式、资产归属**。
 
 批量不等于违规，定制也不等于一定有效。真正分出高低的是两件事：内容是否真实、可以被核对；是为读者写的，还是为凑数、为排名写的。
+
+为什么写这篇：近期和我们沟通的企业里，有不少人直接说，定制化的 SEO、GEO 和批量化生产差别很大，更愿意选择定制化的做法。这是沟通中的观察，没有统计口径，不代表行业整体；我们也没有找到公开调查直接比较两种服务的选择偏好，所以下文不下“哪种更受欢迎”的结论，只讲怎么分辨。
 
 阅读说明：带链接的数据是公开事实，写明了出处；标为“我们的判断”的是推断；没有出处的数字我们不写。
 
@@ -156,6 +159,8 @@ GEO 靠真实资料：参数、认证编号、检测报告、工程案例。服�
 Bulk production fixes the output first (so many articles or pages a month) and then looks for content to fill it. Custom work checks the company's current position and its buyers' questions first, then decides what to do; the volume is a result. Five checks tell them apart in a proposal: **starting point, source material, page design, acceptance and asset ownership**.
 
 Bulk is not automatically a violation, and custom is not automatically effective. What separates them is whether the content is true and checkable, and whether it was written for readers or to hit a quota or a ranking.
+
+Why we wrote this: in recent conversations, a number of companies told us that custom SEO and GEO are very different from bulk production, and said they prefer the custom approach. This is an observation from conversations, not a statistic, and does not describe the industry as a whole. We also found no public survey that compares how buyers choose between the two kinds of service, so this article draws no conclusion about which is more popular and only explains how to tell them apart.
 
 A note on sources: figures with links are public facts with their sources; items marked "our judgement" are inferences; we do not print numbers that have no source.
 
