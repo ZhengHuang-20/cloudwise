@@ -100,7 +100,7 @@ export const SERVICES: Service[] = [
     courseId: 'C',
     seo: {
       title: { zh: 'GEO 优化服务：出海生成式引擎优化，让 AI 推荐你的品牌', en: 'GEO services: Generative Engine Optimization for Chinese exporters' },
-      description: { zh: '面向中国制造业出海企业的 GEO 服务：把专利、认证与工程案例整理成 AI 能查证、愿意引用的公开资料，提高海外买家问 AI 时你被推荐的机会，并每月复测。云端智荐', en: 'GEO for Chinese exporters: we turn patents, certifications and cases into material AI can verify and cite, so buyers find you when they ask ChatGPT or Gemini.' },
+      description: { zh: '面向中国制造企业与外贸公司的 GEO 服务：把专利、认证与工程案例整理成 AI 能查证、愿意引用的公开资料，提高海外买家问 AI 时你被推荐的机会，并每月复测。云端智荐', en: 'GEO for Chinese exporters: we turn patents, certifications and cases into material AI can verify and cite, so buyers find you when they ask ChatGPT or Gemini.' },
     },
     faqs: [
       {

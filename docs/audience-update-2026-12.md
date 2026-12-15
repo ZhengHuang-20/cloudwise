@@ -67,10 +67,11 @@
 | GEO 服务页「适合谁」增加贸易型外贸公司，写明资料由合作工厂持有时标注持有人、经工厂同意后公开；服务区域一句改为「制造企业、外贸公司」；加链到新文章；中英文 | `src/data/servicesData.ts` |
 | 关于页「服务对象」、首页 FAQ「哪些企业适合」增加一句，措辞是「适合」，不写已服务过 | `src/views/AboutView.tsx`、`src/data/homeFaqs.ts` |
 | AI 顾问知识库新增「服务对象」段（外贸公司三点口径、不编造外贸公司客户、同行代运营的处理）；中英文关键词 fallback 新增外贸公司分支 | `src/server/knowledge.ts`、`src/server/routes/ai.ts` |
+| GEO 服务页 SEO 描述放宽为「面向中国制造企业与外贸公司的 GEO 服务」（中文 83 字，在 65～85 字范围内；英文本来就是 Chinese exporters，不动） | `src/data/servicesData.ts` |
 | 事实登记表登记「服务范围含贸易型外贸公司」 | `docs/fact-check.md` |
 | `PAGE_UPDATED` 的 home / services / about 改为 2026-12-15 | `src/lib/site.ts` |
 
-没有改的：`TAGLINE`、首页标题与描述、服务页 SEO 描述（`servicesData.ts` 里 GEO 的 meta description 仍写「面向中国制造业出海企业」，要改需同时重写并过长度检查，建议等 P2 关键词确认后一起改）、行业方案与案例。
+没有改的：`TAGLINE`、首页标题与描述、行业方案与案例。
 
 仍待做：
 
