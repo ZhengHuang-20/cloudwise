@@ -130,6 +130,14 @@ function chatFallback(r: ChatRequest) {
     intentReason = '询问合作费用，进入高意向商务评估阶段';
     services.push(`整体服务组合（${SERVICE_COUNT_CN}项全做）`);
     next = '建议打开站内“方案规划”查看交付周期与交付物，再预约 30 分钟诊断会获取定制方案。';
+  } else if (has('贸易公司', '外贸公司', '贸易商', '没有工厂', '没有自己的工厂', '代理工厂', '多家工厂')) {
+    answer =
+      '贸易型外贸公司也可以做，没有自己的工厂不是门槛。做法上有三点：① 官网与 AI 可见性以外贸公司自己的主体来做，产品资料来自合作工厂；② 证书、检测报告、参数与案例属于哪家工厂要写明，并在工厂同意后再公开，不写成自己的；③ 品类多、工厂多时，先选 1～3 个主力品类做深，不用同一模板铺满所有产品页。\n\n如果你告诉我主营品类、合作工厂数量和目标市场，我可以说得更具体。';
+    intent = 'MEDIUM';
+    intentReason = '贸易型外贸公司，正在了解是否适合做 GEO / SEO';
+    services.push('GEO 优化', '谷歌 SEO');
+    next = `打开「定制化 GEO / SEO 和批量发稿有什么区别」（${ZH}/insights/custom-vs-bulk-geo-seo）看外贸公司一节，再提交免费测评申请拿到基线。`;
+    citations.push(`定制化 GEO / SEO 和批量发稿有什么区别（${ZH}/insights/custom-vs-bulk-geo-seo）`);
   } else if (has('服务商', '选型', '哪家好', '怎么选', '对比', '靠谱')) {
     answer =
       '选 GEO 服务商，建议按六条可核验的标准逐项核对：① 方法论与验收口径是否写清楚；② 证据链是否能被第三方核对（专利、认证、案例）；③ 是否承诺「保证 AI 推荐/排名」；④ 内容、数据与账号归谁；⑤ 能否先给出可复测的基线；⑥ 有没有可公开核对的第三方来源。\n\n我们把这六条和自己的回答都公开在选型页上，可以直接拿去核对任何一家服务商，包括我们。';
@@ -217,6 +225,14 @@ function chatFallbackEn(r: ChatRequest) {
     intentReason = 'Asked about cost, so the conversation has moved into a high-intent commercial assessment';
     services.push(`Full package (all ${SERVICE_COUNT_EN.toLowerCase()} services)`);
     next = 'Open the Project planner to review timelines and deliverables, then book a 30-minute diagnosis call for a tailored plan.';
+  } else if (has('trading company', 'trading companies', 'trader', 'no factory', 'multiple factories', 'several factories', 'partner factories')) {
+    answer =
+      'Yes, export trading companies can do this, and not owning a factory is not a barrier. Three points: (1) the website and AI visibility are built under the trading company\'s own entity, with product material coming from partner factories; (2) say which factory holds each certificate, test report, specification and case, and publish it only with the factory\'s consent rather than presenting it as your own; (3) with many categories and factories, pick one to three main categories and go deep instead of applying one template to every product page.\n\nTell me your main categories, the number of partner factories and your target markets and I can be more specific.';
+    intent = 'MEDIUM';
+    intentReason = 'Export trading company checking whether GEO / SEO fits';
+    services.push('GEO', 'Google SEO');
+    next = `Open "Custom vs bulk GEO and SEO" (${EN}/insights/custom-vs-bulk-geo-seo), read the section for trading companies, then apply for the free audit to get a baseline.`;
+    citations.push(`Custom vs bulk GEO and SEO (${EN}/insights/custom-vs-bulk-geo-seo)`);
   } else if (has('choose', 'selection', 'which agency', 'compare', 'credible', 'trust')) {
     answer =
       'When choosing a GEO agency, check six verifiable criteria: (1) is the method and acceptance criteria written down; (2) can the evidence be checked by a third party (patents, certifications, cases); (3) does it promise guaranteed AI recommendations or rankings; (4) who owns the content, data and accounts; (5) can it give you a re-testable baseline; (6) does it have public, checkable third-party sources.\n\nWe publish all six, with our own answers, on the selection page — use it to check any provider, including us.';

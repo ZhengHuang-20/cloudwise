@@ -18,8 +18,8 @@ export const HOME_FAQS: { q: Bi; a: Bi }[] = [
   {
     q: { zh: '哪些企业适合找云端智荐？', en: `Which companies is ${BRAND.en} a good fit for?` },
     a: {
-      zh: '做 B2B 出口的中国企业，尤其是采购周期长、买家会反复核对参数、认证与工程案例的制造业，例如医疗器械与环保工程。已经有专利、认证和真实项目，但海外买家搜不到、AI 也不提及的企业，改进空间更明确。',
-      en: 'Chinese companies that export B2B, especially manufacturers with long buying cycles where buyers check specifications, certifications and engineering cases repeatedly, such as medical devices and environmental engineering. Companies that already have patents, certifications and real projects, yet cannot be found by overseas buyers or are not mentioned by AI, have clear room to improve.',
+      zh: '做 B2B 出口的中国企业，尤其是采购周期长、买家会反复核对参数、认证与工程案例的制造业，例如医疗器械与环保工程；也包括替合作工厂做出口的贸易型外贸公司。已经有专利、认证和真实项目（或合作工厂的真实资料），但海外买家搜不到、AI 也不提及的企业，改进空间更明确。',
+      en: 'Chinese companies that export B2B, especially manufacturers with long buying cycles where buyers check specifications, certifications and engineering cases repeatedly, such as medical devices and environmental engineering, as well as export trading companies that sell for partner factories. Companies that already have patents, certifications and real projects (or real material from partner factories), yet cannot be found by overseas buyers or are not mentioned by AI, have clear room to improve.',
     },
   },
   {

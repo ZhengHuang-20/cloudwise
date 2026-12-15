@@ -183,14 +183,15 @@ GEO（Generative Engine Optimization，生成式引擎优化）是让海外买�
 ## 适合谁
 
 - 产品面向海外 B2B 买家的中国制造企业：工业设备、零部件、材料、新能源、医疗器械、电子制造等；
-- 有可以公开、可以被核对的资料：认证与检测报告、专利、参数与公差、工程案例；
-- 愿意让工程师参与审核技术内容。GEO 靠真实资料，资料越扎实，被引用的机会越大。
+- 替合作工厂做出口的贸易型外贸公司：以外贸公司自己的主体做官网与 AI 可见性，产品资料来自合作工厂；
+- 有可以公开、可以被核对的资料：认证与检测报告、专利、参数与公差、工程案例；资料由合作工厂持有时，写明持有人，经工厂同意后再公开；
+- 愿意让工程师（或合作工厂的技术人员）参与审核技术内容。GEO 靠真实资料，资料越扎实，被引用的机会越大。
 
-如果产品还没有任何海外认证或案例，建议先补资料，再做 GEO；否则 AI 没有可以引用的东西。
+如果产品还没有任何海外认证或案例，建议先补资料，再做 GEO；否则 AI 没有可以引用的东西。外贸公司品类多、工厂多时，建议先选 1～3 个主力品类做深，不用同一模板铺满所有产品页，见[定制化 GEO / SEO 和批量发稿有什么区别](/insights/custom-vs-bulk-geo-seo)。
 
 ## 服务区域
 
-总部在深圳罗湖，珠三角与全国各地的制造企业都可以线上合作；深圳本地的说明见[深圳 GEO 优化公司](/geo/shenzhen)。
+总部在深圳罗湖，珠三角与全国各地的制造企业、外贸公司都可以线上合作；深圳本地的说明见[深圳 GEO 优化公司](/geo/shenzhen)。
 
 ## GEO 服务的周期与验收
 
@@ -263,14 +264,15 @@ GEO (Generative Engine Optimization) is the work of making sure that when overse
 ## Who it is for
 
 - Chinese manufacturers selling to overseas B2B buyers: industrial equipment, components, materials, new energy, medical devices, electronics manufacturing and similar;
-- Companies with material that can be published and checked: certifications and test reports, patents, parameters and tolerances, engineering cases;
-- Teams willing to have engineers review technical content. GEO runs on real material, and the more solid it is, the better the chance of being cited.
+- Export trading companies that sell for partner factories: the website and AI visibility are built under the trading company's own entity, with product material coming from the partner factories;
+- Companies with material that can be published and checked: certifications and test reports, patents, parameters and tolerances, engineering cases; when a partner factory holds the material, name the holder and publish it with the factory's consent;
+- Teams willing to have engineers (or the partner factories' technical staff) review technical content. GEO runs on real material, and the more solid it is, the better the chance of being cited.
 
-If a product has no overseas certifications or cases yet, build that material first. Otherwise AI has nothing to cite.
+If a product has no overseas certifications or cases yet, build that material first. Otherwise AI has nothing to cite. A trading company with many categories and factories should pick one to three main categories and go deep rather than apply one template to every product page; see [Custom vs bulk GEO and SEO](/insights/custom-vs-bulk-geo-seo).
 
 ## Service area
 
-We are headquartered in Luohu, Shenzhen, and work online with manufacturers across the Pearl River Delta and the rest of China; the local page is [GEO agency in Shenzhen](/geo/shenzhen).
+We are headquartered in Luohu, Shenzhen, and work online with manufacturers and trading companies across the Pearl River Delta and the rest of China; the local page is [GEO agency in Shenzhen](/geo/shenzhen).
 
 ## How long a GEO engagement takes
 
