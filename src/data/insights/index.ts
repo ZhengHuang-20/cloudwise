@@ -3,6 +3,7 @@ import { aiSupplierSearchProductPageChecklist } from './ai-supplier-search-produ
 import { aiSearchSelfTestDecision } from './ai-search-self-test-decision';
 import { aiVisibilityAuditMethodology } from './ai-visibility-audit-methodology';
 import { chingeoAssetOwnership } from './chingeo-asset-ownership';
+import { customVsBulkGeoSeo } from './custom-vs-bulk-geo-seo';
 import { b2bWebsitePlatformChoice } from './b2b-website-platform-choice';
 import { geo90DayPilot } from './geo-90-day-pilot';
 import { geoAutoParts } from './geo-auto-parts';
@@ -38,6 +39,7 @@ export type { Insight, InsightContent, InsightTopic } from './types';
  * 列表按发布日期倒序。
  */
 const ALL_INSIGHTS: Insight[] = [
+  customVsBulkGeoSeo,
   aiSearchSelfTestDecision,
   aiSupplierSearchProductPageChecklist,
   aiVisibilityAuditMethodology,

@@ -81,8 +81,8 @@ export const AboutView: React.FC = () => {
               <dt className="text-caption text-label-secondary">{t('服务对象', 'Who we serve')}</dt>
               <dd className="mt-1 text-body">
                 {t(
-                  '需要开拓海外市场的中国制造企业，尤其是医疗器械、工业装备、环保工程等 B2B 行业。',
-                  'Chinese manufacturers expanding overseas, especially in B2B sectors such as medical devices, industrial equipment and environmental engineering.'
+                  '需要开拓海外市场的中国制造企业，尤其是医疗器械、工业装备、环保工程等 B2B 行业；也适合替合作工厂做出口的贸易型外贸公司。',
+                  'Chinese manufacturers expanding overseas, especially in B2B sectors such as medical devices, industrial equipment and environmental engineering, and also export trading companies that sell for partner factories.'
                 )}
               </dd>
             </div>
