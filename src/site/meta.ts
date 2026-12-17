@@ -171,8 +171,8 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
       return {
         title: t('出海案例：GEO 与 SEO 项目拆解', 'Case studies: GEO and SEO for exporters'),
         description: t(
-          '爱康医疗、泰宁科创、ICETECH、宏明电子、诺比侃、清迈香柏树国际学校等客户项目：起点、交付与数据口径；另有医疗、环保、制造等 8 个行业方案。',
-          'Case studies for Aikang Medical, Taining Tech, ICETECH, Shieldtechnic, Nuobikan and Chiangmai Cedar: starting points, work delivered, eight plans.'
+          '爱康医疗、泰宁科创、ICETECH、宏明电子、诺比侃、清迈香柏树国际学校等客户项目：起点、交付与数据口径；另有医疗、环保、制造等 11 个行业方案。',
+          'Case studies for Aikang Medical, Taining Tech, ICETECH, Shieldtechnic, Nuobikan and Chiangmai Cedar: starting points, work delivered, eleven plans.'
         ),
       };
     case 'case': {
@@ -186,11 +186,11 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
     }
     case 'solutions':
       return {
-        title: t('8 个行业方案：制造业出海 GEO', 'Industry plans: GEO for eight manufacturing sectors'),
+        title: t('11 个行业方案：制造业出海 GEO', 'Industry plans: GEO for eleven manufacturing sectors'),
         shortTitles: [t('行业方案：制造业出海 GEO', 'Industry plans: GEO by sector')],
         description: t(
-          '按行业组织的出海 GEO 方案：制造业、光伏、储能、机械设备、汽车零部件、PCB 电子、医疗器械与环保市政工程。写清这类企业该准备哪些可核验的资料、我们怎么做。',
-          'GEO plans for eight sectors: manufacturing, solar, storage, machinery, auto parts, PCB, medical devices and environmental engineering, with what to prepare.'
+          '按行业组织的出海 GEO 方案：制造业、光伏、储能、机械、汽配、PCB、医疗、环保、智慧停车、电子元器件、轨道交通与机场设备。写清该准备哪些资料、我们怎么做。',
+          'GEO plans for eleven sectors, including manufacturing, solar, energy storage, machinery, smart parking, electronic components and rail and airport equipment.'
         ),
       };
     case 'solution': {

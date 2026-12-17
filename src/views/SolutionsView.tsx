@@ -18,7 +18,7 @@ export const SolutionsView: React.FC = () => {
       <PageHeader
         breadcrumbs={[{ label: t('服务', 'Services'), href: '/services' }, { label: t('行业方案', 'Industry plans') }]}
         eyebrow={t('行业方案', 'Industry plans')}
-        title={t('8 个行业方案：让 AI 在买家提问时看到你', 'Eight industry plans: be seen when buyers ask AI')}
+        title={t('11 个行业方案：让 AI 在买家提问时看到你', 'Eleven industry plans: be seen when buyers ask AI')}
         intro={t(
           '不同行业的买家问 AI 的问题、要核对的证据差别很大。先选行业，看这类企业该准备哪些可核验的资料、我们怎么做。',
           'Buyers in different industries ask AI different questions and check different evidence. Pick an industry to see what verifiable material companies should prepare and how we work.'
