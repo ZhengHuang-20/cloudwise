@@ -33,16 +33,21 @@ const Inline: React.FC<{ text: string }> = ({ text }) => {
   );
 };
 
-export const Markdown: React.FC<{ source: string; className?: string }> = ({ source, className = '' }) => (
+/** headingIdPrefix：给二级标题加锚点 id（`<前缀>-1`、`<前缀>-2`…），文章目录靠它跳转；同一页有多个正文时前缀要不同 */
+export const Markdown: React.FC<{ source: string; className?: string; headingIdPrefix?: string }> = ({ source, className = '', headingIdPrefix }) => {
+  let h2Count = 0;
+  return (
   <div className={`prose-article ${className}`}>
     {parseMarkdown(source).map((block, i) => {
       switch (block.type) {
-        case 'h2':
+        case 'h2': {
+          h2Count += 1;
           return (
-            <h2 key={i}>
+            <h2 key={i} id={headingIdPrefix ? `${headingIdPrefix}-${h2Count}` : undefined} className={headingIdPrefix ? 'scroll-mt-24' : undefined}>
               <Inline text={block.text} />
             </h2>
           );
+        }
         case 'h3':
           return (
             <h3 key={i}>
@@ -104,7 +109,8 @@ export const Markdown: React.FC<{ source: string; className?: string }> = ({ sou
       }
     })}
   </div>
-);
+  );
+};
 
 /** 行内 Markdown（加粗与链接），常见问题的答案等短文本使用 */
 export { Inline as MarkdownInline };

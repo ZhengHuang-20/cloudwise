@@ -20,7 +20,7 @@ export const aiVisibilityAuditMethodology: Insight = {
     description:
       '云端智荐 AI 可见性测评的完整方法：如何抓取官网、以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，四类指标怎么计分，以及测评的局限。',
     answer:
-      '测评分两部分：一是抓取官网，检查 AI 爬虫能否访问、不执行 JavaScript 时有没有正文、有没有结构化数据等；二是以海外买家身份向 ChatGPT、Perplexity、Gemini 提 8 个问题（默认每题问 1 次），统计品牌被提及、被引用和被正确介绍的比例。总分 = AI 部分 × 70% + 官网可读性 × 30%。',
+      '测评分两部分：抓取官网，查 AI 爬虫能否访问、无 JavaScript 时有没有正文；以买家身份向三个 AI 平台提 8 个问题，统计品牌被提及、被引用、被正确介绍的比例。总分 = AI 部分 70% + 官网 30%。',
     body: `## 测评分五步
 
 1. **找到官网并做技术检查**：输入官网域名，或只输入品牌名（此时先联网搜索查找官网，排除平台、目录与社交网站）。抓取首页、robots.txt、sitemap 与 llms.txt，记录首字节耗时。

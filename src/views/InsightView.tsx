@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Markdown } from '../components/Markdown';
+import { outline } from '../lib/markdown';
 import { FaqList } from '../components/FaqList';
 import { useLang } from '../context/LanguageContext';
 import { INSIGHT_TOPIC_LABEL } from '../data/insights/topics';
@@ -21,6 +22,8 @@ export const InsightView: React.FC<{ insight: InsightPage }> = ({ insight }) => 
   const { t, tb, lang, path } = useLang();
   const { openBooking } = useSite();
   const { content, more } = insight;
+  // 文章目录：正文的二级标题，锚点 #sec-<序号> 由 Markdown 组件的 headingIdPrefix 生成
+  const toc = outline(content.body);
   const author = AUTHORS[insight.author];
   const services = SERVICES.filter((s) => insight.relatedServices.includes(s.slug));
   const terms = glossaryList(lang).filter((term) => insight.relatedTerms.includes(term.id));
@@ -68,7 +71,23 @@ export const InsightView: React.FC<{ insight: InsightPage }> = ({ insight }) => 
           <p className="mt-2 text-intro text-label">{content.answer}</p>
         </section>
 
-        <Markdown source={content.body} className="mt-10" />
+        {toc.length >= 3 && (
+          <nav aria-label={t('本文目录', 'In this article')} className="mt-8">
+            <p className="text-caption font-semibold text-label-secondary">{t('本文目录', 'In this article')}</p>
+            <ol className="mt-3 space-y-2 text-body">
+              {toc.map((title, i) => (
+                <li key={i} className="flex gap-3">
+                  <span className="w-5 shrink-0 text-label-secondary tabular-nums">{i + 1}</span>
+                  <a href={`#sec-${i + 1}`} className="link">
+                    {title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+
+        <Markdown source={content.body} className="mt-10" headingIdPrefix="sec" />
 
         <FaqList items={content.faqs} className="mt-16" />
 
