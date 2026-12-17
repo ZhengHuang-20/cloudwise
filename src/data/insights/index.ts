@@ -31,6 +31,9 @@ import { exportSitePromotionBudget } from './export-site-promotion-budget';
 import { packagingHardwareGeo } from './packaging-hardware-geo';
 import { appliancesFurnitureGeo } from './appliances-furniture-geo';
 import { geoAnnualChecklist } from './geo-annual-checklist';
+import { verifyGeoProviderClaims } from './verify-geo-provider-claims';
+import { whyAiRecommendsCompetitors } from './why-ai-recommends-competitors';
+import { middleEastSoutheastAsiaBuyersAi } from './middle-east-southeast-asia-buyers-ai';
 
 export type { Insight, InsightContent, InsightTopic } from './types';
 
@@ -39,6 +42,9 @@ export type { Insight, InsightContent, InsightTopic } from './types';
  * 列表按发布日期倒序。
  */
 const ALL_INSIGHTS: Insight[] = [
+  verifyGeoProviderClaims,
+  whyAiRecommendsCompetitors,
+  middleEastSoutheastAsiaBuyersAi,
   customVsBulkGeoSeo,
   aiSearchSelfTestDecision,
   aiSupplierSearchProductPageChecklist,
