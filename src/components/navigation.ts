@@ -129,7 +129,7 @@ const ITEM = {
     href: '/cases',
     label: { zh: '案例', en: 'Cases' },
     fullLabel: { zh: '标杆案例', en: 'Case studies' },
-    desc: { zh: '爱康医疗、泰宁科创实战拆解', en: 'Field breakdowns from Aikang Medical and Taining Tech' },
+    desc: { zh: '真实项目的起点、交付与数据口径', en: 'Starting points, work delivered and data basis' },
   },
   solutions: {
     id: 'solutions',
