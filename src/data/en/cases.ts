@@ -106,6 +106,131 @@ export const CASE_STUDIES_EN: Record<string, CaseStudyEn> = {
       'AI customer service picks up the overseas engineers who ask late at night, so they are not lost before the buyer shortlists',
     ],
   },
+  'case-icetech': {
+    clientName: 'ICETECH',
+    industry: 'Smart parking · license plate recognition and bay guidance',
+    status: 'Smart parking terminals and license plate recognition equipment',
+    targetMarket:
+      'Parking system integrators, parking operators, municipal parking authorities and charging operators worldwide',
+    buyerRoles: ['Parking system integrators', 'Parking operators', 'Municipal parking authorities', 'Charging operators'],
+    startingPointFriction:
+      'The site already held strong evidence, including the countries covered, patents and certifications, but it was not organized around the way overseas buyers select products. Buyers could not check country coverage, interfaces and certifications model by model.',
+    whatWeDid: [
+      'Completed 42 checks along the buyer path (found, understood, trusted, selected, contacted), 31 of them measured',
+      'Mapped 15 models, 4 product lines and 4 buyer types, and set the order in which each line should receive English selection material',
+      'Turned plate coverage, certifications, interface protocols and overseas project evidence into a structured proposal for the product pages',
+      'Delivered five changes the team could make in week one and a four-week validation plan',
+    ],
+    results: {
+      metrics: [],
+      directOutcome:
+        'Delivered a buyer-view acquisition diagnosis for ICETECH: 42 checks, 15 models, 4 product lines and 4 buyer types, plus a first-week change list. Results will be published once the client provides backend data and approval.',
+    },
+    dataScopeStatement:
+      'Note: this case describes the work and scope only. Dates, models and check counts come from the ICETECH Overseas Buyer-View Acquisition Diagnosis (October 2026). Product lines, buyer types and market judgments come from the report’s preliminary analysis of public information, not from client backend data. Search observations in the report are a sample taken at that time, not official Google rankings. No client result data is published; rankings, AI recommendation rates and enquiry changes are not claimed.',
+    evidenceLinks: [{ label: 'ICETECH website', url: 'https://icetechglobal.com' }],
+    reusableExperience: [
+      'Put strong evidence on the product pages buyers actually check during selection, not only on the About page',
+      'Organize country coverage, certifications, interfaces and project evidence into material that can be checked item by item',
+      'Fix the enquiry path and contact details before spending on content distribution or rankings',
+    ],
+  },
+  'case-hongming-shieldtechnic': {
+    clientName: 'Shieldtechnic',
+    industry: 'Electronic components · film capacitors and EMI filters',
+    status: 'Electronic component manufacturer · overseas sales team',
+    targetMarket:
+      'Industrial control, test and measurement, medical devices, communications, solar and wind power, DC fast charging and rail customers',
+    buyerRoles: ['Power electronics engineers', 'EMC engineers', 'Procurement and supplier quality engineers', 'Distributors and agents'],
+    startingPointFriction:
+      'The product range covered DC-link film capacitors, feedthrough filters, pulse capacitors, planar array capacitors and specialty engineering plastics, but its English selection material was not organized like that of its Western peers. Series names, single-part datasheets, public catalogues and lead times were hard for overseas engineers to check on the product pages.',
+    whatWeDid: [
+      'Completed 32 checks (24 measured), covering 5 product lines and 5 buyer types',
+      'Compared public peer selection material and mapped gaps in series and part numbers, single-part datasheets, public catalogues, commercial terms and enquiry handling',
+      'Planned an English selection-material system by product line and buyer priority, with a first-week list of no-cost changes',
+      'Delivered a four-week validation plan so enquiry quality can be checked before further investment',
+    ],
+    results: {
+      metrics: [],
+      directOutcome:
+        'Delivered a buyer-view diagnosis for Shieldtechnic: 32 checks and 5 product lines, plus an English selection-material plan and a first-week change list. Results will be published once the client approves.',
+    },
+    dataScopeStatement:
+      'Note: this case describes the work and scope only. Dates, product lines and check counts come from the Shieldtechnic Overseas Buyer-View Acquisition Diagnosis (October 2026). Product lines, buyer types and market judgments come from the report’s preliminary analysis of public information, not from client backend data; peer comparisons use public material. No client result data is published; rankings, AI recommendation rates and enquiry changes are not claimed.',
+    evidenceLinks: [{ label: 'Shieldtechnic website', url: 'https://shieldtechnic.com' }],
+    reusableExperience: [
+      'Western engineers check series, part numbers, single-part specifications and lead times first; a technical narrative cannot replace those tables',
+      'State certifications, commercial terms and how to obtain the catalogue clearly; this lowers the cost of checking before an enquiry',
+      'For high-voltage or dual-use categories, complete export-control classification before producing overseas content',
+    ],
+  },
+  'case-nuobikan': {
+    clientName: 'Nuobikan',
+    industry: 'Rail and airports · overhead line inspection and A-VDGS',
+    status: 'Rail intelligent operations and smart airport equipment',
+    targetMarket: 'Rail owners, EPC contractors and airport owners in the Middle East, Asia and Belt and Road markets',
+    buyerRoles: [
+      'Overseas rail owners and maintenance contractors',
+      'Chinese EPC contractors',
+      'Airport owners and operators',
+      'Airport EPCs and M&E integrators',
+    ],
+    startingPointFriction:
+      'The company had technical and project experience in domestic rail and airport projects, but lacked verifiable English material for overseas buyers. Rail owners and airport owners need to see checkable qualifications, standards compliance and cases before shortlisting.',
+    whatWeDid: [
+      'Completed 30 checks (12 measured) along the buying path of overseas rail owners, EPC contractors and airport owners',
+      'Mapped 5 business lines, including 4C overhead line inspection and A-VDGS, and 4 buyer types; prioritized 4C inspection and A-VDGS',
+      'Set out the gaps in the English project-material system: company profile, de-identified cases, standards comparison tables and a partner pack',
+      'Delivered five no-cost changes for week one and a four-week validation plan',
+    ],
+    results: {
+      metrics: [],
+      directOutcome:
+        'Delivered a buyer-view diagnosis for Nuobikan and its smart-airport team: 30 checks, 5 business lines, plus an English project-material plan and a first-week change list. Results will be published once the client provides backend data and approval.',
+    },
+    dataScopeStatement:
+      'Note: this case describes the work and scope only. Dates, business lines and check counts come from the Nuobikan Overseas Buyer-View Acquisition Diagnosis (October 2026). Business lines, buyer types and market judgments come from the report’s preliminary analysis of public information, not from client backend data; the report uses only public information available at that time. No client result data is published; rankings, AI recommendation rates and enquiry changes are not claimed.',
+    evidenceLinks: [{ label: 'Nuobikan website', url: 'https://www.nuobikan.com' }],
+    reusableExperience: [
+      'Overseas infrastructure buyers check verifiable overseas cases and standards compliance first',
+      'Write domestic qualifications, coverage and project experience in English and attach it to specific evidence',
+      'Use one English brand name and product names consistently, so buyers and AI do not mistake the entity',
+    ],
+  },
+  'case-chiangmai-cedar': {
+    clientName: 'Chiangmai Cedar International School (CCS)',
+    industry: 'International education · K-12 multilingual admissions',
+    status: 'K-12 international school in Chiang Mai, Thailand',
+    targetMarket:
+      'Families from mainland China, Korea, Myanmar and Thailand, plus expatriate families in Chiang Mai',
+    buyerRoles: [
+      'Chinese families relocating with children or sending younger children to study abroad',
+      'Korean early-study-abroad families',
+      'Myanmar cross-border and Thai local families',
+      'Expatriate and digital-nomad families in Chiang Mai',
+    ],
+    startingPointFriction:
+      'The school already had a five-language website, published tuition and a multilingual admissions team. When parents ask AI which international schools exist in Chiang Mai, however, the shortlist comes mainly from a few aggregator sources. The school needed its verifiable information organized as an entity that search engines and AI could cite consistently.',
+    whatWeDid: [
+      'Completed a five-language (English, Chinese, Thai, Korean and Burmese) SEO/GEO strategy, version 1.2',
+      'Mapped five target family profiles, search and AI questions, language priorities and keyword tiers',
+      'Planned three layers: entity injection, structured verifiable facts and third-party citations, with content-structure rules',
+      'Built a 22-question baseline monitoring set and a four-stage annual content plan',
+    ],
+    results: {
+      metrics: [],
+      directOutcome:
+        'Completed a five-language SEO/GEO strategy (v1.2) for Chiangmai Cedar International School: target family profiles, keyword tiers, content-structure rules and a 22-question baseline monitoring set. Implementation results are not public.',
+    },
+    dataScopeStatement:
+      'Note: this case describes the work and scope only. Dates and content come from the Chiangmai Cedar International School SEO & GEO Strategy Report v1.2 (September 2026). Target family profiles and strategy judgments come from the report’s analysis. No post-implementation search or admissions results are published; rankings, AI recommendation rates and enrolment changes are not claimed.',
+    evidenceLinks: [{ label: 'Chiangmai Cedar International School website', url: 'https://www.chiangmaicedar.ac.th' }],
+    reusableExperience: [
+      'Parents ask AI directly which international schools exist in Chiang Mai; a school needs to appear in the aggregator sources and entity information AI retrieves',
+      'Organize verifiable facts such as tuition, grade levels, languages and address into structured pages AI can cite',
+      'Match each of the five language sites to the words families use in that language, rather than only translating the English pages',
+    ],
+  },
 };
 
 export const SOLUTIONS_EN: Record<string, SolutionEn> = {

@@ -163,11 +163,11 @@ export const BILIBILI_VIDEOS: Record<string, string> = {
  */
 export const PAGE_UPDATED = {
   /** 首页 */
-  home: '2026-12-15',
+  home: '2026-12-17',
   /** 服务列表与服务详情页 */
   services: '2026-12-15',
   /** 案例列表与案例详情页 */
-  cases: '2026-12-07',
+  cases: '2026-12-17',
   /** 行业方案列表与行业方案页（2026-12-07 从 cases 拆出，日期沿用方案正文最后一次修改） */
   solutions: '2026-12-09',
   /** GEO 服务商选型页（/geo-providers） */
@@ -187,7 +187,7 @@ export const PAGE_UPDATED = {
   /** AI 可见性测评页 */
   audit: '2026-12-04',
   /** 关于页 */
-  about: '2026-12-15',
+  about: '2026-12-17',
   /** 方案规划页（/configurator）与方案空间 */
   configurator: '2026-12-07',
 } as const;

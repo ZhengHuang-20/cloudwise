@@ -144,6 +144,126 @@ export const CASE_STUDIES: CaseStudy[] = [
       '一词一页精准映射，避免公司自己的多个页面争同一个词',
       'AI 客服即时锁定深夜提问的海外工程师，避免在买家初选阶段错过他们的询问'
     ],
+  },
+  {
+    id: 'case-icetech',
+    clientName: '北京智芯原动 (ICETECH)',
+    industry: '智慧停车 · 车牌识别与车位引导',
+    status: '智慧停车终端与车牌识别设备企业',
+    targetMarket: '全球停车系统集成商、停车运营商、市政停车管理方与充电运营商',
+    buyerRoles: ['停车系统集成商', '停车运营商', '市政停车管理部门', '充电运营商'],
+    startingPointFriction:
+      '官网已经写有车牌覆盖国家、专利与认证等强证据，但没有按海外买家的选型路径落到产品页；海外买家难以逐型号核对支持国家、接口协议与认证。',
+    whatWeDid: [
+      '按海外买家的五步筛选路径（被找到、被看懂、被信任、被选择、被联系）完成 42 项检查，其中实测 31 项',
+      '梳理 15 个产品型号、4 条产品线与 4 类海外买家，明确各产品线进入英文选型资料的先后顺序',
+      '把车牌覆盖、认证、接口协议与海外项目证据整理成产品页可用的结构化资料建议',
+      '交付第一周可自行完成的 5 项调整与四周验证计划'
+    ],
+    results: {
+      metrics: [],
+      directOutcome:
+        '为北京智芯原动完成海外买家视角的获客诊断：42 项检查、15 个型号、4 条产品线与 4 类买家，并交付第一周修改清单；效果数据待客户提供后台数据并授权后公开。'
+    },
+    dataScopeStatement:
+      '注：本案例只写交付内容与诊断范围，时间、型号与检查项数字来自 2026 年 10 月的《ICETECH 海外买家视角获客诊断》。产品线、买家类型与市场判断来自报告基于公开信息的初步分析，不是客户后台数据；报告中的搜索观察是当时的抽样，不是 Google 官方排名数据。没有客户结果数据，不写排名、AI 推荐率或询盘变化。',
+    evidenceLinks: [{ label: 'ICETECH 官网', url: 'https://icetechglobal.com' }],
+    relatedLessons: ['lesson-a-1-2', 'lesson-c-1-1'],
+    reusableExperience: [
+      '强证据要放到买家选型时真正会看的产品页，而不是只放在 About 页',
+      '把支持国家、认证、接口协议和项目证据做成可逐项核对的结构化资料',
+      '先修通询价与联系方式，再谈内容分发和排名'
+    ],
+  },
+  {
+    id: 'case-hongming-shieldtechnic',
+    clientName: '成都宏明电子 (Shieldtechnic)',
+    industry: '电子元器件 · 薄膜电容与 EMI 滤波器',
+    status: '电子元器件制造商 · 成都宏明电子二分厂海外销售团队',
+    targetMarket: '工业控制、测试测量、医疗设备、通信、光伏与风电、直流快充及轨道交通客户',
+    buyerRoles: ['电力电子工程师', 'EMC 工程师', '采购与供应商质量工程师', '分销商与代理'],
+    startingPointFriction:
+      '产品线覆盖 DC-link 薄膜电容、穿心滤波器、脉冲电容、平面阵列电容和特种工程塑料，但英文选型资料与欧美同行不同步：系列命名、单品 datasheet、公开目录与交期，海外工程师不容易在产品页直接核对。',
+    whatWeDid: [
+      '完成 32 项检查（实测 24 项），覆盖 5 条产品线与 5 类海外买家',
+      '对照公开的欧美同行选型资料，梳理系列/料号、单品 datasheet、公开目录、商务条款与询价承接的差距',
+      '按产品线与海外买家优先级规划英文选型资料体系，并给出第一周零成本修改清单',
+      '交付四周验证计划，先验证询盘质量再决定后续投入'
+    ],
+    results: {
+      metrics: [],
+      directOutcome:
+        '为成都宏明电子（Shieldtechnic）完成海外买家视角诊断：32 项检查、5 条产品线，并交付英文选型资料体系建议与第一周修改清单；效果数据待客户授权后公开。'
+    },
+    dataScopeStatement:
+      '注：本案例只写交付内容与诊断范围，时间、产品线与检查项数字来自 2026 年 10 月的《Shieldtechnic 海外买家视角获客诊断》。产品线、买家类型与市场判断来自报告基于公开信息的初步分析，不是客户后台数据；同行对比来自公开资料。没有客户结果数据，不写排名、AI 推荐率或询盘变化。',
+    evidenceLinks: [{ label: 'Shieldtechnic 官网', url: 'https://shieldtechnic.com' }],
+    relatedLessons: ['lesson-a-1-2'],
+    reusableExperience: [
+      '欧美工程师先核对系列、料号、单品规格与交期，技术叙事替代不了这些表',
+      '把认证、商务条款与目录获取方式写清楚，可以降低询价前的核对成本',
+      '涉及高电压或可两用品的品类，先完成出口合规归类再做海外内容'
+    ],
+  },
+  {
+    id: 'case-nuobikan',
+    clientName: '诺比侃 (Nuobikan)',
+    industry: '轨道交通与机场 · 接触网检测与目视停靠引导',
+    status: '轨道交通智能运维与智慧机场设备 · 含慧泊航安 A-VDGS 团队',
+    targetMarket: '中东、亚洲与“一带一路”沿线的轨道交通业主、EPC 与机场业主',
+    buyerRoles: ['海外线路业主与运维承包商', '中国 EPC 总承包商', '机场业主与运营方', '机场 EPC 与机电集成商'],
+    startingPointFriction:
+      '公司在国内铁路与机场场景有技术与项目积累，但海外买家用英文能核验的资料不足；海外线路业主与机场业主需要先看到可核验的资质、标准符合性与案例，才进入下一轮。',
+    whatWeDid: [
+      '按海外线路业主、EPC 承包商与机场业主的采购路径完成 30 项检查，其中实测 12 项',
+      '梳理 4C 接触网检测、A-VDGS 等 5 条业务线与 4 类海外买家，明确先做 4C 接触网检测与 A-VDGS',
+      '把英文公司简介、脱敏案例、标准对照表与合作资料包列成项目资料体系，逐项列出缺口',
+      '交付第一周 5 项零成本修改与四周验证计划'
+    ],
+    results: {
+      metrics: [],
+      directOutcome:
+        '为诺比侃（含慧泊航安智慧机场团队）完成海外买家视角诊断：30 项检查、5 条业务线，并交付英文项目资料体系建议与第一周修改清单；效果数据待客户提供后台数据并授权后公开。'
+    },
+    dataScopeStatement:
+      '注：本案例只写交付内容与诊断范围，时间、业务线与检查项数字来自 2026 年 10 月的《Nuobikan 海外买家视角获客诊断》。业务线、买家类型与市场判断来自报告基于公开信息的初步分析，不是客户后台数据；报告的范围仅限当时可取得的公开信息。没有客户结果数据，不写排名、AI 推荐率或询盘变化。',
+    evidenceLinks: [{ label: 'Nuobikan 官网', url: 'https://www.nuobikan.com' }],
+    relatedLessons: ['lesson-a-1-2', 'lesson-c-1-1'],
+    reusableExperience: [
+      '海外基础设施买家先看可核验的海外案例与标准符合性',
+      '把国内的资质、覆盖规模与项目经验写成英文、落到具体证据上',
+      '统一英文品牌名与产品名，减少买家和 AI 对实体的误判'
+    ],
+  },
+  {
+    id: 'case-chiangmai-cedar',
+    clientName: '清迈香柏树国际学校 (CCS)',
+    industry: '国际教育 · K-12 多语种招生',
+    status: '泰国清迈的 K-12 国际学校',
+    targetMarket: '泰国清迈的中国大陆、韩国、缅甸、泰国本地及欧美外派家庭',
+    buyerRoles: ['中国大陆陪读与低龄留学家庭', '韩国早期留学家庭', '缅甸跨境与泰国本地家庭', '清迈欧美外派与数字游民家庭'],
+    startingPointFriction:
+      '学校已有五语种官网、公开的学费与多语言招生团队，但家长在 AI 里问“清迈有哪些国际学校”时，AI 的短名单主要来自少数聚合来源；学校需要把已有的可核实信息组织成搜索引擎和 AI 都能稳定引用的实体资料。',
+    whatWeDid: [
+      '完成五语种官网（英、中、泰、韩、缅）的 SEO/GEO 战略规划 v1.2',
+      '按五类目标家庭梳理搜索与 AI 提问、语种投入与关键词分层',
+      '规划实体注入、可核实事实的结构化、第三方引证三层打法与内容结构规范',
+      '建立 22 个基准监测问题与一年四阶段的内容执行计划'
+    ],
+    results: {
+      metrics: [],
+      directOutcome:
+        '为清迈香柏树国际学校完成五语种 SEO/GEO 战略规划 v1.2：目标家庭、关键词分层、内容结构规范与 22 问基准监测集；实施效果数据未公开。'
+    },
+    dataScopeStatement:
+      '注：本案例只写交付内容与规划范围，时间与内容来自 2026 年 9 月的《清迈香柏树国际学校 SEO & GEO 战略规划报告 v1.2》。目标家庭与策略判断来自报告分析；没有实施后的搜索或招生结果数据，不写排名、AI 推荐率或招生变化。',
+    evidenceLinks: [{ label: '清迈香柏树国际学校官网', url: 'https://www.chiangmaicedar.ac.th' }],
+    relatedLessons: ['lesson-c-1-1'],
+    reusableExperience: [
+      '家长会直接问 AI“清迈有哪些国际学校”，学校需要进入 AI 检索的聚合来源与实体信息',
+      '把学费、学段、语言、地址等可核实事实组织成结构化页面，方便 AI 引用',
+      '五语种站点要分别匹配各语种家庭的搜索用词，而不是只翻译英文页面'
+    ],
   }
 ];
 
@@ -703,4 +823,3 @@ const INDUSTRY_SOLUTIONS_LOCALIZED_EN = INDUSTRY_SOLUTIONS.map(localizeSolution)
 export const caseList = (lang: 'zh' | 'en'): CaseStudy[] => (lang === 'en' ? CASE_STUDIES_LOCALIZED_EN : CASE_STUDIES);
 export const solutionList = (lang: 'zh' | 'en'): IndustrySolution[] =>
   lang === 'en' ? INDUSTRY_SOLUTIONS_LOCALIZED_EN : INDUSTRY_SOLUTIONS;
-

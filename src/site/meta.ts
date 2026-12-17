@@ -80,6 +80,7 @@ const EN_SHORT_TITLES: Record<string, string> = {
   '/solutions/machinery': 'GEO for machinery and machine tool exporters',
   '/solutions/auto-parts': 'GEO for auto parts and aftermarket suppliers',
   '/solutions/pcb-electronics': 'GEO for PCB and electronics manufacturers',
+  '/cases/chiangmai-cedar': 'Chiangmai Cedar: international education case',
   '/academy/ai-customer-service': 'Export Academy: AI customer service course',
   '/academy/website/a-1-1': 'Independent site vs platform store',
   '/academy/website/a-7-4': 'Aikang case: one week of dashboard data',
@@ -168,18 +169,18 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
     }
     case 'cases':
       return {
-        title: t('出海案例：爱康医疗、泰宁科创的 GEO 与 SEO 实战', 'Case studies: GEO and SEO results for Chinese exporters'),
+        title: t('出海案例：GEO 与 SEO 项目拆解', 'Case studies: GEO and SEO for exporters'),
         description: t(
-          '爱康医疗、泰宁科创的出海实战拆解：起点、做了什么、结果与数据口径，以及制造业、光伏、储能、机械设备、医疗器械等 8 个行业的出海方案。云端智荐',
-          'How Aikang Medical and Taining Tech went overseas: the starting point, what we did, the results and the data basis, plus GEO plans for eight industries.'
+          '爱康医疗、泰宁科创、ICETECH、宏明电子、诺比侃、清迈香柏树国际学校等客户项目：起点、交付与数据口径；另有医疗、环保、制造等 8 个行业方案。',
+          'Case studies for Aikang Medical, Taining Tech, ICETECH, Shieldtechnic, Nuobikan and Chiangmai Cedar: starting points, work delivered, eight plans.'
         ),
       };
     case 'case': {
       const id = findCase(route.slug)!.id;
       const c = caseList(lang).find((item) => item.id === id)!;
       return {
-        title: t(`${primaryName(c.clientName)}出海案例：${c.industry}`, `${primaryName(c.clientName)} case study: ${c.industry}`),
-        shortTitles: [t(`${primaryName(c.clientName)}出海案例：${c.industry.split(' · ')[0]}`, `${primaryName(c.clientName)} case study: ${c.industry.split(' · ')[0]}`)],
+        title: t(`${primaryName(c.clientName)}案例：${c.industry}`, `${primaryName(c.clientName)} case study: ${c.industry}`),
+        shortTitles: [t(`${primaryName(c.clientName)}案例：${c.industry.split(' · ')[0]}`, `${primaryName(c.clientName)} case study: ${c.industry.split(' · ')[0]}`)],
         description: clip(`${c.results.directOutcome}${t('目标市场：', ' Target market: ')}${c.targetMarket}${t('。', '.')}`, max),
       };
     }
