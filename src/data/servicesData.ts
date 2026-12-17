@@ -235,6 +235,7 @@ GEO 不是一次性交付。典型节奏是：第 1 周做基线测评、确认�
 - [光伏出海 GEO](/solutions/solar-pv)：按国家的认证矩阵、并网文件与质保口径
 - [储能出海 GEO](/solutions/energy-storage)：安全测试、运输合规与电池护照
 - [医疗器械](/solutions/medical)与[环保市政工程](/solutions/environmental)：行业方案
+- 其他行业方案：[智慧停车](/solutions/smart-parking)、[电子元器件](/solutions/electronic-components)、[轨道交通与机场设备](/solutions/rail-airport)
 - 细分长文：[机械设备与机床](/insights/geo-industrial-machinery)、[汽车零部件](/insights/geo-auto-parts)、[PCB 与电子制造](/insights/geo-electronics-pcb)
 
 ## 和 SEO、独立站的关系
@@ -316,6 +317,7 @@ Buyers in different industries ask different questions and check different evide
 - [GEO for solar exporters](/solutions/solar-pv): a certification matrix by country, grid files and warranty terms
 - [GEO for energy storage](/solutions/energy-storage): safety tests, transport compliance and battery passports
 - [Medical devices](/solutions/medical) and [environmental and municipal engineering](/solutions/environmental): industry plans
+- Other industry plans: [smart parking](/solutions/smart-parking), [electronic components](/solutions/electronic-components) and [rail and airport equipment](/solutions/rail-airport)
 - Detailed guides: [machinery and machine tools](/insights/geo-industrial-machinery), [auto parts](/insights/geo-auto-parts), [PCB and electronics manufacturing](/insights/geo-electronics-pcb)
 
 ## How it relates to SEO and your website

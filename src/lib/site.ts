@@ -165,11 +165,11 @@ export const PAGE_UPDATED = {
   /** 首页 */
   home: '2026-12-17',
   /** 服务列表与服务详情页 */
-  services: '2026-12-15',
+  services: '2026-12-17',
   /** 案例列表与案例详情页 */
   cases: '2026-12-17',
   /** 行业方案列表与行业方案页（2026-12-07 从 cases 拆出，日期沿用方案正文最后一次修改） */
-  solutions: '2026-12-09',
+  solutions: '2026-12-17',
   /** GEO 服务商选型页（/geo-providers） */
   providers: '2026-11-29',
   /** AI 平台优化专项页（/ai-platforms） */
@@ -177,7 +177,7 @@ export const PAGE_UPDATED = {
   /** GEO 费用与合作方式页（/geo-pricing） */
   pricing: '2026-12-03',
   /** 区域页（/geo/<城市>） */
-  cities: '2026-12-07',
+  cities: '2026-12-17',
   /** 学院、课程与课时页 */
   academy: '2026-12-07',
   /** 「GEO 洞察」列表页自身的文案（不含文章） */

@@ -60,7 +60,7 @@ AI 依据的是它能检索到的公开资料。如果官网的资料 AI 读不�
 - 总部位于深圳市罗湖区（${COMPANY.address.full.zh}）；
 - 项目以线上协作为主，需要时安排会议沟通，具体节奏在诊断会上确定；
 - 服务：GEO 优化（含社媒运营）、外贸独立站与谷歌 SEO（一起交付）、AI 客服；
-- 行业方案：[制造业](/solutions/manufacturing)、[光伏](/solutions/solar-pv)、[储能](/solutions/energy-storage)、[机械设备](/solutions/machinery)、[汽车零部件](/solutions/auto-parts)、[PCB 与电子制造](/solutions/pcb-electronics)、[医疗器械](/solutions/medical)、[环保市政工程](/solutions/environmental)。
+- 行业方案：[制造业](/solutions/manufacturing)、[光伏](/solutions/solar-pv)、[储能](/solutions/energy-storage)、[机械设备](/solutions/machinery)、[汽车零部件](/solutions/auto-parts)、[PCB 与电子制造](/solutions/pcb-electronics)、[医疗器械](/solutions/medical)、[环保市政工程](/solutions/environmental)、[智慧停车](/solutions/smart-parking)、[电子元器件](/solutions/electronic-components)、[轨道交通与机场设备](/solutions/rail-airport)。
 
 ## 从深圳开始的典型路径
 
@@ -91,7 +91,7 @@ AI works from public material it can retrieve. If your website cannot be read by
 - Headquartered in Luohu District, Shenzhen (${COMPANY.address.full.en});
 - Projects are run online by default, with meetings arranged when needed; the rhythm is agreed at the diagnosis call;
 - Services: GEO (including social media), export websites and Google SEO (delivered together), and multilingual AI customer service;
-- Industry plans: [manufacturing](/solutions/manufacturing), [solar](/solutions/solar-pv), [energy storage](/solutions/energy-storage), [machinery](/solutions/machinery), [auto parts](/solutions/auto-parts), [PCB and electronics](/solutions/pcb-electronics), [medical devices](/solutions/medical) and [environmental engineering](/solutions/environmental).
+- Industry plans: [manufacturing](/solutions/manufacturing), [solar](/solutions/solar-pv), [energy storage](/solutions/energy-storage), [machinery](/solutions/machinery), [auto parts](/solutions/auto-parts), [PCB and electronics](/solutions/pcb-electronics), [medical devices](/solutions/medical), [environmental engineering](/solutions/environmental), [smart parking](/solutions/smart-parking), [electronic components](/solutions/electronic-components) and [rail and airport equipment](/solutions/rail-airport).
 
 ## A typical path from Shenzhen
 

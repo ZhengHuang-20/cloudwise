@@ -706,4 +706,230 @@ Apply for a [free AI visibility audit](/audit); more detail in [GEO for PCB and 
       'No prices and no promise that AI will recommend you',
     ],
   },
+  'solution-smart-parking': {
+    name: 'GEO for smart parking: get found by integrators and operators',
+    description:
+      'A GEO plan for smart parking terminal, ANPR and bay guidance exporters: make country coverage, certifications, interfaces and project evidence checkable for overseas integrators and AI.',
+    seo: {
+      title: 'GEO for smart parking and ANPR exporters',
+      description:
+        'Smart parking and ANPR exporters: make country coverage, certifications, interfaces and project evidence easy for overseas integrators and AI to check.',
+    },
+    guide: `## What overseas integrators and operators ask AI
+
+Parking system integrators, parking operators, municipal parking authorities and charging operators ask AI: "Which Chinese license plate recognition cameras support our country's plates?", "Will the equipment integrate with our parking platform?", "Do they have CE, FCC or local certifications?" and "Which on-street and charging bay occupancy systems are proven?" AI gives candidates and reasons based on the public material it can retrieve.
+
+## What the website should make checkable
+
+- A country and region license-plate coverage list with version and update date;
+- Each model's interfaces (such as SDK, HTTP and MQTT) and how to obtain integration documents;
+- Certification type, certificate number, covered models and validity;
+- The scenarios for entry/exit ANPR, on-street bays, bay guidance and charging bay occupancy;
+- Overseas project records approved by the client (city or scenario, scope and date);
+- Installation, maintenance, spare parts and local technical support.
+
+## Which product line to start with
+
+If the target is overseas integrators, start with the product line that is most standardized and easiest to compare on specifications, such as entry/exit ANPR cameras. Turn the model, interface and certification data into citable pages. On-street and guidance projects usually depend more on local references and tender qualifications, so move them forward after the evidence is ready.
+
+## How we work
+
+1. Map buyer questions by target market and product line;
+2. Turn coverage, certifications, interfaces and project evidence into tables and citable paragraphs;
+3. Build third-party sources in industry associations, trade-fair directories, certification databases and partner pages;
+4. Re-test the same question set monthly and record mentions, citations and accuracy.
+
+## Common mistakes
+
+- Keeping country coverage and certifications only on the About page;
+- Writing "supports many countries" without naming the countries, regions and version;
+- Listing display names on product pages but not full part numbers and interface versions;
+- Missing or out-of-date enquiry forms and contact details.
+
+Start with a [free AI visibility audit](/audit); see [GEO services](/services/geo) and the [ICETECH project](/cases/icetech) for more.`,
+    faqs: [
+      {
+        q: 'How is GEO different from SEO for ANPR equipment?',
+        a: 'SEO focuses on pages being crawled and ranked. GEO also requires pages to give AI readable, checkable facts such as country coverage, certifications, interfaces and project evidence. Both start from the same website content.',
+      },
+      {
+        q: 'Do we have to name clients?',
+        a: 'No. You can describe the industry, region, scenario and scope without naming the client. Client names, logos and unpublished project details need written permission; do not invent them.',
+      },
+      {
+        q: 'Can GEO guarantee an AI recommendation?',
+        a: 'No. AI answers change. We improve the chance of being retrieved, cited and described accurately, then re-test the same question set monthly.',
+      },
+    ],
+    overseasDecisionMakers: [
+      { role: 'Parking system integrators', focusPoints: ['License plate coverage and version', 'Interfaces and integration documents', 'Certification and model comparison'] },
+      { role: 'Parking operators', focusPoints: ['Equipment reliability and maintenance', 'Integration with the existing platform', 'On-site installation and spare parts'] },
+      { role: 'Municipal parking authorities', focusPoints: ['On-street project experience', 'Data compliance and storage', 'Tender and acceptance documents'] },
+      { role: 'Charging operators', focusPoints: ['Detecting non-electric vehicles in charging bays', 'Charging platform integration', 'Site installation requirements'] },
+    ],
+    recommendedContentFormat: [
+      'A country and region license plate coverage table (HTML)',
+      'A page for each model with interfaces, protocols, certifications and environmental specifications',
+      'Overseas project cases approved by the client',
+      'An integrator pack with API/SDK, installation and maintenance notes',
+    ],
+    complianceNotes: [
+      'License plate and video data involve personal information and cross-border rules; check the applicable requirements per market',
+      'Coverage, certifications and project records must be checkable; do not state counts that cannot be verified',
+      'Do not use absolute claims or promise rankings or AI recommendations',
+      'Do not publish prices',
+    ],
+  },
+  'solution-electronic-components': {
+    name: 'GEO for electronic components: make series and part numbers easy to find',
+    description:
+      'A GEO plan for film capacitor, EMI filter and other component makers: make series names, single-part datasheets, certifications, catalogues and lead times checkable for engineers and AI.',
+    seo: {
+      title: 'GEO for electronic components exporters',
+      description:
+        'Electronic component exporters: make series names, single-part datasheets, test standards and certifications easy for engineers and AI to check.',
+    },
+    guide: `## What overseas engineers and buyers ask AI
+
+Power electronics engineers, EMC engineers, and procurement and quality engineers ask AI: "Which makers offer DC-link film capacitors at this voltage range?", "Where is the single-part datasheet for this series?", "Is there IEC 61071 test data?" and "How do I get the catalogue and lead time?" AI draws candidates from the website, catalogues and third-party sources.
+
+## What the website should make checkable
+
+- The series and part-number system, with each series naming rule and full part numbers;
+- Series and single-part specifications: capacitance, voltage, ripple current, temperature, lifetime, dimensions and test conditions;
+- Testing and certifications: the standard name, test conditions, report number or how to obtain it;
+- Public catalogues and how to get documents: accessible PDF or HTML catalogues, or clear request instructions;
+- Commercial information: lead time, MOQ, distributors or agents and how to enquire directly;
+- Applications: which series suits which application, and the limits.
+
+## Which material to complete first
+
+If overseas engineers are the main buyers, start with series pages and single-part datasheets so each series can be found and cited independently. Then add testing and certifications, public catalogues and lead times. For high-voltage, high-energy or potential dual-use categories, complete export-control and compliance classification before deciding which parameters and documents to publish.
+
+## How we work
+
+1. Map questions by product line and buyer role;
+2. Turn series, part numbers, specifications and test conditions into tables and downloadable datasheets;
+3. Build checkable third-party information in industry directories, distributor pages and standards or certification sources;
+4. Re-test the same question set monthly to see whether AI finds the right model and states the right parameters.
+
+## Common mistakes
+
+- Offering only parameter ranges without series and single-part specification pages;
+- Requiring an email before a catalogue can be read, so neither engineers nor AI can check it;
+- Writing "certified to multiple standards" without the standard and scope;
+- Using different units or test conditions for the same parameter on different pages.
+
+Start with a [free AI visibility audit](/audit); see [GEO services](/services/geo) and the [Shieldtechnic project](/cases/hongming-shieldtechnic) for more.`,
+    faqs: [
+      {
+        q: 'What should an electronic component maker fix first for GEO?',
+        a: 'Start with series, part numbers and single-part datasheets so each series can be found and cited on its own. Then add testing and certifications, catalogue access, lead times and commercial terms.',
+      },
+      {
+        q: 'Can the parameters stay in a PDF only?',
+        a: 'A PDF can be a download, but the page also needs readable HTML tables. Search engines and some AI crawlers do not reliably read tables inside images or PDFs.',
+      },
+      {
+        q: 'Why complete export-control classification first?',
+        a: 'Some high-voltage, high-energy or dual-use components may be subject to export controls or dual-use lists. Classification is for the company’s compliance team and official texts; it determines what can be published.',
+      },
+    ],
+    overseasDecisionMakers: [
+      { role: 'Power electronics engineers', focusPoints: ['Series and part numbers', 'Voltage, current and lifetime parameters', 'Test conditions and standards'] },
+      { role: 'EMC engineers', focusPoints: ['Insertion loss, mounting and temperature range', 'Filter circuits and applicable standards', 'Samples and technical support'] },
+      { role: 'Procurement and supplier quality engineers', focusPoints: ['Certifications and test reports', 'Lead time and supply continuity', 'Batch traceability'] },
+      { role: 'Distributors and agents', focusPoints: ['Public catalogues and the model system', 'Stock, MOQ and lead time', 'Regional support'] },
+    ],
+    recommendedContentFormat: [
+      'A specification page and downloadable datasheet for each series',
+      'Tables for capacitance, voltage, current, temperature, lifetime and dimensions',
+      'A register of test standards, certifications and reports',
+      'Public catalogues, distributor information and lead-time notes',
+    ],
+    complianceNotes: [
+      'Check export-control and dual-use applicability for high-voltage or high-energy products first',
+      'Certifications, tests and commercial terms must be checkable; do not state unverified parameters',
+      'State test conditions and units; do not mix measurement bases',
+      'Do not publish prices or promise rankings',
+    ],
+  },
+  'solution-rail-airport': {
+    name: 'GEO for rail and airport equipment exporters',
+    description:
+      'A GEO plan for rail inspection, overhead line maintenance and airport equipment exporters: make standards compliance, product capability, project cases and English material checkable for overseas owners and EPCs.',
+    seo: {
+      title: 'GEO for rail and airport equipment exporters',
+      description:
+        'Rail and airport equipment exporters: make standards compliance, qualifications and de-identified cases easy for overseas owners and EPCs to check.',
+    },
+    guide: `## What overseas owners and EPCs ask AI
+
+Rail owners, EPC contractors, airport owners and M&E integrators ask AI: "Which suppliers have overseas references for 4C overhead line inspection or A-VDGS?", "Do they comply with ICAO Annex 14 or EASA requirements?", "Can the system integrate with our maintenance platform?" and "How are local service and training arranged?" AI gives candidates from public material, but that material has to be readable first.
+
+## What the website and English material should contain
+
+- An English company profile and product pages: system name, functions, applications and limits;
+- Standards compliance: standard name or version, scope, a declaration file or how to obtain it (follow the official text where unclear);
+- Project cases: de-identified line or airport, scope, date and role, approved by the client; do not name owners without written approval;
+- Qualifications and certifications: name, number, scope and validity;
+- A partner pack: solution pages, interfaces and integration notes, training and local maintenance arrangements;
+- Data and security: where line images, video or critical infrastructure data are involved, assess storage and cross-border requirements first.
+
+## Why domestic references are not enough
+
+Overseas owners and EPCs need evidence they can check in English: standards compliance, overseas project records, qualifications a third party can verify and a service team they can contact. Domestic scale and rankings provide context but cannot replace that evidence.
+
+## Which business line to start with
+
+Start with the business line whose technical material can be standardized most easily and compared with public standards. For business lines involving public safety, critical infrastructure or data leaving the country, complete a compliance assessment before publishing.
+
+## How we work
+
+1. Map the procurement and verification path of overseas owners and EPCs;
+2. Turn products, standards, projects and qualifications into English evidence pages;
+3. Build third-party mentions in trade fairs, associations, standards and certification sources and partner material;
+4. Re-test the same question set monthly to check whether AI states the capability, market and cases correctly.
+
+## Common mistakes
+
+- Having only Chinese references and domestic rankings, with no English evidence;
+- Writing only "a large domestic project" so readers cannot verify it;
+- Being vague about the standard version or scope;
+- Publishing critical infrastructure data without a compliance assessment.
+
+Start with a [free AI visibility audit](/audit); see [GEO services](/services/geo) and the [Nuobikan project](/cases/nuobikan) for more.`,
+    faqs: [
+      {
+        q: 'What should rail equipment companies fix first for GEO?',
+        a: 'Write an English company profile, product pages and standards compliance first. Then add approved, de-identified cases, a qualification list and local service notes. Overseas owners usually check these before making contact.',
+      },
+      {
+        q: 'Can domestic references count as overseas evidence?',
+        a: 'They provide context on capability, but they do not replace English evidence an overseas owner can check. Client names, project locations and data need approval and de-identification.',
+      },
+      {
+        q: 'Can overhead line images and airport data be published?',
+        a: 'Assess data classification and compliance first. Projects involving critical infrastructure data, personal information or cross-border transfer should follow applicable law and client contracts; if unsure, do not publish.',
+      },
+    ],
+    overseasDecisionMakers: [
+      { role: 'Overseas rail owners and maintenance contractors', focusPoints: ['Standards compliance and inspection capability', 'Overseas project records', 'Local maintenance and training'] },
+      { role: 'Chinese EPC contractors', focusPoints: ['System compatibility and interfaces', 'Delivery and certification files', 'Subcontracting and joint bidding support'] },
+      { role: 'Airport owners and operators', focusPoints: ['Operational safety and certification', 'Interfaces with airport systems', 'Airports already in service'] },
+      { role: 'Airport EPCs and M&E integrators', focusPoints: ['Integration and equipment compatibility', 'Project delivery record', 'After-sales and spare parts'] },
+    ],
+    recommendedContentFormat: [
+      'English company profile and product pages',
+      'De-identified line or airport project cases (scope and date)',
+      'Standards compliance tables (standard and version)',
+      'Partner pack, training and local maintenance notes',
+    ],
+    complianceNotes: [
+      'Project cases need approval and de-identification; do not name owners without approval',
+      'Assess critical infrastructure data and cross-border transfer before publishing',
+      'Standard names, versions and scope must be accurate; follow the official text where unclear',
+      'Do not publish prices or promise rankings',
+    ],
+  },
 };

@@ -136,7 +136,7 @@ const ITEM = {
     href: '/solutions',
     label: { zh: '行业方案', en: 'Industries' },
     fullLabel: { zh: '行业方案', en: 'Industry plans' },
-    desc: { zh: '8 个行业的获客方案', en: 'Plans for eight industries' },
+    desc: { zh: '11 个行业的获客方案', en: 'Plans for eleven industries' },
   },
   insights: {
     id: 'insights',
