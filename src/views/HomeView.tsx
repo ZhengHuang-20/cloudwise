@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { ChevronRight, Sparkles } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { SERVICE_IDENTITY } from '../components/ui/serviceIdentity';
 import { NAV_SERVICES } from '../components/navigation';
 import { FaqList } from '../components/FaqList';
@@ -102,10 +102,7 @@ const AnswerExample: React.FC = () => {
   return (
     <figure className="tile overflow-hidden p-0 motion-safe:animate-sheet-in">
       <div className="flex items-center justify-between gap-4 border-b border-separator px-5 py-3.5 sm:px-6">
-        <span className="flex items-center gap-2 text-caption font-semibold">
-          <Sparkles className="h-4 w-4 text-brand" aria-hidden="true" />
-          {t('AI 回答', 'AI answer')}
-        </span>
+        <span className="text-caption font-semibold">{t('AI 回答', 'AI answer')}</span>
         <span className="badge">{t('示例', 'Example')}</span>
       </div>
       <div className="px-5 py-6 sm:px-6">
@@ -217,7 +214,7 @@ export const HomeView: React.FC<{ insights: InsightSummary[] }> = ({ insights })
               {t(`${SERVICE_COUNT_CN}项服务`, `${SERVICE_COUNT_EN} services`)}
             </h2>
             <p className="mt-5 text-intro text-label-secondary">
-              {t('外贸独立站与谷歌 SEO 一起规划、一起交付。', 'Export websites and Google SEO are planned and delivered together.')}
+              {t('外贸独立站与谷歌 SEO 一起规划、一起交付', 'Export websites and Google SEO are planned and delivered together')}
             </p>
             <Link href={path('/services')} className="link mt-6 text-body">
               {t('全部服务', 'All services')}
@@ -296,8 +293,8 @@ export const HomeView: React.FC<{ insights: InsightSummary[] }> = ({ insights })
             </h2>
             <p className="mt-4 text-body text-label-secondary">
               {t(
-                '新建海外官网 ak-medical-global.com 的 Google 搜索数据。',
-                'Google Search data for the new overseas site, ak-medical-global.com.'
+                '新建海外官网 ak-medical-global.com 的 Google 搜索数据',
+                'Google Search data for the new overseas site, ak-medical-global.com'
               )}
             </p>
             <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-body">

@@ -64,7 +64,7 @@ export const consoleTheme: ThemeConfig = {
   components: {
     Layout: {
       siderBg: C.sider,
-      headerBg: 'rgb(255 255 255 / 0.85)',
+      headerBg: C.surface,
       bodyBg: C.canvas,
       headerHeight: 64,
       headerPadding: '0 24px',

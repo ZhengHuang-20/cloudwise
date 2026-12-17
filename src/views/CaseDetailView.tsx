@@ -134,7 +134,7 @@ export const CaseDetailView: React.FC<{ slug: string }> = ({ slug }) => {
           <SectionRow
             id="case-ai-checks"
             title={t('AI 回答记录', 'What AI assistants answered')}
-            note={t('AI 的回答会变化，以记录日期为准。', 'AI answers change over time, so each record holds for its date.')}
+            note={t('AI 的回答会变化，以记录日期为准', 'AI answers change over time, so each record holds for its date')}
           >
             <ul className="border-t border-separator">
               {currentCase.aiChecks.map((check) => (
