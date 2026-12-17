@@ -94,6 +94,10 @@ export const stripInline = (text: string) =>
     .map((n) => n.text)
     .join('');
 
+/** 二级标题的纯文本列表，下标与 Markdown 组件的 `#<前缀>-<序号>` 锚点一一对应（文章目录用） */
+export const outline = (src: string) =>
+  parseMarkdown(src).flatMap((b) => (b.type === 'h2' ? [stripInline(b.text)] : []));
+
 /** 把从「## 」开始的长说明拆成小节（标题 + 正文），供折叠展示；正文仍是同一套 Markdown 子集 */
 export function splitSections(src: string): { title: string; body: string }[] {
   return src
