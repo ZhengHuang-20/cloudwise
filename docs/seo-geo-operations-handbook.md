@@ -10,7 +10,7 @@
 | 百度搜索资源平台 | 中文收录、sitemap 提交、索引量 | 待验证并提交 sitemap |
 | Bing Webmaster Tools | 必应 / Copilot 收录；AI Performance 报告 | 待验证 |
 | 360 站长平台 | 360 收录 | 待验证 |
-| Google Search Console | 英文与品牌词、生成式 AI 报告 | 已接入（基线见 `docs/seo-baseline-2026-11.md`） |
+| Google Search Console | 英文与品牌词、生成式 AI 报告 | 已接入（基线见 `docs/seo-baseline-2026-11.md`，2026-12-17 复查见 `docs/gsc-check-2026-12-17.md`） |
 | GA4 / Vercel Analytics | 流量与 AI 引荐（GA4 渠道组「AI Assistant」） | 已接入 |
 | 站内 AI 可见性测评 | 自动测评 ChatGPT / Perplexity / Gemini | 已上线（`/audit`） |
 | 客服 / CRM | 询盘来源与成交 | 按实际系统 |
@@ -98,6 +98,8 @@
 | `docs/outreach-2026-11/submission-kit.md` | 站外提交 |
 | `docs/outreach-2026-11/tracker.csv` | 站外提交记录 |
 | `docs/outreach-2026-11/drafts/` | 分发草稿与投稿模板 |
+| `docs/outreach-2026-11/industry-targets-2026-12-17.md` | 新行业方案与案例的外链目标（未发送） |
+| `docs/gsc-check-2026-12-17.md` | 2026-12-17 GSC 收录、sitemap 与 `/zh` 规范复查 |
 | `docs/content-calendar-2026-12.md` | 未来 3 个月的内容选题与分发计划 |
 | `docs/release-notes-2026-11.md` | 本轮改动与上线检查 |
 | `docs/seo-performance-2026-11.md` | 性能基线 |
