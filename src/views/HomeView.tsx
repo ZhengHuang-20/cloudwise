@@ -147,8 +147,8 @@ export const HomeView: React.FC<{ insights: InsightSummary[] }> = ({ insights })
             <>
               <span className="inline-block">让海外买家</span>
               <br />
-              <span className="inline-block">在 Google 和 AI 里</span>
-              <span className="inline-block">找到你</span>
+              <span className="inline-block">在 Google 和</span>{' '}
+              <span className="inline-block">ChatGPT 里找到你</span>
             </>
           ) : (
             <>

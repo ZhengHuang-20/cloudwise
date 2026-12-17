@@ -60,7 +60,7 @@ const SECTION: Partial<Record<Route['kind'], { zh: string; en: string }>> = {
 const HOME_EYEBROW = { zh: '外贸 B2B 获客服务商', en: 'B2B lead generation for Chinese exporters' };
 const HOME_HEADLINE = [
   { zh: '让海外买家', en: 'Overseas buyers find you' },
-  { zh: '在 Google 和 AI 里找到你', en: 'on Google and in AI answers' },
+  { zh: '在 Google 和 ChatGPT 里找到你', en: 'on Google and in AI answers' },
 ];
 
 const SERVICE_LINE = {
@@ -121,7 +121,7 @@ export function ogImage(route: Route, lang: Lang): ImageResponse {
           // 首页与页面上的眉标、H1 一致：标题两行都用正文色（改版后不再单独给某一行上强调色）
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
             <div style={{ display: 'flex', fontSize: 30, fontWeight: 600, color: COLOR.link }}>{pick(HOME_EYEBROW, lang)}</div>
-            <div style={{ display: 'flex', flexDirection: 'column', fontSize: lang === 'en' ? 64 : 76, fontWeight: 600, lineHeight: 1.2 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', fontSize: 64, fontWeight: 600, lineHeight: 1.2 }}>
               <span>{pick(HOME_HEADLINE[0], lang)}</span>
               <span>{pick(HOME_HEADLINE[1], lang)}</span>
             </div>
