@@ -348,7 +348,7 @@ export const DealRoomView: React.FC<{ onGoToBooking: () => void }> = ({ onGoToBo
             {isContractSigned ? (
               <p className="mt-8 flex items-center gap-3 text-body animate-fade-in">
                 <CheckCircle2 className="h-6 w-6 text-success" />
-                {t('示例：签署后，本空间将升级为项目交付空间。', 'Sample: once signed, this room becomes a project delivery room.')}
+                {t('示例：签署后，本空间将升级为项目交付空间', 'Sample: once signed, this room becomes a project delivery room')}
               </p>
             ) : (
               <button

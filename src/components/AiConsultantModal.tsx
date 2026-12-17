@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowUp, Loader2, Sliders, Sparkles } from 'lucide-react';
+import { ArrowUp, Loader2, Sliders } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { Bi, useLang } from '../context/LanguageContext';
 import { Dialog } from './ui/Dialog';
@@ -173,10 +173,10 @@ export const AiConsultantModal: React.FC = () => {
       size={isInspectorMode ? 'xl' : 'lg'}
       panelClassName="h-[92dvh] sm:h-[82vh]"
       title={t('AI 售前顾问', 'AI pre-sales advisor')}
-      description={t('外贸 AI 客服样板间 · 实时识别采购意向', 'Export AI customer service showroom · reads purchase intent in real time')}
+      description={t('咨询服务、流程与合作方式', 'Ask about services, process and how we work')}
       leading={
         <span className="avatar h-10 w-10" aria-hidden="true">
-          <Sparkles className="h-5 w-5" />
+          AI
         </span>
       }
       actions={

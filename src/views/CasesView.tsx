@@ -71,7 +71,7 @@ export const CasesView: React.FC = () => {
         <SectionRow
           id="cases-public"
           title={t('公开案例', 'Public cases')}
-          note={t('每个数字都写明来源系统与期间。', 'Every number names its source system and period.')}
+          note={t('每个数字都写明来源系统与期间', 'Every number names its source system and period')}
         >
           <ul className="divide-y divide-separator border-y border-separator">
             {cases.map((c) => {

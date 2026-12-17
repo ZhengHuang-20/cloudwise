@@ -133,7 +133,7 @@ export const ConsoleLayout: React.FC<{ onGoHome: () => void; onLoggedOut: () => 
       </Drawer>
 
       <Layout>
-        <Layout.Header className="sticky top-0 z-20 flex items-center gap-3 border-b border-separator backdrop-blur-xl">
+        <Layout.Header className="sticky top-0 z-20 flex items-center gap-3 border-b border-separator">
           <span className="lg:hidden">
             <Button type="text" aria-label="打开导航" icon={<MenuIcon size={20} />} onClick={() => setNavOpen(true)} />
           </span>
