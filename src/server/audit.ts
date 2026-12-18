@@ -80,6 +80,8 @@ export interface ProbeLogEntry {
   detail?: string;
   ms: number;
   sources: number;
+  /** 平台联网时实际检索的词；平台不提供时没有这个字段（见 engines.ts 的 ProbeEngine.ask） */
+  queries?: string[];
 }
 
 export interface AuditReport {
@@ -453,10 +455,11 @@ async function probe(
           const start = Date.now();
           let text = '';
           let sources: WebSource[] = [];
+          let queries: string[] | undefined;
           let error: unknown = null;
           try {
             if (signal.aborted) throw signal.reason;
-            ({ text, sources } = await engine.ask(t.q.text, signal));
+            ({ text, sources, queries } = await engine.ask(t.q.text, signal));
             if (!text.trim()) throw new Error('empty answer');
           } catch (err) {
             error = err;
@@ -472,6 +475,7 @@ async function probe(
             ms: Date.now() - start,
             sources: sources.length,
           };
+          if (queries) entry.queries = queries;
           if (error) Object.assign(entry, probeErrorReason(error, signal.aborted));
           answers[t.slot] = { engine, q: t.q, text, sources, error };
           log.push(entry);

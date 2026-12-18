@@ -2,6 +2,7 @@
  * AI 可见性测评的探测平台：以普通用户身份提问（开启联网搜索），返回回答原文与引用来源。
  * 品牌识别、问题生成与结果分析仍统一由 Gemini 完成。
  */
+import { cleanQueries } from '../lib/auditQueries';
 import { config } from './config';
 import { gemini, sleep, type Gemini, type WebSource } from './gemini';
 import { textModel } from './llm';
@@ -11,7 +12,11 @@ export interface ProbeEngine {
   id: string;
   /** 页面展示名 */
   name: string;
-  ask(prompt: string, signal: AbortSignal): Promise<{ text: string; sources: WebSource[] }>;
+  /**
+   * queries 是平台联网时实际检索的词；平台不提供时为 undefined（与“搜了 0 次”的空数组不同）。
+   * 目前只有 OpenAI 直连（Responses API）与 Gemini 直连提供，Perplexity 和经 OpenRouter 的平台不返回。
+   */
+  ask(prompt: string, signal: AbortSignal): Promise<{ text: string; sources: WebSource[]; queries?: string[] }>;
 }
 
 /** 链接的主机名（去掉 www.），用于展示来源与判断是否引用了官网 */
@@ -53,14 +58,26 @@ function geminiEngine(g: Gemini): ProbeEngine {
     id: 'gemini',
     name: 'Gemini',
     async ask(prompt, signal) {
-      const { text, sources } = await g.askWithSearch(prompt, signal);
+      const { text, sources, searchQueries } = await g.askWithSearch(prompt, signal);
       // Gemini 的 URI 是 Google 的跳转链接，Title 才是来源域名。
-      return { text, sources: sources.map((s) => ({ ...s, domain: s.title.toLowerCase().replace(/^www\./, '') })) };
+      return { text, sources: sources.map((s) => ({ ...s, domain: s.title.toLowerCase().replace(/^www\./, '') })), queries: searchQueries };
     },
   };
 }
 
 // ---------- OpenAI（Responses API + web_search 工具） ----------
+
+/** Responses API 的 web_search_call 里模型实际发出的搜索词；打开网页、页内查找等动作没有 query，会被忽略 */
+export function openaiSearchQueries(output: { type: string; action?: { type?: string; query?: unknown; queries?: unknown } }[] | undefined): string[] {
+  const found: unknown[] = [];
+  for (const item of output ?? []) {
+    if (item.type !== 'web_search_call' || !item.action) continue;
+    if (item.action.type && item.action.type !== 'search') continue;
+    found.push(item.action.query);
+    if (Array.isArray(item.action.queries)) found.push(...item.action.queries);
+  }
+  return cleanQueries(found);
+}
 
 function openaiEngine(key: string, model: string, base: string, effort: string): ProbeEngine {
   base = base.replace(/\/+$/, '');
@@ -73,6 +90,7 @@ function openaiEngine(key: string, model: string, base: string, effort: string):
       type Out = {
         output?: {
           type: string;
+          action?: { type?: string; query?: unknown; queries?: unknown };
           content?: { type: string; text?: string; annotations?: { type: string; url?: string; title?: string }[] }[];
         }[];
       };
@@ -95,7 +113,7 @@ function openaiEngine(key: string, model: string, base: string, effort: string):
         }
       }
       if (!text) throw new Error('openai: empty answer');
-      return { text, sources };
+      return { text, sources, queries: openaiSearchQueries(out.output) };
     },
   };
 }

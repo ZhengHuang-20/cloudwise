@@ -71,6 +71,8 @@ export interface ProbeLogEntry {
   detail?: string;
   ms: number;
   sources: number;
+  /** 平台联网时实际检索的词；Perplexity 与经 OpenRouter 的平台不提供，没有这个字段 */
+  queries?: string[];
 }
 
 export interface AuditReport {

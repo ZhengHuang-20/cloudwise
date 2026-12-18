@@ -1,4 +1,5 @@
 /** Gemini Generative Language REST 接口的最小封装，key 只在服务端使用。 */
+import { cleanQueries } from '../lib/auditQueries';
 import { config } from './config';
 
 /**
@@ -14,6 +15,8 @@ export interface WebSource {
 interface GenResult {
   text: string;
   sources: WebSource[];
+  /** Google 搜索 grounding 实际检索的词（groundingMetadata.webSearchQueries）；没有联网时为空数组 */
+  searchQueries: string[];
 }
 
 export class Gemini {
@@ -66,7 +69,7 @@ export class Gemini {
     const out = JSON.parse(raw) as {
       candidates?: {
         content?: { parts?: { text?: string; thought?: boolean }[] };
-        groundingMetadata?: { groundingChunks?: { web?: { title?: string; uri?: string } }[] };
+        groundingMetadata?: { groundingChunks?: { web?: { title?: string; uri?: string } }[]; webSearchQueries?: string[] };
       }[];
     };
     const c = out.candidates?.[0];
@@ -79,7 +82,7 @@ export class Gemini {
     for (const ch of c.groundingMetadata?.groundingChunks ?? []) {
       if (ch.web?.uri || ch.web?.title) sources.push({ title: ch.web.title ?? '', uri: ch.web.uri ?? '', domain: '' });
     }
-    return { text, sources };
+    return { text, sources, searchQueries: cleanQueries(c.groundingMetadata?.webSearchQueries ?? []) };
   }
 }
 
