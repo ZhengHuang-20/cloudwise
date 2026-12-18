@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AlertTriangle, Check, CheckCircle2, ChevronRight, X } from 'lucide-react';
 import { useLang } from '../../context/LanguageContext';
+import { searchQueriesByEngine } from '../../lib/auditQueries';
 import { ScoreRing } from '../../components/ui/ScoreRing';
 import { SegmentedControl } from '../../components/ui/SegmentedControl';
 import { scoreTone, TONE_BG, TONE_TEXT } from '../../components/ui/tone';
@@ -638,6 +639,39 @@ const ProbeLogList: React.FC<{ entries: ProbeLogEntry[]; live?: boolean; classNa
   );
 };
 
+/** AI 联网时实际发出的搜索词（只有部分平台提供），用来判断它是在搜品类词，还是已经在搜某个品牌 */
+const SearchQueries: React.FC<{ entries: ProbeLogEntry[] }> = ({ entries }) => {
+  const { t } = useLang();
+  const byEngine = searchQueriesByEngine(entries);
+  if (byEngine.length === 0) return null;
+  return (
+    <div className="mt-4">
+      <p className="text-body font-semibold">{t('AI 实际搜索的词', 'What the AI actually searched')}</p>
+      <p className="mt-1 text-caption text-label-secondary">
+        {t(
+          '平台联网时发出的搜索词，不是我们提问的原文。Perplexity 等平台不返回搜索词，没有列出不代表它没有搜索。',
+          'Search queries the platform sent while browsing, not the question we asked. Some platforms, such as Perplexity, do not return them, so a missing list does not mean no search.'
+        )}
+      </p>
+      <ul className="mt-2 space-y-2">
+        {byEngine.map((item) => (
+          <li key={item.engine} className="well text-caption">
+            <span className="font-semibold">{item.engine}</span>
+            <ul className="mt-1 flex flex-wrap gap-2" lang="en">
+              {item.queries.map((q) => (
+                <li key={q.text} className="badge">
+                  {q.text}
+                  {q.count > 1 && <span className="ml-1 tabular-nums text-label-secondary">×{q.count}</span>}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
 const ProbeLogPanel: React.FC<{ entries: ProbeLogEntry[] }> = ({ entries }) => {
   const { t } = useLang();
   const [onlyFailed, setOnlyFailed] = useState(false);
@@ -659,6 +693,7 @@ const ProbeLogPanel: React.FC<{ entries: ProbeLogEntry[] }> = ({ entries }) => {
       }
     >
       <ProbeLogSummary entries={entries} />
+      <SearchQueries entries={entries} />
       <ProbeLogList entries={shown} className="mt-4" />
     </Panel>
   );

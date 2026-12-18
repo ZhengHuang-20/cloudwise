@@ -14,6 +14,7 @@ import {
 } from '../auditGuards';
 import { jobJSON } from './audits';
 import type { AuditReport } from '../audit';
+import { searchQueriesByEngine } from '../../lib/auditQueries';
 import { auditPdfName, renderAuditPdf } from '../auditPdf';
 
 const AUDIT_ID_RE = /^[0-9a-f]{32}$/;
@@ -83,6 +84,12 @@ function toMarkdown(r: AuditReport): string {
   }
   if (r.findings?.length) L.push('## 核心发现', '', ...r.findings.map((f) => `- ${f}`), '');
   if (r.recommendation) L.push('## 建议', '', r.recommendation, '');
+  const byEngine = searchQueriesByEngine(r.probeLog);
+  if (byEngine.length) {
+    L.push('## AI 实际搜索的词', '', '平台联网检索时实际发出的搜索词，不是我们提问的原文。Perplexity 等平台不返回搜索词，没有列出不代表它没有搜索。', '');
+    for (const e of byEngine) L.push(`- ${e.engine}：${e.queries.map((q) => (q.count > 1 ? `${q.text}（${q.count} 次）` : q.text)).join('；')}`);
+    L.push('');
+  }
   return L.join('\n');
 }
 

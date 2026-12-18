@@ -6,6 +6,7 @@
 import path from 'node:path';
 import PDFDocument from 'pdfkit';
 import type { AuditReport } from './audit';
+import { searchQueriesByEngine } from '../lib/auditQueries';
 import { CONTACTS, formatPhone } from './salesReps';
 import { COMPANY, SITE_URL } from '../lib/site';
 
@@ -246,6 +247,15 @@ export function renderAuditPdf(r: AuditReport): Promise<Buffer> {
         r.probeLog.map((p) => [p.engine, `Q${p.question}${p.branded ? '（带品牌）' : ''} #${p.sample + 1}：${p.text}`, p.ok ? '成功' : '失败', `${(p.ms / 1000).toFixed(1)} 秒`, String(p.sources), p.ok ? '' : [p.reason, p.detail].filter(Boolean).join('：')]),
         [1.6, 6, 1.1, 1.2, 1, 3],
       );
+      const byEngine = searchQueriesByEngine(r.probeLog);
+      if (byEngine.length) {
+        h1('AI 实际搜索的词');
+        para('以下是平台联网检索时实际发出的搜索词，不是我们提问的原文。Perplexity 等平台不返回搜索词，没有列出不代表它没有搜索。', { color: MUTED, size: 8.5 });
+        for (const e of byEngine) {
+          para(e.engine, { bold: true });
+          para(e.queries.map((q) => (q.count > 1 ? `${q.text}（${q.count} 次）` : q.text)).join('；'), { indent: 8 });
+        }
+      }
     }
 
     // ---- 页脚：页码与说明 ----
