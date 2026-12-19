@@ -9,6 +9,7 @@ import { redirectResolver, type Rule } from './support/redirects';
 process.env.NEXT_PUBLIC_SITE_URL = 'https://yunduanzhijian.com';
 delete process.env.NEXT_PUBLIC_SITE_LANG;
 delete process.env.NEXT_PUBLIC_ZH_CANONICAL;
+delete process.env.NEXT_PUBLIC_ICP_RECORD;
 
 const site = await import('../src/lib/site');
 const { localizePath, splitLocale } = await import('../src/site/locale');
@@ -29,6 +30,10 @@ describe('仅中文站：模式与规范地址', () => {
     assert.equal(site.pageUrl('/', 'zh'), 'https://yunduanzhijian.com');
     assert.equal(site.pageUrl('/services/geo', 'zh'), 'https://yunduanzhijian.com/services/geo');
     assert.equal(site.pageUrl('/services/geo', 'en'), 'https://chingeo.com/services/geo');
+  });
+
+  it('页脚显示 ICP 备案号（工信部 2026-12-17 审核通过）', () => {
+    assert.equal(site.ICP_RECORD, '粤ICP备2026209160号');
   });
 
   it('sitemap、llms.txt 只列中文页面', () => {
