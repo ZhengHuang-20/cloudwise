@@ -56,10 +56,13 @@ export const listsLang = (lang: 'zh' | 'en') =>
   SITE_MODE === 'zh-only' ? lang === 'zh' : lang === 'en' || ZH_CANONICAL === 'self';
 
 /**
- * ICP 备案号：只有配置了 NEXT_PUBLIC_ICP_RECORD（如「粤ICP备XXXXXXXX号-1」，以管局下发的为准）才在页脚显示，
- * 并链接到工信部备案系统。只在中文站（阿里云）部署配置；不要写死在代码里，也不要在拿到备案号之前填任何值。
+ * ICP 备案号：yunduanzhijian.com 的备案已于 2026-12-17 通过审核（工信部通知，备案/许可证编号 粤ICP备2026209160号，
+ * 主体为公司，由用户提供）。只在仅中文站（SITE_MODE = zh-only）页脚显示，并链接到工信部备案系统；
+ * chingeo.com 没有备案，双语站不显示。NEXT_PUBLIC_ICP_RECORD 可覆盖（管局若下发带「-1」的网站序号，在环境变量里填完整号）；
+ * 配成空字符串可关闭显示。
  */
-export const ICP_RECORD = (process.env.NEXT_PUBLIC_ICP_RECORD ?? '').trim();
+export const ICP_RECORD_CN = '粤ICP备2026209160号';
+export const ICP_RECORD = (process.env.NEXT_PUBLIC_ICP_RECORD ?? (SITE_MODE === 'zh-only' ? ICP_RECORD_CN : '')).trim();
 
 /** IndexNow 密钥：公开的，对应文件 public/<key>.txt（见 scripts/indexnow.ts）。换密钥要同时换文件名与内容 */
 export const INDEXNOW_KEY = 'f787532cd2eeb8ca71dccdac74ae3c37';
