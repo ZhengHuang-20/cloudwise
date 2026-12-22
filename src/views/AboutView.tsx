@@ -9,6 +9,7 @@ import { SERVICES } from '../data/servicesData';
 import { caseList } from '../data/caseStudiesData';
 import { SERVICE_COUNT_CN, SERVICE_COUNT_EN } from '../lib/features';
 import { BRAND, COMPANY, DISAMBIGUATION, OFFICIAL_ACCOUNTS, SITE_URL, XIAOHONGSHU } from '../lib/site';
+import { SocialIcon } from '../components/ui/SocialIcon';
 import { caseSlug } from '../site/links';
 import { splitName } from './CasesView';
 
@@ -187,20 +188,19 @@ export const AboutView: React.FC = () => {
               {COMPANY.email}
             </a>
           </p>
-          <p className="mt-2 text-caption text-label-secondary">
-            {t('官方账号：', 'Official accounts: ')}
-            {OFFICIAL_ACCOUNTS.map((a, i) => (
-              <React.Fragment key={a.url}>
-                {i > 0 && ' · '}
-                <a href={a.url} target="_blank" rel="noopener noreferrer me" className="link">
+          <p className="mt-4 text-caption text-label-secondary">{t('官方账号', 'Official accounts')}</p>
+          <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
+            {OFFICIAL_ACCOUNTS.map((a) => (
+              <li key={a.url}>
+                <a href={a.url} target="_blank" rel="noopener noreferrer me" className="link inline-flex items-center gap-1.5 text-caption">
+                  <SocialIcon platform={a.platform} className="size-4" />
                   {tb(a.label)}
                 </a>
-              </React.Fragment>
+              </li>
             ))}
-            {t(
-              ` · 小红书「${XIAOHONGSHU.name}」（小红书号 ${XIAOHONGSHU.id}）`,
-              ` · Xiaohongshu “${XIAOHONGSHU.name}” (ID ${XIAOHONGSHU.id})`
-            )}
+          </ul>
+          <p className="mt-2 text-caption text-label-secondary">
+            {t(`小红书「${XIAOHONGSHU.name}」（小红书号 ${XIAOHONGSHU.id}）`, `Xiaohongshu “${XIAOHONGSHU.name}” (ID ${XIAOHONGSHU.id})`)}
           </p>
         </section>
       </div>

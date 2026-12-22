@@ -147,6 +147,6 @@ LAST	P6795	"91440300MADPJ0KN2H"	S854	"https://chingeo.com/about"	S813	+2026-12-0
 - [ ] LinkedIn 公司页，以及创始人个人页关联到公司
 - [ ] Clutch、GoodFirms、DesignRush
 - [ ] Crunchbase
-- [ ] 公众号、头条号的主页地址补进 `OFFICIAL_ACCOUNTS`
+- [ ] 公众号的主页地址补进 `OFFICIAL_ACCOUNTS`（知乎、B 站、CSDN、头条、微博已登记）
 - [ ] 百度搜索资源平台、360 站长平台验证与 sitemap 提交，步骤见 [`webmaster-cn-and-speed.md`](./webmaster-cn-and-speed.md)
 - [ ] 大陆访问速度实测，步骤同上

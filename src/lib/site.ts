@@ -130,9 +130,18 @@ export const ANALYTICS_SITE_KEY = process.env.CW_ANALYTICS_SITE_KEY || 'sk_b7b23
 export const CLARITY_PROJECT_ID = 'zhipeemm3k';
 
 /** 官方账号（Organization.sameAs 与关于页）。新开账号后加到这里；没有主页地址的账号不要加 */
-export const OFFICIAL_ACCOUNTS: { url: string; label: { zh: string; en: string } }[] = [
-  { url: 'https://space.bilibili.com/375232709', label: { zh: 'B 站 · 云端智荐出海学院', en: 'Bilibili · ChinGEO Export Academy' } },
-  { url: 'https://www.zhihu.com/people/dou-dou-15-34-65', label: { zh: '知乎', en: 'Zhihu' } },
+export type SocialPlatform = 'bilibili' | 'zhihu' | 'csdn' | 'toutiao' | 'weibo';
+
+export const OFFICIAL_ACCOUNTS: { platform: SocialPlatform; url: string; label: { zh: string; en: string } }[] = [
+  { platform: 'bilibili', url: 'https://space.bilibili.com/375232709', label: { zh: 'B 站 · 云端智荐出海学院', en: 'Bilibili · ChinGEO Export Academy' } },
+  { platform: 'zhihu', url: 'https://www.zhihu.com/people/dou-dou-15-34-65', label: { zh: '知乎', en: 'Zhihu' } },
+  { platform: 'csdn', url: 'https://blog.csdn.net/hzbluu110', label: { zh: 'CSDN', en: 'CSDN' } },
+  {
+    platform: 'toutiao',
+    url: 'https://www.toutiao.com/c/user/token/Civ_t-fEz6hNVHi4j90bSxHd9vdtdtpa3UWTMeiloU0fnzUHpB_UUYTQPeklGkkKPAAAAAAAAAAAAABRSHtAoqQ0a36QX3aFBOo_PL5RpcpTTQ7piKWntJ0B6FDuyayNNNZ6R3F8tMndwK0AKxDZ9KQOGMPFg-oEIgED0lBebA==/',
+    label: { zh: '今日头条', en: 'Toutiao' },
+  },
+  { platform: 'weibo', url: 'https://weibo.com/u/6736091365', label: { zh: '微博', en: 'Weibo' } },
 ];
 
 export const SAME_AS: string[] = OFFICIAL_ACCOUNTS.map((a) => a.url);
@@ -190,7 +199,7 @@ export const PAGE_UPDATED = {
   /** AI 可见性测评页 */
   audit: '2026-12-04',
   /** 关于页 */
-  about: '2026-12-17',
+  about: '2026-12-22',
   /** 方案规划页（/configurator）与方案空间 */
   configurator: '2026-12-07',
 } as const;
