@@ -8,8 +8,9 @@ import type { Insight } from './types';
  * - 与 custom-vs-bulk-geo-seo 的分工：那篇讲「怎么分辨定制和批量」，这篇讲「为什么 GEO 必须定制、我们的流程是什么」，不重复它的对照表；
  * - 全文没有新增外部数字：平台规则只写「官方未公开完整规则」这一类判断，不写具体平台规则；
  * - 第二、五节的表格是示意（标明「示例」「我们的判断」），不是客户数据，不描述任何现有客户；
- * - 「第三方数据工具大约每两周更新一次完整数据」来自负责人口述（2026-12-22），已登记 docs/fact-check.md，
- *   文中不写工具名，并说明更新频率由工具方决定、可能变化；
+ * - 「两周」只写成我们自己定的沟通节奏（2026-12-22 负责人选定）。负责人最初口述的依据「第三方数据工具约每两周更新一次完整数据」
+ *   经查 GSC、Bing Webmaster Tools 的数据延迟是几小时到几天，对不上，已从文中撤下，见 docs/fact-check.md；
+ *   文中提到两个工具只说「有几小时到几天的延迟」，不写具体天数与出处链接（官方页面本环境未能读到）；
  * - 购买前的「出海服务报告」「GEO 分析报告（含各平台提问日志）」与购买后的「策略报告」「每两周沟通」同样来自负责人口述，已登记；
  *   不写报告是否收费、不写页数，不把它等同于站内公开的 AI 可见性测评。
  */
@@ -109,12 +110,12 @@ GEO 的结果不是看你“有没有被提到”，而是看在买家真正会�
 
 ## 为什么是两周
 
-两周的依据是数据节奏。我们现在使用的第三方数据工具，完整数据大约每两周更新一次。沟通的节奏和数据的节奏对齐，有两个好处（这是我们的判断）：
+两周是我们定的沟通节奏，不是某个平台或工具规定的周期。选它有两个考虑（这是我们的判断）：
 
-- 更频繁：看到的是还没更新完整的数据，波动大，容易因为几天的起伏就改策略；
-- 更稀疏：发现问题的时间被拉长，也错过了按规则变化调整的时机。
+- **数据要有时间沉淀**：Google Search Console、Bing Webmaster Tools 这类搜索引擎后台的数据有几小时到几天的延迟，最近几天的数据可能还会补充或调整，AI 提问的结果也会有日常波动。每周就复盘一次，容易因为几天的起伏改策略；
+- **调整不能拖太久**：隔太久才复盘，发现问题和按规则变化调整的时间都被拉长。两周足够积累一段可以前后对比的数据，又来得及在下一阶段调整重点。
 
-有三点需要说明：工具的更新频率由工具方决定，可能变化，变了我们会相应调整；两周沟通一次不等于两周就能看到效果，GEO 的效果通常要几个月的观察，我们不承诺结果，只说明做了什么、数据怎么变；提问复测用的是固定问题集，口径不变，才能前后对比。
+两周沟通一次不等于两周就能看到效果。GEO 的效果通常要几个月的观察，我们不承诺结果，只说明做了什么、数据怎么变。提问复测用的是固定问题集，口径不变，才能前后对比。
 
 ## 定制不是每次从零开始：固定的与定制的
 
@@ -146,7 +147,7 @@ GEO 的结果不是看你“有没有被提到”，而是看在买家真正会�
       },
       {
         q: '为什么每两周沟通一次，而不是每周或每月？',
-        a: '因为我们现在使用的第三方数据工具，完整数据大约每两周更新一次，沟通节奏与数据节奏对齐，可以避免用不完整的数据频繁改策略。工具的更新频率由工具方决定，变化后我们会相应调整。',
+        a: '两周是我们定的沟通节奏，不是平台规定的周期。搜索引擎后台的数据有几小时到几天的延迟，AI 回答也会有日常波动，每周复盘容易因为几天的起伏改策略；隔得太久又会错过调整时机。两周可以积累一段能前后对比的数据，又来得及调整。',
       },
       {
         q: '定制化的 GEO 服务，效果能保证吗？',
@@ -236,12 +237,12 @@ Once work starts, we speak with you every two weeks about SEO and GEO strategy: 
 
 ## Why two weeks
 
-The reason is the rhythm of the data. The third-party data tool we currently use updates its complete data about every two weeks. Matching the meeting rhythm to the data rhythm has two benefits (our judgement):
+Two weeks is the rhythm we chose for our calls, not a cycle set by any platform or tool. We chose it for two reasons (our judgement):
 
-- More often, and you are looking at incomplete data that swings, which invites changing strategy over a few days of noise.
-- Less often, and problems take longer to spot, and you miss the chance to adjust when rules change.
+- **Data needs time to settle.** Search-engine dashboards such as Google Search Console and Bing Webmaster Tools lag by anything from hours to days, and the most recent days can still be filled in or adjusted. AI answers also vary from day to day. Reviewing every week invites changing strategy over a few days of noise.
+- **Adjustments should not wait too long.** If the gap is longer, problems and rule changes take longer to spot. Two weeks is long enough to build up data that can be compared before and after, and short enough to change the focus for the next stage.
 
-Three notes: the update frequency is set by the tool provider and may change, and if it does we will adjust; a call every two weeks does not mean results in two weeks, since GEO usually needs months of observation and we promise no outcome, only report what was done and how the data moved; and probe re-tests use a fixed question set with a fixed method, so that results can be compared over time.
+A call every two weeks does not mean results in two weeks. GEO usually needs months of observation, and we promise no outcome, only report what was done and how the data moved. Probe re-tests use a fixed question set with a fixed method, so that results can be compared over time.
 
 ## Custom does not mean starting from scratch: what is fixed and what is tailored
 
@@ -273,7 +274,7 @@ We cannot guarantee that AI will recommend you. What we can do is organise your 
       },
       {
         q: 'Why a strategy call every two weeks rather than weekly or monthly?',
-        a: 'The third-party data tool we currently use updates its complete data about every two weeks. Matching the call rhythm to the data avoids changing strategy on incomplete data. The update frequency is set by the tool provider, and we will adjust if it changes.',
+        a: 'Two weeks is the rhythm we chose, not a cycle set by any platform. Search-engine dashboards lag by hours to days and AI answers vary day to day, so weekly reviews invite changing strategy over noise, while longer gaps miss the chance to adjust. Two weeks builds up data that can be compared and still leaves time to change focus.',
       },
       {
         q: 'Can a custom GEO service guarantee results?',
