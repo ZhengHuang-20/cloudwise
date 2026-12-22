@@ -9,7 +9,7 @@ export interface InsightContent {
   title: string;
   /** 可选：title 放不进 <title>（中文约 30 字、英文 60 字符）时用的短标题，H1 仍用 title */
   seoTitle?: string;
-  /** 页面描述（meta description）：中文 60～90 字，英文 120～160 字符 */
+  /** 页面描述（meta description）：中文 110～140 字，英文 165～190 字符；不足时 meta.ts 会从 answer 里按整句补，补不够的在 DESCRIPTION_SUFFIX 登记补足句 */
   description: string;
   /** 开头的直接回答：中文 50～120 字，英文 40～80 词，能单独被 AI 引用 */
   answer: string;
