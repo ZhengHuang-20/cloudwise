@@ -141,20 +141,16 @@ export const HomeView: React.FC<{ insights: InsightSummary[] }> = ({ insights })
     <div>
       {/* ===================== 1 首屏：标题横跨，下面左文右图 ===================== */}
       <section className="layout-wide pt-[clamp(3.5rem,2rem+5vw,6.5rem)]">
-        <p className="eyebrow">{t('帮中国工厂和外贸公司做独立站、谷歌 SEO 和 GEO', 'Websites, Google SEO and GEO for Chinese manufacturers and trading companies')}</p>
-        <h1 className="mt-4 text-display">
+        <h1 className="text-display">
+          <span className="inline-block">{t('云端智荐', 'ChinGEO')}</span>
+          <br />
           {lang === 'zh' ? (
             <>
-              <span className="inline-block">让海外买家</span>
-              <br />
-              <span className="inline-block">在 Google 和</span>{' '}
-              <span className="inline-block">ChatGPT 里找到你</span>
+              <span className="inline-block">GEO 定制化</span>
+              <span className="inline-block">服务专家</span>
             </>
           ) : (
-            <>
-              Overseas buyers find you <br className="hidden md:inline" />
-              on Google and in AI answers
-            </>
+            'Your custom GEO specialist'
           )}
         </h1>
         <div className="mt-10 grid items-start gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-12">
