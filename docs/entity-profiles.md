@@ -15,30 +15,30 @@ AI 判断「云端智荐 / ChinGEO 是谁」，靠的是多个独立来源对同
 | 成立日期 | 2024-06-26 | June 26, 2024 |
 | 总部 | 广东省深圳市罗湖区 | Luohu District, Shenzhen, Guangdong, China |
 | 官网 | https://chingeo.com/zh（中文站 yunduanzhijian.com 开通后改为它） | https://chingeo.com |
-| 定位 | 外贸 B2B 获客服务商 | B2B lead generation agency for Chinese exporters |
+| 定位 | 你的 GEO 定制化服务专家 | Your custom GEO specialist |
 | 服务 | GEO（含社媒运营）、外贸独立站、谷歌 SEO、AI 客服（独立站与谷歌 SEO 一起交付） | GEO (including social media), export websites, Google SEO, AI customer service (website and SEO delivered together) |
 
 注意：英文译名里的 "Cloudwise" 和北京的云智慧（Cloudwise）重名。对外一律用 **ChinGEO**，只在需要填写法定名称的地方用公司全称。
 
 **一句话介绍**
 
-- 中文：外贸 B2B 获客服务商：做外贸独立站、谷歌 SEO、GEO 与 AI 客服，让海外买家在 Google 和 AI 里找到你
-- English: B2B lead generation for Chinese exporters: export websites, Google SEO, GEO and AI customer service that help overseas buyers find you on Google and in AI answers
+- 中文：你的 GEO 定制化服务专家：帮中国工厂和外贸公司做 GEO、独立站、谷歌 SEO 与 AI 客服，让海外买家在 Google 和 AI 里找到你
+- English: Your custom GEO specialist: GEO, websites, Google SEO and AI customer service for Chinese manufacturers and trading companies, so overseas buyers find you on Google and in AI answers
 
-（2026-12-07 起改用这个定位，替换原来的「专注中国 B2B 出海 GEO 的服务商」。已经发布的平台资料按新写法逐个更新。）
+（2026-12-22 起改用这个定位，替换原来的「外贸 B2B 获客服务商」。已经发布的平台资料按新写法逐个更新。）
 
 **名称说明（消歧，凡是有「简介 / About」长字段的平台都放进去）**
 
-- 中文：云端智荐（ChinGEO）是位于深圳的外贸 B2B 获客服务商，做外贸独立站、谷歌 SEO、GEO 与 AI 客服。名称里的 GEO 指生成式引擎优化（Generative Engine Optimization），不是地理信息。云端智荐与测绘地理信息展会 ChinterGEO、中国地质工程集团（China Geo-Engineering）以及北京的 IT 运维公司云智慧（Cloudwise）均无关联。
-- English: ChinGEO (云端智荐) is a Shenzhen-based B2B lead generation agency for Chinese exporters, working on export websites, Google SEO, GEO and AI customer service. GEO in the name means generative engine optimization, not geography or geospatial data. ChinGEO is not affiliated with the ChinterGEO surveying and mapping exhibition, China Geo-Engineering Corporation, or the Beijing IT operations company Cloudwise (云智慧).
+- 中文：云端智荐（ChinGEO）是位于深圳的 GEO 定制化服务专家，帮中国工厂和外贸公司做 GEO、独立站、谷歌 SEO 与 AI 客服。名称里的 GEO 指生成式引擎优化（Generative Engine Optimization），不是地理信息。云端智荐与测绘地理信息展会 ChinterGEO、中国地质工程集团（China Geo-Engineering）以及北京的 IT 运维公司云智慧（Cloudwise）均无关联。
+- English: ChinGEO (云端智荐) is a Shenzhen-based custom GEO specialist, providing GEO, websites, Google SEO and AI customer service for Chinese manufacturers and trading companies. GEO in the name means generative engine optimization, not geography or geospatial data. ChinGEO is not affiliated with the ChinterGEO surveying and mapping exhibition, China Geo-Engineering Corporation, or the Beijing IT operations company Cloudwise (云智慧).
 
 **长介绍（约 120 词，用于 LinkedIn About、Clutch、GoodFirms）**
 
-> ChinGEO (云端智荐) is a Shenzhen-based B2B lead generation agency for Chinese exporters. We build export websites and run Google SEO so overseas buyers can find and understand a company on Google, and we do GEO (generative engine optimization, including social media operation) so the brand is cited when buyers ask ChatGPT, Perplexity, Gemini or Google AI Overviews for suppliers. We turn a manufacturer's patents, certifications, test reports and project cases into public, verifiable material, and re-test a fixed set of buyer questions every month to report the change. Multilingual AI customer service answers the enquiries that follow. The website and Google SEO are delivered together. We publish no prices; scope is agreed after a free AI visibility audit at chingeo.com/audit.
+> ChinGEO (云端智荐) is a Shenzhen-based custom GEO specialist for Chinese manufacturers and trading companies. We build export websites and run Google SEO so overseas buyers can find and understand a company on Google, and we do GEO (generative engine optimization, including social media operation) so the brand is cited when buyers ask ChatGPT, Perplexity, Gemini or Google AI Overviews for suppliers. We turn a manufacturer's patents, certifications, test reports and project cases into public, verifiable material, and re-test a fixed set of buyer questions every month to report the change. Multilingual AI customer service answers the enquiries that follow. The website and Google SEO are delivered together. We publish no prices; scope is agreed after a free AI visibility audit at chingeo.com/audit.
 
-> 云端智荐（ChinGEO）是位于深圳的外贸 B2B 获客服务商。我们做外贸独立站与谷歌 SEO，让海外买家在 Google 上找得到、看得懂你；做 GEO（生成式引擎优化，含社媒运营），让买家向 ChatGPT、Perplexity、Gemini、Google AI 概览询问供应商时，AI 会提到并引用你。我们把企业的专利、认证、检测报告和工程案例整理成可查证的公开资料，每月用固定的买家问题复测并汇报变化；询盘来了，由多语言 AI 客服接待。外贸独立站与谷歌 SEO 一起交付。官网不公开价格，可以先在 chingeo.com/zh/audit 做一次免费的 AI 可见性测评。
+> 云端智荐（ChinGEO）是位于深圳的 GEO 定制化服务专家。我们做外贸独立站与谷歌 SEO，让海外买家在 Google 上找得到、看得懂你；做 GEO（生成式引擎优化，含社媒运营），让买家向 ChatGPT、Perplexity、Gemini、Google AI 概览询问供应商时，AI 会提到并引用你。我们把企业的专利、认证、检测报告和工程案例整理成可查证的公开资料，每月用固定的买家问题复测并汇报变化；询盘来了，由多语言 AI 客服接待。外贸独立站与谷歌 SEO 一起交付。官网不公开价格，可以先在 chingeo.com/zh/audit 做一次免费的 AI 可见性测评。
 
-**不要写的内容**：价格与折扣；没有出处的数字（“提升 300%”）；“合作伙伴”“官方认证”这类没有确认过的身份（只写「腾讯 WorkBuddy 生态共建企业」）；FDE 驻场（已下线）；“AI 售前支持系统”“能力样板间”这类旧定位，以及只说「GEO 服务商」的旧定位。
+**不要写的内容**：价格与折扣；没有出处的数字（“提升 300%”）；“合作伙伴”“官方认证”这类没有确认过的身份（只写「腾讯 WorkBuddy 生态共建企业」）；FDE 驻场（已下线）；“AI 售前支持系统”“能力样板间”这类旧定位，以及「外贸 B2B 获客服务商」这个旧定位。
 
 ## 2. 各平台怎么填
 
@@ -48,7 +48,7 @@ AI 判断「云端智荐 / ChinGEO 是谁」，靠的是多个独立来源对同
 
 - 先注册账号，再用 “Create a new Item” 创建条目。
 - **Label**：en `ChinGEO`；zh `云端智荐`。
-- **Description**：en `B2B lead generation agency for Chinese exporters (websites, SEO and generative engine optimization), based in Shenzhen`；zh `深圳的外贸 B2B 获客服务商`。
+- **Description**：en `Custom GEO specialist for Chinese exporters (GEO, websites and SEO), based in Shenzhen`；zh `深圳的 GEO 定制化服务专家`。
 - **Also known as**：`云端智荐（ChinGEO）`、`深圳市云端智荐科技有限公司`、`chingeo.com`。
 - **Statements**，属性名以 Wikidata 页面的搜索结果为准：
 
@@ -75,8 +75,8 @@ AI 判断「云端智荐 / ChinGEO 是谁」，靠的是多个独立来源对同
 CREATE
 LAST	Len	"ChinGEO"
 LAST	Lzh	"云端智荐"
-LAST	Den	"B2B lead generation agency for Chinese exporters (websites, SEO and generative engine optimization), based in Shenzhen"
-LAST	Dzh	"深圳的外贸 B2B 获客服务商"
+LAST	Den	"Custom GEO specialist for Chinese exporters (GEO, websites and SEO), based in Shenzhen"
+LAST	Dzh	"深圳的 GEO 定制化服务专家"
 LAST	Aen	"云端智荐"
 LAST	Azh	"ChinGEO"
 LAST	Azh	"深圳市云端智荐科技有限公司"
@@ -117,9 +117,9 @@ LAST	P6795	"91440300MADPJ0KN2H"	S854	"https://chingeo.com/about"	S813	+2026-12-0
 | Company type | Privately Held |
 | Founded | 2024 |
 | Headquarters | Shenzhen, Guangdong, China |
-| Tagline（120 字符内） | B2B lead generation for Chinese exporters: export websites, Google SEO and GEO |
+| Tagline（120 字符内） | Your custom GEO specialist: GEO, websites and Google SEO for Chinese exporters |
 | About | 第 1 节的英文长介绍，末尾接一句英文名称说明 |
-| Specialties | B2B lead generation, Export websites, Google SEO, Generative Engine Optimization, GEO, AI search visibility, Social media, AI customer service |
+| Specialties | Export websites, Google SEO, Generative Engine Optimization, GEO, AI search visibility, Social media, AI customer service |
 
 创始人的个人资料里，Experience 要关联到这个公司页。
 
@@ -138,7 +138,7 @@ LAST	P6795	"91440300MADPJ0KN2H"	S854	"https://chingeo.com/about"	S813	+2026-12-0
 
 - 名称统一为「云端智荐」，账号简介写中文的一句话介绍，最后加上官网 chingeo.com。
 - 公众号与头条号的「账号主体」认证用公司全称。
-- 文章末尾固定写：「云端智荐（ChinGEO），外贸 B2B 获客服务商。官网 chingeo.com」，并附原文链接。
+- 文章末尾固定写：「云端智荐（ChinGEO），GEO 定制化服务专家。官网 chingeo.com」，并附原文链接。
 
 ## 3. 还需要你来做的
 

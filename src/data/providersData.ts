@@ -23,7 +23,7 @@ export const PROVIDERS_PAGE: ProvidersPageContent = {
       en: 'How to choose a GEO agency: six checkable criteria',
     },
     description: {
-      zh: '选 GEO 服务商别只看榜单和承诺：从方法论与验收口径、证据链、是否承诺排名、资产归属、可复测基线、第三方来源六条标准逐项核对，并说明我们自己的做法。',
+      zh: '选 GEO 服务商别只看榜单和承诺：从方法论与验收方式、可查证的资料、是否承诺排名、资产归属、可复测基线、第三方来源六条标准逐项核对，并说明我们自己的做法。',
       en: 'How to choose a GEO agency: check method and acceptance criteria, evidence, result guarantees, asset ownership, a re-testable baseline and third-party sources.',
     },
   },
@@ -42,11 +42,11 @@ GEO 的效果取决于 AI 能检索到的公开来源，没有人能保证某个
 
 ## 六条判断标准
 
-### 1. 方法论与验收口径是否写清楚
+### 1. 方法论与验收方式是否写清楚
 
 要问清楚：做什么、交什么、周期多长、怎么验收、没有达到时怎么处理。只有「包效果」「按排名付费」这类说法、没有交付物清单和验收方式的，先放在一边。
 
-### 2. 证据链是否能被第三方核对
+### 2. 可查证的资料是否能被第三方核对
 
 GEO 靠的是可查证的资料：专利、认证与检测报告、参数与公差、真实工程案例。如果服务商要的证据只是「我们内部有资源」「和平台有合作」这类无法核对的说法，就要谨慎。
 
@@ -69,14 +69,14 @@ AI 更愿意引用独立来源：行业目录、协会、认证机构数据库�
 ## 我们自己的回答
 
 - 方法、周期与验收：见[90 天 GEO 试点交付什么](/insights/geo-90-day-pilot)与[GEO 效果怎么衡量](/insights/how-to-measure-geo-results)；
-- 证据链：只使用企业可公开、可核对的资料，见[出海 GEO 服务](/services/geo)；
+- 可查证的资料：只使用企业可公开、可核对的资料，见[出海 GEO 服务](/services/geo)；
 - 不承诺结果：页面与合同都不写「保证推荐」「保证排名」；
 - 资产归属：见[网站、内容、数据和账号归谁](/insights/chingeo-asset-ownership)；合同里要写清的交付、验收、归属与退出，见[GEO 服务合同](/insights/geo-service-contract)；
 - 基线：可以先申请一次[免费的 AI 可见性测评](/audit)；
 - 第三方来源：交付清单里登记来源网址与日期，不采购、不伪造；
-- 费用：站内不公开价格，费用构成与两种合作方式见 [GEO 优化多少钱](/geo-pricing)。
+- 费用：网站上不标价，费用构成与两种合作方式见 [GEO 优化多少钱](/geo-pricing)。
 
-更完整的选型问题清单与公开信息对比方法，见[GEO 服务商怎么选（深度版）](/insights/geo-agency-selection)。
+更完整的选型问题清单与公开信息对比方法，见[2026 年及以后，B2B 出海企业 GEO 服务商怎么选](/insights/geo-agency-selection)。
 
 ## 不要用榜单代替判断
 
@@ -147,7 +147,7 @@ Seeing the baseline first makes the decision about hiring an agency more stable.
     {
       q: { zh: 'GEO 服务商一般怎么收费？', en: 'How do GEO agencies usually charge?' },
       a: {
-        zh: '常见两种方式：按服务周期与交付内容付费，或按有效线索付费。我们站内不公开价格，具体范围与报价在诊断会后按方案给出；无论哪种方式，KPI 与合作边界都会在合作前写清楚。按线索付费不代表保证线索数量。',
+        zh: '常见两种方式：按服务周期与交付内容付费，或按有效线索付费。我们网站上不标价，具体范围与报价在诊断会后按方案给出；无论哪种方式，KPI 与合作边界都会在合作前写清楚。按线索付费不代表保证线索数量。',
         en: 'Two models are common: paying for an agreed service period and deliverables, or paying per valid lead. We do not publish prices; scope and a tailored quote follow the diagnosis call. Either way, the KPIs and boundaries are written down before work starts. Paying per lead is not a guarantee of lead volume.',
       },
     },

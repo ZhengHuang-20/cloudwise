@@ -68,7 +68,7 @@ export const ServiceDetailView: React.FC<{ slug: string; insights?: InsightSumma
         <SectionRow
           id="svc-why"
           title={t('为什么要做', 'Why it matters')}
-          note={t(`解决的卡点：${tb(svc.friction)}`, `Bottleneck: ${tb(svc.friction).toLowerCase()}`)}
+          note={t(`解决的问题：${tb(svc.friction)}`, `Problem solved: ${tb(svc.friction).toLowerCase()}`)}
         >
           <p className="text-title-2">{asStatement(tb(svc.judgement))}</p>
           <p className="mt-5 text-body text-label-secondary">{tb(svc.desc)}</p>

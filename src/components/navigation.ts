@@ -69,7 +69,7 @@ const ITEM = {
     href: '/services/website',
     label: { zh: '外贸独立站', en: 'Export website' },
     fullLabel: { zh: '外贸独立站', en: 'Export website' },
-    desc: { zh: '采购、技术、合规三类读者都读得懂的 B2B 官网', en: 'A B2B website procurement, engineering and compliance readers can all use' },
+    desc: { zh: '采购、技术、合规三种买家都看得懂的 B2B 官网', en: 'A B2B website procurement, engineering and compliance readers can all use' },
     service: 'site',
   },
   seo: {
@@ -77,7 +77,7 @@ const ITEM = {
     href: '/services/seo',
     label: { zh: '谷歌 SEO', en: 'Google SEO' },
     fullLabel: { zh: '谷歌 SEO', en: 'Google SEO' },
-    desc: { zh: '一词一页做关键词，让买家在 Google 搜到你', en: 'One page per keyword, so buyers find you on Google' },
+    desc: { zh: '每个搜索词单独做一页，让买家在 Google 搜到你', en: 'One page per keyword, so buyers find you on Google' },
     service: 'seo',
   },
   chat: {
@@ -129,7 +129,7 @@ const ITEM = {
     href: '/cases',
     label: { zh: '案例', en: 'Cases' },
     fullLabel: { zh: '标杆案例', en: 'Case studies' },
-    desc: { zh: '真实项目的起点、交付与数据口径', en: 'Starting points, work delivered and data basis' },
+    desc: { zh: '真实项目的起点、交付与数据来源', en: 'Starting points, work delivered and data basis' },
   },
   solutions: {
     id: 'solutions',

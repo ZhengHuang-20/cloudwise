@@ -44,7 +44,7 @@ export const ProvidersView: React.FC = () => {
           <h2 className="text-title-2">{t('先看清基线，再决定要不要请服务商', 'See the baseline before deciding on an agency')}</h2>
           <p className="mx-auto mt-3 max-w-xl text-body text-label-secondary">
             {t(
-              '免费的 AI 可见性测评申请会以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，并检查官网能否被 AI 读取，可以作为你自己的第一份基线。',
+              '提交免费测评申请后，我们会以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，并检查官网能否被 AI 读取，可以作为你自己的第一份基线。',
               'The free AI visibility check asks ChatGPT, Perplexity and Gemini questions as an overseas buyer would, and checks whether AI can read your website, giving you a first baseline of your own.'
             )}
           </p>

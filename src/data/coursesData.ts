@@ -63,10 +63,9 @@ export interface Course {
   subtitle: string;
   targetAudience: string;
   totalModules: number;
-  totalLessons: number;
   durationHours: number;
   relatedService: string;
-  frictionPoint: '读不懂' | '看不见' | '不被信' | '接不住';
+  frictionPoint: '看不懂' | '搜不到' | '不敢信' | '没人回';
   heroCase: string;
   // 配套工具：目前只有首页的 AI 可见性测评，没有合适工具的课程不设
   relatedTool?: {
@@ -97,48 +96,47 @@ export const COURSES: Course[] = [
     subtitle: '学完能独立规划一个外贸独立站：写给谁、放哪些页面、达到哪些技术标准、上线后看哪些数据。',
     targetAudience: '出海企业决策者、外贸总监、技术负责人',
     totalModules: 8,
-    totalLessons: 32,
     durationHours: 12,
     relatedService: '外贸独立站',
-    frictionPoint: '读不懂',
+    frictionPoint: '看不懂',
     heroCase: '爱康医疗海外新官网 (ak-medical-global.com)',
     relatedTool: {
       id: 'tool-ai-visibility',
       name: 'AI 可见性测评',
       type: 'ai_visibility',
     },
-    executiveModuleSummary: '建站不是套模板，而是海外获客的第一数据资产。三读者（买家、Google、AI）架构让网站上线即具备转化与索引能力。',
+    executiveModuleSummary: '建站不是套模板，而是海外获客的第一数据资产。网站要同时给买家、Google 和 AI 看，上线时就按收录和询盘的要求搭好。',
     modules: [
       {
         index: 1,
-        name: 'M1 认知：独立站是海外主阵地',
+        name: 'M1 认知：独立站是你自己的海外网站',
         description: '弄清独立站、平台店铺与“电子画册”官网的本质差异',
         lessons: [
           {
             id: 'lesson-a-1-1',
             moduleIndex: 1,
             title: '1.1 独立站、平台店铺、“电子画册”官网有什么区别',
-            summary: '平台店铺借流量难留存，电子画册自说自话；独立站是沉淀海外第一方数据、建立国际品牌权威与承接全域询盘的数字主阵地。',
+            summary: '平台店铺借流量难留存，电子画册自说自话；独立站是客户资料留在你自己手里，各渠道的询盘都接到这里。',
             durationMinutes: 15,
-            conceptContent: `传统外贸企业出海常陷入两大误区：一是完全依赖阿里巴巴国际站等第三方平台，受制于规则变动且客户资产无法沉淀；二是把中文宣传册机械翻译成英文放上网，做成无人问津的“僵尸画册”。\n\n真正的现代独立站具有三大不可替代的价值：\n1. 客户数据自主可控：每一个海外访客的浏览偏好、表单询盘均完整归属于企业私域。\n2. 适配海外B2B采购流程：海外大型买家（采购经理、工程师）在下单前平均查阅 7-10 份技术规格与案例，独立站是支撑决策的唯一权威信源。\n3. Google 与 AI 的唯一实体映射：缺乏独立站的品牌无法在 Google 与 ChatGPT 等大模型中建立被认证的知识图谱实体。`,
+            conceptContent: `传统外贸企业出海常陷入两大误区：一是完全依赖阿里巴巴国际站等第三方平台，受制于规则变动且客户资产无法沉淀；二是把中文宣传册机械翻译成英文放上网，做成无人问津的“僵尸画册”。\n\n真正的现代独立站具有三大不可替代的价值：\n1. 客户数据自主可控：每一个海外访客的浏览偏好、表单询盘均完整归属于企业私域。\n2. 适配海外B2B采购流程：海外大型买家（采购经理、工程师）在下单前平均查阅 7-10 份技术规格与案例，独立站是支撑决策的唯一权威资料。\n3. Google 与 AI 的唯一实体映射：缺乏独立站的品牌无法在 Google 与 ChatGPT 等大模型中建立被认证的知识图谱实体。`,
             misconceptions: [
               '认为做独立站就是找建站公司套个 WordPress 模板，花两三千块钱就行。',
               '把中文画册直接机翻成英文放上去，忽视了海外技术规范和度量衡差异。',
               '只看页面“好不好看”，忽视了加载速度、移动端体验和结构化代码。'
             ],
-            executiveTakeaway: '外贸独立站是投资而非成本。它是企业出海所有流量（SEO、GEO、展会、广告）的唯一终局承接地。',
+            executiveTakeaway: '外贸独立站是投资而非成本。它是企业出海所有流量（SEO、GEO、展会、广告）的最后都要落到的地方。',
             videoUrl: '/videos/a/a-1-1.mp4',
             quiz: [
               {
                 question: '现代海外外贸独立站的核心定位是什么？',
                 options: [
                   '仅用于展会上发名片时让客户看一眼',
-                  '同时写给海外买家、Google 与 AI 的全域获客数字主阵地',
+                  '同时写给海外买家、Google 与 AI 的自己的获客网站',
                   '完全照搬中文官网的英文机翻镜像',
                   '替代销售员的一切人工接待工作'
                 ],
                 correctIndex: 1,
-                explanation: '现代外贸独立站必须同时满足海外买家的采购决策、Google 的索引抓取与 AI 大模型的答案推荐，形成全域获客闭环。'
+                explanation: '现代外贸独立站必须同时满足海外买家的采购决策、Google 的索引抓取与 AI 大模型的答案推荐，这样才接得住各个来源的询盘。'
               }
             ],
             exercise: {
@@ -149,7 +147,7 @@ export const COURSES: Course[] = [
               actionLabel: '一键评估',
             },
             nextStep: {
-              label: '进入 1.2 为什么一个网站要写给三类读者',
+              label: '进入 1.2 为什么一个网站要同时给买家、Google 和 AI 看',
               actionType: 'lesson',
               targetId: 'lesson-a-1-2'
             }
@@ -157,7 +155,7 @@ export const COURSES: Course[] = [
           {
             id: 'lesson-a-1-2',
             moduleIndex: 1,
-            title: '1.2 为什么一个网站要写给三类读者',
+            title: '1.2 为什么一个网站要同时给买家、Google 和 AI 看',
             summary: '人类买家需要信任证据与采购逻辑，Google 依靠结构清晰的语义索引，而 AI 大模型需要有定义、有数据、有结构的知识实体。',
             durationMinutes: 18,
             conceptContent: `在 2026 年的今天，海外采购的链路已经发生根本性重塑：\n- 读者 1：人类买家（工程师与采购总监）——他们带着具体参数、交付期和认证合规需求而来，需要立刻看到参数表、工程案例与防伪资质。\n- 读者 2：Google 搜索引擎——需要清晰的 H1/H2 层次、Schema 结构化标记、Canonical 规范标签和极速的 Core Web Vitals 性能。\n- 读者 3：AI 问答模型（ChatGPT, Perplexity, Gemini）——依靠抓取公开的高价值定义、数值表格与 FAQ 来组织答案。如果你没有在网站上清晰定义自己的品类，AI 就会在答案中忽视你！`,
@@ -165,7 +163,7 @@ export const COURSES: Course[] = [
               '认为网站写得越花哨、动效越多越能吸引海外买家，结果拖慢加载速度，AI 爬虫完全读不到内容。',
               '只顾堆砌关键词骗搜索引擎，买家进来看不懂，很快就离开。'
             ],
-            executiveTakeaway: '在设计网站前，必须把三类读者的需求映射到每个模块：产品页给买家参数，代码底层给 Google 结构，定义与 FAQ 喂给 AI。',
+            executiveTakeaway: '在设计网站前，必须把买家、Google 和 AI 的需求映射到每个模块：产品页给买家参数，代码底层给 Google 结构，定义与 FAQ 喂给 AI。',
             videoUrl: '/videos/a/a-1-2.mp4',
             quiz: [
               {
@@ -190,7 +188,7 @@ export const COURSES: Course[] = [
             id: 'lesson-a-1-4',
             moduleIndex: 1,
             title: '1.4 决策者篇：投入、周期与验收',
-            summary: '搞懂外贸独立站的投入构成、2-3个月的交付节奏与5大客观验收标准，老板花15分钟即可理性拍板。',
+            summary: '搞懂外贸独立站的投入构成、2-3个月的交付节奏与5大客观验收标准，老板花15分钟即可做出决定。',
             durationMinutes: 12,
             conceptContent: `老板做独立站最关心的三件事：\n1. 投入花在哪：专业建站的主要投入不在敲代码，而在“海外买家画像调研”、“英文行业母语级内容与技术文档改写”以及“Core Web Vitals 海外 CDN 架构部署”。\n2. 周期多久：标准交付周期为 8~12 周。前期 3 周做买家建模与内容梳理，中期 4 周做前后端开发与多语种部署，后期 3 周做技术 SEO 联调、AI 爬虫通道与表单打通。\n3. 如何验收：不要用主观的“好看不好看”验收，必须看客观指标：Google PageSpeed 评分 > 85、Schema 结构化校验零错误、海外主要节点加载 < 2.5 秒、表单自动入库 CRM。`,
             misconceptions: [
@@ -246,10 +244,9 @@ export const COURSES: Course[] = [
     subtitle: '看懂并管理一个外贸 SEO 项目：Google 标准、关键词映射、E-E-A-T 质量框架与效果衡量。',
     targetAudience: '外贸总经理、海外市场总监、出海品牌运营',
     totalModules: 8,
-    totalLessons: 31,
     durationHours: 11,
     relatedService: '谷歌 SEO',
-    frictionPoint: '看不见',
+    frictionPoint: '搜不到',
     heroCase: '泰宁科创 60 组英文核心词库与 SuDS 英国规范',
     relatedTool: {
       id: 'tool-ai-visibility',
@@ -272,7 +269,7 @@ export const COURSES: Course[] = [
             conceptContent: `传统外贸获客往往过度依赖 Google Ads 关键词竞价，单次点击费用逐年高涨，一旦停止预算流量瞬间断崖。而 SEO 沉淀的是企业数字资产的自然权威，Google 收录的每一篇技术文章都在持续产生长尾复利。\n\n更为关键的是：今天主流 AI（如 Google AI Overview、Perplexity、ChatGPT Search）的答案生成，底层正是建立在对 Google 已经抓取并信任的高权重索引网页的实时检索！没有健康的 SEO 基础，GEO 推荐就是空中楼阁。`,
             misconceptions: [
               '以为做 SEO 就是找印度外包团队刷外链、堆砌关键词，结果被 Google 算法惩罚降权。',
-              '把 SEO 和 GEO 对立起来，不知道 SEO 的技术底座正是 GEO 的燃料。'
+              '把 SEO 和 GEO 对立起来，不知道 SEO 的技术基础正是 GEO 的燃料。'
             ],
             executiveTakeaway: '把 SEO 预算视为数字固定资产投资，SEO 为全站建立被 Google 索引的通行证，直接支撑后续的 GEO 推荐。',
             videoUrl: '/videos/b/b-1-3.mp4',
@@ -336,10 +333,9 @@ export const COURSES: Course[] = [
     subtitle: 'GEO 优化培训课：AI 如何挑选供应商、如何衡量你在 AI 里的位置、如何按六步闭环持续改进，以及怎么自己做一次基线检测。',
     targetAudience: '出海企业决策者、市场总监、外贸业务掌门人',
     totalModules: 10,
-    totalLessons: 36,
     durationHours: 14,
     relatedService: 'GEO 优化',
-    frictionPoint: '不被信',
+    frictionPoint: '不敢信',
     heroCase: '爱康医疗新建海外官网：近 3 个月 272 次 Google 搜索点击',
     relatedTool: {
       id: 'tool-ai-visibility',
@@ -357,26 +353,26 @@ export const COURSES: Course[] = [
             id: 'lesson-c-1-1',
             moduleIndex: 1,
             title: '1.1 买家的第一站在变：从翻看几十个网页到直接问 AI 要名单',
-            summary: '过去买家在搜索结果里点开 10 个网页慢慢筛选，现在 AI 直接综合全网给出 3-5 个推荐供应商及理由。如果不在答案里，你就被彻底屏蔽了。',
+            summary: '过去买家在搜索结果里点开 10 个网页慢慢筛选，现在 AI 直接综合全网给出 3-5 个推荐供应商及理由。如果不在答案里，问 AI 的买家就可能看不到你。',
             durationMinutes: 18,
-            conceptContent: `越来越多的欧美 B2B 采购决策者在立项调研初期，会直接向 ChatGPT、Perplexity 或 Gemini 提问，例如：“推荐 3 家具备 CE/FDA 认证的亚太骨科植入物供应商”。\n\nAI 在生成回答时，不会展示数千条蓝色链接，而是直接输出一段凝练的段落与对比表格。这意味着：\n- 过去排在 Google 第 8 名可能还有几百次点击；\n- 今天如果 AI 没有在生成的 3 个名字里提到你，潜在客户在一开始就不知道你的存在。这就是出海企业面临的“看不见、不被信”断点。`,
+            conceptContent: `越来越多的欧美 B2B 采购决策者在立项调研初期，会直接向 ChatGPT、Perplexity 或 Gemini 提问，例如：“推荐 3 家具备 CE/FDA 认证的亚太骨科植入物供应商”。\n\nAI 在生成回答时，不会展示数千条蓝色链接，而是直接输出一段凝练的段落与对比表格。这意味着：\n- 过去排在 Google 第 8 名可能还有几百次点击；\n- 今天如果 AI 没有在生成的 3 个名字里提到你，潜在客户在一开始就不知道你的存在。这就是出海企业面临的“搜不到、不敢信”断点。`,
             misconceptions: [
               '认为 AI 只是玩具，严肃的工业品或医疗器械海外大客户不可能用 AI 寻找供应商。',
               '以为在自己网站上挂几篇 AI 自动生成的洗稿文章就算是做了 GEO。'
             ],
-            executiveTakeaway: 'GEO 是出海企业未来 3-5 年最大的结构性红利。越早建立在各大 AI 知识库中的权威信源引用，护城河越深。',
+            executiveTakeaway: 'GEO 是出海企业未来 3-5 年最大的结构性红利。越早建立在各大 AI 知识库中的权威资料引用，护城河越深。',
             videoUrl: '/videos/c/c-1-1.mp4',
             quiz: [
               {
                 question: '面对海外买家向 AI（如 ChatGPT / Perplexity）直接提问推荐供应商的趋势，出海企业最核心的应对策略是？',
                 options: [
                   '继续在传统 B2B 黄页上大量花钱做横幅广告',
-                  '实施 GEO（生成式引擎优化），构建高权重证据链与第三方权威信源引用',
+                  '实施 GEO（生成式引擎优化），构建高权重证据链与权威的第三方资料引用',
                   '完全封锁自己的网站不让任何爬虫抓取',
                   '花钱雇水军去各大论坛刷好评'
                 ],
                 correctIndex: 1,
-                explanation: 'GEO 核心在于通过结构化证据、决策者建模、第三方权威信源铺设，让大模型在检索比对时有理有据地推荐你的品牌。'
+                explanation: 'GEO 核心在于通过结构化证据、决策者建模、权威的第三方资料铺设，让大模型在检索比对时有理有据地推荐你的品牌。'
               }
             ],
             nextStep: {
@@ -396,7 +392,7 @@ export const COURSES: Course[] = [
               '认为做 GEO 就是搞黑客攻击或者信息投毒篡改大模型参数。',
               '以为 GEO 可以保证 100% 每次提问都排第一，不了解大模型的温度随机性机制。'
             ],
-            executiveTakeaway: '不要把预算押在单一渠道。用 SEO 保证公开透明的抓取通道，用 GEO 抢占下一代 AI 采购推荐高地。',
+            executiveTakeaway: '不要把预算押在单一渠道。用 SEO 保证公开透明的抓取通道，用 GEO 争取被 AI 推荐的机会。',
             videoUrl: '/videos/c/c-1-2.mp4',
             nextStep: {
               label: '进入 3.1 GEO 六步闭环方法论',
@@ -409,13 +405,13 @@ export const COURSES: Course[] = [
       {
         index: 3,
         name: 'M3 闭环体系：云端智荐 GEO 六步闭环法',
-        description: '诊断、建模、内容、信源、口碑、监测六步按月迭代',
+        description: '诊断、建模、内容、第三方资料、社媒与更正、监测六步按月迭代',
         lessons: [
           {
             id: 'lesson-c-3-1',
             moduleIndex: 3,
-            title: '3.1 六步闭环总览：诊断、建模、内容、信源、口碑、监测',
-            summary: '拒绝一次性盲目投放，按月进行六步数据迭代，确保持续累积为可增值的企业国际数字资产。',
+            title: '3.1 六步闭环总览：诊断、建模、内容、第三方资料、社媒与更正、监测',
+            summary: '拒绝一次性盲目投放，按月进行六步数据迭代，让内容和数据一点点积累下来。',
             durationMinutes: 24,
             conceptContent: `云端智荐标准 GEO 交付实施采用严格的六步闭环体系：\n1. 诊断（Diagnosis）：通过无记忆会话向各大平台做探针提问，摸清现状与竞品差距。\n2. 建模（Modeling）：还原海外 3-7 类不同决策者（采购、工程师、分销商）的高频采购意图与真实提问簇。\n3. 内容（Content）：创作 AI 最乐于引用的高价值技术白皮书、合规对比指南与数值定义。\n4. 信源（Sources）：以独立站为中心，在学术平台、海外行业媒体与 LinkedIn 铺设权威外链。\n5. 口碑（Reputation）：整理第三方佐证、工程案例与防伪认证，纠偏负面信息。\n6. 监测（Monitoring）：按月运行自动化评测集，追踪可见性曲线并迭代下一月行动。`,
             misconceptions: [
@@ -451,7 +447,7 @@ export const COURSES: Course[] = [
             misconceptions: [
               '有些不正规的服务商声称“充钱就能在 ChatGPT 里置顶你的广告”，完全是欺骗不懂技术的老板。'
             ],
-            executiveTakeaway: '合规做 GEO，建立真实增值的企业数字资产；拒绝黑帽刷量和信息投毒，长效享受 AI 出海红利。',
+            executiveTakeaway: '合规做 GEO，把真实资料积累下来；拒绝黑帽刷量和信息投毒，长效享受 AI 出海红利。',
             videoUrl: '/videos/c/c-10-2.mp4',
             nextStep: {
               label: '预约 30 分钟深度诊断会',
@@ -467,13 +463,12 @@ export const COURSES: Course[] = [
     id: 'course-d-ai-agent',
     code: 'D',
     title: 'AI 智能客服及系统对接——7×24 小时接住每一条询盘',
-    subtitle: '规划高转化 AI 客服：知识库建设、多渠道接入、意向自动分级、直连 CRM 阻断流失。',
+    subtitle: '规划高转化 AI 客服：知识库建设、多渠道接入、意向自动分级、询盘直接进 CRM。',
     targetAudience: '外贸业务副总、海外客服主管、IT 负责人',
     totalModules: 9,
-    totalLessons: 34,
     durationHours: 12,
     relatedService: 'AI 客服',
-    frictionPoint: '接不住',
+    frictionPoint: '没人回',
     heroCase: '凌晨 03:12 美国客户询价，03:14 自动写入 CRM',
     executiveModuleSummary: '解决 12 小时跨时区时差痛点。AI 不是冷冰冰的关键词回复，而是基于企业知识库、能听懂专业术语、能分级高意向的 7×24 小时出海金牌销售助理。',
     modules: [
@@ -535,10 +530,10 @@ export const COURSES: Course[] = [
 export const ROLE_LEARNING_PATHS: RoleLearningPath[] = [
   {
     id: 'path-boss',
-    title: '老板 60 分钟看懂 AI 出海',
+    title: '老板 60 分钟了解 AI 出海',
     targetRole: '决策者（董事长、总经理、出海项目投资人）',
     durationText: '约 60 分钟',
-    description: `无需技术细节，聚焦${COURSE_COUNT_CN}门课的“决策者篇”，摸清投入构成、交付周期、避坑防雷与验收标准。`,
+    description: `无需技术细节，聚焦${COURSE_COUNT_CN}门课的“决策者篇”，摸清投入构成、交付周期、常见的坑与验收标准。`,
     endGoal: '清晰判断要不要做、做哪几项、先做哪项、如何考核团队与服务商',
     featuredLessonIds: ['lesson-a-1-4', 'lesson-b-1-3', 'lesson-c-10-2', 'lesson-d-9-2'],
     recommendedToolId: 'tool-frictions',
@@ -548,27 +543,27 @@ export const ROLE_LEARNING_PATHS: RoleLearningPath[] = [
     title: '获客增长路径：独立站 + SEO + GEO',
     targetRole: '外贸总监、海外市场总监、出海品牌操盘手',
     durationText: '约 3.5 小时精读',
-    description: '深入构建全域流量漏斗，从独立站三读者架构，到 Google 核心词库，再到抢占 AI 推荐首选。',
+    description: '从搜索到询盘的完整做法：从独立站的页面结构，到 Google 核心词库，再到提高被 AI 提到的机会。',
     endGoal: '打造持续产生高意向外贸询盘的自然流量引擎',
     featuredLessonIds: ['lesson-a-1-1', 'lesson-a-1-2', 'lesson-b-3-5', 'lesson-c-1-1', 'lesson-c-3-1'],
     recommendedToolId: 'tool-ai-visibility',
   },
   {
     id: 'path-conversion',
-    title: '询盘转化路径：7×24 小时阻断夜间流失',
+    title: '询盘转化路径：半夜的询盘也有人回',
     targetRole: '海外客服主管、业务骨干、销售运营',
     durationText: '约 2 小时精学',
-    description: '攻克跨时区时差痛点，学会整理企业知识库、调优 AI 提示词边界并直通 CRM。',
-    endGoal: '彻底消灭凌晨流失，让每条海外询盘在 60 秒内得到专业结构化响应',
+    description: '攻克跨时区时差痛点，学会整理企业知识库、调优 AI 提示词边界并把询盘接进 CRM。',
+    endGoal: '减少凌晨询盘的流失，让每条海外询盘在 60 秒内得到专业结构化响应',
     featuredLessonIds: ['lesson-d-1-2', 'lesson-d-9-2', 'lesson-a-7-4'],
     recommendedToolId: 'tool-loss-calc',
   },
   {
     id: 'path-tech',
-    title: '技术评估路径：网站底座、结构化数据与系统对接',
+    title: '技术评估路径：网站基础、结构化数据与系统对接',
     targetRole: 'IT 负责人、技术架构师、CIO',
     durationText: '约 1 小时',
-    description: '评估独立站的技术底座与 Schema 结构化数据、GEO 的技术环节，以及 AI 客服与 CRM 的对接。',
+    description: '评估独立站的技术基础与 Schema 结构化数据、GEO 的技术环节，以及 AI 客服与 CRM 的对接。',
     endGoal: '理清网站、内容与客服系统各自要做的技术准备，输出内部对接规划',
     featuredLessonIds: ['lesson-a-1-2', 'lesson-c-3-1', 'lesson-d-1-2'],
     recommendedToolId: 'tool-inquiry-flow',
@@ -585,10 +580,10 @@ const EN_COURSES: Record<string, CourseEn> = {
 };
 
 export const FRICTION_EN: Record<Course['frictionPoint'], string> = {
-  读不懂: 'Hard to read',
-  看不见: 'Invisible',
-  不被信: 'Not trusted',
-  接不住: "Can't keep up",
+  看不懂: 'Hard to follow',
+  搜不到: "Can't find you",
+  不敢信: "Don't trust you",
+  没人回: 'No reply',
 };
 
 const localizeLesson = (lesson: Lesson, en: LessonEn | undefined): Lesson => {
@@ -644,3 +639,6 @@ export const courseList = (lang: 'zh' | 'en'): Course[] => (lang === 'en' ? COUR
 /** 按界面语言取角色学习路径 */
 export const pathList = (lang: 'zh' | 'en'): RoleLearningPath[] =>
   lang === 'en' ? ROLE_LEARNING_PATHS_EN : ROLE_LEARNING_PATHS;
+
+/** 课程实际上线的课时数：页面描述与结构化数据只报这个数 */
+export const lessonCount = (c: Course) => c.modules.reduce((n, m) => n + m.lessons.length, 0);

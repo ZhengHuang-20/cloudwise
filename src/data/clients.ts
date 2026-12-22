@@ -15,8 +15,8 @@ export const ENGAGED_COMPANIES: string[] = ['东胜物联', '南京凯利德', '
 export const ENGAGED_COMPANIES_NOTE = {
   title: { zh: '其他已对接的企业', en: 'Other companies we have worked with' },
   body: {
-    zh: '我们还为下列企业出具了出海报告，做了分析并给出建议。合作细节不公开，所以这里不写数据与结果，只列企业名称。',
-    en: 'We have also delivered export reports, with analysis and recommendations, to the companies below. Details of the work are not public, so no data or results are given here, only the company names.',
+    zh: '我们还为下列企业做过一次海外买家视角的网站诊断，做了分析并给出建议。合作细节不公开，所以这里不写数据与结果，只列企业名称。',
+    en: 'We have also diagnosed the websites, from an overseas buyer’s view, of the companies below. Details of the work are not public, so no data or results are given here, only the company names.',
   },
 };
 

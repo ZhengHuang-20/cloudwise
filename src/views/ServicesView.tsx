@@ -35,7 +35,7 @@ export const ServicesView: React.FC = () => {
     <div>
       <PageHeader
         eyebrow={t('服务', 'Services')}
-        title={t(`${SERVICE_COUNT_CN}项核心服务，各解决一类卡点`, `${SERVICE_COUNT_EN} core services, each solving one bottleneck`)}
+        title={t(`${SERVICE_COUNT_CN}项核心服务，各解决一个问题`, `${SERVICE_COUNT_EN} core services, each solving one problem`)}
         intro={t(
           `${SERVICE_COUNT_CN}项服务共用同一套企业资料；外贸独立站与谷歌 SEO 一起交付。`,
           `All ${SERVICE_COUNT_EN.toLowerCase()} share one set of company material. The export website and Google SEO are delivered together.`
@@ -43,7 +43,7 @@ export const ServicesView: React.FC = () => {
         aside={
           <figure className="tile">
             <figcaption className="text-caption text-label-secondary">
-              {t(`海外买家找供应商时的${SERVICE_COUNT_CN}个卡点`, `${SERVICE_COUNT_EN} places overseas buyers get stuck`)}
+              {t(`海外买家找供应商时的${SERVICE_COUNT_CN}个问题`, `${SERVICE_COUNT_EN} places you lose overseas buyers`)}
             </figcaption>
             <ol className="mt-4 divide-y divide-separator border-t border-separator">
               {ordered.map((svc) => {

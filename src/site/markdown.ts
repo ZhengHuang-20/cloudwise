@@ -226,7 +226,7 @@ function body(route: Route, lang: Lang): string[] {
               '',
             ]
           : []),
-        `## ${t('数据口径', 'Basis of the data')}`,
+        `## ${t('数据怎么算的', 'Basis of the data')}`,
         c.dataScopeStatement,
         ...(c.evidenceLinks?.length ? ['', `### ${t('可以自己核对', 'Check it yourself')}`, ...bullets(c.evidenceLinks.map((e) => `[${e.label}](${e.url})`))] : []),
         '',

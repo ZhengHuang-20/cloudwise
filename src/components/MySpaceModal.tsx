@@ -61,7 +61,7 @@ export const MySpaceModal: React.FC<MySpaceModalProps> = ({ isOpen, onClose }) =
 
   const certificateItems = [
     {
-      zh: '学习了独立站三读者架构与 Core Web Vitals 技术规范',
+      zh: '学习了独立站页面结构与 Core Web Vitals 技术规范',
       en: 'Studied the three-reader website architecture and the Core Web Vitals technical standard',
     },
     {

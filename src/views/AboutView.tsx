@@ -24,8 +24,8 @@ export const AboutView: React.FC = () => {
         eyebrow={t('关于我们', 'About us')}
         title={t(`${BRAND.zh}（${BRAND.en}）`, `${BRAND.en} (${BRAND.zh})`)}
         intro={t(
-          `${BRAND.zh}是外贸 B2B 获客服务商，用${SERVICE_COUNT_CN}项服务（GEO、外贸独立站、谷歌 SEO、AI 客服），帮助外贸企业让海外买家在 Google 和 AI 里找得到、读得懂、信得过，询盘来了有人接。`,
-          `${BRAND.en} is a B2B lead generation agency for Chinese exporters. Through ${SERVICE_COUNT_EN.toLowerCase()} services (GEO, export websites, Google SEO and AI customer service), we help exporters get found, read and trusted by overseas buyers on Google and in AI answers, and answer every enquiry.`
+          `${BRAND.zh}是深圳的 GEO 定制化服务专家，用${SERVICE_COUNT_CN}项服务（GEO、外贸独立站、谷歌 SEO、AI 客服），帮助中国工厂和外贸公司让海外买家在 Google 和 AI 里找得到、读得懂、信得过，询盘来了有人接。`,
+          `${BRAND.en} is a custom GEO specialist in Shenzhen. Through ${SERVICE_COUNT_EN.toLowerCase()} services (GEO, B2B websites, Google SEO and AI customer service), we help exporters get found, read and trusted by overseas buyers on Google and in AI answers, and answer every enquiry.`
         )}
       />
 
@@ -75,7 +75,7 @@ export const AboutView: React.FC = () => {
               </dd>
             </div>
             <div>
-              <dt className="text-caption text-label-secondary">{t('生态身份', 'Ecosystem')}</dt>
+              <dt className="text-caption text-label-secondary">{t('合作身份', 'Partner ecosystem')}</dt>
               <dd className="mt-1 text-body">{tb(COMPANY.endorsement)}</dd>
             </div>
             <div className="sm:col-span-2">
@@ -142,10 +142,10 @@ export const AboutView: React.FC = () => {
           </h2>
           <ul className="mt-6 space-y-4 text-body text-label-secondary">
             <li>
-              <span className="font-semibold text-label">{t('写清口径。', 'State the basis. ')}</span>
+              <span className="font-semibold text-label">{t('数字写清来源。', 'State the source. ')}</span>
               {t(
-                '每个数字都注明来源与测量方法，两个站点的对比就写明是两个站点。',
-                'Every figure states its source and how it was measured; a comparison of two sites says it is two sites.'
+                '每个数字都写明从哪里来、怎么测的。',
+                'Every figure states where it comes from and how it was measured.'
               )}
             </li>
             <li>
@@ -156,8 +156,8 @@ export const AboutView: React.FC = () => {
               )}
             </li>
             <li>
-              <span className="font-semibold text-label">{t('能力留给企业。', 'The capability stays with you. ')}</span>
-              {t('源码、数据与文档归企业，并培养企业自己的人。', 'Source code, data and documentation belong to you, and we train your own people.')}
+              <span className="font-semibold text-label">{t('网站和账号归你。', 'You own the site and accounts. ')}</span>
+              {t('网站、账号、内容和数据都归你，我们教你的人怎么维护。', 'The website, accounts, content and data are yours, and we show your team how to maintain them.')}
             </li>
           </ul>
         </section>

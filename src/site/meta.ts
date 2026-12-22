@@ -6,7 +6,7 @@
  */
 import { pick, type Lang } from '../lib/i18n';
 import { caseList, solutionList } from '../data/caseStudiesData';
-import { courseList } from '../data/coursesData';
+import { courseList, lessonCount } from '../data/coursesData';
 import { glossaryList } from '../data/glossaryData';
 import { COURSE_COUNT_CN, COURSE_COUNT_EN, SERVICE_COUNT_CN, SERVICE_COUNT_EN } from '../lib/features';
 import { BRAND } from '../lib/site';
@@ -28,12 +28,12 @@ const COURSE_SEO: Record<string, { zh: { title: string; description: string }; e
     zh: {
       title: 'GEO 优化培训：让 AI 在答案里说出你的名字',
       description:
-        'GEO 优化培训课程：从 AI 如何挑选供应商、怎么测品牌在 AI 里的位置，到六步闭环落地与自测方法，共 36 节课，适合出海企业决策者、市场总监与外贸负责人。',
+        'GEO 优化培训课程：从 AI 如何挑选供应商、怎么测品牌在 AI 里的位置，到六步闭环落地与自测方法，配视频与课后自测，适合出海企业决策者、市场总监与外贸负责人。',
     },
     en: {
       title: 'GEO training course: get AI to name you in answers',
       description:
-        'A GEO training course: how AI picks suppliers, how to measure your position inside AI, and how to run the six-step loop, with 36 lessons for export decision-makers.',
+        'A GEO training course: how AI picks suppliers, how to measure your position inside AI, and how to run the six-step loop, with video lessons for export decision-makers.',
     },
   },
 };
@@ -46,7 +46,7 @@ const EN_DESCRIPTION_OVERRIDES: Record<string, string> = {
   '/academy/website':
     'Plan an export website on your own: who it is written for, which pages it needs, the technical standards it must meet, and the numbers to watch after launch.',
   '/academy/seo':
-    'Run an export SEO project: Google standards, keyword mapping, the E-E-A-T framework and how to measure results, in 31 lessons for export marketing leads.',
+    'Run an export SEO project: Google standards, keyword mapping, the E-E-A-T framework and how to measure results, with video lessons for export marketing leads.',
   '/academy/geo/c-1-1':
     'Buyers used to open ten pages and filter by hand. AI now gives three to five recommended suppliers with reasons. Not being in the answer means being invisible.',
   '/academy/geo/c-1-2':
@@ -83,11 +83,11 @@ const EN_SHORT_TITLES: Record<string, string> = {
   '/cases/chiangmai-cedar': 'Chiangmai Cedar: international education case',
   '/academy/ai-customer-service': 'Export Academy: AI customer service course',
   '/academy/website/a-1-1': 'Independent site vs platform store',
-  '/academy/website/a-7-4': 'Aikang case: one week of dashboard data',
+  '/academy/website/a-7-4': 'Aikang case: reading Search Console metrics',
   '/academy/seo/b-3-5': 'How Taining built 60 English keyword groups',
   '/academy/geo/c-1-1': 'Buyers now ask AI for a shortlist',
   '/academy/geo/c-3-1': 'The six-step GEO loop, step by step',
-  '/academy/geo/c-10-2': "How Aikang's 47 and 95 scores were measured",
+  '/academy/geo/c-10-2': "How to report Aikang's Search Console data",
   '/academy/ai-customer-service/d-9-2': 'Cost of a missed enquiry',
 };
 
@@ -145,13 +145,14 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
     case 'home':
       return {
         absoluteTitle: true,
-        // 标题与描述跟随 TAGLINE（外贸 B2B 获客服务商），品牌中英文名并列以消除实体混淆；
+        // 标题与描述跟随 TAGLINE（你的 GEO 定制化服务专家）；标题另带业务词（外贸独立站、谷歌 SEO），
+        // 英文注明 GEO 指 AI Search，避免被理解成地理信息（2026-12-22 用户确认）。
         // 宽度按 title.ts 的中文 30 / 英文 60 约束校验。不写「首推」「#1」这类承诺结果或绝对化的说法。
-        title: t(`${BRAND.zh} ChinGEO｜外贸 B2B 获客：独立站、谷歌 SEO 与 GEO`, `${BRAND.en} | B2B Lead Generation for Chinese Exporters`),
-        shortTitles: [t(`${BRAND.zh}｜外贸 B2B 获客：独立站、谷歌 SEO 与 GEO`, `${BRAND.en}: B2B lead generation for Chinese exporters`)],
+        title: t(`${BRAND.zh}｜GEO 定制化服务专家：外贸独立站与谷歌 SEO`, `${BRAND.en} | Custom GEO (AI Search), Websites & Google SEO`),
+        shortTitles: [t(`${BRAND.zh}｜你的 GEO 定制化服务专家`, `${BRAND.en}: custom GEO specialist`)],
         description: t(
-          `外贸 B2B 获客服务商：做外贸独立站、谷歌 SEO、GEO 与 AI 客服，让海外买家在 Google 和 ChatGPT 等 AI 里找到你。可免费申请 AI 可见性测评。`,
-          `B2B lead generation for Chinese exporters: export websites, Google SEO, GEO and AI customer service, so overseas buyers find you on Google and in AI answers.`
+          `帮中国工厂和外贸公司做 GEO、独立站、谷歌 SEO 与 AI 客服，让海外买家在 Google 和 ChatGPT 等 AI 里找到你。可免费申请 AI 可见性测评。`,
+          `Custom GEO, websites, Google SEO and AI customer service for Chinese manufacturers and trading companies, so buyers find you on Google and in AI answers.`
         ),
       };
     case 'services':
@@ -159,7 +160,7 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
         title: t(`${SERVICE_COUNT_CN}项服务：${svcList}`, `Services: ${svcList}`),
         shortTitles: [t(`${SERVICE_COUNT_CN}项外贸获客服务：${svcList}`, 'Services: GEO, export websites, SEO and AI customer service')],
         description: t(
-          `${SERVICE_COUNT_CN}项外贸获客服务共用同一套企业资料，各解决一类卡点：看不见、读不懂、不被信、接不住。每项写明做什么、交什么、怎样验收；外贸独立站与谷歌 SEO 一起交付。云端智荐`,
+          `${SERVICE_COUNT_CN}项外贸获客服务共用同一套企业资料，各解决一个问题：搜不到、看不懂、不敢信、没人回。每项写明做什么、交什么、怎样验收；外贸独立站与谷歌 SEO 一起交付。`,
           `${SERVICE_COUNT_EN} services on one set of company material: GEO, export websites, Google SEO and AI customer service. Each fixes one bottleneck and states what is delivered.`
         ),
       };
@@ -171,7 +172,7 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
       return {
         title: t('出海案例：GEO 与 SEO 项目拆解', 'Case studies: GEO and SEO for exporters'),
         description: t(
-          '爱康医疗、泰宁科创、ICETECH、宏明电子、诺比侃、清迈香柏树国际学校等客户项目：起点、交付与数据口径；另有医疗、环保、制造等 11 个行业方案。',
+          '爱康医疗、泰宁科创、ICETECH、宏明电子、诺比侃、清迈香柏树国际学校等客户项目：起点、交付与数据来源；另有医疗、环保、制造等 11 个行业方案。',
           'Case studies for Aikang Medical, Taining Tech, ICETECH, Shieldtechnic, Nuobikan and Chiangmai Cedar: starting points, work delivered, eleven plans.'
         ),
       };
@@ -212,7 +213,7 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
         title: t(`出海学院：${COURSE_COUNT_CN}门公开课，讲透独立站、SEO 与 GEO`, `Export Academy: ${COURSE_COUNT_EN.toLowerCase()} open courses on websites, SEO and GEO`),
         shortTitles: [t(`出海学院：独立站、SEO 与 GEO 公开课`, `Export Academy: open courses on websites, SEO and GEO`)],
         description: t(
-          '面向出海企业决策者、外贸总监与技术负责人的公开课：带视频、案例、误区与课后自测，按角色给出学习路径，学完能判断该先做什么。云端智荐',
+          '面向出海企业决策者、外贸总监与技术负责人的公开课：带视频、案例、误区与课后自测，按角色给出学习路径，学完能判断自己的公司应该先做哪一件事。',
           'Open courses for export decision-makers, export directors and technical leads, with videos, cases, misconceptions and quizzes, plus learning paths by role.'
         ),
       };
@@ -224,7 +225,7 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
       return {
         title: override?.title ?? `${courseLabel(short, lang)}${t('：', ': ')}${tagline ?? short}`,
         shortTitles: [t(`${courseLabel(short, lang)}｜出海学院`, `Export Academy: ${courseLabel(short, lang)}`)],
-        description: override?.description ?? clip(`${c.subtitle}${t(`共 ${c.totalLessons} 节课，适合${c.targetAudience}。`, ` ${c.totalLessons} lessons for ${c.targetAudience}.`)}`, max),
+        description: override?.description ?? clip(`${c.subtitle}${t(`共 ${lessonCount(c)} 节课，适合${c.targetAudience}。`, ` ${lessonCount(c)} lessons for ${c.targetAudience}.`)}`, max),
       };
     }
     case 'lesson': {
@@ -243,8 +244,8 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
             lesson.summary,
             lang === 'en' ? 140 : 65,
             t(
-              `本课属《${course}》，共 ${c.totalLessons} 节。`,
-              ` Part of the ${course}, one of ${c.totalLessons} lessons.`
+              `本课属《${course}》，共 ${lessonCount(c)} 节。`,
+              ` Part of the ${course}, one of ${lessonCount(c)} lessons.`
             ),
             t('含视频、案例与课后自测。', ' With video, cases and a short quiz.')
           ),
@@ -276,7 +277,7 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
       return {
         title: t('出海 SEO、GEO 与 AI 术语百科', 'Glossary of export SEO, GEO and AI terms'),
         description: t(
-          '用一问一答讲清 GEO、AEO、AI Overviews、结构化数据、hreflang、AI 爬虫等出海获客术语：一句话定义、详细解释、案例与常见误区。云端智荐',
+          '用一问一答讲清 GEO、AEO、AI Overviews、结构化数据、hreflang、AI 爬虫等出海获客术语：一句话定义、详细解释、案例与常见误区。',
           'GEO, AEO, AI Overviews, structured data, hreflang, AI crawlers and more, explained as questions and answers: a one-line definition, an example and pitfalls.'
         ),
       };
@@ -313,7 +314,7 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
         title: t('免费 AI 可见性测评：提交品牌，我们完成并交付报告', 'Free AI visibility audit: apply, we run it and deliver the report'),
         shortTitles: [t('免费 AI 可见性测评：提交申请，顾问完成测评', 'Free AI visibility audit: apply and our team runs it')],
         description: t(
-          '免费 AI 可见性测评：提交官网或品牌名，我们以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，统计提及与引用，并检查官网能否被 AI 读取。完成后联系你交付报告。云端智荐',
+          '免费 AI 可见性测评：提交官网或品牌名，我们以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，统计提及与引用，并检查官网能否被 AI 读取。完成后联系你交付报告。',
           'Free AI visibility audit: apply with your site or brand. Our team asks ChatGPT, Perplexity and Gemini buyer-style questions, then scores mentions and citations. We check AI readability and deliver the report.'
         ),
       };
@@ -321,15 +322,15 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
       return {
         absoluteTitle: true,
         title: t(
-          `关于${BRAND.zh}｜深圳外贸 B2B 获客团队与企业主体`,
-          `About ${BRAND.en} | Shenzhen B2B Lead Generation Agency`
+          `关于${BRAND.zh}｜深圳 GEO 定制化服务团队与企业主体`,
+          `About ${BRAND.en} | Shenzhen Custom GEO Specialist`
         ),
         shortTitles: [
-          t(`关于${BRAND.zh}（${BRAND.en}）｜深圳外贸获客团队`, `About ${BRAND.en} (${BRAND.zh})`),
+          t(`关于${BRAND.zh}（${BRAND.en}）｜深圳 GEO 服务团队`, `About ${BRAND.en} (${BRAND.zh})`),
         ],
         description: t(
-          `${BRAND.zh}（${BRAND.en}）是外贸 B2B 获客服务商，提供${svcList}服务。公司信息、做事原则、创始人、案例与联系方式。`,
-          `${BRAND.en} (${BRAND.zh}) is a Shenzhen B2B lead generation agency for Chinese exporters: ${svcList}. Company facts.`
+          `${BRAND.zh}（${BRAND.en}）是深圳的 GEO 定制化服务专家，提供${svcList}服务。公司信息、做事原则、创始人、案例与联系方式。`,
+          `${BRAND.en} (${BRAND.zh}) is a Shenzhen custom GEO specialist for Chinese exporters: ${svcList}. Company facts.`
         ),
       };
     case 'privacy':
@@ -345,7 +346,7 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
         title: t('方案规划：组合出海服务，查看周期、排期与交付物', 'Project planner: combine services and see timelines and deliverables'),
         shortTitles: [t('方案规划：查看出海项目的周期与交付物', 'Project planner: export project timelines and deliverables')],
         description: t(
-          `按企业规模自由组合${svcList}，实时看到交付周期、阶段排期与交付物清单，再预约一次方案诊断会。云端智荐`,
+          `按企业规模自由组合${svcList}，实时看到交付周期、阶段排期与交付物清单，再预约一次方案诊断会。`,
           `Combine GEO, export websites, Google SEO and AI customer service, and see the delivery timeline, phases and deliverables for your company, then book a call.`
         ),
       };

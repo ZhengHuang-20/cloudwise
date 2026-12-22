@@ -57,7 +57,7 @@ const SECTION: Partial<Record<Route['kind'], { zh: string; en: string }>> = {
 };
 
 /** 首页的眉标与 H1（src/views/HomeView.tsx），改首页标题时同步 */
-const HOME_EYEBROW = { zh: '外贸 B2B 获客服务商', en: 'B2B lead generation for Chinese exporters' };
+const HOME_EYEBROW = { zh: '帮中国工厂和外贸公司做独立站、谷歌 SEO 和 GEO', en: 'Websites, Google SEO and GEO for Chinese manufacturers and trading companies' };
 const HOME_HEADLINE = [
   { zh: '让海外买家', en: 'Overseas buyers find you' },
   { zh: '在 Google 和 ChatGPT 里找到你', en: 'on Google and in AI answers' },

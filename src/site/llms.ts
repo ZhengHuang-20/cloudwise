@@ -39,7 +39,7 @@ export function llmsTxt(): string {
     '',
     `> ${TAGLINE.zh}。${TAGLINE.en}.`,
     '',
-    `${BRAND.zh}（英文名 ${BRAND.en}，官网 ${SITE_URL.replace(/^https:\/\//, '')}）是外贸 B2B 获客服务商，帮助外贸企业让海外买家在 Google 和 AI 里找得到、读得懂、信得过：提供${SERVICE_COUNT_CN}项服务（GEO 含社媒运营；外贸独立站与谷歌 SEO 一起交付）、需提交申请的免费 AI 可见性测评、出海学院公开课与 SEO / GEO 实操文章。站点不公开任何价格，费用通过方案规划与诊断会沟通。${SITE_NOTE_ZH}`,
+    `${BRAND.zh}（英文名 ${BRAND.en}，官网 ${SITE_URL.replace(/^https:\/\//, '')}）是深圳的 GEO 定制化服务专家，帮中国工厂和外贸公司建网站、做 Google 排名、让 AI 推荐你，帮助他们让海外买家在 Google 和 AI 里找得到、读得懂、信得过：提供${SERVICE_COUNT_CN}项服务（GEO 含社媒运营；外贸独立站与谷歌 SEO 一起交付）、需提交申请的免费 AI 可见性测评、出海学院公开课与 SEO / GEO 实操文章。站点不公开任何价格，费用通过方案规划与诊断会沟通。${SITE_NOTE_ZH}`,
     '',
     DISAMBIGUATION.zh,
     '',
@@ -261,7 +261,7 @@ export function llmsFullTxt(lang: Lang): string {
             '',
           ]
         : []),
-      `${t('数据口径：', 'Basis of the data: ')}${c.dataScopeStatement}`,
+      `${t('数据怎么算的：', 'Basis of the data: ')}${c.dataScopeStatement}`,
       ...(c.evidenceLinks?.length ? ['', t('可以自己核对：', 'Check it yourself:'), ...c.evidenceLinks.map((e) => `- [${e.label}](${e.url})`)] : [])
     );
   }

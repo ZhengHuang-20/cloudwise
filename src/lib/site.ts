@@ -74,23 +74,23 @@ export const BRAND = {
 
 /**
  * 一句话定位：页面描述、Organization schema、llms.txt 共用。
- * 定位已定为「外贸 B2B 获客服务商」（2026-12-07 用户选定，替换原来的「专注中国 B2B 出海 GEO 的服务商」）：
+ * 定位已定为「你的 GEO 定制化服务专家」（2026-12-22 用户选定，替换原来的「外贸 B2B 获客服务商」）：
  * 外贸独立站、谷歌 SEO、GEO（含社媒运营）与 AI 客服，让海外买家在 Google 和 AI 里找到你；独立站与 SEO 一起交付。
  * 未经用户明确要求不要修改措辞，也不要改回“AI 售前支持系统”或只做 GEO 的说法。
  */
 export const TAGLINE = {
-  zh: '外贸 B2B 获客服务商：做外贸独立站、谷歌 SEO、GEO 与 AI 客服，让海外买家在 Google 和 AI 里找到你',
-  en: 'B2B lead generation for Chinese exporters: export websites, Google SEO, GEO and AI customer service that help overseas buyers find you on Google and in AI answers',
+  zh: '你的 GEO 定制化服务专家：帮中国工厂和外贸公司做 GEO、独立站、谷歌 SEO 与 AI 客服，让海外买家在 Google 和 AI 里找到你',
+  en: 'Your custom GEO specialist: GEO, websites, Google SEO and AI customer service for Chinese manufacturers and trading companies, so overseas buyers find you on Google and in AI answers',
 };
 
 /**
  * 实体消歧：品牌名里的 GEO 容易被理解成地理信息，ChinGEO 也和测绘展会 ChinterGEO、中国地质工程集团等名称相近，
  * 英文名还和北京的云智慧（Cloudwise）相近。Organization.disambiguatingDescription、llms.txt 与关于页共用这段话，
- * 帮助搜索引擎与 AI 把本站识别成一家外贸获客服务商。全网资料的统一写法见 docs/entity-profiles.md。
+ * 帮助搜索引擎与 AI 把本站识别成一家做 GEO 定制化服务的公司。全网资料的统一写法见 docs/entity-profiles.md。
  */
 export const DISAMBIGUATION = {
-  zh: '云端智荐（ChinGEO）是位于深圳的外贸 B2B 获客服务商，做外贸独立站、谷歌 SEO、GEO 与 AI 客服。名称里的 GEO 指生成式引擎优化（Generative Engine Optimization），不是地理信息。云端智荐与测绘地理信息展会 ChinterGEO、中国地质工程集团（China Geo-Engineering）以及北京的 IT 运维公司云智慧（Cloudwise）均无关联。',
-  en: 'ChinGEO (云端智荐) is a Shenzhen-based B2B lead generation agency for Chinese exporters, working on export websites, Google SEO, GEO and AI customer service. GEO in the name means generative engine optimization, not geography or geospatial data. ChinGEO is not affiliated with the ChinterGEO surveying and mapping exhibition, China Geo-Engineering Corporation, or the Beijing IT operations company Cloudwise (云智慧).',
+  zh: '云端智荐（ChinGEO）是位于深圳的 GEO 定制化服务专家，帮中国工厂和外贸公司做 GEO、独立站、谷歌 SEO 与 AI 客服。名称里的 GEO 指生成式引擎优化（Generative Engine Optimization），不是地理信息。云端智荐与测绘地理信息展会 ChinterGEO、中国地质工程集团（China Geo-Engineering）以及北京的 IT 运维公司云智慧（Cloudwise）均无关联。',
+  en: 'ChinGEO (云端智荐) is a Shenzhen-based custom GEO specialist, providing GEO, websites, Google SEO and AI customer service for Chinese manufacturers and trading companies. GEO in the name means generative engine optimization, not geography or geospatial data. ChinGEO is not affiliated with the ChinterGEO surveying and mapping exhibition, China Geo-Engineering Corporation, or the Beijing IT operations company Cloudwise (云智慧).',
 };
 
 /** 品牌的其他写法（Organization.alternateName）：各平台资料出现的写法都列在这里，帮助 AI 把它们归到同一个实体 */
@@ -175,33 +175,33 @@ export const BILIBILI_VIDEOS: Record<string, string> = {
  */
 export const PAGE_UPDATED = {
   /** 首页 */
-  home: '2026-12-17',
+  home: '2026-12-22',
   /** 服务列表与服务详情页 */
-  services: '2026-12-17',
+  services: '2026-12-22',
   /** 案例列表与案例详情页 */
-  cases: '2026-12-17',
+  cases: '2026-12-22',
   /** 行业方案列表与行业方案页（2026-12-07 从 cases 拆出，日期沿用方案正文最后一次修改） */
-  solutions: '2026-12-17',
+  solutions: '2026-12-22',
   /** GEO 服务商选型页（/geo-providers） */
-  providers: '2026-11-29',
+  providers: '2026-12-22',
   /** AI 平台优化专项页（/ai-platforms） */
-  platforms: '2026-12-03',
+  platforms: '2026-12-22',
   /** GEO 费用与合作方式页（/geo-pricing） */
-  pricing: '2026-12-03',
+  pricing: '2026-12-22',
   /** 区域页（/geo/<城市>） */
-  cities: '2026-12-17',
+  cities: '2026-12-22',
   /** 学院、课程与课时页 */
-  academy: '2026-12-07',
+  academy: '2026-12-22',
   /** 「GEO 洞察」列表页自身的文案（不含文章） */
   insights: '2026-11-20',
   /** 术语列表与术语页 */
-  glossary: '2026-12-09',
+  glossary: '2026-12-22',
   /** AI 可见性测评页 */
-  audit: '2026-12-04',
+  audit: '2026-12-22',
   /** 关于页 */
   about: '2026-12-22',
   /** 方案规划页（/configurator）与方案空间 */
-  configurator: '2026-12-07',
+  configurator: '2026-12-22',
 } as const;
 
 export type PageGroup = keyof typeof PAGE_UPDATED;

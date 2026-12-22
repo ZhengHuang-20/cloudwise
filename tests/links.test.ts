@@ -14,16 +14,16 @@ describe('serviceForTerm：每个术语都能走到一个服务页', () => {
   });
 
   it('有相关课时时按课时归到课程对应的服务', () => {
-    assert.equal(serviceForTerm({ relatedLessonId: 'lesson-c-1-1', category: '技术底座' })?.slug, 'geo');
+    assert.equal(serviceForTerm({ relatedLessonId: 'lesson-c-1-1', category: '技术基础' })?.slug, 'geo');
     assert.equal(serviceForTerm({ relatedLessonId: 'lesson-a-1-4', category: 'SEO/GEO' })?.slug, 'website');
   });
 
   it('没有相关课时时按分类兜底', () => {
-    assert.equal(serviceForTerm({ category: '技术底座' })?.slug, 'website');
+    assert.equal(serviceForTerm({ category: '技术基础' })?.slug, 'website');
     assert.equal(serviceForTerm({ category: 'SEO/GEO' })?.slug, 'geo');
     assert.equal(serviceForTerm({ category: '智能客服' })?.slug, 'ai-customer-service');
     // 课时 id 认不出来时同样按分类兜底，不挂到错误的服务上
-    assert.equal(serviceForTerm({ relatedLessonId: 'lesson-x-9-9', category: '技术底座' })?.slug, 'website');
+    assert.equal(serviceForTerm({ relatedLessonId: 'lesson-x-9-9', category: '技术基础' })?.slug, 'website');
   });
 });
 

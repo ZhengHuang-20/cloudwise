@@ -110,7 +110,7 @@ export const CaseDetailView: React.FC<{ slug: string }> = ({ slug }) => {
           {/* 没有任何结果数据时（directOutcome 只是在复述交付内容），这一节只写数据口径 */}
 
           <div className={hasResults ? 'mt-12 border-t border-separator pt-6' : ''}>
-            <h3 className="text-caption font-semibold text-label">{t('数据口径', 'Basis of the data')}</h3>
+            <h3 className="text-caption font-semibold text-label">{t('数据怎么算的', 'Basis of the data')}</h3>
             <p className={`mt-2 max-w-3xl text-label-secondary ${hasResults ? 'text-caption' : 'text-body'}`}>{currentCase.dataScopeStatement}</p>
             {currentCase.evidenceLinks && currentCase.evidenceLinks.length > 0 && (
               <>

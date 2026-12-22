@@ -115,7 +115,7 @@ function Chrome({ children }: { children: React.ReactNode }) {
 
         <Footer />
 
-        {/* AI 售前顾问入口：全站唯一的浮动按钮 */}
+        {/* AI 顾问入口：全站唯一的浮动按钮 */}
         {!isAiAdvisorOpen && (
           <button
             type="button"
@@ -123,7 +123,7 @@ function Chrome({ children }: { children: React.ReactNode }) {
             className="material fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-40 inline-flex min-h-12 items-center gap-2.5 rounded-full border border-hairline px-5 text-body text-label shadow-[0_8px_28px_rgb(18_38_30/0.14)] transition-colors duration-200 hover:bg-surface"
           >
             <span className="h-2 w-2 rounded-full bg-brand" aria-hidden="true" />
-            {t('AI 售前顾问', 'AI pre-sales advisor')}
+            {t('AI 顾问', 'AI advisor')}
           </button>
         )}
 

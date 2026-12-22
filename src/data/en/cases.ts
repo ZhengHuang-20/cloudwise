@@ -46,7 +46,7 @@ export const CASE_STUDIES_EN: Record<string, CaseStudyEn> = {
       'National health registration review engineers',
     ],
     startingPointFriction:
-      'The English content on the domestic site (ak-medical.net) was a machine translation of a Chinese brochure, with no three-reader technical architecture and no structured knowledge, which held back overseas awareness.',
+      'The English content on the domestic site (ak-medical.net) was a machine translation of a Chinese brochure, and the page structure was hard for Google and AI to read, so overseas buyers had little way to learn about the company.',
     whatWeDid: [
       'Built a new English overseas site (ak-medical-global.com) as the main overseas front, meeting Core Web Vitals and multilingual standards',
       'Modelled the questions of four types of overseas medical decision-makers and planned the year’s English technical content around them',
@@ -68,7 +68,7 @@ export const CASE_STUDIES_EN: Record<string, CaseStudyEn> = {
     ],
     reusableExperience: [
       'Find out what overseas buyers ask AI before writing content',
-      'Make the official site the single source of truth: every third-party media report and LinkedIn post links back to the site’s definition pages',
+      'Link media reports and LinkedIn posts back to the official site',
       'Be rigorous about how data is explained: overseas medical companies care about authenticity, and clean data earns international trust',
     ],
   },
@@ -214,7 +214,7 @@ export const CASE_STUDIES_EN: Record<string, CaseStudyEn> = {
     whatWeDid: [
       'Completed a five-language (English, Chinese, Thai, Korean and Burmese) SEO/GEO strategy, version 1.2',
       'Mapped five target family profiles, search and AI questions, language priorities and keyword tiers',
-      'Planned three layers: entity injection, structured verifiable facts and third-party citations, with content-structure rules',
+      'Planned three things (clear basic information about the school, facts in tables, mentions on other sites) and content-structure rules',
       'Built a 22-question baseline monitoring set and a four-stage annual content plan',
     ],
     results: {

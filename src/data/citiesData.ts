@@ -30,8 +30,8 @@ export const CITIES: CityPageContent[] = [
         en: 'GEO agency in Shenzhen for manufacturers',
       },
       description: {
-        zh: '云端智荐总部位于深圳罗湖，是外贸 B2B 获客服务商。面向深圳、东莞、广州、佛山等珠三角制造企业，提供 GEO 服务、行业方案与免费 AI 可见性测评；站内不公开价格。',
-        en: 'ChinGEO, a B2B lead generation agency headquartered in Luohu, Shenzhen, offers GEO for exporters across Shenzhen, Dongguan, Guangzhou and Foshan. Free AI visibility check available.',
+        zh: '云端智荐总部位于深圳罗湖，是 GEO 定制化服务专家。面向深圳、东莞、广州、佛山等珠三角制造企业，提供 GEO 服务、行业方案与免费 AI 可见性测评；网站上不标价。',
+        en: 'ChinGEO, a custom GEO specialist headquartered in Luohu, Shenzhen, offers GEO for exporters across Shenzhen, Dongguan, Guangzhou and Foshan. Free AI visibility check available.',
       },
     },
     h1: {
@@ -110,7 +110,7 @@ If you are comparing providers, use the six criteria in [how to choose a GEO age
       {
         q: { zh: '深圳本地找 GEO 服务商和找外地服务商有区别吗？', en: 'Does a local Shenzhen agency differ from an out-of-town one?' },
         a: {
-          zh: '沟通与协作会更直接，但决定效果的关键还是方法论、证据链与验收方式是否可核对。可以用[GEO 服务商怎么选](/geo-providers)的 6 条标准核对任何一家，包括我们。',
+          zh: '沟通与协作会更直接，但决定效果的关键还是方法论、可查证的资料与验收方式是否可核对。可以用[GEO 服务商怎么选](/geo-providers)的 6 条标准核对任何一家，包括我们。',
           en: 'Communication and collaboration are more direct, but what determines results is whether the method, evidence chain and acceptance are checkable. Use the six criteria in [how to choose a GEO agency](/geo-providers) to check any provider, including us.',
         },
       },
@@ -124,7 +124,7 @@ If you are comparing providers, use the six criteria in [how to choose a GEO age
       {
         q: { zh: '深圳企业做 GEO 怎么收费？', en: 'How much does GEO cost for a Shenzhen company?' },
         a: {
-          zh: '站内不公开价格。费用取决于目标市场、产品线、官网现状与可公开资料量，合作方式有按服务周期与按有效线索两种。详见[GEO 优化多少钱](/geo-pricing)。',
+          zh: '网站上不标价。费用取决于目标市场、产品线、官网现状与可公开资料量，合作方式有按服务周期与按有效线索两种。详见[GEO 优化多少钱](/geo-pricing)。',
           en: 'Prices are not published. Cost depends on target markets, product lines, the current website and how much verifiable material exists; there are two models, paying for a service period or per valid lead. See [how much GEO costs](/geo-pricing).',
         },
       },

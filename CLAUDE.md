@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 项目概述
 
-「云端智荐」（英文名 **ChinGEO**，正式域名 https://chingeo.com）—— 外贸 B2B 获客服务商（四项服务：GEO（含社媒运营）、外贸独立站、谷歌 SEO、AI 客服，其中独立站与谷歌 SEO 一起交付；FDE 驻场服务已停止并从网站删除，见下文「已停止的 FDE 驻场服务」；对外不要再自称“AI 售前支持系统”或“能力样板间”，见 `src/lib/site.ts` 的 `TAGLINE`），同时承载客户后台（访问统计、线索）。技术栈：**Next.js 16（App Router）+ React 19 + TypeScript 7 + Tailwind CSS v4**（登录页与客户后台另用 **antd 6**），部署在 **Vercel**，数据库为 **Neon Postgres**；AI 能力来自服务端调用的 Gemini（REST）。界面默认为简体中文，官网同时提供英文（见下文「多语言」），新增文案需同时写中英文。
+「云端智荐」（英文名 **ChinGEO**，正式域名 https://chingeo.com）—— GEO 定制化服务专家（四项服务：GEO（含社媒运营）、外贸独立站、谷歌 SEO、AI 客服，其中独立站与谷歌 SEO 一起交付；FDE 驻场服务已停止并从网站删除，见下文「已停止的 FDE 驻场服务」；对外不要再自称“AI 售前支持系统”或“能力样板间”，见 `src/lib/site.ts` 的 `TAGLINE`），同时承载客户后台（访问统计、线索）。技术栈：**Next.js 16（App Router）+ React 19 + TypeScript 7 + Tailwind CSS v4**（登录页与客户后台另用 **antd 6**），部署在 **Vercel**，数据库为 **Neon Postgres**；AI 能力来自服务端调用的 Gemini（REST）。界面默认为简体中文，官网同时提供英文（见下文「多语言」），新增文案需同时写中英文。
 
-**站点定位已定，不得改动**：对外定位固定为「外贸 B2B 获客服务商」（英文 *B2B lead generation agency for Chinese exporters*；2026-12-07 用户选定，替换原来的「专注中国 B2B 出海 GEO 的服务商」），做外贸独立站、谷歌 SEO、GEO（含社媒运营，不写平台名）与 AI 客服，让海外买家在 Google 和 AI 里找到你；GEO 是和一般外贸建站、SEO 公司不同的地方；独立站与谷歌 SEO 一起规划、一起交付，网站上分成 `/services/website` 与 `/services/seo` 两页并互链（不再提供 FDE 驻场，不写谷歌广告服务）。定位只在 `src/lib/site.ts` 的 `TAGLINE` 维护，首页标题与描述（`src/site/meta.ts`）、关于页、页脚、首页首屏、AI 顾问知识库（`src/server/knowledge.ts`）、`metadata.json`、`docs/entity-profiles.md` 都与它保持一致。除非用户明确要求改定位，修改网站其他内容（文案、服务、案例、文章、SEO 等）时**不要**改动、弱化或重新措辞这些位置的定位表述，也不要再引入「AI 售前支持系统」「能力样板间」「售前系统」这类自我定位。新增页面或文案涉及“我们是谁”时，沿用此定位。（站内「AI 售前顾问」是聊天功能名称，不属于定位，可保留。）
+**站点定位已定，不得改动**：对外定位固定为「你的 GEO 定制化服务专家」（英文 *Your custom GEO specialist*；2026-12-22 用户选定，替换原来的「外贸 B2B 获客服务商」）；首页首屏小标题固定为「帮中国工厂和外贸公司做独立站、谷歌 SEO 和 GEO」（*Websites, Google SEO and GEO for Chinese manufacturers and trading companies*），做外贸独立站、谷歌 SEO、GEO（含社媒运营，不写平台名）与 AI 客服，让海外买家在 Google 和 AI 里找到你；GEO 是和一般外贸建站、SEO 公司不同的地方；独立站与谷歌 SEO 一起规划、一起交付，网站上分成 `/services/website` 与 `/services/seo` 两页并互链（不再提供 FDE 驻场，不写谷歌广告服务）。首页浏览器标题另带业务词（2026-12-22 用户确认）：「云端智荐｜GEO 定制化服务专家：外贸独立站与谷歌 SEO」/ *ChinGEO | Custom GEO (AI Search), Websites & Google SEO*，不要缩回只剩定位句。定位只在 `src/lib/site.ts` 的 `TAGLINE` 维护，首页标题与描述（`src/site/meta.ts`）、关于页、页脚、首页首屏、AI 顾问知识库（`src/server/knowledge.ts`）、`metadata.json`、`docs/entity-profiles.md` 都与它保持一致。除非用户明确要求改定位，修改网站其他内容（文案、服务、案例、文章、SEO 等）时**不要**改动、弱化或重新措辞这些位置的定位表述，也不要再引入「AI 售前支持系统」「能力样板间」「售前系统」这类自我定位。新增页面或文案涉及“我们是谁”时，沿用此定位。（聊天功能名称是「AI 顾问」，对访客不写“售前”。）
 
 **真实性红线（最高优先级，适用于网站正文、AI 顾问的提示词与 fallback、llms.txt、结构化数据、分享图、对外资料与文档里所有写给外部看的内容）**：我们卖的是「让 AI 信任你」，站内任何一条虚假或夸大的信息都会直接毁掉这件事。
 
@@ -111,7 +111,7 @@ bun run audit-stats [--since YYYY-MM-DD --until YYYY-MM-DD --min 5 --out 文件]
 - 导航分组（了解 / 决策）与短标签、全称、`href` 只定义在 `src/components/navigation.ts`，`Header`、`Footer` 共用。
 - **站内唯一的测评入口是 AI 可见性测评申请**（组件 `src/views/home/VisibilityAudit.tsx`，只在独立页 `/audit`，首页与导航的「免费测评」按钮都链到这里；提交申请后不在页面出报告，由顾问在后台手动发起测评并联系交付）。其他页面与课程要引导申请时用 `useSite().goToAudit`（进入 `/audit`）；课程「下一步」的目标由 `goToCourseTarget` 分流（方案规划 / 预约 / 测评）。
 - 新增页面：在 `src/site/links.ts` 的 `Route` 与 `routePath`、`src/site/routes.ts` 的 `resolveRoute` / `allRoutes` 加路由、在 `src/site/meta.ts` 写标题与描述、在 `RouteView` 加渲染分支、新建 view（以 `PageHeader` 开头，详情页传 `breadcrumbs`）；需要结构化数据时在 `schema.ts` 补一类；要进导航再改 `navigation.ts`。sitemap 与 llms.txt 从路由表和数据自动生成。
-- 全局弹窗都在 `SiteShell` 渲染（AI 顾问、预约、我的空间都是第一次打开时才加载脚本并挂载，之后保持挂载），外壳统一用 `src/components/ui/Dialog.tsx`（Esc、焦点圈定、滚动锁定已内置）。`AiConsultantModal` 由 context 控制（`setAiAdvisorOpen` / `triggerAiAdvisorWithQuery(query)` 可带预设问题打开，CRM 透视开关在弹窗标题栏），预约与「我的空间」弹窗由 `useSite()` 打开。
+- 全局弹窗都在 `SiteShell` 渲染（AI 顾问、预约、我的空间都是第一次打开时才加载脚本并挂载，之后保持挂载），外壳统一用 `src/components/ui/Dialog.tsx`（Esc、焦点圈定、滚动锁定已内置）。`AiConsultantModal` 由 context 控制（`setAiAdvisorOpen` / `triggerAiAdvisorWithQuery(query)` 可带预设问题打开），预约与「我的空间」弹窗由 `useSite()` 打开。
 - `Header` 的移动端菜单渲染在 `<header>` 之外：`backdrop-filter` 会让 header 成为 fixed 子元素的定位容器。
 
 ### 多语言（中英文）

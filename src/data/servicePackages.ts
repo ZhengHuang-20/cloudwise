@@ -11,24 +11,24 @@ export interface ServicePackage {
   teamComposition: Bi[];
 }
 
-// 四个卡点的双语名称（与 src/data/coursesData.ts 的 frictionPoint 对应）
-const READ: Bi = { zh: '读不懂', en: 'Hard to read' };
-const SEE: Bi = { zh: '看不见', en: 'Invisible' };
-const TRUST: Bi = { zh: '不被信', en: 'Not trusted' };
-const REPLY: Bi = { zh: '接不住', en: "Can't keep up" };
+// 四个问题的双语名称（与 src/data/coursesData.ts 的 frictionPoint 对应）
+const READ: Bi = { zh: '看不懂', en: 'Hard to follow' };
+const SEE: Bi = { zh: '搜不到', en: "Can't find you" };
+const TRUST: Bi = { zh: '不敢信', en: "Don't trust you" };
+const REPLY: Bi = { zh: '没人回', en: 'No reply' };
 
 export const SERVICE_PACKAGES: ServicePackage[] = [
   {
     id: 'package-starter',
-    name: { zh: '起步深度诊断包', en: 'Starter diagnosis package' },
+    name: { zh: '网站诊断', en: 'Website diagnosis' },
     tagline: {
-      zh: '找出四个卡点里哪几个最薄弱，得到一份书面诊断',
-      en: 'Find which of the four bottlenecks is weakest, and get a written diagnosis',
+      zh: '找出四个问题里哪几个最薄弱，得到一份书面诊断',
+      en: 'Find which of the four problems is weakest, and get a written diagnosis',
     },
-    solvesFrictions: [{ zh: '四个卡点全面摸排', en: 'A full check of all four bottlenecks' }],
+    solvesFrictions: [{ zh: '四个问题全面摸排', en: 'A full check of all four problems' }],
     durationWeeks: [1, 2],
     coreDeliverables: [
-      { zh: '四个卡点的诊断报告', en: 'Diagnosis report on the four bottlenecks' },
+      { zh: '四个问题的诊断报告', en: 'Diagnosis report on the four problems' },
       { zh: 'AI 可见性（ChatGPT / Perplexity）30 组探针实测明细', en: 'AI visibility (ChatGPT / Perplexity) results from 30 live probe sets' },
       { zh: '现有官网技术 SEO 与 Core Web Vitals 缺陷清单', en: 'List of technical SEO and Core Web Vitals defects on the current site' },
       { zh: '60 分钟 1 对 1 诊断会', en: '60-minute one-to-one diagnosis session' },
@@ -40,10 +40,10 @@ export const SERVICE_PACKAGES: ServicePackage[] = [
   },
   {
     id: 'package-single',
-    name: { zh: '单项专项突破', en: 'Single-service breakthrough' },
+    name: { zh: '只做一项', en: 'One service' },
     tagline: {
-      zh: '只解决一个环节，例如独立站重构或智能客服',
-      en: 'Solve one link only, such as a website rebuild or smart customer service',
+      zh: '只解决一件事，例如独立站重构或智能客服',
+      en: 'Fix one thing, such as a website rebuild or smart customer service',
     },
     solvesFrictions: [{ zh: '按选定服务定制', en: 'Tailored to the chosen service' }],
     durationWeeks: [4, 8],
@@ -68,7 +68,7 @@ export const SERVICE_PACKAGES: ServicePackage[] = [
     durationWeeks: [8, 12],
     isPopular: true,
     coreDeliverables: [
-      { zh: '三读者架构的海外独立站（含多语种与 CDN 加速）', en: 'Three-reader overseas website (multilingual, with CDN acceleration)' },
+      { zh: '给买家、Google 和 AI 看的海外独立站（含多语种与 CDN 加速）', en: 'Overseas website for buyers, Google and AI (multilingual, with CDN acceleration)' },
       { zh: '60 组 Google 英文核心词库与对应内容', en: '60 English Google core keyword groups, with matching content' },
       { zh: '海外决策者研究、年度技术白皮书与第三方来源规划', en: 'Research on overseas decision-makers, an annual technical white paper and a third-party source plan' },
       { zh: '每月 AI 可见性复测报告，并据此调整', en: 'Monthly AI visibility re-test reports, with adjustments based on them' },
@@ -82,7 +82,7 @@ export const SERVICE_PACKAGES: ServicePackage[] = [
   },
   {
     id: 'package-full',
-    name: { zh: '整体全案服务（获客 + AI 客服 + 系统对接）', en: 'Full-service package (lead generation + AI customer service + system integration)' },
+    name: { zh: '全部都做（获客 + AI 客服 + 系统对接）', en: 'Everything (lead generation + AI customer service + system integration)' },
     tagline: {
       zh: '从获客、转化到企业 CRM、ERP 系统对接，一次覆盖',
       en: 'From lead generation and conversion to CRM and ERP integration, all in one',
@@ -153,7 +153,7 @@ export const buildProposalPlan = (input: ConfiguratorInput, lang: 'zh' | 'en' = 
     minWeeks = 1;
     maxWeeks = 2;
     deliverables.push(
-      tx('四个卡点诊断报告', 'Diagnosis report on the four bottlenecks'),
+      tx('四个问题诊断报告', 'Diagnosis report on the four problems'),
       tx('AI 可见性探针明细', 'AI visibility probe details'),
       tx('技术 SEO 缺陷清单', 'Technical SEO defect list'),
       tx('60 分钟诊断会', '60-minute diagnosis session')
@@ -174,44 +174,44 @@ export const buildProposalPlan = (input: ConfiguratorInput, lang: 'zh' | 'en' = 
     minWeeks = 8;
     maxWeeks = 12;
 
-    if (input.geoAnnualContentCount > 50) {
+    if (input.geoAnnualContentCount > 60) {
       maxWeeks += 2;
     }
 
     deliverables.push(
       tx(
-        `三读者架构独立站（${input.siteSkus} 款产品、${input.languagesCount} 个语种）`,
-        `Three-reader website (${input.siteSkus} products, ${input.languagesCount} languages)`
+        `独立站（${input.siteSkus} 款产品、${input.languagesCount} 个语种）`,
+        `Website (${input.siteSkus} products, ${input.languagesCount} languages)`
       ),
       tx(
         `围绕 ${input.seoKeywordsGroups} 组核心外贸关键词建立的页面与内容体系`,
         `Pages and content built around ${input.seoKeywordsGroups} core export keyword groups`
       ),
       tx(
-        `针对 ${input.geoDecisionPersonas} 类海外决策者的研究，与 ${input.geoAnnualContentCount} 项年度内容规划`,
-        `Research on ${input.geoDecisionPersonas} types of overseas decision-makers, with a ${input.geoAnnualContentCount}-item annual content plan`
+        `针对 ${input.geoDecisionPersonas} 类海外决策者的研究，与 ${input.geoAnnualContentCount} 篇全年内容`,
+        `Research on ${input.geoDecisionPersonas} types of overseas decision-makers, with a ${input.geoAnnualContentCount}-piece annual content plan`
       ),
-      tx('多平台来源建设与月度 AI 可见性复测看板', 'Multi-platform source building and a monthly AI visibility re-test dashboard')
+      tx('在多个平台积累第三方资料，每月出 AI 复测报告', 'Multi-platform third-party listings and a monthly AI visibility re-test report')
     );
 
     milestones.push(
       {
         week: tx('第 1-3 周', 'Weeks 1–3'),
         title: tx('海外买家建模与架构设计', 'Overseas buyer modelling and architecture design'),
-        task: tx('还原海外采购商意图，设计三读者网站地图与关键词映射', 'Reconstruct overseas buyers’ intent, and design the three-reader sitemap and keyword mapping'),
+        task: tx('弄清海外采购会搜什么，设计网站页面与对应关键词', 'Reconstruct overseas buyers’ intent, and design the sitemap and map keywords to pages'),
       },
       {
         week: tx('第 4-7 周', 'Weeks 4–7'),
-        title: tx('独立站开发与权威内容创作', 'Website build and authoritative content'),
+        title: tx('独立站开发与英文内容', 'Website build and English content'),
         task: tx('搭建多语种高性能站点，创作行业英文白皮书与合规对比表', 'Build a fast multilingual site, and write English industry white papers and compliance comparison tables'),
       },
       {
         week: tx('第 8-10 周', 'Weeks 8–10'),
-        title: tx('技术 SEO 校验与信源铺设', 'Technical SEO checks and source building'),
+        title: tx('技术 SEO 检查与第三方资料', 'Technical SEO checks and third-party listings'),
         task: tx('Schema 结构化标记部署，学术平台与行业媒体来源', 'Deploy Schema markup, and build sources on academic platforms and trade media'),
       },
       {
-        week: tx('第 11-12 周', 'Weeks 11–12'),
+        week: tx(`第 11-${maxWeeks} 周`, `Weeks 11–${maxWeeks}`),
         title: tx('上线部署与月度 GEO 监测', 'Launch and monthly GEO monitoring'),
         task: tx('全站上线，开始每月 AI 可见性复测并出具首期月报', 'Launch the full site, begin monthly AI visibility re-tests and issue the first monthly report'),
       }
@@ -239,7 +239,7 @@ export const buildProposalPlan = (input: ConfiguratorInput, lang: 'zh' | 'en' = 
       {
         week: tx('第 1-2 周', 'Weeks 1–2'),
         title: tx('业务梳理与知识盘点', 'Process review and knowledge audit'),
-        task: tx('梳理销售与客服的报价链路，完成知识资产盘点', 'Map the quoting flow of sales and customer service, and take stock of knowledge assets'),
+        task: tx('梳理销售与客服的报价链路，清点现有的公司资料', 'Map the quoting flow of sales and customer service, and take stock of company material'),
       },
       {
         week: tx('第 3-6 周', 'Weeks 3–6'),
@@ -253,8 +253,8 @@ export const buildProposalPlan = (input: ConfiguratorInput, lang: 'zh' | 'en' = 
       },
       {
         week: tx('第 11-14 周', 'Weeks 11–14'),
-        title: tx('全域联动与安全合规', 'Cross-channel integration, security and compliance'),
-        task: tx('GEO 权威内容铺设，安全与合规检查，全量业务切换', 'Lay GEO authority content, run security and compliance checks, and switch all business over'),
+        title: tx('各渠道连通与安全合规', 'Cross-channel integration, security and compliance'),
+        task: tx('发布 GEO 内容，安全与合规检查，全量业务切换', 'Publish GEO content, run security and compliance checks, and switch all business over'),
       },
       {
         week: tx('第 15-16 周', 'Weeks 15–16'),
@@ -296,11 +296,11 @@ export const buildProposalPlan = (input: ConfiguratorInput, lang: 'zh' | 'en' = 
     note:
       input.packageType === 'package-acquisition' || input.packageType === 'package-full'
         ? tx(
-            '组合方案全站共用同一套企业知识资产，独立站、SEO 与 GEO 的内容可以相互复用。',
-            'Combined packages share one set of company knowledge assets across the whole site, so website, SEO and GEO content can be reused across them.'
+            '组合方案全站共用同一套公司资料，独立站、SEO 与 GEO 的内容可以相互复用。',
+            'Combined packages share one set of company material across the whole site, so website, SEO and GEO content can be reused across them.'
           )
         : tx(
-            '单项先解决最紧急的一个卡点；以后需要扩展，可以并入组合方案。',
+            '单项先解决最紧急的一个问题；以后需要扩展，可以并入组合方案。',
             'A single service solves the most urgent bottleneck first. If you expand later, it can be folded into a combined package.'
           ),
   };

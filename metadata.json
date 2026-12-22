@@ -1,6 +1,6 @@
 {
-  "name": "云端智荐 - 外贸B2B获客服务商",
-  "description": "外贸B2B获客服务商：外贸独立站、谷歌SEO、GEO（含社媒运营）与AI客服，包含出海学院、AI可见性测评、方案规划与专属方案空间。",
+  "name": "云端智荐 - GEO定制化服务专家",
+  "description": "GEO定制化服务专家：外贸独立站、谷歌SEO、GEO（含社媒运营）与AI客服，包含出海学院、AI可见性测评、方案规划与专属方案空间。",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

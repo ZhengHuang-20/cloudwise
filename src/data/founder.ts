@@ -49,7 +49,7 @@ export const FOUNDER = {
     },
   ] as { name: Bi; desc: Bi }[],
   common: {
-    zh: '这些项目有一个共同点：业务在跑，系统要换；用户是真人，数据不能出错。今天我们为出海制造企业做的，是同一件事。',
-    en: 'These projects share one trait: the business keeps running while the system is replaced, users are real people, and the data cannot be wrong. What we do for exporting manufacturers today is the same job.',
+    zh: '做网站、接线索、看数据都用得上这些经验：页面要稳定，客户信息要保护好，数字要对得上。',
+    en: 'That experience carries into websites, leads and reporting: pages must stay up, customer data must be protected and the numbers must reconcile.',
   } as Bi,
 };

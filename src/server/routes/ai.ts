@@ -1,5 +1,5 @@
 /**
- * /api/gemini/chat（AI 售前顾问）。修改 chat 响应字段时同步三处：提示词里的 JSON 模板、chatFallback、前端 AiConsultantModal 的 ChatMessage。
+ * /api/gemini/chat（AI 顾问）。修改 chat 响应字段时同步三处：提示词里的 JSON 模板、chatFallback、前端 AiConsultantModal 的 ChatMessage。
  */
 import { textModel } from '../llm';
 import { clientIP, json, readJSON, route, str } from '../http';
@@ -60,7 +60,7 @@ export const chat = route(async (req) => {
 - 职位/角色: ${orDefault(r.role, '未提供')}
 - 企业名称: ${orDefault(r.company, '未提供')}
 - 行业领域: ${orDefault(r.industry, '出海制造/科技')}
-- 已测卡点: ${frictions}
+- 已测问题: ${frictions}
 
 访客最新消息：
 "${r.message}"
@@ -140,7 +140,7 @@ function chatFallback(r: ChatRequest) {
     citations.push(`定制化 GEO / SEO 和批量发稿有什么区别（${ZH}/insights/custom-vs-bulk-geo-seo）`);
   } else if (has('服务商', '选型', '哪家好', '怎么选', '对比', '靠谱')) {
     answer =
-      '选 GEO 服务商，建议按六条可核验的标准逐项核对：① 方法论与验收口径是否写清楚；② 证据链是否能被第三方核对（专利、认证、案例）；③ 是否承诺「保证 AI 推荐/排名」；④ 内容、数据与账号归谁；⑤ 能否先给出可复测的基线；⑥ 有没有可公开核对的第三方来源。\n\n我们把这六条和自己的回答都公开在选型页上，可以直接拿去核对任何一家服务商，包括我们。';
+      '选 GEO 服务商，建议按六条可核验的标准逐项核对：① 方法论与验收方式是否写清楚；② 证据链是否能被第三方核对（专利、认证、案例）；③ 是否承诺「保证 AI 推荐/排名」；④ 内容、数据与账号归谁；⑤ 能否先给出可复测的基线；⑥ 有没有可公开核对的第三方来源。\n\n我们把这六条和自己的回答都公开在选型页上，可以直接拿去核对任何一家服务商，包括我们。';
     intent = 'MEDIUM';
     intentReason = '正在比较 GEO 服务商，处于选型阶段';
     services.push('GEO 优化');
@@ -164,7 +164,7 @@ function chatFallback(r: ChatRequest) {
     citations.push(`AI 可见性测评（${ZH}/audit）`);
   } else if (has('geo', 'chatgpt', 'ai推荐', '可见性')) {
     answer =
-      'GEO（生成式引擎优化）是我们的重点服务，也包含海外社媒运营。不同于传统 SEO 仅在搜索结果列表排位，GEO 的核心是提高 ChatGPT、Perplexity、Gemini 等主流 AI 在向海外采购商推荐供应商时提到并引用您的品牌的机会；AI 的回答没有人能保证，所以我们每月用固定问题复测并汇报。\n\n我们通过六步闭环（诊断、建模、内容、信源、口碑、监测）建立权威证据链。以爱康医疗为例，我们新建的海外官网在 Google 搜索近 3 个月有 272 次点击（Search Console 数据，点击最多的是品牌词）。AI 平台的引荐访问以客户后台记录为准，对话里不承诺具体数字。\n\n如果希望费用和效果挂钩，GEO 可以选择按线索付费，KPI 也由双方商定。';
+      'GEO（生成式引擎优化）是我们的重点服务，也包含海外社媒运营。不同于传统 SEO 仅在搜索结果列表排位，GEO 的核心是提高 ChatGPT、Perplexity、Gemini 等主流 AI 在向海外采购商推荐供应商时提到并引用您的品牌的机会；AI 的回答没有人能保证，所以我们每月用固定问题复测并汇报。\n\n我们通过六步闭环（诊断、建模、内容、第三方资料、社媒与更正、监测）建立权威证据链。以爱康医疗为例，我们新建的海外官网在 Google 搜索近 3 个月有 272 次点击（Search Console 数据，点击最多的是品牌词）。AI 平台的引荐访问以客户后台记录为准，对话里不承诺具体数字。\n\n如果希望费用和效果挂钩，GEO 可以选择按线索付费，KPI 也由双方商定。';
     intent = 'HIGH';
     intentReason = '主动咨询 GEO 服务，具备获客升级意向';
     services.push('GEO 优化', '谷歌 SEO');
@@ -179,8 +179,8 @@ function chatFallback(r: ChatRequest) {
     next = '建议用“方案规划”查看 AI 客服的交付周期与交付物，或预约 30 分钟诊断会演示凌晨询盘的接待流程。';
     citations.push(`AI 智能客服（${ZH}/services/ai-customer-service）`);
   } else {
-    const pain = '四个卡点：看不见（谷歌 SEO / GEO）、读不懂（外贸独立站）、不被信（GEO 的权威内容与信源）、接不住（AI 客服）';
-    answer = `您好，我是云端智荐 AI 售前顾问。云端智荐是外贸 B2B 获客服务商，帮外贸企业解决海外获客中的${pain}。\n\n您可以告诉我您企业的主营产品和目前海外获客遇到的主要困扰，我将为您梳理最精准的破局路径。`;
+    const pain = '四个问题：搜不到（谷歌 SEO / GEO）、看不懂（外贸独立站）、不敢信（GEO 的权威内容与信源）、没人回（AI 客服）';
+    answer = `您好，我是云端智荐 AI 顾问。云端智荐是 GEO 定制化服务专家，帮中国工厂和外贸公司解决海外获客中的${pain}。\n\n您可以告诉我您企业的主营产品和目前海外获客遇到的主要困扰，我将为您梳理最精准的破局路径。`;
     intent = 'LOW';
     intentReason = '初次探索交流';
     services.push('AI 可见性测评', '外贸独立站');
@@ -275,7 +275,7 @@ function chatFallbackEn(r: ChatRequest) {
     citations.push(`AI customer service (${EN}/services/ai-customer-service)`);
   } else {
     const pain = 'four bottlenecks: invisible (Google SEO / GEO), hard to read (export websites), not trusted (GEO content and sources) and can’t keep up (AI customer service)';
-    answer = `Hello. I am the ChinGEO AI pre-sales advisor. ChinGEO is a B2B lead generation agency for Chinese exporters, and we work on the ${pain} in overseas lead generation.\n\nTell me about your main products and the biggest challenges you face in overseas lead generation today, and I will map out the most precise route forward.`;
+    answer = `Hello. I am the ChinGEO AI advisor. ChinGEO is a custom GEO specialist for Chinese exporters, and we work on the ${pain} in overseas lead generation.\n\nTell me about your main products and the biggest challenges you face in overseas lead generation today, and I will map out the most precise route forward.`;
     intent = 'LOW';
     intentReason = 'Early exploratory conversation';
     services.push('AI visibility audit', 'Export websites');

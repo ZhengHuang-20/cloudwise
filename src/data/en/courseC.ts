@@ -28,7 +28,7 @@ export const courseC: CourseEn = {
     'lesson-c-1-1': {
       title: '1.1 The buyer’s first stop is changing: from reading dozens of pages to asking AI for a shortlist',
       summary:
-        'Buyers used to open ten web pages from the results and filter them slowly. Now AI draws on the whole web and gives 3–5 recommended suppliers with reasons. If you are not in the answer, you are cut out entirely.',
+        'Buyers used to open ten web pages from the results and filter them slowly. Now AI draws on the whole web and gives 3–5 recommended suppliers with reasons. If you are not in the answer, buyers who ask AI may never see you.',
       conceptContent: `More and more European and US B2B purchase decision-makers start their initial research by asking ChatGPT, Perplexity or Gemini something like: "Recommend three Asia-Pacific orthopaedic implant suppliers with CE/FDA certification".
 
 When AI writes an answer, it does not show thousands of blue links. It gives a concise paragraph and a comparison table. That means:
@@ -76,7 +76,7 @@ SEO is the water channel; GEO is the knowledge that flows together into the sea.
     'lesson-c-3-1': {
       title: '3.1 Overview of the six-step loop: diagnosis, modelling, content, sources, reputation and monitoring',
       summary:
-        'Stop running one-off blind campaigns. Run six steps of data-driven iteration every month, so that the work accumulates into a lasting international digital asset.',
+        'Stop running one-off blind campaigns. Run six steps of data-driven iteration every month, so that the work builds up over time.',
       conceptContent: `ChinGEO’s standard GEO delivery follows a strict six-step closed loop:
 1. Diagnosis: run probing questions across the major platforms in fresh, memory-free sessions, to map the current position and the gap with competitors.
 2. Modelling: reconstruct the frequent purchase intents and real question clusters of three to seven overseas decision-making roles (procurement, engineers, distributors).
