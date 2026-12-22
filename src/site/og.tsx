@@ -56,11 +56,10 @@ const SECTION: Partial<Record<Route['kind'], { zh: string; en: string }>> = {
   configurator: { zh: '方案规划', en: 'Plan builder' },
 };
 
-/** 首页的眉标与 H1（src/views/HomeView.tsx），改首页标题时同步 */
-const HOME_EYEBROW = { zh: '帮中国工厂和外贸公司做独立站、谷歌 SEO 和 GEO', en: 'Websites, Google SEO and GEO for Chinese manufacturers and trading companies' };
+/** 首页的 H1（src/views/HomeView.tsx），改首页标题时同步 */
 const HOME_HEADLINE = [
-  { zh: '让海外买家', en: 'Overseas buyers find you' },
-  { zh: '在 Google 和 ChatGPT 里找到你', en: 'on Google and in AI answers' },
+  { zh: '云端智荐', en: 'ChinGEO' },
+  { zh: 'GEO 定制化服务专家', en: 'Your custom GEO specialist' },
 ];
 
 const SERVICE_LINE = {
@@ -118,9 +117,8 @@ export function ogImage(route: Route, lang: Lang): ImageResponse {
         </div>
 
         {route.kind === 'home' ? (
-          // 首页与页面上的眉标、H1 一致：标题两行都用正文色（改版后不再单独给某一行上强调色）
+          // 首页与页面上的 H1 一致：标题两行都用正文色（改版后不再单独给某一行上强调色）
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-            <div style={{ display: 'flex', fontSize: 30, fontWeight: 600, color: COLOR.link }}>{pick(HOME_EYEBROW, lang)}</div>
             <div style={{ display: 'flex', flexDirection: 'column', fontSize: 64, fontWeight: 600, lineHeight: 1.2 }}>
               <span>{pick(HOME_HEADLINE[0], lang)}</span>
               <span>{pick(HOME_HEADLINE[1], lang)}</span>
