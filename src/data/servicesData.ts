@@ -81,18 +81,18 @@ export const SERVICES: Service[] = [
     slug: 'geo',
     code: 'C',
     title: { zh: '出海 GEO 服务：让 AI 引用你的资料', en: 'Export GEO services: get AI to cite your material' },
-    friction: { zh: '不被信', en: 'Not trusted' },
+    friction: { zh: '不敢信', en: "Don't trust you" },
     oneLiner: {
       zh: '把企业的专利、认证与工程案例整理成 AI 能查证、愿意引用的公开资料。',
       en: 'We organise your patents, certifications and engineering cases into public material that AI can verify and is willing to cite.',
     },
     desc: {
-      zh: '海外买家向 ChatGPT、Perplexity 或 Google AI 概览询问推荐供应商时，AI 会引用它能查到的公开资料。我们通过第三方学术索引、认证与评测机构、真实工程案例整理你的证据链，并运营海外社媒账号，提高被引用的机会。我们无法保证 AI 一定推荐你，所以每月用同一组问题复测并汇报。',
-      en: 'When overseas buyers ask ChatGPT, Perplexity or Google AI Overviews to recommend suppliers, the AI cites public material it can find. We build your evidence chain through third-party academic indexes, certification and testing bodies, and real engineering cases, and run your overseas social media accounts, which raises the chance of being cited. We cannot guarantee that AI will recommend you, so we re-test with the same question set every month and report back.',
+      zh: '海外买家向 ChatGPT、Perplexity 或 Google AI 概览询问推荐供应商时，AI 会引用它能查到的公开资料。我们通过第三方学术索引、认证与评测机构、真实工程案例整理能查到出处的资料，并运营海外社媒账号，提高被引用的机会。我们无法保证 AI 一定推荐你，所以每月用同一组问题复测并汇报。',
+      en: 'When overseas buyers ask ChatGPT, Perplexity or Google AI Overviews to recommend suppliers, the AI cites public material it can find. We gather checkable material from third-party academic indexes, certification and testing bodies, and real engineering cases, and run your overseas social media accounts, which raises the chance of being cited. We cannot guarantee that AI will recommend you, so we re-test with the same question set every month and report back.',
     },
     deliverables: [
-      { zh: '整理海外决策者会问 AI 的问题（问题簇）', en: 'Map the questions overseas decision-makers ask AI (question clusters)' },
-      { zh: '全年技术资料与第三方背书规划', en: 'Annual technical content and third-party endorsement plan' },
+      { zh: '整理海外决策者会问 AI 的问题（买家问题清单）', en: 'Map the questions overseas decision-makers ask AI' },
+      { zh: '全年技术资料与第三方资料规划', en: 'Annual technical content and third-party endorsement plan' },
       { zh: '在行业媒体与评测报告中建立可被引用的公开来源', en: 'Citable public sources built in trade media and test reports' },
       { zh: '社媒运营：在海外社交媒体上持续发布产品、认证与案例内容', en: 'Social media operation: regular posts of product, certification and case content on overseas social media' },
       { zh: '每月用固定问题集测试主流 AI 平台，并与竞品对比的月报', en: 'Monthly report testing major AI platforms with a fixed question set, compared against competitors' },
@@ -100,12 +100,12 @@ export const SERVICES: Service[] = [
     courseId: 'C',
     seo: {
       title: { zh: 'GEO 优化服务：出海生成式引擎优化，让 AI 推荐你的品牌', en: 'GEO services: Generative Engine Optimization for Chinese exporters' },
-      description: { zh: '面向中国制造企业与外贸公司的 GEO 服务：把专利、认证与工程案例整理成 AI 能查证、愿意引用的公开资料，提高海外买家问 AI 时你被推荐的机会，并每月复测。云端智荐', en: 'GEO for Chinese exporters: we turn patents, certifications and cases into material AI can verify and cite, so buyers find you when they ask ChatGPT or Gemini.' },
+      description: { zh: '面向中国制造企业与外贸公司的 GEO 服务：把专利、认证与工程案例整理成 AI 能查证、愿意引用的公开资料，提高海外买家问 AI 时你被推荐的机会，并每月复测。', en: 'GEO for Chinese exporters: we turn patents, certifications and cases into material AI can verify and cite, so buyers find you when they ask ChatGPT or Gemini.' },
     },
     faqs: [
       {
         q: { zh: 'GEO 能保证 AI 一定推荐我们吗？', en: 'Can GEO guarantee that AI will recommend us?' },
-        a: { zh: '不能。AI 的回答取决于它能查到的公开来源，任何人都无法保证结果。我们能做的是建设可查证的证据链、提高被引用的机会，并每月用同一组问题在主流 AI 平台复测，把变化如实汇报给你。如果希望费用和效果挂钩，可以选择按线索付费，KPI 也由双方商定。', en: 'No. AI answers depend on the public sources it can find, and nobody can guarantee the outcome. What we do is build a verifiable evidence chain that raises the chance of being cited, then re-test every month with the same question set on the major AI platforms and report the changes honestly. If you want the fee tied to results, you can choose to pay per lead, and the KPIs are agreed between us.' },
+        a: { zh: '不能。AI 的回答取决于它能查到的公开来源，任何人都无法保证结果。我们能做的是积累能查到出处的资料、提高被引用的机会，并每月用同一组问题在主流 AI 平台复测，把变化如实汇报给你。如果希望费用和效果挂钩，可以选择按线索付费，KPI 也由双方商定。', en: 'No. AI answers depend on the public sources it can find, and nobody can guarantee the outcome. What we do is build a verifiable evidence chain that raises the chance of being cited, then re-test every month with the same question set on the major AI platforms and report the changes honestly. If you want the fee tied to results, you can choose to pay per lead, and the KPIs are agreed between us.' },
       },
       {
         q: { zh: 'GEO 优化有用吗？哪些企业值得做？', en: 'Does GEO actually work, and which companies should do it?' },
@@ -129,7 +129,7 @@ export const SERVICES: Service[] = [
       },
       {
         q: { zh: 'GEO 服务商怎么选？', en: 'How do I choose a GEO agency?' },
-        a: { zh: '按六个可以核对的问题判断：它是否愿意把方法论与验收口径写清楚；它要的证据是不是企业能公开核对的专利、认证与案例；它是否承诺 AI 一定推荐或保证排名；内容、数据与账号归谁；能否先给出可复测的基线；有没有可公开核对的第三方来源。我们自己的回答见[GEO 服务商怎么选](/geo-providers)。', en: 'Ask six checkable questions: will it write down its method and acceptance criteria; is the evidence it wants something you can publish and verify (patents, certifications, cases); does it promise that AI will recommend you or that you will rank; who owns the content, data and accounts; can it give you a baseline you can re-test; and does it have third-party sources you can check. Our own answers are in [how to choose a GEO agency](/geo-providers).' },
+        a: { zh: '按六个可以核对的问题判断：它是否愿意把方法论与验收方式写清楚；它要的证据是不是企业能公开核对的专利、认证与案例；它是否承诺 AI 一定推荐或保证排名；内容、数据与账号归谁；能否先给出可复测的基线；有没有可公开核对的第三方来源。我们自己的回答见[GEO 服务商怎么选](/geo-providers)。', en: 'Ask six checkable questions: will it write down its method and acceptance criteria; is the evidence it wants something you can publish and verify (patents, certifications, cases); does it promise that AI will recommend you or that you will rank; who owns the content, data and accounts; can it give you a baseline you can re-test; and does it have third-party sources you can check. Our own answers are in [how to choose a GEO agency](/geo-providers).' },
       },
     ],
     engagement: {
@@ -195,34 +195,30 @@ GEO（Generative Engine Optimization，生成式引擎优化）是让海外买�
 
 ## GEO 服务的周期与验收
 
-GEO 不是一次性交付。典型节奏是：第 1 周做基线测评、确认问题簇；第 2–4 周把官网与可公开的资料改成 AI 能读、能引用的形式；第 5–8 周建设第三方来源、统一实体信息；从第 2 个月起每月用同一组问题复测并汇报变化，90 天做一次阶段复盘。验收看的是「约定的动作有没有完成、复测数据有没有变化」，不是承诺某个排名。完整排期见[90 天 GEO 试点交付什么](/insights/geo-90-day-pilot)。
-
-## GEO 服务怎么收费
-
-网站不公开价格，具体范围与报价在诊断会后按方案给出。合作方式有两种：按服务周期与交付内容付费，或按官网收到的有效线索付费；KPI 由双方一起商定。费用通常取决于目标市场数量、产品线数量、可公开核对的资料量，以及是否需要同步改官网；按线索付费不代表保证线索数量。
+GEO 不是一次性交付。典型节奏是：第 1 周做基线测评、确认问题清单；第 2–4 周把官网与可公开的资料改成 AI 能读、能引用的形式；第 5–8 周建设第三方来源、统一各处的公司信息；从第 2 个月起每月用同一组问题复测并汇报变化，90 天做一次阶段复盘。验收看的是「约定的动作有没有完成、复测数据有没有变化」，不是承诺某个排名。完整排期见[90 天 GEO 试点交付什么](/insights/geo-90-day-pilot)。
 
 ## 怎么判断一家 GEO 服务商是否靠谱
 
 可以按六个可核对的问题判断：
 
-1. 它是否愿意把方法论与验收口径写清楚；
+1. 它是否愿意把方法论与验收方式写清楚；
 2. 它要的证据是不是企业能公开核对的专利、认证与案例，而不是「内部资源」「平台合作」这类无法验证的说法；
 3. 它是否承诺 AI 一定推荐、或保证排名；
 4. 内容、数据与账号归谁；
 5. 它能否先给出可复测的基线；
 6. 它有没有可公开核对的第三方来源。
 
-我们对这六个问题的回答见[GEO 服务商怎么选](/geo-providers)，更完整的选型问题清单与公开信息对比方法见[深度版](/insights/geo-agency-selection)，资产归属见[网站、内容、数据和账号归谁](/insights/chingeo-asset-ownership)。
+我们对这六个问题的回答见[GEO 服务商怎么选](/geo-providers)，更完整的选型问题清单与公开信息对比方法见[2026 年及以后，B2B 出海企业 GEO 服务商怎么选](/insights/geo-agency-selection)，资产归属见[网站、内容、数据和账号归谁](/insights/chingeo-asset-ownership)。
 
 ## 我们怎么做：六步闭环
 
 | 步骤 | 做什么 | 你能看到的结果 |
 |---|---|---|
 | 1. 诊断 | 用固定问题集在 ChatGPT、Perplexity、Gemini 上提问，检查官网能否被 AI 爬虫读取 | 基线报告，含各平台原始回答与引用来源 |
-| 2. 建模 | 梳理采购、工程师、合规、分销商各自会问 AI 的问题 | 问题簇清单，经你确认后固定下来 |
+| 2. 建模 | 梳理采购、工程师、合规、分销商各自会问 AI 的问题 | 问题清单，经你确认后固定下来 |
 | 3. 内容 | 把参数、认证、案例写成 AI 能直接引用的页面与技术文章 | 已发布的页面，参数为 HTML 表格，数字带出处 |
-| 4. 信源 | 在行业媒体、展会名录、认证机构数据库、协会目录建立可查证的第三方来源 | 第三方来源登记表（网址、日期、对应问题） |
-| 5. 口碑 | 运营海外社媒账号，统一各平台的公司信息，整理客户评价与工程案例，纠正错误信息 | 社媒发布记录与实体信息统一记录 |
+| 4. 第三方资料 | 在行业媒体、展会名录、认证机构数据库、协会目录建立可查证的第三方来源 | 第三方来源登记表（网址、日期、对应问题） |
+| 5. 社媒与更正 | 运营海外社媒账号，统一各平台的公司信息，整理客户评价与工程案例，纠正错误信息 | 社媒发布记录与实体信息统一记录 |
 | 6. 监测 | 每月用同一组问题复测，与基线和竞品对比 | 月度复测报告，没有改善的指标也如实写 |
 
 完整的 90 天排期与验收方式见[90 天 GEO 试点交付什么](/insights/geo-90-day-pilot)，指标定义见[GEO 效果怎么衡量](/insights/how-to-measure-geo-results)。
@@ -232,7 +228,7 @@ GEO 不是一次性交付。典型节奏是：第 1 周做基线测评、确认�
 不同行业的买家问的问题、要核对的证据差别很大。行业方案页写清这类企业该准备什么证据、我们怎么做；对应的实操长文补充技术细节：
 
 - [制造业出海 GEO](/solutions/manufacturing)：工厂能力、认证与交付证据
-- [光伏出海 GEO](/solutions/solar-pv)：按国家的认证矩阵、并网文件与质保口径
+- [光伏出海 GEO](/solutions/solar-pv)：按国家的认证矩阵、并网文件与质保说明
 - [储能出海 GEO](/solutions/energy-storage)：安全测试、运输合规与电池护照
 - [医疗器械](/solutions/medical)与[环保市政工程](/solutions/environmental)：行业方案
 - 其他行业方案：[智慧停车](/solutions/smart-parking)、[电子元器件](/solutions/electronic-components)、[轨道交通与机场设备](/solutions/rail-airport)
@@ -248,7 +244,7 @@ AI 联网回答时，常常先检索搜索引擎的结果，所以页面要先�
 - **期待「保证被 AI 推荐」「保证排名第一」**：任何服务商都做不到，遇到这种承诺建议直接跳过；
 - **只想买外链、刷量或批量发低质内容**：这些做法对 GEO 无效还有风险，我们不做；
 - **官网无法修改**（集团统一模板、没有技术权限）：先解决权限问题，否则只能做有限的站外工作；
-- **预算只够做一次性投放**：GEO 是持续工作，这种情况建议先做 SEO 与官网底座。
+- **预算只够做一次性投放**：GEO 是持续工作，这种情况建议先做 SEO 与官网基础。
 
 ## 我们不做什么
 
@@ -278,10 +274,6 @@ We are headquartered in Luohu, Shenzhen, and work online with manufacturers and 
 ## How long a GEO engagement takes
 
 GEO is not a one-off deliverable. A typical schedule: week 1 sets the baseline and confirms the question clusters; weeks 2–4 turn the website and publishable material into a form AI can read and cite; weeks 5–8 build third-party sources and align entity details; from month 2 we re-test the same question set monthly and report the change, with a review at 90 days. Acceptance looks at whether the agreed actions were completed and whether the re-test data moved, not at a promised ranking. The full schedule is in [what a 90-day GEO pilot delivers](/insights/geo-90-day-pilot).
-
-## How GEO is priced
-
-Prices are not published on this site; scope and a tailored quote follow the diagnosis call. There are two models: paying for an agreed service period and deliverables, or paying per valid lead received by your website, with KPIs agreed together. The quote typically depends on the number of target markets and product lines, how much verifiable material you can publish, and whether the website needs work at the same time; more detail is in [how much GEO costs](/geo-pricing). Paying per lead is not a guarantee of lead volume.
 
 ## How to tell whether a GEO agency is credible
 
@@ -347,17 +339,17 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
     slug: 'website',
     code: 'A',
     title: { zh: '外贸独立站建设：让海外买家看得懂、信得过', en: 'Export website development: a site buyers can read and trust' },
-    friction: { zh: '读不懂', en: 'Hard to read' },
+    friction: { zh: '看不懂', en: 'Hard to follow' },
     oneLiner: {
-      zh: '按采购、技术、合规三类读者建英文官网，参数、认证与案例都能核对；与谷歌 SEO 一起交付。',
+      zh: '按采购、技术、合规三种买家建英文官网，参数、认证与案例都能核对；与谷歌 SEO 一起交付。',
       en: 'An English website for procurement, technical and compliance readers, with specs, certifications and cases they can check. Delivered with Google SEO.',
     },
     desc: {
-      zh: '很多企业的英文站是中文画册直译，海外工程师找不到公差、标准编号和可下载的资料，看完也不知道该不该联系你。我们按采购、技术、合规三类读者组织页面，把制造能力整理成参数与公差、国际标准编号和可下载的工程资料；正文直接写在页面 HTML 里，并内置结构化数据，Google 与不执行脚本的 AI 爬虫都能读到。官网既是买家的落脚点，也是 Google 与 AI 识别你的来源，所以它是谷歌 SEO 与 GEO 的底座。',
+      zh: '很多企业的英文站是中文画册直译，海外工程师找不到公差、标准编号和可下载的资料，看完也不知道该不该联系你。我们按采购、技术、合规三种买家组织页面，把制造能力整理成参数与公差、国际标准编号和可下载的工程资料；正文直接写在页面 HTML 里，并内置结构化数据，Google 与不执行脚本的 AI 爬虫都能读到。官网既是买家的落脚点，也是 Google 与 AI 识别你的来源，所以它是谷歌 SEO 与 GEO 的基础。',
       en: "Many companies' English sites are literal translations of Chinese brochures: overseas engineers cannot find tolerances, standard numbers or downloadable material, and leave without knowing whether to get in touch. We organise pages for procurement, technical and compliance readers, and turn your manufacturing capability into parameters and tolerances, international standard numbers and downloadable engineering material. The text sits in the page HTML with built-in structured data, so Google and AI crawlers that do not run scripts can read it. The website is where buyers land and the source Google and AI use to recognise you, which makes it the foundation of Google SEO and GEO.",
     },
     deliverables: [
-      { zh: '按采购、技术、合规三类读者分流的页面结构', en: 'Page structure routed by procurement, technical and compliance readers' },
+      { zh: '按采购、技术、合规三种买家分流的页面结构', en: 'Page structure routed by procurement, technical and compliance readers' },
       { zh: '参数与公差做成 HTML 表格，标准编号与工程资料可查、可下载', en: 'Parameters and tolerances as HTML tables, with standard numbers and engineering material to check and download' },
       { zh: '正文写在页面 HTML 里，不执行脚本的 AI 爬虫也能读到', en: 'Text in the page HTML, readable by AI crawlers that do not run scripts' },
       { zh: 'Schema.org 结构化数据，便于搜索引擎与 AI 读取', en: 'Schema.org structured data for search engines and AI to read' },
@@ -369,7 +361,7 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
     seo: {
       title: { zh: '外贸独立站建设：B2B 英文官网，买家与 AI 都能读懂', en: 'Export website development for Chinese B2B manufacturers' },
       description: {
-        zh: '为外贸 B2B 企业建英文独立站：按采购、技术、合规三类读者组织页面，参数与认证可核对，内置结构化数据，与谷歌 SEO 一起规划、一起交付。云端智荐',
+        zh: '为外贸 B2B 企业建英文独立站：按采购、技术、合规三种买家组织页面，参数与认证可核对，内置结构化数据，与谷歌 SEO 一起规划、一起交付。',
         en: 'English B2B websites for exporters: pages for procurement, engineering and compliance readers, checkable specs and structured data, delivered with Google SEO.',
       },
     },
@@ -417,15 +409,15 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
     faqs: [
       {
         q: { zh: '独立站和阿里巴巴国际站等平台店铺有什么区别？', en: 'How is an independent export website different from a marketplace store such as Alibaba.com?' },
-        a: { zh: '平台店铺借平台流量，规则由平台决定，客户数据也留在平台；独立站是企业自己的海外主阵地，访客与询盘数据归企业所有，也是 Google 和 AI 识别品牌实体的权威来源。两者可以并存，但独立站不能缺。', en: 'A marketplace store borrows the platform’s traffic: the platform sets the rules and keeps the customer data. An independent website is your own base overseas: visitor and enquiry data belong to you, and it is the authoritative source Google and AI use to recognise your brand. The two can coexist, but you cannot do without the website.' },
+        a: { zh: '平台店铺借平台流量，规则由平台决定，客户数据也留在平台；独立站是企业自己的海外网站，访客与询盘数据归企业所有，也是 Google 和 AI 识别品牌实体的权威来源。两者可以并存，但独立站不能缺。', en: 'A marketplace store borrows the platform’s traffic: the platform sets the rules and keeps the customer data. An independent website is your own base overseas: visitor and enquiry data belong to you, and it is the authoritative source Google and AI use to recognise your brand. The two can coexist, but you cannot do without the website.' },
       },
       {
-        q: { zh: '什么是“三读者架构”？', en: 'What is the “three-reader architecture”?' },
-        a: { zh: '一个外贸网站同时写给三类读者：海外买家（采购、技术、合规负责人）、Google 搜索引擎和 AI 大模型。买家要能找到参数与资质，搜索引擎要能读懂页面结构，AI 要能引用可查证的事实。', en: 'An export website is written for three readers at once: overseas buyers (procurement, technical and compliance leads), the Google search engine, and AI models. Buyers need to find specs and credentials, search engines need to understand the page structure, and AI needs verifiable facts it can cite.' },
+        q: { zh: '网站要写给谁看？', en: 'Who is an export website written for?' },
+        a: { zh: '写给人，也让 Google 和 AI 读得懂。人是海外买家（采购、技术、合规负责人）。买家要能找到参数与资质，搜索引擎要能读懂页面结构，AI 要能引用可查证的事实。', en: 'It is written for people and must also be readable by Google and AI. The people are overseas buyers (procurement, technical and compliance leads). Buyers need to find specs and credentials, search engines need to understand the page structure, and AI needs verifiable facts it can cite.' },
       },
       {
         q: { zh: '网站上线后怎么验收？', en: 'How is the website accepted after launch?' },
-        a: { zh: '按交付标准逐项验收：三类读者的页面结构、海外主要地区的 Core Web Vitals、Schema 结构化数据校验、表单线索进入企业自己的 CRM。上线后接入 Search Console 与访问、线索数据看板。', en: 'Item by item against the deliverables: page structure for the three readers, Core Web Vitals in key overseas regions, Schema validation, and form leads reaching your own CRM. After launch, Search Console and a visit and lead dashboard are connected.' },
+        a: { zh: '按交付标准逐项验收：三种买家的页面结构、海外主要地区的 Core Web Vitals、Schema 结构化数据校验、表单线索进入企业自己的 CRM。上线后接入 Search Console 与访问、线索数据看板。', en: 'Item by item against the deliverables: page structure for the three readers, Core Web Vitals in key overseas regions, Schema validation, and form leads reaching your own CRM. After launch, Search Console and a visit and lead dashboard are connected.' },
       },
     ],
     caseName: {
@@ -442,7 +434,7 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
     slug: 'seo',
     code: 'B',
     title: { zh: '谷歌 SEO 优化：让海外买家在 Google 搜到你', en: 'Google SEO for exporters: get found by overseas buyers' },
-    friction: { zh: '看不见', en: 'Invisible' },
+    friction: { zh: '搜不到', en: "Can't find you" },
     oneLiner: {
       zh: '按买家的搜索意图建核心词库，一个词对应一个页面；与外贸独立站一起交付。',
       en: 'A keyword library built on buyer search intent, with one page per term. Delivered together with your export website.',
@@ -463,7 +455,7 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
     seo: {
       title: { zh: '谷歌 SEO 优化：外贸 B2B 企业的 Google 搜索获客', en: 'Google SEO for Chinese B2B exporters' },
       description: {
-        zh: '外贸 B2B 谷歌 SEO：按采购意图建词库、一词一页，做技术 SEO 与行业外链（不买卖链接），用 Search Console 跟踪排名与询盘来源，与独立站一起交付。',
+        zh: '外贸 B2B 谷歌 SEO：按采购意图建词库、每个词单独做一页，做技术 SEO 与行业外链（不买卖链接），用 Search Console 跟踪排名与询盘来源，与独立站一起交付。',
         en: 'Google SEO for Chinese B2B exporters: an intent-based keyword library with one page per term, technical SEO, industry links and Search Console tracking.',
       },
     },
@@ -492,11 +484,11 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
       ],
       notes: [
         {
-          zh: '需要说明的口径：点击最多的两个查询是品牌词，“ak medical”（60 次点击、1,882 次展示）与“ak medical china”（12 次点击、126 次展示），所以这组数据主要说明品牌词在 Google 上能搜到官网，不代表非品牌的采购词都已排在前列。',
+          zh: '需要说明：点击最多的两个查询是品牌词，“ak medical”（60 次点击、1,882 次展示）与“ak medical china”（12 次点击、126 次展示），所以这组数据主要说明品牌词在 Google 上能搜到官网，不代表非品牌的采购词都已排在前列。',
           en: 'A note on scope: the two queries with the most clicks are brand terms, “ak medical” (60 clicks, 1,882 impressions) and “ak medical china” (12 clicks, 126 impressions). So this data mainly shows that the brand can be found on Google, not that non-brand procurement terms already rank near the top.',
         },
         {
-          zh: '这是一个客户站点、一个统计区间的数据，不代表其他企业会得到同样结果。我们会按你的站点与行业，在同一口径下定期复盘。',
+          zh: '这是一个客户站点、一个统计区间的数据，不代表其他企业会得到同样结果。我们会按你的站点与行业，用同样的算法定期复盘。',
           en: 'This is one client site over one period and does not mean other companies will get the same result. We review your own site and industry on the same basis at regular intervals.',
         },
       ],
@@ -527,7 +519,7 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
     faqs: [
       {
         q: { zh: '谷歌 SEO 和独立站为什么放在一起做？', en: 'Why are Google SEO and the website done together?' },
-        a: { zh: '官网的页面结构决定了搜索引擎能不能收录、读懂它。先建好站再补 SEO，往往要返工页面；一起做，可以在建站时就按“一词一页”规划页面与内链，上线后直接接入 Search Console 追踪表现。', en: 'The structure of your pages decides whether search engines can index and understand them. Adding SEO after the site is built often means reworking pages. Done together, pages and internal links are planned around “one page per term” from the start, and Search Console tracking is connected at launch.' },
+        a: { zh: '官网的页面结构决定了搜索引擎能不能收录、读懂它。先建好站再补 SEO，往往要返工页面；一起做，可以在建站时就按“一个词一个页面”规划页面与内链，上线后直接接入 Search Console 追踪表现。', en: 'The structure of your pages decides whether search engines can index and understand them. Adding SEO after the site is built often means reworking pages. Done together, pages and internal links are planned around “one page per term” from the start, and Search Console tracking is connected at launch.' },
       },
       {
         q: { zh: '为什么要“一个词对应一个页面”？', en: 'Why “one page per keyword”?' },
@@ -539,7 +531,7 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
       },
       {
         q: { zh: 'SEO 和 GEO 是什么关系？', en: 'How do SEO and GEO relate?' },
-        a: { zh: 'AI 联网回答问题时，检索的往往就是搜索引擎的结果。页面先被搜索引擎收录、排得上，AI 才更容易找到并引用它，所以独立站与谷歌 SEO 是 GEO 的底座。', en: 'When AI answers with live search, it often retrieves search engine results. A page that is indexed and ranks well is easier for AI to find and cite, so the website and Google SEO are the foundation of GEO.' },
+        a: { zh: 'AI 联网回答问题时，检索的往往就是搜索引擎的结果。页面先被搜索引擎收录、排得上，AI 才更容易找到并引用它，所以独立站与谷歌 SEO 是 GEO 的基础。', en: 'When AI answers with live search, it often retrieves search engine results. A page that is indexed and ranks well is easier for AI to find and cite, so the website and Google SEO are the foundation of GEO.' },
       },
     ],
     caseName: {
@@ -556,7 +548,7 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
     slug: 'ai-customer-service',
     code: 'D',
     title: { zh: '外贸 AI 客服：多语种接待海外询盘', en: 'AI customer service for exporters: multilingual enquiry handling' },
-    friction: { zh: '接不住', en: "Can't keep up" },
+    friction: { zh: '没人回', en: 'No reply' },
     oneLiner: {
       zh: '欧美买家深夜来信，也能在几秒内得到第一次回复。',
       en: 'When European and US buyers write late at night, they still get a first reply within seconds.',
@@ -568,7 +560,7 @@ To see where you stand, [apply for a free AI visibility audit](/audit). To evalu
     deliverables: [
       { zh: '整理企业参数与资质资料，建立多语种知识库', en: 'Product parameters and certifications organised into a multilingual knowledge base' },
       { zh: '官网、邮件、WhatsApp 等渠道接入', en: 'Connected to your website, email, WhatsApp and other channels' },
-      { zh: '抽取采购数量、交期、目标港等 12 项询盘信息', en: 'Extracts 12 enquiry fields, including order quantity, lead time and destination port' },
+      { zh: '抽取采购数量、交期、目标港等询盘信息', en: 'Extracts enquiry details such as order quantity, lead time and destination port' },
       { zh: '高意向线索即时推送到企业微信与 CRM', en: 'High-intent leads pushed instantly to WeCom (WeChat Work) and your CRM' },
     ],
     courseId: 'D',

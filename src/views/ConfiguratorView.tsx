@@ -69,7 +69,7 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
   const handleSaveAndActivateDealRoom = () => {
     const pkg = SERVICE_PACKAGES.find((p) => p.id === selectedPackage);
     saveProposalDraft(
-      `${pkg ? tb(pkg.name) : t('出海方案', 'Export project')} · ${t('交付规划', 'Delivery plan')}`,
+      `${pkg ? tb(pkg.name) : t('出海项目', 'Export project')} · ${t('交付规划', 'Delivery plan')}`,
       pkg ? pkg.solvesFrictions.map(tb) : [t('获客增长', 'Lead growth')],
       plan.timelineWeeks,
       {
@@ -93,8 +93,8 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
     <div>
       <PageHeader
         eyebrow={t('方案规划', 'Project planner')}
-        title={t('组合服务，看到交付周期与步骤', 'Combine services, and see the timeline and steps')}
-        intro={t('把复杂的出海工程拆解为清晰的服务组合、实施周期与阶段成果', 'Break a complex export project into clear service packages, delivery timelines and phased results')}
+        title={t('选几项服务，看要多久、分几步', 'Pick services and see how long it takes')}
+        intro={t('按你的产品数量和语种，列出周期、步骤和交付物', 'Timeline, steps and deliverables based on your product range and languages')}
       />
 
       <div className="layout-wide pb-[clamp(4.5rem,2.5rem+6vw,8.75rem)]">
@@ -122,7 +122,7 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
                   <h3 className="mt-3 text-title-3">{tb(pkg.name)}</h3>
                   <p className="mt-2 flex-1 text-body text-label-secondary">{tb(pkg.tagline)}</p>
                   <p className="mt-4 text-caption text-label-secondary">
-                    {t('解决的卡点：', 'Bottlenecks solved: ')}
+                    {t('解决的问题：', 'Problems solved: ')}
                     {pkg.solvesFrictions.map(tb).join(' · ')}
                   </p>
                   <p className="mt-5 w-full border-t border-separator pt-4 text-title-2 tabular-nums">
@@ -148,7 +148,7 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
             {!showAcquisitionParams && (
               <p className="well mt-8 text-body text-label-secondary">
                 {t(
-                  '当前组合按标准范围交付，无需调整参数。选择“获客增长组合”或“整体全案服务”可按规模细化交付物与周期。',
+                  '当前组合按标准范围交付，无需调整参数。选择“获客增长组合”或“全部都做”可按规模细化交付物与周期。',
                   'This package is delivered at its standard scope, so no inputs need adjusting. Choose the lead-growth or full-service package to tailor deliverables and timeline to your size.'
                 )}
               </p>
@@ -181,7 +181,7 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
                 </fieldset>
 
                 <fieldset className="border-t border-separator pt-8">
-                  <legend className="float-left w-full text-title-3">{t('Google 词库与 GEO 决策者建模', 'Google keyword library and GEO decision-maker modelling')}</legend>
+                  <legend className="float-left w-full text-title-3">{t('关键词、买家类型与内容', 'Keywords, buyer types and content')}</legend>
                   <div className="clear-both grid grid-cols-1 gap-7 pt-5 sm:grid-cols-2">
                     <Slider
                       label={t('Google 核心关键词', 'Core Google keywords')}
@@ -193,7 +193,7 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
                       format={(v) => t(`${v} 组`, `${v} groups`)}
                     />
                     <Slider
-                      label={t('GEO 决策者画像', 'GEO decision-maker profiles')}
+                      label={t('要研究几类买家', 'Buyer types to research')}
                       value={config.geoDecisionPersonas}
                       min={2}
                       max={7}
@@ -203,13 +203,13 @@ export const ConfiguratorView: React.FC<ConfiguratorViewProps> = ({
                     />
                     <div className="sm:col-span-2">
                       <Slider
-                        label={t('全年技术白皮书规划', 'Annual technical white paper plan')}
+                        label={t('全年内容数量', 'Content pieces per year')}
                         value={config.geoAnnualContentCount}
                         min={20}
                         max={100}
                         step={10}
                         onChange={(v) => setConfig({ ...config, geoAnnualContentCount: v })}
-                        format={(v) => t(`${v} 项`, `${v} items`)}
+                        format={(v) => t(`${v} 篇`, `${v} pieces`)}
                       />
                     </div>
                   </div>

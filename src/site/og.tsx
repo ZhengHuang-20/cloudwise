@@ -57,7 +57,7 @@ const SECTION: Partial<Record<Route['kind'], { zh: string; en: string }>> = {
 };
 
 /** 首页的眉标与 H1（src/views/HomeView.tsx），改首页标题时同步 */
-const HOME_EYEBROW = { zh: '外贸 B2B 获客服务商', en: 'B2B lead generation for Chinese exporters' };
+const HOME_EYEBROW = { zh: '帮中国工厂和外贸公司做独立站、谷歌 SEO 和 GEO', en: 'Websites, Google SEO and GEO for Chinese manufacturers and trading companies' };
 const HOME_HEADLINE = [
   { zh: '让海外买家', en: 'Overseas buyers find you' },
   { zh: '在 Google 和 ChatGPT 里找到你', en: 'on Google and in AI answers' },
@@ -65,7 +65,7 @@ const HOME_HEADLINE = [
 
 const SERVICE_LINE = {
   zh: ['外贸独立站', '谷歌 SEO', 'GEO', 'AI 客服'].join(' · '),
-  en: ['Export websites', 'Google SEO', 'GEO', 'AI customer service'].join(' · '),
+  en: ['B2B websites', 'Google SEO', 'GEO', 'AI customer service'].join(' · '),
 };
 
 // 路径写成字面量：构建工具按它追踪要带上的文件，变量拼接的路径会让它追踪整个项目

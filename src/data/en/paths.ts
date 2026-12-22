@@ -15,7 +15,7 @@ export const pathsEn: Record<string, PathEn> = {
     targetRole: 'Export directors, overseas market directors, export brand operators',
     durationText: 'About 3.5 hours of close reading',
     description:
-      'Build a full-channel traffic funnel: from the three-reader architecture of an independent site, to the Google core keyword library, to taking the top spot in AI recommendations.',
+      'The whole path from search to enquiry: website page structure, the Google keyword library, and a better chance of being named by AI.',
     endGoal: 'Build a natural traffic engine that keeps producing high-intent export enquiries',
   },
   'path-conversion': {

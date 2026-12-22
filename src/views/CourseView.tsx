@@ -37,7 +37,7 @@ export const CourseView: React.FC<{ slug: string }> = ({ slug }) => {
     <div>
       <PageHeader
         breadcrumbs={[{ label: t('出海学院', 'Export Academy'), href: '/academy' }, { label: title.short }]}
-        eyebrow={t(`课程 ${course.code} · 对应卡点：${friction}`, `Course ${course.code} · Pain point: ${friction}`)}
+        eyebrow={t(`课程 ${course.code} · 解决的问题：${friction}`, `Course ${course.code} · Problem: ${friction}`)}
         title={`${title.short}${t('：', ': ')}${title.tagline}`}
         intro={course.subtitle}
       >

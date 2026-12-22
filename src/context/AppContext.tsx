@@ -54,8 +54,6 @@ interface AppContextType {
   // Global AI Advisor Drawer / Modal
   isAiAdvisorOpen: boolean;
   setAiAdvisorOpen: (open: boolean) => void;
-  isInspectorMode: boolean;
-  setIsInspectorMode: (inspect: boolean) => void;
   aiAdvisorInitialQuery: string;
   triggerAiAdvisorWithQuery: (query: string) => void;
 
@@ -137,7 +135,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         shareId: 'ak-med-draft-2026',
         details: {
           packageType: 'package-acquisition',
-          deliverables: [t('三读者高转化独立站', 'Three-reader conversion website'), t('60组核心词库', '60 core keyword groups'), t('年度技术内容规划', 'Annual technical content plan'), t('月度AI探针监测', 'Monthly AI probe monitoring')],
+          deliverables: [t('独立站', 'Website'), t('60组核心词库', '60 core keyword groups'), t('年度技术内容规划', 'Annual technical content plan'), t('月度AI探针监测', 'Monthly AI probe monitoring')],
         },
       },
     ]);
@@ -158,7 +156,6 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
 
   // AI Advisor & UI state
   const [isAiAdvisorOpen, setAiAdvisorOpen] = useState(false);
-  const [isInspectorMode, setIsInspectorMode] = useState(false);
   const [aiAdvisorInitialQuery, setAiAdvisorInitialQuery] = useState('');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -360,8 +357,6 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         currentStage,
         isAiAdvisorOpen,
         setAiAdvisorOpen,
-        isInspectorMode,
-        setIsInspectorMode,
         aiAdvisorInitialQuery,
         triggerAiAdvisorWithQuery,
         toastMessage,

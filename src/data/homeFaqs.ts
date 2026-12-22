@@ -11,8 +11,8 @@ export const HOME_FAQS: { q: Bi; a: Bi }[] = [
   {
     q: { zh: `${BRAND.zh}（${BRAND.en}）是做什么的？`, en: `What does ${BRAND.en} (${BRAND.zh}) do?` },
     a: {
-      zh: `${BRAND.zh}（英文名 ${BRAND.en}）是外贸 B2B 获客服务商，提供${SERVICE_COUNT_CN}项服务：外贸独立站、谷歌 SEO、GEO（让 ChatGPT、Perplexity、Gemini 等 AI 在回答里提到并引用你，含社媒运营）与 AI 客服，其中独立站与谷歌 SEO 一起交付。目标是让海外买家在 Google 和 AI 里找得到你、读得懂你、信得过你，询盘来了有人接。`,
-      en: `${BRAND.en} (${BRAND.zh} in Chinese) is a B2B lead generation agency for Chinese exporters. It offers ${SERVICE_COUNT_EN.toLowerCase()} services: export websites, Google SEO, GEO (getting AI such as ChatGPT, Perplexity and Gemini to mention and cite you, including social media operation) and AI customer service, with the website and Google SEO delivered together. The aim is that overseas buyers can find, understand and trust you on Google and in AI answers, and that every enquiry gets answered.`,
+      zh: `${BRAND.zh}（英文名 ${BRAND.en}）是深圳的 GEO 定制化服务专家，帮中国工厂和外贸公司建网站、做 Google 排名、让 AI 推荐你，提供${SERVICE_COUNT_CN}项服务：外贸独立站、谷歌 SEO、GEO（让 ChatGPT、Perplexity、Gemini 等 AI 在回答里提到并引用你，含社媒运营）与 AI 客服，其中独立站与谷歌 SEO 一起交付。目标是让海外买家在 Google 和 AI 里找得到你、读得懂你、信得过你，询盘来了有人接。`,
+      en: `${BRAND.en} (${BRAND.zh} in Chinese) is a custom GEO specialist for Chinese manufacturers and trading companies. It offers ${SERVICE_COUNT_EN.toLowerCase()} services: export websites, Google SEO, GEO (getting AI such as ChatGPT, Perplexity and Gemini to mention and cite you, including social media operation) and AI customer service, with the website and Google SEO delivered together. The aim is that overseas buyers can find, understand and trust you on Google and in AI answers, and that every enquiry gets answered.`,
     },
   },
   {
@@ -25,7 +25,7 @@ export const HOME_FAQS: { q: Bi; a: Bi }[] = [
   {
     q: { zh: 'GEO 和 SEO 有什么区别，需要都做吗？', en: 'How do GEO and SEO differ, and do we need both?' },
     a: {
-      zh: 'SEO 让你的页面出现在 Google、Bing 的搜索结果里，争的是排名与点击；GEO 让 AI 在回答买家问题时引用并提到你，争的是答案里的推荐位。两者共用同一套基础：能被抓取的官网、清楚的内容和可查证的资料。通常先把独立站与 SEO 的底座做好，再做 GEO 的信源建设与每月复测。',
+      zh: 'SEO 让你的页面出现在 Google、Bing 的搜索结果里，争的是排名与点击；GEO 让 AI 在回答买家问题时引用并提到你，争的是答案里的推荐位。两者共用同一套基础：能被抓取的官网、清楚的内容和可查证的资料。通常先把独立站与 SEO 的基础做好，再做 GEO 的第三方资料建设与每月复测。',
       en: 'SEO gets your pages into Google and Bing results, competing on ranking and clicks. GEO gets AI to cite and name you when it answers a buyer’s question, competing for the recommendation slot inside the answer. Both rest on the same foundation: a crawlable website, clear content and verifiable material. The usual order is to get the website and SEO foundation right first, then build sources for GEO and re-test every month.',
     },
   },

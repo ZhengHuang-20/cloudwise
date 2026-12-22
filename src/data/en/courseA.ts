@@ -9,7 +9,7 @@ export const courseA: CourseEn = {
   heroCase: 'Aikang Medical overseas site (ak-medical-global.com)',
   toolName: 'AI visibility audit',
   executiveModuleSummary:
-    'A website is not a template. It is the first data asset for overseas lead generation. A three-reader architecture (buyers, Google and AI) means the site can convert and be indexed on the day it goes live.',
+    'A website is not a template. It is the first data asset for overseas lead generation. A three-reader architecture (buyers, Google and AI) means the site is set up for indexing and enquiries from launch.',
   modules: {
     1: {
       name: 'M1 Foundations: the overseas website is the main front',

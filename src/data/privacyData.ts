@@ -33,7 +33,7 @@ export const PRIVACY_PAGE: {
         zh: `- **免费 AI 可见性测评**：您需要填写官网域名或品牌名称、联系人姓名与手机号。域名或品牌名用于我们发起测评；提交后由顾问在后台发起，不会在页面上即时展示结果。联系人与手机号用于联系您、交付报告，并在需要时安排 30 分钟诊断会。
 - **预约与咨询**：通过预约诊断会或 AI 售前顾问留下的联系信息，用于回复您的咨询。
 - **客户后台**：如果您是客户，后台会保存您授权我们分析的站点、线索与测评记录，用于提供服务与出具报告。
-- **自动收集的技术信息**：本站使用访问统计与会话分析组件，会记录页面访问、浏览器与设备类型等聚合信息，用于改进网站体验；这些数据不用于识别您的商业机密。`,
+- **自动收集的技术信息**：本站使用访问统计与会话分析组件，会记录页面访问、浏览器与设备类型等聚合信息，用于改进网站体验。`,
         en: `- **Free AI visibility audit**: you provide a website domain or brand name, a contact name and a mobile number. The domain or brand is used by our team to run the audit; it is started by an adviser after you apply, and results are not shown instantly on the page. Your name and number are used to contact you, deliver the report and, where needed, arrange a 30-minute diagnosis call.
 - **Bookings and consultations**: contact details left through a booking or the AI pre-sales advisor are used to reply to your enquiry.
 - **Client console**: if you are a client, the console stores the sites, leads and audit records you authorised us to analyse, so we can deliver the service and issue reports.

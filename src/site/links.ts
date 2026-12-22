@@ -139,12 +139,12 @@ export const serviceForLesson = (lessonId: string) => {
 
 /**
  * 术语对应的服务：先按「相关课时」归到课程（课程与服务一一对应），没有相关课时的术语按分类兜底：
- * SEO/GEO 类归 GEO 服务，技术底座类归外贸独立站（与谷歌 SEO 一起交付），智能客服类归 AI 客服。
+ * SEO/GEO 类归 GEO 服务，技术基础类归外贸独立站（与谷歌 SEO 一起交付），智能客服类归 AI 客服。
  * 术语页据此给出一条指向服务页的链接，服务页据此列出相关术语，保证每个术语页都能走到一个商业页面。
  */
 const TERM_CATEGORY_SERVICE: Record<GlossaryTerm['category'], string> = {
   'SEO/GEO': 'geo',
-  技术底座: 'website',
+  技术基础: 'website',
   智能客服: 'ai-customer-service',
 };
 export const serviceForTerm = (term: Pick<GlossaryTerm, 'relatedLessonId' | 'category'>) =>

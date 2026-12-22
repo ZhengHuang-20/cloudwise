@@ -35,12 +35,19 @@ const TIME_SLOTS: { value: string; label: Bi }[] = [
   { value: '19:30 ~ 20:30', label: { zh: '晚间 19:30 ~ 20:30', en: 'Evening, 19:30 – 20:30' } },
 ];
 
+// 弹窗只在浏览器里打开后才挂载，可以直接读当前时间
+const tomorrow = () => {
+  const d = new Date(Date.now() + 86_400_000);
+  const two = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+};
+
 export const BookingModal: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen, onClose }) => {
   const { user, latestDiagnosis, activeProposal, logLeadActivity, showToast } = useApp();
   const { t, tb } = useLang();
 
   const [meetingType, setMeetingType] = useState<'quick' | 'deep' | 'tech'>('deep');
-  const [selectedDate, setSelectedDate] = useState('2026-10-12');
+  const [selectedDate, setSelectedDate] = useState(tomorrow);
   const [selectedSlot, setSelectedSlot] = useState('14:30 ~ 15:30');
   const [contactName, setContactName] = useState(user?.name || '');
   const [contactPhone, setContactPhone] = useState(user?.phone || '');
@@ -63,7 +70,7 @@ export const BookingModal: React.FC<{ isOpen: boolean; onClose: () => void }> = 
       contactName,
       companyName,
     });
-    showToast(t('预约成功，会前简报已同步给售前团队', 'Booked. The pre-meeting brief has been shared with the pre-sales team'));
+    showToast(t('预约申请已提交', 'Booking request submitted'));
   };
 
   return (
@@ -197,17 +204,17 @@ export const BookingModal: React.FC<{ isOpen: boolean; onClose: () => void }> = 
             )}
 
             <button type="submit" className="btn btn-primary btn-lg btn-block">
-              {t('确认预约', 'Confirm booking')}
+              {t('提交预约', 'Request this time')}
             </button>
           </form>
         ) : (
           <div className="py-12 text-center animate-fade-in">
             <CheckCircle2 className="mx-auto h-14 w-14 text-success" />
-            <h3 className="mt-5 text-title-2">{t('预约已确认', 'Booking confirmed')}</h3>
+            <h3 className="mt-5 text-title-2">{t('预约申请已提交', 'Booking request submitted')}</h3>
             <p className="mx-auto mt-3 max-w-md text-body text-label-secondary">
               {t(
-                `${selectedDate} ${selectedSlot}。会议链接已发送至 ${contactPhone}。`,
-                `${selectedDate}, ${selectedSlot}. The meeting link has been sent to ${contactPhone}.`
+                `你选的时间是 ${selectedDate} ${selectedSlot}。顾问会打 ${contactPhone} 和你确认。`,
+                `You chose ${selectedDate}, ${selectedSlot}. A consultant will call ${contactPhone} to confirm.`
               )}
             </p>
             <button type="button" onClick={handleClose} className="btn btn-secondary mt-8">

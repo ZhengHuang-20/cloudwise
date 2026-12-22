@@ -4,7 +4,7 @@ export interface GlossaryTerm {
   id: string;
   term: string;
   englishTerm: string;
-  category: 'SEO/GEO' | '技术底座' | '智能客服';
+  category: 'SEO/GEO' | '技术基础' | '智能客服';
   questionTitle: string; // 问句式标题
   oneLineDefinition: string; // 一句话直答
   detailedExplanation: string;
@@ -23,10 +23,10 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     category: 'SEO/GEO',
     questionTitle: '什么是出海 GEO（生成式引擎优化）？',
     oneLineDefinition: 'GEO 是把企业资料整理成 AI 能查证、愿意引用的公开来源，提高 ChatGPT、Perplexity、Gemini 等在回答海外采购问题时提到你的机会。',
-    detailedExplanation: `不同于传统 SEO 仅关注关键词在搜索结果列表中的排序，GEO 面向的是能综合多个来源生成回答的大语言模型。大模型在面对“推荐几家亚洲高质量骨科植入物供应商”等采购问题时，会基于训练数据及实时检索结果，抓取具备明确定义、可信数值表格与权威第三方引用的实体知识。GEO 就是通过决策者建模、技术白皮书、行业权威信源铺设与月度监测，让 AI 在回答时引用你的资料。同一件事在中文里还常被叫作 AI 搜索优化、大模型搜索优化、AI 推荐优化，英文里也有 AI SEO、LLM optimization（LLMO）、AI visibility optimization 等说法。说法不同，指的都是让 AI 在回答里找到、读懂并引用你的资料；和 AEO 的区别见本百科的 AEO 词条。`,
+    detailedExplanation: `SEO 关心的是你的网页在搜索结果里排第几；GEO 关心的是买家直接问 AI 时，回答里有没有你。比如买家问“推荐几家亚洲的骨科植入物供应商”，AI 会根据它学过的内容和当场搜到的网页来回答。说得清自己是谁、参数做成表格、别的网站也提到过的公司，更容易被写进去。做法是：弄清买家会问什么，把资料写成能查证的英文页面，让行业媒体和目录里也有同样的信息，再每月用同样的问题复测。同一件事在中文里还常被叫作 AI 搜索优化、大模型搜索优化、AI 推荐优化，英文里也有 AI SEO、LLM optimization（LLMO）、AI visibility optimization 等说法。和 AEO 的区别见本百科的 AEO 词条。`,
     realWorldExample: '示例：一家骨科植入物企业把产品注册证号、临床资料与参数表整理成英文公开页面，并在 LinkedIn、行业目录里保持同样的写法；之后用固定的买家问题复测，记录 AI 回答是否提到它、是否链接到这些页面。',
     commonPitfalls: [
-      '误以为 GEO 是通过黑客手段给大模型“投毒”或刷单，合规的 GEO 必须建立在真实公开的权威技术证据链上。',
+      '误以为 GEO 是用假信息骗过 AI 或刷单，合规的 GEO 必须建立在真实、公开、能查证的技术资料上。',
       '以为只要在官网用 AI 批量生成成百上千篇低质文章就能提升 GEO，实际上低质洗稿文章会被搜索引擎降权，AI 同样拒绝引用。'
     ],
     relatedTerms: ['SEO', 'AEO', 'AI Overviews', 'E-E-A-T', '实体'],
@@ -53,7 +53,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     id: 'term-core-web-vitals',
     term: 'Core Web Vitals (核心网页性能指标)',
     englishTerm: 'Core Web Vitals',
-    category: '技术底座',
+    category: '技术基础',
     questionTitle: '什么是 Core Web Vitals？为什么外贸站必须过关？',
     oneLineDefinition: 'Core Web Vitals 是 Google 衡量网页体验的三项指标：最大内容绘制时间 (LCP)、下一次交互延迟 (INP) 与累积布局偏移 (CLS)。对外贸 B2B 网站，它衡量海外买家打开产品页、询盘页要等多久，页面稳不稳。',
     detailedExplanation: `对于出海网站而言，买家分布在欧美、中东等不同大洲。如果服务器仅部署在国内或未经全球 CDN 优化，海外访问可能明显变慢。Google 把页面体验（含 Core Web Vitals）作为排名参考之一：速度差会影响体验，也可能影响排名，但不是唯一因素。`,
@@ -72,7 +72,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     category: 'SEO/GEO',
     questionTitle: '什么是 AEO（答案引擎优化）？和 GEO 有什么区别？',
     oneLineDefinition: 'AEO 是让内容被搜索引擎与 AI 助手直接选作“答案”的优化方法：一个页面回答一个问题，开头先给结论，再给依据。它与 GEO 大部分重合，GEO 更强调被生成式 AI 引用和推荐。',
-    detailedExplanation: `AEO 这个说法出现得比 GEO 早，最初针对的是 Google 的精选摘要（Featured Snippet）和语音助手：用户提一个问题，系统只给一个答案，谁的内容被选中，谁就拿到全部曝光。生成式 AI 普及之后，“答案引擎”的范围扩大到 ChatGPT、Perplexity、Gemini 与 Google AI 概览，两个词在行业里经常混用。区别主要在侧重点：AEO 关注单个问题的答案由谁来给，做法是问句式标题、开头的直接回答、步骤与表格；GEO 还要处理 AI 综合多个来源时信不信你，所以多出第三方信源、品牌实体与定期复测这几项工作。对出海企业来说不必二选一，按 GEO 的做法做，AEO 的要求已经包含在内。`,
+    detailedExplanation: `AEO 这个说法出现得比 GEO 早，最初针对的是 Google 的精选摘要（Featured Snippet）和语音助手：用户提一个问题，系统只给一个答案，谁的内容被选中，谁就拿到全部曝光。生成式 AI 普及之后，“答案引擎”的范围扩大到 ChatGPT、Perplexity、Gemini 与 Google AI 概览，两个词在行业里经常混用。区别主要在侧重点：AEO 关注单个问题的答案由谁来给，做法是问句式标题、开头的直接回答、步骤与表格；GEO 还要处理 AI 综合多个来源时信不信你，所以多出第三方资料、品牌实体与定期复测这几项工作。对出海企业来说不必二选一，按 GEO 的做法做，AEO 的要求已经包含在内。`,
     realWorldExample: '本站的术语与文章都按 AEO 的写法组织：标题是问句，标题下第一段是可以单独摘录的回答，之后才是解释、案例与常见误区，页面同时输出 FAQPage 结构化数据。',
     commonPitfalls: [
       '把 AEO 理解成在页面底部加一组常见问题。答案要放在页面开头，而且要回答买家真正会问的问题。',
@@ -141,7 +141,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     id: 'term-structured-data',
     term: '结构化数据 (Schema / JSON-LD)',
     englishTerm: 'Structured Data (Schema.org, JSON-LD)',
-    category: '技术底座',
+    category: '技术基础',
     questionTitle: '什么是结构化数据（Schema 与 JSON-LD）？外贸站该加哪些？',
     oneLineDefinition: '结构化数据是写在网页代码里、给机器读的说明：用 Schema.org 的词汇、通常以 JSON-LD 格式，声明这个页面讲的是哪家公司、哪款产品、哪篇文章。外贸 B2B 网站用它把公司主体、产品型号与认证写清楚，帮助 Google 与 AI 准确识别你。',
     detailedExplanation: `Schema.org 是 Google、微软、雅虎与 Yandex 在 2011 年共同发起的词汇表，定义了 Organization、Product、Article、FAQPage 等几百种类型；JSON-LD 是把这些信息写进页面的一种格式，也是 Google 推荐的写法。外贸 B2B 站最值得加的是：全站的 Organization（公司全称、地址、联系方式、官方账号）、产品页的 Product（型号、规格、认证，B2B 不标价时可以不写价格）、文章的 Article（作者与发布、更新日期）、层级导航的 BreadcrumbList，以及有问答内容时的 FAQPage。两条规则要守住：标记的内容必须和页面上看得见的内容一致；加了标记只代表有资格展示富结果，不保证一定展示。各 AI 平台如何使用结构化数据并没有全部公开，可以确定的是，它让“页面讲的是谁”这件事不再靠猜。`,
@@ -158,7 +158,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     id: 'term-ai-crawlers',
     term: 'AI 爬虫 (AI Crawlers)',
     englishTerm: 'AI Crawlers',
-    category: '技术底座',
+    category: '技术基础',
     questionTitle: '什么是 AI 爬虫？GPTBot、ClaudeBot、PerplexityBot 该不该放行？',
     oneLineDefinition: 'AI 爬虫是 AI 公司用来抓取网页的程序，分训练用、索引用和用户提问时实时读取三类；想被 AI 推荐的企业应在 robots.txt 放行，并保证正文可读。',
     detailedExplanation: `主要的 AI 公司都公布了各自爬虫的名称与用途。OpenAI 有三个：GPTBot 用于模型训练，OAI-SearchBot 为 ChatGPT 搜索建立索引，ChatGPT-User 在用户提问时实时访问页面。Anthropic 对应的是 ClaudeBot、Claude-SearchBot 与 Claude-User；Perplexity 是 PerplexityBot 与 Perplexity-User。Google-Extended 不是独立的爬虫，而是 robots.txt 里的一个开关，控制内容能否用于 Gemini 的训练与联网引用。这些爬虫与搜索引擎爬虫有两点不同。第一，按公开的测试，多数 AI 爬虫不执行 JavaScript，靠浏览器渲染才出现的正文它们读不到。第二，由用户提问触发的实时访问不一定按 robots.txt 的规则处理，以各家文档为准。对想被 AI 引用的企业，屏蔽搜索索引类爬虫等于主动退出 AI 的搜索结果；屏蔽训练类爬虫则会减少品牌进入模型长期知识的机会。`,
@@ -175,7 +175,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     id: 'term-hreflang',
     term: 'hreflang (多语言页面标注)',
     englishTerm: 'hreflang',
-    category: '技术底座',
+    category: '技术基础',
     questionTitle: '什么是 hreflang？多语言外贸站怎么写才不出错？',
     oneLineDefinition: 'hreflang 是告诉搜索引擎“同一内容有哪些语言或地区版本”的标注，让德国买家搜到德语页、美国买家搜到英语页。它的作用是把正确的版本展示给对的人，不直接提升排名。',
     detailedExplanation: `hreflang 可以写在三个位置：页面 head 里的 link 标签、HTTP 响应头，或 sitemap.xml，选一种并保持一致即可。值由语言代码（ISO 639-1，如 en、de、zh）加可选的地区代码（ISO 3166-1，如 en-GB、zh-CN）组成，另有 x-default 表示没有匹配版本时的默认页面。写对有三条硬规则。一是互相指向：A 页声明了 B 页，B 页也必须声明 A 页，否则标注会被忽略。二是每个页面要包含指向自己的那一条。三是指向的地址必须是可以正常访问、可被收录的规范地址，不能指向跳转页或被 noindex 的页面。hreflang 主要被 Google 与 Yandex 使用；它不合并内容，只在几个版本之间做替换，所以每个语言版本自身的内容质量仍然要过关。`,
@@ -193,7 +193,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     id: 'term-indexnow',
     term: 'IndexNow (主动推送收录协议)',
     englishTerm: 'IndexNow',
-    category: '技术底座',
+    category: '技术基础',
     questionTitle: '什么是 IndexNow？为什么它对 ChatGPT 搜索也有用？',
     oneLineDefinition: 'IndexNow 是网站主动通知搜索引擎“这些页面新增或更新了”的开放协议，由微软 Bing 与 Yandex 在 2021 年发起。外贸网站新发布的产品页、案例页可以更快被 Bing 抓取，而 Bing 的索引也是 ChatGPT 搜索的来源之一。',
     detailedExplanation: `用法很简单：生成一个密钥，把同名的文本文件放在网站根目录证明你拥有这个网站，然后把变化的网址用一次 HTTP 请求提交，一次最多 10000 个。提交给任何一家参与的搜索引擎，其余参与方都会收到通知，目前包括 Bing、Yandex、Naver、Seznam 等。Google 没有采用 IndexNow，仍然依靠 sitemap 与自身的抓取。它对 GEO 有意义，是因为 Bing 的索引不只服务 Bing：微软 Copilot 使用它，ChatGPT 搜索也把 Bing 作为索引来源之一。新站或更新不频繁的站点，爬虫来得慢，主动推送可以缩短从发布到被收录的时间。它只是通知，不保证收录，页面本身的质量仍然决定结果。`,
@@ -265,7 +265,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
 /** 分类的英文显示名（内部仍用中文分类做筛选值） */
 export const GLOSSARY_CATEGORY_EN: Record<GlossaryTerm['category'], string> = {
   'SEO/GEO': 'SEO / GEO',
-  技术底座: 'Technical foundation',
+  技术基础: 'Technical foundation',
   智能客服: 'AI customer service',
 };
 

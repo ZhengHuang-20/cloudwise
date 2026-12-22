@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowUp, Loader2, Sliders } from 'lucide-react';
+import { ArrowUp, Loader2 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { Bi, useLang } from '../context/LanguageContext';
 import { Dialog } from './ui/Dialog';
@@ -12,12 +12,6 @@ const QUICK_PROMPTS: Bi[] = [
   { zh: '做一套整体方案大概花多少钱？', en: 'Roughly how much does a full project cost?' },
   { zh: '凌晨三点的海外询盘怎么接住？', en: 'How do we catch an overseas enquiry at 3 a.m.?' },
 ];
-
-const INTENT_LABEL: Record<string, { text: Bi; className: string }> = {
-  HIGH: { text: { zh: '高意向', en: 'High intent' }, className: 'text-success' },
-  MEDIUM: { text: { zh: '中意向', en: 'Medium intent' }, className: 'text-warning' },
-  LOW: { text: { zh: '低意向', en: 'Low intent' }, className: 'text-label-secondary' },
-};
 
 interface ChatMessage {
   id: string;
@@ -37,8 +31,6 @@ export const AiConsultantModal: React.FC = () => {
   const {
     isAiAdvisorOpen,
     setAiAdvisorOpen,
-    isInspectorMode,
-    setIsInspectorMode,
     aiAdvisorInitialQuery,
     user,
     latestDiagnosis,
@@ -51,8 +43,8 @@ export const AiConsultantModal: React.FC = () => {
     id: 'welcome',
     sender: 'assistant',
     text: t(
-      `您好，我是云端智荐官方 AI 售前顾问。\n\n云端智荐是外贸 B2B 获客服务商，做外贸独立站、谷歌 SEO、GEO 与 AI 客服，让海外买家在 Google 和 AI 里找到你。您可以向我询问技术方案、爱康医疗实战案例、交付周期与实施路径，或告诉我您目前的海外获客难题。`,
-      `Hello, and welcome. I am the official AI pre-sales advisor for ChinGEO.\n\nChinGEO is a B2B lead generation agency for Chinese exporters. Our ${SERVICE_COUNT_EN.toLowerCase()} services are export websites, Google SEO, GEO and AI customer service, so overseas buyers find you on Google and in AI answers. Ask me about technical plans, the Aikang Medical case, delivery timelines and implementation paths, or tell me about the lead generation challenges you face today.`
+      `您好，我是云端智荐官方 AI 顾问。\n\n云端智荐是 GEO 定制化服务专家，做外贸独立站、谷歌 SEO、GEO 与 AI 客服，让海外买家在 Google 和 AI 里找到你。您可以向我询问技术方案、爱康医疗实战案例、交付周期与实施路径，或告诉我您目前的海外获客难题。`,
+      `Hello, and welcome. I am the official AI advisor for ChinGEO.\n\nChinGEO is a custom GEO specialist for Chinese manufacturers and trading companies. Our ${SERVICE_COUNT_EN.toLowerCase()} services are export websites, Google SEO, GEO and AI customer service, so overseas buyers find you on Google and in AI answers. Ask me about technical plans, the Aikang Medical case, delivery timelines and implementation paths, or tell me about the lead generation challenges you face today.`
     ),
     timestamp: 'now',
     intent: 'LOW',
@@ -61,10 +53,7 @@ export const AiConsultantModal: React.FC = () => {
       // 只引用真实存在的站内页面（CLAUDE.md 真实性红线第 4 条），链接指向当前语言的站点
       t(`服务介绍（${pageUrl('/services', 'zh').replace(/^https:\/\//, '')}）`, `Services (${pageUrl('/services', 'en').replace(/^https:\/\//, '')})`),
     ],
-    suggestedNextAction: t(
-      '点击下方的快捷问题开始，或打开右上角的“CRM 透视”，看我如何实时提取采购意向。',
-      'Start with a quick question below, or open “CRM view” at the top right to see how I pick up purchase intent in real time.'
-    ),
+    suggestedNextAction: t('点击下方的快捷问题开始。', 'Start with a quick question below.'),
   };
 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -161,40 +150,26 @@ export const AiConsultantModal: React.FC = () => {
     e.preventDefault();
     sendMessage(inputValue);
   };
-
-  const latestAiMessage = [...allMessages].reverse().find((m) => m.sender === 'assistant');
-  const intent = INTENT_LABEL[latestAiMessage?.intent || 'MEDIUM'];
   const listSeparator = lang === 'en' ? ', ' : '、';
 
   return (
     <Dialog
       open={isAiAdvisorOpen}
       onClose={() => setAiAdvisorOpen(false)}
-      size={isInspectorMode ? 'xl' : 'lg'}
+      size="lg"
       panelClassName="h-[92dvh] sm:h-[82vh]"
-      title={t('AI 售前顾问', 'AI pre-sales advisor')}
+      title={t('AI 顾问', 'AI advisor')}
       description={t('咨询服务、流程与合作方式', 'Ask about services, process and how we work')}
       leading={
         <span className="avatar h-10 w-10" aria-hidden="true">
           AI
         </span>
       }
-      actions={
-        <button
-          type="button"
-          aria-pressed={isInspectorMode}
-          onClick={() => setIsInspectorMode(!isInspectorMode)}
-          className="chip"
-        >
-          <Sliders />
-          {t('CRM 透视', 'CRM view')}
-        </button>
-      }
     >
       {/* 对话里可能出现访客留下的联系方式，Clarity 回放中遮罩 */}
       <div className="flex min-h-0 flex-1" data-clarity-mask="True">
         {/* 会话 */}
-        <div className={`min-w-0 flex-1 flex-col ${isInspectorMode ? 'hidden md:flex' : 'flex'}`}>
+        <div className="flex min-w-0 flex-1 flex-col">
           <div className="flex-1 space-y-6 overflow-y-auto px-6 py-6 sm:px-8" aria-live="polite">
             {allMessages.map((msg) => {
               const isUser = msg.sender === 'user';
@@ -210,7 +185,7 @@ export const AiConsultantModal: React.FC = () => {
 
                   {!isUser && msg.sourceCitations && msg.sourceCitations.length > 0 && (
                     <p className="mt-2 max-w-[85%] text-caption text-label-secondary">
-                      {t('信源：', 'Sources: ')}
+                      {t('来源：', 'Sources: ')}
                       {msg.sourceCitations.join(listSeparator)}
                     </p>
                   )}
@@ -265,57 +240,6 @@ export const AiConsultantModal: React.FC = () => {
           </div>
         </div>
 
-        {/* CRM 透视 */}
-        {isInspectorMode && (
-          <aside
-            className="w-full shrink-0 overflow-y-auto border-separator px-6 py-6 animate-slide-in md:w-96 md:border-l sm:px-8"
-            aria-label={t('CRM 意向与字段', 'CRM intent and fields')}
-          >
-            <h3 className="text-title-3">{t('CRM 实时透视', 'Live CRM view')}</h3>
-            <p className="mt-1 text-caption text-label-secondary">{t('每一轮对话后自动更新', 'Updated after every reply')}</p>
-
-            <div className="well mt-6">
-              <p className="text-caption text-label-secondary">{t('意向等级', 'Intent level')}</p>
-              <p className={`mt-1 text-title-2 ${intent.className}`}>{tb(intent.text)}</p>
-              <p className="mt-1 text-caption text-label-secondary">
-                {latestAiMessage?.intentReason || t('自动推断', 'Inferred automatically')}
-              </p>
-            </div>
-
-            <h4 className="mt-8 text-body font-semibold">{t('字段提取', 'Extracted fields')}</h4>
-            <dl className="mt-2 divide-y divide-separator border-y border-separator">
-              {[
-                [t('行业', 'Industry'), latestAiMessage?.extractedFields?.industry || user?.industry || t('待识别', 'Not yet identified')],
-                [t('目标市场', 'Target market'), latestAiMessage?.extractedFields?.targetMarkets || t('欧美', 'Europe and US')],
-                [t('预算信号', 'Budget signal'), latestAiMessage?.extractedFields?.budgetSignal || t('未提及', 'Not mentioned')],
-              ].map(([label, value]) => (
-                <div key={label} className="flex justify-between gap-4 py-3 text-body">
-                  <dt className="text-label-secondary">{label}</dt>
-                  <dd className="text-right">{value}</dd>
-                </div>
-              ))}
-            </dl>
-
-            <h4 className="mt-8 text-body font-semibold">
-              {t('线索预览', 'Lead preview')}
-              <span className="ml-2 text-caption font-normal tabular-nums text-label-secondary">
-                #{latestAiMessage?.id.replace(/\D/g, '').slice(-4) || '0001'}
-              </span>
-            </h4>
-            <dl className="mt-2 divide-y divide-separator border-y border-separator">
-              {[
-                [t('企业', 'Company'), user?.companyName || t('未知企业', 'Unknown company')],
-                [t('阶段', 'Stage'), t('待判定', 'To be decided')],
-                [t('推荐服务', 'Recommended services'), latestAiMessage?.recommendedServices?.join(' + ') || t('GEO 优化', 'GEO')],
-              ].map(([label, value]) => (
-                <div key={label} className="flex justify-between gap-4 py-3 text-body">
-                  <dt className="shrink-0 text-label-secondary">{label}</dt>
-                  <dd className="text-right">{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </aside>
-        )}
       </div>
     </Dialog>
   );

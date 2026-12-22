@@ -88,7 +88,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     status: '港股上市公司（1789.HK）· 骨科植入物与 3D 打印假体',
     targetMarket: '西欧、北美、拉美、东南亚主要公立与专科医疗机构',
     buyerRoles: ['骨科专科主刀医生', '医院医疗器械采购委员会主任', '海外区域医药器械分销商', '国家卫生注册审核工程师'],
-    startingPointFriction: '现有国内官网 (ak-medical.net) 的英文内容为中文画册机翻，未配置三读者技术架构与结构化知识，海外知名度受阻。',
+    startingPointFriction: '现有国内官网 (ak-medical.net) 的英文内容为中文画册机翻，页面结构混乱，Google 和 AI 难以读取，海外买家不容易知道这家公司。',
     headline: {
       value: '272',
       unit: '次点击',
@@ -96,8 +96,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       en: { value: '272', unit: 'clicks', label: 'Google Search clicks to the new overseas site · last 3 months (15 Aug to 13 Nov 2026, Search Console)' },
     },
     whatWeDid: [
-      '新建英文海外官网 (ak-medical-global.com)，搭建满足 Core Web Vitals 与多语种标准的海外主阵地',
-      '按四类海外医疗决策者的提问做意图建模，并据此规划年度英文技术内容',
+      '新建英文海外官网 (ak-medical-global.com)，搭建满足 Core Web Vitals 与多语种要求的海外网站',
+      '整理医生、采购主任等四类人会搜什么、问什么，并据此规划全年英文技术内容',
       '将中国 3D 打印多孔钛临床突破重塑为符合 FDA/CE 技术规范的双语参数对比指南与白皮书',
       '多平台信源权威铺设（学术索引、LinkedIn、行业展会官方目录）与月度探针监测'
     ],
@@ -115,8 +115,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     relatedLessons: ['lesson-a-1-2', 'lesson-a-7-4', 'lesson-c-1-1', 'lesson-c-10-2'],
     reusableExperience: [
       '先弄清海外买家会问 AI 什么，再写内容',
-      '官网作为唯一信源中心：所有第三方媒体报道和 LinkedIn 均反向锚定官网的定义页',
-      '专业严谨的口径说明：出海医疗企业更看重真实性，数据不掺水才能赢得国际信赖'
+      '媒体报道和 LinkedIn 都链接回官网',
+      '每个数字都写明时间段和来源'
     ],
   },
   {
@@ -141,8 +141,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     relatedLessons: ['lesson-b-1-3', 'lesson-b-3-5', 'lesson-d-1-2'],
     reusableExperience: [
       '把国内工程经验转化为欧美同业工程规范（如 SuDS / ASTM）能核对的技术证据',
-      '一词一页精准映射，避免公司自己的多个页面争同一个词',
-      'AI 客服即时锁定深夜提问的海外工程师，避免在买家初选阶段错过他们的询问'
+      '每个重要搜索词单独做一页，避免公司自己的多个页面争同一个词',
+      '半夜有工程师提问，AI 客服马上回复'
     ],
   },
   {
@@ -232,7 +232,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     reusableExperience: [
       '海外基础设施买家先看可核验的海外案例与标准符合性',
       '把国内的资质、覆盖规模与项目经验写成英文、落到具体证据上',
-      '统一英文品牌名与产品名，减少买家和 AI 对实体的误判'
+      '统一英文品牌名与产品名，减少买家和 AI 认错公司'
     ],
   },
   {
@@ -243,11 +243,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     targetMarket: '泰国清迈的中国大陆、韩国、缅甸、泰国本地及欧美外派家庭',
     buyerRoles: ['中国大陆陪读与低龄留学家庭', '韩国早期留学家庭', '缅甸跨境与泰国本地家庭', '清迈欧美外派与数字游民家庭'],
     startingPointFriction:
-      '学校已有五语种官网、公开的学费与多语言招生团队，但家长在 AI 里问“清迈有哪些国际学校”时，AI 的短名单主要来自少数聚合来源；学校需要把已有的可核实信息组织成搜索引擎和 AI 都能稳定引用的实体资料。',
+      '学校已有五语种官网、公开的学费与多语言招生团队，但家长在 AI 里问“清迈有哪些国际学校”时，AI 推荐的学校名单大多抄自少数几个汇总网站；学校需要把已有的可核实信息组织成搜索引擎和 AI 都能稳定引用的学校基本信息。',
     whatWeDid: [
       '完成五语种官网（英、中、泰、韩、缅）的 SEO/GEO 战略规划 v1.2',
       '按五类目标家庭梳理搜索与 AI 提问、语种投入与关键词分层',
-      '规划实体注入、可核实事实的结构化、第三方引证三层打法与内容结构规范',
+      '规划三件事（写清学校基本信息、把事实整理成表格、让别的网站提到学校）与内容结构规范',
       '建立 22 个基准监测问题与一年四阶段的内容执行计划'
     ],
     results: {
@@ -260,7 +260,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     evidenceLinks: [{ label: '清迈香柏树国际学校官网', url: 'https://www.chiangmaicedar.ac.th' }],
     relatedLessons: ['lesson-c-1-1'],
     reusableExperience: [
-      '家长会直接问 AI“清迈有哪些国际学校”，学校需要进入 AI 检索的聚合来源与实体信息',
+      '家长会直接问 AI“清迈有哪些国际学校”，学校需要进入 AI 会去查的汇总网站，并把学校信息写一致',
       '把学费、学段、语言、地址等可核实事实组织成结构化页面，方便 AI 引用',
       '五语种站点要分别匹配各语种家庭的搜索用词，而不是只翻译英文页面'
     ],
@@ -270,13 +270,13 @@ export const CASE_STUDIES: CaseStudy[] = [
 export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
   {
     id: 'solution-medical',
-    name: '医疗器械与高端耗材出海方案',
+    name: '医疗器械出海 GEO：让海外医院与经销商找到你',
     iconName: 'Activity',
     description: '面向海外医院、采购委员会与药监合规的获客方案。',
     seo: {
       title: '医疗器械出海获客方案：让海外医院与经销商找到你',
       description:
-        '面向海外医院、采购委员会与药监合规的获客方案：写清专科医生、采购主任与区域代理商各关心什么、常问什么，并给出配套内容形式。云端智荐',
+        '面向海外医院、采购委员会与药监合规的获客方案：写清专科医生、采购主任与区域代理商各关心什么、常问什么，并给出适合发布在官网上的内容形式。',
     },
     overseasDecisionMakers: [
       { role: '专科主治医生', focusPoints: ['临床实证数据', '生物相容性', '手术器械手感与操作便捷性'] },
@@ -298,13 +298,13 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
   },
   {
     id: 'solution-environmental',
-    name: '环保科技与市政工程出海方案',
+    name: '环保市政出海 GEO：让总包与水务机构找到你',
     iconName: 'ShieldCheck',
     description: '帮助国际总承包商、海外市政规划院与水务机构在选型时找到你、信任你。',
     seo: {
       title: '环保科技出海获客方案：让海外水务与 EPC 找到你',
       description:
-        '帮助市政水务、国际 EPC 与环保机构在选型时找到你：写清水务总工、EPC 采购与 ESG 专员关注的规范、检测与交付问题，并配套内容。云端智荐',
+        '帮助市政水务、国际 EPC 与环保机构在选型时找到你：写清水务总工、EPC 采购与 ESG 专员关注的规范、检测与交付问题，并配套内容。',
     },
     overseasDecisionMakers: [
       { role: '市政工程水务总工', focusPoints: ['暴雨重现期计算依据', '材质抗压等级', 'ASTM 检验报告'] },
@@ -349,7 +349,7 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
 
 ## 我们怎么做
 
-1. 梳理买家问题簇，确定先占哪些问题；
+1. 梳理买家问题清单，确定先占哪些问题；
 2. 把官网资料改写成 AI 能直接引用的段落与表格；
 3. 在行业目录、协会、展会名录与认证机构数据库建立第三方来源；
 4. 每月用固定问题复测，记录提及与引用变化。
@@ -389,7 +389,7 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     recommendedContentFormat: [
       '工厂能力页：设备清单、关键工序与产能用 HTML 表格呈现',
       '认证登记表：标准、编号、发证机构与有效期',
-      '工艺能力与公差表，附检测方法与口径',
+      '工艺能力与公差表，附检测方法',
       '经客户同意的项目案例页（行业、应用与地区）'
     ],
     complianceNotes: [
@@ -404,7 +404,7 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     name: '光伏出海 GEO：让 AI 引用你的组件与逆变器',
     iconName: 'Sun',
     description:
-      '面向光伏组件、逆变器与储能配套企业的 GEO 行业方案：按目标市场整理认证、并网文件、参数与质保口径，让 AI 在买家提问时能查到并引用你的资料。',
+      '面向光伏组件、逆变器与储能配套企业的 GEO 行业方案：按目标市场整理认证、并网文件、参数与质保说明，让 AI 在买家提问时能查到并引用你的资料。',
     seo: {
       title: '光伏出海 GEO：让 AI 引用你的光伏产品',
       description:
@@ -424,7 +424,7 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
 
 ## 我们怎么做
 
-1. 按目标市场梳理认证与并网要求，确定问题簇；
+1. 按目标市场梳理认证与并网要求，确定问题清单；
 2. 把认证、参数与质保写成可引用的表格与段落；
 3. 在认证机构数据库、行业媒体与协会目录建立第三方来源；
 4. 每月用固定问题复测，记录各市场 AI 回答里的提及与引用。
@@ -434,17 +434,17 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
 - 只放证书图片，没有编号与有效期；
 - 不同市场认证混在一页，AI 无法判断适用性；
 - 写「最高效率」这类无法核对的表述；
-- 没有说明质保与衰减的计算口径。
+- 没有说明质保与衰减的计算方法。
 
 可先申请[AI 可见性测评](/audit)看现状；更多细节见[光伏组件与逆变器企业怎么做 GEO](/insights/geo-solar-pv)。`,
     faqs: [
       {
         q: '光伏企业做 GEO，最先补什么？',
-        a: '先把按国家拆分的认证信息补成可核对的表格（标准号、证书编号、发证机构、覆盖型号与有效期），再补并网文件与质保口径。这些是 AI 回答「这个品牌能不能用在这个市场」时最常引用的内容。'
+        a: '先把按国家拆分的认证信息补成可核对的表格（标准号、证书编号、发证机构、覆盖型号与有效期），再补并网文件与质保说明。这些是 AI 回答「这个品牌能不能用在这个市场」时最常引用的内容。'
       },
       {
         q: '组件效率的数字怎么写才可靠？',
-        a: '写明测试标准与测试机构、量产与实验室口径的区别，以及数据对应的型号。没有出处的「最高效率」不如不写。'
+        a: '写明测试标准与测试机构、量产数据与实验室数据的区别，以及数据对应的型号。没有出处的「最高效率」不如不写。'
       },
       {
         q: 'GEO 能保证被 AI 推荐吗？',
@@ -464,13 +464,13 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     recommendedContentFormat: [
       '按国家组织的认证矩阵表（标准、编号、机构、有效期）',
       'PAN / OND 等并网文件的适用范围与获取方式',
-      '数据表、衰减与质保口径的表格化页面',
+      '数据表、衰减与质保说明的表格化页面',
       '供应链追溯与项目案例说明'
     ],
     complianceNotes: [
       '认证必须标明标准版本、覆盖型号与适用国家',
       '不使用「最高效率」等绝对化表述',
-      '质保与衰减写清测试条件与计算口径',
+      '质保与衰减写清测试条件与计算方法',
       '不承诺排名或保证被 AI 推荐'
     ]
   },
@@ -479,11 +479,11 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     name: '储能出海 GEO：让 AI 推荐你的储能系统与电芯',
     iconName: 'BatteryCharging',
     description:
-      '面向储能系统集成商、电芯与电池厂家的 GEO 行业方案：把安全测试、运输合规、性能与质保口径整理成 AI 能查证、愿意引用的公开内容。',
+      '面向储能系统集成商、电芯与电池厂家的 GEO 行业方案：把安全测试、运输合规、性能与质保说明整理成 AI 能查证、愿意引用的公开内容。',
     seo: {
       title: '储能出海 GEO：让 AI 推荐你的储能产品',
       description:
-        '储能企业 GEO 方案：按市场整理 UN 38.3、IEC 62619、UL 9540A 等测试与欧盟电池法规信息，把循环寿命与质保口径写成可引用内容，建立第三方来源。'
+        '储能企业 GEO 方案：按市场整理 UN 38.3、IEC 62619、UL 9540A 等测试与欧盟电池法规信息，把循环寿命与质保说明写成可引用内容，建立第三方来源。'
     },
     guide: `## 海外买家会问 AI 什么
 
@@ -493,7 +493,7 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
 
 - 安全与运输：UN 38.3、IEC 62619、UL 9540A 等测试报告的编号、版本与覆盖型号；
 - 法规信息：欧盟电池法规要求的电池护照字段与获取方式；
-- 性能数据：循环寿命、衰减与质保条款的计算口径；
+- 性能数据：循环寿命、衰减与质保条款的计算方法；
 - 系统与服务：系统配置、并联能力、当地服务网点；
 - 案例：可公开的项目规模与地区（经客户同意）。
 
@@ -507,7 +507,7 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
 ## 常见误区
 
 - 只写「通过多项国际认证」，不写标准号与编号；
-- 循环寿命没有测试条件与口径；
+- 循环寿命没有测试条件；
 - 电池护照等法规要求停留在宣传语；
 - 不区分电芯、模组与系统层级的认证。
 
@@ -528,7 +528,7 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     ],
     overseasDecisionMakers: [
       { role: '系统集成商与 EPC', focusPoints: ['安全测试与认证覆盖', '系统配置与并联能力', '交付与本地服务'] },
-      { role: '电力公司与项目业主采购', focusPoints: ['可融资性相关文件', '质保条款与循环寿命口径', '项目记录'] },
+      { role: '电力公司与项目业主采购', focusPoints: ['可融资性相关文件', '质保条款与循环寿命说明', '项目记录'] },
       { role: '安全与合规工程师', focusPoints: ['UL 9540A 等测试报告', '运输与安装合规', '电池护照字段'] }
     ],
     typicalProblemClusters: [
@@ -539,7 +539,7 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     recommendedContentFormat: [
       '安全与运输测试报告登记表（标准、编号、版本、覆盖型号）',
       '电池护照字段说明与获取方式',
-      '性能、循环寿命与质保口径表',
+      '性能、循环寿命与质保说明表',
       '系统配置与本地服务页面'
     ],
     complianceNotes: [
@@ -554,7 +554,7 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     name: '机械设备出海 GEO：让 AI 在选型提问时推荐你的设备',
     iconName: 'Cog',
     description:
-      '面向机械设备、机床与工业装备企业的 GEO 行业方案：把精度口径、法规符合性、应用案例与售后能力整理成 AI 能查证、愿意引用的公开内容。',
+      '面向机械设备、机床与工业装备企业的 GEO 行业方案：把精度说明、法规符合性、应用案例与售后能力整理成 AI 能查证、愿意引用的公开内容。',
     seo: {
       title: '机械设备出海 GEO：让 AI 推荐你的设备',
       description:
@@ -933,7 +933,7 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
     complianceNotes: [
       '高电压或高储能产品先核对出口管制与两用物项适用性',
       '认证、测试与商务条款必须可核对，不写未验证的参数',
-      '参数要写测试条件与单位，不能混用口径',
+      '参数要写测试条件与单位，不能混用算法',
       '不写价格，不承诺排名'
     ],
     relatedCaseId: 'case-hongming-shieldtechnic'

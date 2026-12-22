@@ -276,7 +276,7 @@ export const AcademyView: React.FC = () => {
               <div className="max-w-3xl">
                 <p className="text-caption text-label-secondary">
                   {t(
-                    `课程 ${currentCourse.code} · ${currentTitle.short} · 对应卡点：${currentFriction}`,
+                    `课程 ${currentCourse.code} · ${currentTitle.short} · 解决的问题：${currentFriction}`,
                     `Course ${currentCourse.code} · ${currentTitle.short} · Pain point: ${currentFriction}`
                   )}
                 </p>

@@ -37,7 +37,7 @@ export const CasesView: React.FC = () => {
         eyebrow={t('案例', 'Cases')}
         title={t('案例与行业方案', 'Cases and industry plans')}
         intro={t(
-          '每个案例按同样的顺序写：起点、做了什么、结果，以及数据的口径。',
+          '每个案例按同样的顺序写：起点、做了什么、结果，以及数据是怎么算的。',
           'Every case follows the same order: the starting point, what we did, the results, and the basis of the data.'
         )}
         aside={
@@ -56,7 +56,7 @@ export const CasesView: React.FC = () => {
             </ul>
             {/* 只写「出具过出海报告」这一件事（docs/fact-check.md），不写行业、数据与结果 */}
             <p className="mt-5 text-caption text-label-secondary">
-              {t('出具过出海报告，合作细节不公开', 'Export reports delivered; details are not public')}
+              {t('做过海外买家视角的网站诊断，合作细节不公开', 'Website diagnosis from an overseas buyer’s view; details are not public')}
             </p>
             <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-body">
               {ENGAGED_COMPANIES.map((name) => (

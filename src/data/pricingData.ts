@@ -1,7 +1,7 @@
 /**
  * /geo-pricing 「GEO 优化多少钱」落地页的内容：页面、Markdown 版、llms.txt 与 FAQPage 结构化数据共用。
- * 目标词：GEO 优化多少钱 / GEO 优化价格 / GEO 服务收费 / geo 优化多久见效（商业调查类，站内不公开任何金额）。
- * 写作约束：不写价格、不写预算区间、不承诺效果；只解释费用构成、合作方式与验收口径。
+ * 目标词：GEO 优化多少钱 / GEO 优化价格 / GEO 服务收费 / geo 优化多久见效（商业调查类，网站上不写金额）。
+ * 写作约束：不写价格、不写预算区间、不承诺效果；只解释费用构成、合作方式与验收方式。
  * 相关页面：/services/geo、/geo-providers、/insights/geo-90-day-pilot、/insights/how-to-measure-geo-results、/audit。
  */
 import type { Bi } from '../lib/i18n';
@@ -22,7 +22,7 @@ export const PRICING_PAGE: PricingPageContent = {
       en: 'How much does GEO optimization cost?',
     },
     description: {
-      zh: 'GEO 优化多少钱没有统一报价：费用取决于目标市场、产品线与官网现状。本文说明两种合作方式、费用构成、钱该花在哪、不该花在哪，以及怎么验收；站内不公开价格。',
+      zh: 'GEO 优化多少钱没有统一报价：费用取决于目标市场、产品线与官网现状。本文说明两种合作方式、费用构成、钱该花在哪、不该花在哪，以及怎么验收；网站上不标价。',
       en: 'GEO has no fixed quote: cost depends on target markets, product lines and site readiness. Here is how the two payment models work and where budget helps most.',
     },
   },
@@ -35,9 +35,9 @@ export const PRICING_PAGE: PricingPageContent = {
     en: 'There is no single answer to "how much does GEO cost". We do not publish prices, but we can explain what drives the cost, where the budget goes and how acceptance works, so you can judge whether a quote is reasonable.',
   },
   guide: {
-    zh: `## 为什么站内不公开价格
+    zh: `## 为什么网站上不标价
 
-每家企业的目标市场、产品线、官网现状与可公开资料量都不一样。先做诊断、再给范围和报价，比先报一个数字、后面不断追加更清楚。站内不写金额，也不写预算区间；需要时在诊断会后按方案给出。
+每家企业的目标市场、产品线、官网现状与可公开资料量都不一样。先做诊断、再给范围和报价，比先报一个数字、后面不断追加更清楚。网站上不写金额，也不写预算区间；需要时在诊断会后按方案给出。
 
 ## 费用由什么决定
 
@@ -58,7 +58,7 @@ export const PRICING_PAGE: PricingPageContent = {
 
 ## 钱应该花在哪
 
-- 把可核证的资料整理成 AI 能直接引用的页面与表格；
+- 把能查到出处的资料整理成 AI 能直接引用的页面与表格；
 - 修官网的可读性问题（服务端渲染、结构化数据、参数不要只放在图片里）；
 - 建设可公开核对的第三方来源，并登记网址与日期；
 - 固定问题集的基线、月度复测与对比报告。

@@ -42,7 +42,7 @@ const WHY: { title: Bi; body: Bi; link: Bi; href: string }[] = [
   {
     title: { zh: '可以按线索付费', en: 'You can pay per lead' },
     body: {
-      zh: 'GEO 可按服务付费，也可按有效线索付费；线索口径与 KPI 合作前商定。',
+      zh: 'GEO 可按服务付费，也可按有效线索付费；什么算有效线索、用什么 KPI， 合作前商定。',
       en: 'GEO can be paid for as a service or per valid lead. What counts as a lead, and the KPIs, are agreed before we start.',
     },
     link: { zh: '费用与合作方式', en: 'Cost and how we work' },
@@ -66,7 +66,7 @@ const STEPS: { title: Bi; body: Bi }[] = [
     },
   },
   {
-    title: { zh: '站外信源与社媒', en: 'Third-party sources and social' },
+    title: { zh: '第三方资料与社媒', en: 'Third-party sources and social' },
     body: {
       zh: '在行业媒体、目录和海外社媒上建立可查证的第三方信息。',
       en: 'We build checkable third-party information in trade media, directories and overseas social media.',
@@ -141,7 +141,7 @@ export const HomeView: React.FC<{ insights: InsightSummary[] }> = ({ insights })
     <div>
       {/* ===================== 1 首屏：标题横跨，下面左文右图 ===================== */}
       <section className="layout-wide pt-[clamp(3.5rem,2rem+5vw,6.5rem)]">
-        <p className="eyebrow">{t('外贸 B2B 获客服务商', 'B2B lead generation for Chinese exporters')}</p>
+        <p className="eyebrow">{t('帮中国工厂和外贸公司做独立站、谷歌 SEO 和 GEO', 'Websites, Google SEO and GEO for Chinese manufacturers and trading companies')}</p>
         <h1 className="mt-4 text-display">
           {lang === 'zh' ? (
             <>
@@ -161,8 +161,8 @@ export const HomeView: React.FC<{ insights: InsightSummary[] }> = ({ insights })
           <div className="lg:col-span-5">
             <p className="text-intro text-label-secondary">
               {t(
-                '做外贸独立站、谷歌 SEO、GEO 与 AI 客服。先免费测一测：买家问 AI 时，会不会提到你。',
-                'We build export websites and run Google SEO, GEO and AI customer service. Start with a free check: when buyers ask AI, does it mention you?'
+                'GEO 就是让 ChatGPT 等 AI 在回答里推荐你。先免费测一测：买家问 AI 时，会不会提到你。',
+                'GEO means getting ChatGPT and other AI to recommend you. Start with a free check: when buyers ask AI, does it mention you?'
               )}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
@@ -187,7 +187,7 @@ export const HomeView: React.FC<{ insights: InsightSummary[] }> = ({ insights })
             <h2 id="home-clients" className="text-caption font-semibold text-label-secondary">
               {t('服务过的企业', 'Companies we have worked with')}
             </h2>
-            <p className="badge">{tb(COMPANY.endorsement)}</p>
+            <p className="badge">{t('我们是', 'We are a ')}{tb(COMPANY.endorsement)}</p>
           </div>
           {/* 名称一行排开（lg 两端对齐），窄屏自然换行 */}
           <ul className="mt-4 flex flex-wrap items-baseline gap-x-8 gap-y-2 lg:justify-between">
@@ -214,7 +214,7 @@ export const HomeView: React.FC<{ insights: InsightSummary[] }> = ({ insights })
               {t(`${SERVICE_COUNT_CN}项服务`, `${SERVICE_COUNT_EN} services`)}
             </h2>
             <p className="mt-5 text-intro text-label-secondary">
-              {t('外贸独立站与谷歌 SEO 一起规划、一起交付', 'Export websites and Google SEO are planned and delivered together')}
+              {t('其中独立站和谷歌 SEO 打包一起做', 'The website and Google SEO come as one package')}
             </p>
             <Link href={path('/services')} className="link mt-6 text-body">
               {t('全部服务', 'All services')}

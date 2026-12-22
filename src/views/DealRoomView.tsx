@@ -24,14 +24,14 @@ const INITIAL_ACTIONS: { id: number; title: Bi; owner: Bi; due: Bi; completed: b
   },
   {
     id: 2,
-    title: { zh: '完成 4 类海外决策者意图建模与 30 组问题簇审定', en: 'Complete intent modelling for four types of overseas decision-makers and approve 30 question clusters' },
+    title: { zh: '确认 4 类买家和他们会问的 30 组问题', en: 'Complete intent modelling for four types of overseas decision-makers and approve 30 question clusters' },
     owner: { zh: '双方联合架构组', en: 'Joint architecture team' },
     due: { zh: '第 2 周', en: 'Week 2' },
     completed: false,
   },
   {
     id: 3,
-    title: { zh: '独立站三读者架构与英文内容白皮书初稿评审', en: 'Review the three-reader website architecture and the first draft of the English white paper' },
+    title: { zh: '网站页面结构与英文内容初稿评审', en: 'Review the three-reader website architecture and the first draft of the English white paper' },
     owner: { zh: '云端智荐交付团队', en: 'ChinGEO delivery team' },
     due: { zh: '第 4 周', en: 'Week 4' },
     completed: false,
@@ -97,7 +97,7 @@ export const DealRoomView: React.FC<{ onGoToBooking: () => void }> = ({ onGoToBo
       {
         q: { zh: newQuestion, en: newQuestion },
         a: {
-          zh: '售前架构师已接收问题，系统正在基于企业知识库自动起草回复...',
+          zh: '示例：问题已记录',
           en: 'The pre-sales architect has received the question. The system is drafting a reply from the company knowledge base...',
         },
         author: { zh: user?.name || '客户方决策者', en: user?.name || 'Client decision-maker' },
@@ -178,11 +178,11 @@ export const DealRoomView: React.FC<{ onGoToBooking: () => void }> = ({ onGoToBo
                     'Based on the AI visibility audit and our earlier conversations, the two main bottlenecks are:'
                   )}
                   <span className="font-semibold text-label">
-                    {t('“海外买家问 AI 时看不到贵司（不被信）”', '“Overseas buyers ask AI and cannot see you (not trusted)”')}
+                    {t('“海外买家问 AI 时看不到贵司（不敢信）”', '“Overseas buyers ask AI and cannot see you (not trusted)”')}
                   </span>
                   {t('和', ' and ')}
                   <span className="font-semibold text-label">
-                    {t('“欧美工作时间的询盘无人及时回复（接不住）”', '“Enquiries during European and US working hours go unanswered (can’t keep up)”')}
+                    {t('“欧美工作时间的询盘无人及时回复（没人回）”', '“Enquiries during European and US working hours go unanswered (can’t keep up)”')}
                   </span>
                   {t('。', '.')}
                 </p>
@@ -210,7 +210,7 @@ export const DealRoomView: React.FC<{ onGoToBooking: () => void }> = ({ onGoToBo
 
             <section className="tile lg:col-span-4" aria-labelledby="team-title">
               <h2 id="team-title" className="text-title-3">
-                {t('售前对接', 'Pre-sales contacts')}
+                {t('对接人', 'Your contacts')}
               </h2>
               <ul className="mt-6 space-y-5">
                 {SALES_TEAM.map((member) => (

@@ -90,7 +90,7 @@ export const AuditView: React.FC<{ method?: PageData['auditMethod'] }> = ({ meth
           </ol>
           {method && (
             <Link href={path(`/insights/${method.slug}`)} className="link mt-6 text-body">
-              {t('完整的测评方法、评分口径与局限', 'The full method, scoring and limits')}
+              {t('完整的测评方法、评分方法与局限', 'The full method, scoring and limits')}
               <ChevronRight />
             </Link>
           )}
