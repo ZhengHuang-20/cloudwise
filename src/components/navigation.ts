@@ -67,8 +67,8 @@ const ITEM = {
   website: {
     id: 'services',
     href: '/services/website',
-    label: { zh: '外贸独立站', en: 'B2B website' },
-    fullLabel: { zh: '外贸独立站', en: 'B2B website' },
+    label: { zh: '外贸独立站', en: 'Export website' },
+    fullLabel: { zh: '外贸独立站', en: 'Export website' },
     desc: { zh: '采购、技术、合规三种买家都看得懂的 B2B 官网', en: 'A B2B website procurement, engineering and compliance readers can all use' },
     service: 'site',
   },

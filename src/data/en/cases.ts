@@ -235,7 +235,7 @@ export const CASE_STUDIES_EN: Record<string, CaseStudyEn> = {
 
 export const SOLUTIONS_EN: Record<string, SolutionEn> = {
   'solution-medical': {
-    name: 'GEO for medical devices: get found by hospitals',
+    name: 'Medical devices and premium consumables export plan',
     description: 'A plan to win enquiries from overseas hospitals, procurement committees and drug regulators.',
     seo: {
       title: 'Medical devices export plan for Chinese manufacturers',
@@ -267,7 +267,7 @@ export const SOLUTIONS_EN: Record<string, SolutionEn> = {
     ],
   },
   'solution-environmental': {
-    name: 'GEO for environmental tech: get found by EPCs',
+    name: 'Environmental technology and municipal engineering export plan',
     description:
       'Helps international contractors, overseas municipal planning institutes and water agencies find you, and trust you, when they select suppliers.',
     seo: {

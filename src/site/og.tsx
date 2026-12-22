@@ -65,7 +65,7 @@ const HOME_HEADLINE = [
 
 const SERVICE_LINE = {
   zh: ['外贸独立站', '谷歌 SEO', 'GEO', 'AI 客服'].join(' · '),
-  en: ['B2B websites', 'Google SEO', 'GEO', 'AI customer service'].join(' · '),
+  en: ['Export websites', 'Google SEO', 'GEO', 'AI customer service'].join(' · '),
 };
 
 // 路径写成字面量：构建工具按它追踪要带上的文件，变量拼接的路径会让它追踪整个项目

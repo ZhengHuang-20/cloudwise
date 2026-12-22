@@ -270,7 +270,7 @@ export const CASE_STUDIES: CaseStudy[] = [
 export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
   {
     id: 'solution-medical',
-    name: '医疗器械出海 GEO：让海外医院与经销商找到你',
+    name: '医疗器械与高端耗材出海获客方案',
     iconName: 'Activity',
     description: '面向海外医院、采购委员会与药监合规的获客方案。',
     seo: {
@@ -298,7 +298,7 @@ export const INDUSTRY_SOLUTIONS: IndustrySolution[] = [
   },
   {
     id: 'solution-environmental',
-    name: '环保市政出海 GEO：让总包与水务机构找到你',
+    name: '环保科技与市政工程出海获客方案',
     iconName: 'ShieldCheck',
     description: '帮助国际总承包商、海外市政规划院与水务机构在选型时找到你、信任你。',
     seo: {

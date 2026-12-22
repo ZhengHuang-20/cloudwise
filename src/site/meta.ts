@@ -145,9 +145,10 @@ function baseMeta(route: Route, lang: Lang): Omit<PageMeta, 'metaDescription'> {
     case 'home':
       return {
         absoluteTitle: true,
-        // 标题与描述跟随 TAGLINE（你的 GEO 定制化服务专家），品牌中英文名并列以消除实体混淆；
+        // 标题与描述跟随 TAGLINE（你的 GEO 定制化服务专家）；标题另带业务词（外贸独立站、谷歌 SEO），
+        // 英文注明 GEO 指 AI Search，避免被理解成地理信息（2026-12-22 用户确认）。
         // 宽度按 title.ts 的中文 30 / 英文 60 约束校验。不写「首推」「#1」这类承诺结果或绝对化的说法。
-        title: t(`${BRAND.zh} ChinGEO｜你的 GEO 定制化服务专家`, `${BRAND.en} | Your Custom GEO Specialist`),
+        title: t(`${BRAND.zh}｜GEO 定制化服务专家：外贸独立站与谷歌 SEO`, `${BRAND.en} | Custom GEO (AI Search), Websites & Google SEO`),
         shortTitles: [t(`${BRAND.zh}｜你的 GEO 定制化服务专家`, `${BRAND.en}: custom GEO specialist`)],
         description: t(
           `帮中国工厂和外贸公司做 GEO、独立站、谷歌 SEO 与 AI 客服，让海外买家在 Google 和 ChatGPT 等 AI 里找到你。可免费申请 AI 可见性测评。`,
