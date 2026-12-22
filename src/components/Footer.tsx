@@ -2,7 +2,8 @@ import React from 'react';
 import Link from 'next/link';
 import { FOOTER_COLUMNS } from './navigation';
 import { useLang } from '../context/LanguageContext';
-import { COMPANY, ICP_RECORD, TAGLINE } from '../lib/site';
+import { COMPANY, ICP_RECORD, OFFICIAL_ACCOUNTS, TAGLINE } from '../lib/site';
+import { SocialIcon } from './ui/SocialIcon';
 
 /** 页脚：品牌与定位 + 4 列（服务 | 资源 | 公司 | 联系我们），底部一行是版权、地址与 ICP 备案号（配置后才显示） */
 export const Footer: React.FC = () => {
@@ -34,7 +35,7 @@ export const Footer: React.FC = () => {
             </nav>
           ))}
 
-          <section aria-labelledby="footer-contact">
+          <section aria-labelledby="footer-contact" className="col-span-2 md:col-span-1">
             <h2 id="footer-contact" className="text-caption font-semibold text-label">
               {t('联系我们', 'Contact us')}
             </h2>
@@ -44,6 +45,26 @@ export const Footer: React.FC = () => {
                 <a href={`mailto:${COMPANY.email}`} className="link">
                   {COMPANY.email}
                 </a>
+              </li>
+              <li className="text-caption">
+                <p className="text-label-secondary">{t('官方账号', 'Official accounts')}</p>
+                {/* 负左边距让第一个图标的图形与上面的文字对齐，点击区域不小于 36px */}
+                <ul className="-ml-2 mt-1 flex flex-wrap">
+                  {OFFICIAL_ACCOUNTS.map((a) => (
+                    <li key={a.url}>
+                      <a
+                        href={a.url}
+                        target="_blank"
+                        rel="noopener noreferrer me"
+                        aria-label={tb(a.label)}
+                        title={tb(a.label)}
+                        className="flex h-9 min-w-9 items-center justify-center rounded-control text-label-secondary transition-colors hover:text-label"
+                      >
+                        <SocialIcon platform={a.platform} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </li>
             </ul>
           </section>
