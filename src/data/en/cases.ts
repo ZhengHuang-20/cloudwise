@@ -235,13 +235,64 @@ export const CASE_STUDIES_EN: Record<string, CaseStudyEn> = {
 
 export const SOLUTIONS_EN: Record<string, SolutionEn> = {
   'solution-medical': {
-    name: 'Medical devices and premium consumables export plan',
-    description: 'A plan to win enquiries from overseas hospitals, procurement committees and drug regulators.',
+    name: 'GEO for medical device exporters: get found by hospitals and distributors',
+    description:
+      'An industry plan for medical device and premium consumables makers: turn registrations, intended purpose, clinical and test data into public material AI can verify and cite, so hospitals, physicians and distributors can find you when they ask AI.',
     seo: {
-      title: 'Medical devices export plan for Chinese manufacturers',
+      title: 'GEO for medical device manufacturers and exporters',
       description:
-        'A plan for overseas hospitals and procurement committees: what specialist physicians, procurement chairs and distributors ask, and how to answer it.',
+        'A GEO plan for medical device makers: publish CE MDR and FDA 510(k) details, intended purpose and clinical data buyers can check, and avoid three risky claims.',
     },
+    guide: `## What overseas buyers ask AI
+
+Hospital procurement teams, specialist physicians and regional distributors ask AI: "Which manufacturers in Asia make porous titanium implants?", "Does this device have an FDA 510(k)?", "Which notified body issued the CE certificate?", "What training and after-sales support do distributors get?" AI builds its shortlist from public material and explains the basis. A manufacturer it cannot check is rarely mentioned.
+
+## What to publish as verifiable evidence
+
+- EU registration: the CE certificate number, notified body, models covered and validity, with a link where buyers can look it up. Four modules of [EUDAMED, the European database on medical devices](https://health.ec.europa.eu/medical-devices-eudamed/overview_en), have been mandatory since 28 May 2026: actor registration, UDI and device registration, notified bodies and certificates, and market surveillance;
+- US clearance: the 510(k) number and the product it covers, which buyers can check in the [FDA 510(k) database](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm);
+- Intended purpose: the same wording on the website, in the instructions for use and on the certificate;
+- Clinical and test data: journal, year and sample for each paper; standard and laboratory for each test report;
+- Distributor support: training, after-sales and stock arrangements, on a page distributors can forward.
+
+## Three claims that cause trouble
+
+- Calling a 510(k) "FDA approved". US rules state that [a finding of substantial equivalence does not denote official approval](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-807/subpart-E/section-807.97);
+- Using an establishment registration number as a product credential. [Registering an establishment with the FDA does not denote approval of the company or its products](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-807/subpart-B/section-807.39);
+- Overstating efficacy or indications. [Article 7 of the EU MDR](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02017R0745-20250110) prohibits misleading claims in labelling, instructions for use and advertising.
+
+AI may repeat these claims in its answers, and a buyer who finds one that does not check out may doubt the rest of your material.
+
+## How we work
+
+1. Map the questions physicians, procurement teams and distributors ask in each target market;
+2. Turn registrations, intended purpose and test data into citable tables and passages, reviewed by your regulatory team;
+3. Build third-party sources in academic indexes, trade-fair listings and registration databases;
+4. Re-test the same question set monthly and record changes in mentions and citations.
+
+## Case: Aikang Medical
+
+Aikang Medical is a Hong Kong-listed orthopaedic implant maker (1789.HK). The English content on its domestic site was a machine translation of a Chinese brochure, so we built a new English overseas site, ak-medical-global.com. From 15 August to 13 November 2026 it had 272 clicks and 8,315 impressions on Google Search (source: Search Console, web search). The queries with the most clicks were brand terms, so the data shows that people searching for the brand reach the English site. It does not measure AI recommendations. See the [Aikang Medical case](/cases/ak-medical).
+
+Apply for a [free AI visibility audit](/audit) to see how AI answers questions about your products today; the scope is in [GEO services](/services/geo).`,
+    faqs: [
+      {
+        q: 'Do we need CE or FDA registration before starting GEO?',
+        a: 'The registration your target market requires comes before sales, and it is the first thing buyers check. While it is in progress, you can publish product parameters, test reports and published papers, and state the registration status as it is. Do not describe it as granted.',
+      },
+      {
+        q: 'Can we describe a 510(k) as "FDA approved"?',
+        a: 'No. A 510(k) is a finding of substantial equivalence, and 21 CFR 807.97 states that it does not denote official approval. Write "510(k) cleared" with the number and the product it covers, so buyers can check it in the FDA database.',
+      },
+      {
+        q: 'Can we do GEO without overseas clinical data?',
+        a: 'Yes. Start with registrations, test reports, material and process information, and papers published in China, and state where the data comes from and what it covers. Do not write data you do not have, or present domestic data as overseas data.',
+      },
+      {
+        q: 'Who reviews content about efficacy?',
+        a: 'Your regulatory and medical staff review it before publication. We make the material clear and readable for buyers and AI; we do not make regulatory judgements for you.',
+      },
+    ],
     overseasDecisionMakers: [
       {
         role: 'Specialist attending physicians',
@@ -257,13 +308,15 @@ export const SOLUTIONS_EN: Record<string, SolutionEn> = {
       },
     ],
     recommendedContentFormat: [
-      'Abstracts of peer-reviewed retrospective clinical studies',
-      'Product technical white papers with downloadable national registration certificates',
-      'Tables of surgery volumes across countries and five-year survival follow-up data',
+      'A registration table: certificate number, notified body, models covered and validity',
+      'Abstracts of peer-reviewed clinical papers with journal, year and sample',
+      'Product technical documents with downloadable registration certificates',
+      'Tables of surgery volumes and follow-up data that can be traced to a source',
     ],
     complianceNotes: [
-      'Strictly follow local advertising law, and do not exaggerate efficacy',
-      'Publish CE MDR and FDA registration numbers for verification',
+      'Strictly follow local advertising law, and do not exaggerate efficacy or indications',
+      'Publish CE MDR and FDA numbers for verification, and never describe a 510(k) or an establishment registration as "FDA approved"',
+      'Follow the official regulatory text, and have your regulatory staff review content before publication',
     ],
   },
   'solution-environmental': {

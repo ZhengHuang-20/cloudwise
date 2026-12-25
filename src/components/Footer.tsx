@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { FOOTER_COLUMNS } from './navigation';
 import { useLang } from '../context/LanguageContext';
-import { COMPANY, ICP_RECORD, OFFICIAL_ACCOUNTS, TAGLINE } from '../lib/site';
+import { COMPANY, ICP_RECORD, OFFICIAL_ACCOUNTS, SISTER_SITE, SITE_MODE, TAGLINE } from '../lib/site';
 import { SocialIcon } from './ui/SocialIcon';
 
 /** 页脚：品牌与定位 + 4 列（服务 | 资源 | 公司 | 联系我们），底部一行是版权、地址与 ICP 备案号（配置后才显示） */
@@ -71,6 +71,13 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="mt-12 space-y-1 border-t border-separator pt-6 text-caption text-label-secondary">
+          {/* 两个官网互相显示对方的域名：chingeo.com 显示中文站，yunduanzhijian.com 显示国际站 */}
+          <p>
+            {SITE_MODE === 'zh-only' ? t('国际站（中英文）：', 'International site: ') : t('中国大陆网站：', 'Mainland China site (Chinese): ')}
+            <a href={SISTER_SITE} className="link">
+              {SISTER_SITE.replace(/^https:\/\//, '')}
+            </a>
+          </p>
           <p>{t(`Copyright © 2024 ${COMPANY.legalName.zh}。保留所有权利。`, `Copyright © 2024 ChinGEO (${COMPANY.legalName.zh}). All rights reserved.`)}</p>
           <p>
             {tb(COMPANY.address.full)}

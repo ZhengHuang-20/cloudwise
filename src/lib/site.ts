@@ -24,6 +24,12 @@ export const SITE_LANG: 'zh' | 'en' = (() => {
 export type SiteMode = 'bilingual' | 'zh-only';
 export const SITE_MODE: SiteMode = SITE_LANG === 'en' ? 'bilingual' : 'zh-only';
 
+/**
+ * 另一个官网：chingeo.com 上是中文站 yunduanzhijian.com，反之亦然。两站是同一家公司，页脚与关于页互相显示域名并链接，
+ * Organization 的 sameAs 也写上对方（中文站已于 2026-12 上线）。这只表明两站的关系，与中文规范地址（ZH_CANONICAL）无关。
+ */
+export const SISTER_SITE: string = SITE_MODE === 'zh-only' ? LANG_ORIGIN.en : LANG_ORIGIN.zh;
+
 /** 双语站里中文页面的路径前缀（英文在根路径，没有前缀） */
 export const ZH_PREFIX = '/zh';
 
@@ -181,7 +187,7 @@ export const PAGE_UPDATED = {
   /** 案例列表与案例详情页 */
   cases: '2026-12-22',
   /** 行业方案列表与行业方案页（2026-12-07 从 cases 拆出，日期沿用方案正文最后一次修改） */
-  solutions: '2026-12-22',
+  solutions: '2026-12-25',
   /** GEO 服务商选型页（/geo-providers） */
   providers: '2026-12-22',
   /** AI 平台优化专项页（/ai-platforms） */

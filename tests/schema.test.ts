@@ -86,10 +86,10 @@ describe('全站结构化数据', () => {
   });
 });
 
-describe('两个官网的关联（默认：中文站还没上线）', () => {
-  it('ZH_CANONICAL=self 时 sameAs 不写 yunduanzhijian.com', () => {
+describe('两个官网的关联（chingeo.com）', () => {
+  it('ZH_CANONICAL=self 时 sameAs 也写上 yunduanzhijian.com', () => {
     const org = node({ kind: 'home' }, 'en', 'Organization')!;
     assert.equal(org['@id'], 'https://chingeo.com/#organization');
-    assert.ok(!(org.sameAs as string[]).some((url) => url.includes('yunduanzhijian.com')));
+    assert.ok((org.sameAs as string[]).includes('https://yunduanzhijian.com'));
   });
 });
