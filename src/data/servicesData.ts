@@ -80,11 +80,11 @@ export const SERVICES: Service[] = [
     key: 'geo',
     slug: 'geo',
     code: 'C',
-    title: { zh: '出海 GEO 服务：让 AI 引用你的资料', en: 'Export GEO services: get AI to cite your material' },
+    title: { zh: '出海 GEO 服务：让 AI 引用你的资料', en: 'GEO services for Chinese manufacturers and exporters' },
     friction: { zh: '不敢信', en: "Don't trust you" },
     oneLiner: {
-      zh: '把企业的专利、认证与工程案例整理成 AI 能查证、愿意引用的公开资料。',
-      en: 'We organise your patents, certifications and engineering cases into public material that AI can verify and is willing to cite.',
+      zh: '帮出海制造企业和外贸公司，把专利、认证与工程案例整理成 AI 能查证、愿意引用的公开资料，让海外买家问 ChatGPT、Gemini 或 Perplexity 时，更有机会找到你。',
+      en: 'We help Chinese manufacturers and exporters turn patents, certifications and engineering cases into public material that AI can verify and cite, so overseas buyers are more likely to find you when they ask ChatGPT, Gemini or Perplexity.',
     },
     desc: {
       zh: '海外买家向 ChatGPT、Perplexity 或 Google AI 概览询问推荐供应商时，AI 会引用它能查到的公开资料。我们通过第三方学术索引、认证与评测机构、真实工程案例整理能查到出处的资料，并运营海外社媒账号，提高被引用的机会。我们无法保证 AI 一定推荐你，所以每月用同一组问题复测并汇报。',
@@ -99,7 +99,7 @@ export const SERVICES: Service[] = [
     ],
     courseId: 'C',
     seo: {
-      title: { zh: 'GEO 优化服务：出海生成式引擎优化，让 AI 推荐你的品牌', en: 'GEO services: Generative Engine Optimization for Chinese exporters' },
+      title: { zh: '出海 GEO 服务商：面向制造企业的外贸 GEO 优化服务', en: 'GEO agency for Chinese manufacturers and exporters' },
       description: { zh: '面向中国制造企业与外贸公司的 GEO 服务：把专利、认证与工程案例整理成 AI 能查证、愿意引用的公开资料，提高海外买家问 AI 时你被推荐的机会，并每月复测。', en: 'GEO for Chinese exporters: we turn patents, certifications and cases into material AI can verify and cite, so buyers find you when they ask ChatGPT or Gemini.' },
     },
     faqs: [
