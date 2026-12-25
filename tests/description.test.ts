@@ -15,18 +15,18 @@ describe('fitDescription', () => {
   });
 
   it('句末能断开时取整句，不加省略号', () => {
-    const first = 'GEO 是把企业资料整理成 AI 能查证、愿意引用的公开来源，提高 ChatGPT、Perplexity、Gemini 等在回答海外采购问题时提到你的机会。';
-    const out = fitDescription(`${first}第二句用来把总长度推过上限，这样才会触发截断逻辑，看看是否在句末断开。`, 'zh');
+    const first = 'GEO 是把企业资料整理成 AI 能查证、愿意引用的公开来源，提高 ChatGPT、Perplexity、Gemini 等在回答海外采购问题时提到你的机会。它和 SEO 的区别是：SEO 看网页排第几，GEO 看买家问 AI 时回答里有没有你。';
+    const out = fitDescription(`${first}第二句用来把总长度推过上限，这样才会触发截断逻辑，看看是否在句末断开。第三句继续加长。`, 'zh');
     assert.equal(out, first);
     within(out, 'zh');
   });
 
   it('中文句末断不开时在分句处断开并加省略号', () => {
     const text =
-      'E-E-A-T 是 Google 质量评估指南里评价内容可信度的框架：真实经验 (Experience)、专业水准 (Expertise)、行业权威度 (Authoritativeness) 与最核心的可信赖度 (Trustworthiness)。';
+      'E-E-A-T 是 Google 质量评估指南里评价内容可信度的框架：真实经验 (Experience)、专业水准 (Expertise)、行业权威度 (Authoritativeness) 与最核心的可信赖度 (Trustworthiness)，评估员据此判断一个页面是否值得信任、是否应该排在前面，而不是只看关键词出现了几次。';
     const out = fitDescription(text, 'zh');
     assert.ok(out.endsWith('…'));
-    assert.match(out, /\(Expertise\)…$/, '应落在顿号前，而不是把单词截一半');
+    assert.match(out, /\)…$/, '应落在顿号前，而不是把单词截一半');
     within(out, 'zh');
   });
 
@@ -42,8 +42,8 @@ describe('fitDescription', () => {
 
   it('英文优先在引出新分句的逗号处断开', () => {
     const head =
-      'GEO turns a company’s material into public sources that AI assistants can verify and are willing to cite when they answer questions about suppliers';
-    const out = fitDescription(`${head}, so that ChatGPT, Perplexity and Gemini mention you more often`, 'en');
+      'GEO turns a company’s material into public sources that AI assistants can verify and are willing to cite when they answer questions about suppliers in a given country and product category';
+    const out = fitDescription(`${head}, so that ChatGPT, Perplexity and Gemini mention you more often when buyers ask them which factories to shortlist for a new project`, 'en');
     assert.equal(out, `${head}…`);
     within(out, 'en');
   });
@@ -55,7 +55,7 @@ describe('fitDescription', () => {
   });
 
   it('中文硬截断时不把夹着的英文单词截一半', () => {
-    const text = '这是一段没有任何标点符号的很长的中文描述用来测试硬截断的情况会不会把后面夹着的英文单词截成一半所以这里继续写到超过上限为止最后放一个很长的单词Authoritativeness结束';
+    const text = '这是一段没有任何标点符号的很长的中文描述用来测试硬截断的情况会不会把后面夹着的英文单词截成一半所以这里继续写到超过上限为止并且要写得足够长才行再多写几十个字让它真正超过一百四十个字的上限并且还要继续写下去直到再多出一大截为止然后在接近上限的位置放一个很长的单词Authoritativeness结束';
     const out = fitDescription(text, 'zh');
     assert.ok(out.endsWith('…'));
     assert.doesNotMatch(out, /[A-Za-z]…$/);

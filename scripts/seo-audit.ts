@@ -36,6 +36,7 @@ import type { Lang } from '../src/lib/i18n';
 import { BRAND, INDEXNOW_KEY, SITE_MODE, SITE_URL, absoluteUrl, listsLang, pageUrl } from '../src/lib/site';
 import { llmsFullTxt, llmsTxt } from '../src/site/llms';
 import { hasMarkdown, markdownPath, pageMarkdown } from '../src/site/markdown';
+import { DESCRIPTION_LIMIT } from '../src/site/description';
 import { routeMeta } from '../src/site/meta';
 import { TITLE_LIMIT, resolveTitleText, titleWidth } from '../src/site/title';
 import { pageSchema } from '../src/site/schema';
@@ -265,11 +266,11 @@ function checkMeta() {
       byTitle.set(`${page.lang}|${text}`, [...(byTitle.get(`${page.lang}|${text}`) ?? []), label]);
     }
 
-    // 描述长度按搜索结果摘要的口径硬性约束：中文 65～85 字、英文 140～160 字符。
-    // 这是 Bing Site Scan 的过短判定与常见截断位置之间的区间，由 routeMeta 的 fitDescription 保证。
+    // 描述长度按搜索结果摘要的口径硬性约束：中文 110～140 字、英文 165～190 字符（DESCRIPTION_LIMIT）。
+    // 2026-12-22 的 Bing 扫描把 65～85 字、140～160 字符的描述也判为过短，下限因此抬高；区间由 routeMeta 的 fitDescription 保证。
     if (meta.metaDescription) {
       const length = [...meta.metaDescription].length;
-      const [min, max] = page.lang === 'en' ? [140, 160] : [65, 85];
+      const { min, max } = DESCRIPTION_LIMIT[page.lang];
       if (length < min) error('meta/description-short', `${label} 描述 ${length} 字，低于 ${min}`);
       if (length > max) error('meta/description-long', `${label} 描述 ${length} 字，超过 ${max}`);
       byDescription.set(`${page.lang}|${meta.metaDescription}`, [
@@ -679,13 +680,13 @@ async function checkLive(base: string) {
       break;
     }
 
-    // 渲染出来的 meta description 也要落到 65～85 字 / 140～160 字符，防止 page.tsx 与 routeMeta 再次走散。
+    // 渲染出来的 meta description 也要落到 DESCRIPTION_LIMIT 的区间，防止 page.tsx 与 routeMeta 再次走散。
     // noindex 页面（登录、后台、方案空间）不进搜索结果，不参与长度约束。
     const description = /<meta[^>]+name="description"[^>]+content="([^"]*)"/.exec(res.text)?.[1] ?? '';
     if (!description) error('live/description-missing', `${label} 没有 meta description`);
     else if (isIndexable(page.route)) {
       const length = [...description].length;
-      const [min, max] = page.lang === 'en' ? [140, 160] : [65, 85];
+      const { min, max } = DESCRIPTION_LIMIT[page.lang];
       if (length < min) error('live/description-short', `${label} 的 meta description ${length} 字，低于 ${min}`);
       if (length > max) error('live/description-long', `${label} 的 meta description ${length} 字，超过 ${max}`);
     }
