@@ -8,7 +8,7 @@ import { FOUNDER } from '../data/founder';
 import { SERVICES } from '../data/servicesData';
 import { caseList } from '../data/caseStudiesData';
 import { SERVICE_COUNT_CN, SERVICE_COUNT_EN } from '../lib/features';
-import { BRAND, COMPANY, DISAMBIGUATION, OFFICIAL_ACCOUNTS, SITE_URL, XIAOHONGSHU } from '../lib/site';
+import { BRAND, COMPANY, DISAMBIGUATION, OFFICIAL_ACCOUNTS, SISTER_SITE, SITE_URL, XIAOHONGSHU } from '../lib/site';
 import { SocialIcon } from '../components/ui/SocialIcon';
 import { caseSlug } from '../site/links';
 import { splitName } from './CasesView';
@@ -45,7 +45,13 @@ export const AboutView: React.FC = () => {
             </div>
             <div>
               <dt className="text-caption text-label-secondary">{t('官网', 'Website')}</dt>
-              <dd className="mt-1 text-body">{SITE_URL.replace(/^https:\/\//, '')}</dd>
+              <dd className="mt-1 text-body">
+                {SITE_URL.replace(/^https:\/\//, '')}
+                {' · '}
+                <a href={SISTER_SITE} className="link">
+                  {SISTER_SITE.replace(/^https:\/\//, '')}
+                </a>
+              </dd>
             </div>
             <div className="sm:col-span-2">
               <dt className="text-caption text-label-secondary">{t('公司全称', 'Registered name')}</dt>

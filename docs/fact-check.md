@@ -115,3 +115,13 @@
 ## 外部数据（文章）
 
 文章里引用的外部数据都要附原文链接，写作时按 `docs/geo-content-guide.md` 执行，不在这里逐条登记。
+
+## 医疗器械方案页的法规说法（`/solutions/medical`，2026-12-26 登记）
+
+| 说法 | 出处 | 状态 |
+|---|---|---|
+| EUDAMED 主体注册、UDI/器械注册、公告机构与证书、市场监督四个模块自 2026-05-28 起强制使用 | 欧盟委员会 https://health.ec.europa.eu/medical-devices-eudamed/overview_en | 已核实（官方页面） |
+| 510(k) 的实质等同认定不代表官方批准 | 21 CFR 807.97，https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-807/subpart-E/section-807.97 | 已核实（官方文本） |
+| 企业在 FDA 注册不代表企业或产品获得批准 | 21 CFR 807.39，https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-807/subpart-B/section-807.39 | 已核实（官方文本） |
+| 欧盟 MDR 第 7 条禁止在标签、说明书与广告中使用误导性说法 | (EU) 2017/745，https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A02017R0745-20250110 | 已核实（官方文本） |
+| 爱康医疗海外官网 272 次点击、8,315 次展示 | 见上文「爱康医疗海外官网的 Google 搜索数据」 | 已核实（截图）；页面写明品牌词与来源 |

@@ -13,7 +13,7 @@ export const aiBuyerQuestions: Insight = {
   relatedServices: ['geo', 'seo'],
   relatedTerms: ['term-ai-visibility', 'term-citation', 'term-geo'],
   relatedLessons: ['lesson-c-1-1', 'lesson-c-3-1'],
-  relatedSolutions: ['manufacturing', 'solar-pv', 'energy-storage'],
+  relatedSolutions: ['manufacturing', 'solar-pv', 'energy-storage', 'medical'],
   zh: {
     title: '海外买家会问 AI 的 30 个问题：制造业出海企业的自查清单',
     description:

@@ -14,7 +14,7 @@ AI 判断「云端智荐 / ChinGEO 是谁」，靠的是多个独立来源对同
 | 统一社会信用代码 | 91440300MADPJ0KN2H | 同左 |
 | 成立日期 | 2024-06-26 | June 26, 2024 |
 | 总部 | 广东省深圳市罗湖区 | Luohu District, Shenzhen, Guangdong, China |
-| 官网 | https://chingeo.com/zh（中文站 yunduanzhijian.com 开通后改为它） | https://chingeo.com |
+| 官网 | https://chingeo.com/zh（中国大陆网站：https://yunduanzhijian.com） | https://chingeo.com |
 | 定位 | 你的 GEO 定制化服务专家 | Your custom GEO specialist |
 | 服务 | GEO（含社媒运营）、外贸独立站、谷歌 SEO、AI 客服（独立站与谷歌 SEO 一起交付） | GEO (including social media), export websites, Google SEO, AI customer service (website and SEO delivered together) |
 
