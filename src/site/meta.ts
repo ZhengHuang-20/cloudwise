@@ -139,7 +139,6 @@ const DESCRIPTION_SUFFIX: Record<string, { zh?: string; en?: string }> = {
 };
 
 const EN_SHORT_TITLES: Record<string, string> = {
-  '/services/geo': 'GEO services: Generative Engine Optimization for exporters',
   '/services/website': 'Export website development for B2B manufacturers',
   '/services/seo': 'Google SEO for Chinese B2B exporters',
   '/services/ai-customer-service': 'AI customer service for exporters',
