@@ -108,7 +108,7 @@ const DESCRIPTION_SUFFIX: Record<string, { zh?: string; en?: string }> = {
   '/insights/middle-east-southeast-asia-buyers-ai': { zh: '结论先行：公开数据能证明的只有一半，其余要靠你自己的询盘与访问数据来判断。' },
   '/insights/verify-geo-provider-claims': { zh: '共分四层，第一层十分钟能查完。' },
   '/insights/custom-vs-bulk-geo-seo': { en: ' Includes how we work.' },
-  '/insights/ai-search-optimization-guide': { zh: '它不等于买广告，也不是改一次标题就能完成。文末附自己动手的最小方案与参考资料。' },
+  '/insights/ai-search-optimization-guide': { zh: '优化不等于买广告，也不是改一次标题就能完成。文末附自己动手的最小方案与参考资料。' },
   '/insights/appliances-furniture-geo': { zh: '页面写法、证据清单与上线检查清单都在文中，文末附参考资料。' },
   '/insights/export-geo-guide': { zh: '文末附从哪开始的建议与参考资料。' },
   '/insights/export-website-no-inquiry': { zh: '排查分四层：有没有被收录、来的流量对不对、页面是否让人信任、询盘路径是否顺畅。文末附参考资料。' },
