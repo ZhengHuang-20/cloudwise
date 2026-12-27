@@ -5,10 +5,10 @@ export const aiSearchOptimizationGuide: Insight = {
   topic: 'geo',
   author: 'founder',
   publishedAt: '2026-11-29',
-  updatedAt: '2026-12-03',
+  updatedAt: '2026-12-27',
   keywords: {
     zh: ['AI 搜索优化', 'AI 搜索优化怎么做', '怎么让 AI 推荐我的品牌', 'AI 搜索排名优化', '制造业 AI 搜索优化'],
-    en: ['AI search optimization', 'how to get recommended by AI', 'AI search visibility for manufacturers'],
+    en: ['how exporters get found in ChatGPT', 'AI search optimization for exporters', 'AI visibility check for exporters'],
   },
   relatedServices: ['geo', 'seo'],
   relatedTerms: ['term-geo', 'term-ai-overviews', 'term-entity', 'term-ai-visibility', 'term-citation'],
@@ -17,9 +17,9 @@ export const aiSearchOptimizationGuide: Insight = {
   zh: {
     title: 'AI 搜索优化怎么做？制造业出海企业的 6 步自测与改进',
     description:
-      'AI 搜索优化是让品牌在被 AI 回答时被提及、被引用、被正确描述的工作。本文给出 6 步自测清单、常见做法与效果边界，以及制造业出海企业的优先顺序。',
+      '海外买家问 ChatGPT、Gemini 找供应商时，怎么让 AI 提到、引用并正确描述你？本文给出 6 步自测清单、常见做法与效果边界，以及制造业出海企业的优先顺序。',
     answer:
-      'AI 搜索优化，是让品牌在被 AI 回答时被提及、被引用、被正确描述的工作：先确认官网能被 AI 读取，再把可核对的资料写成可引用内容，最后用固定问题集按月复测。它不等于买广告，也不是改一次标题就能完成。',
+      '出海企业的 AI 搜索优化，是让海外买家问 ChatGPT、Gemini 时，AI 能提到、引用并正确描述你：先确认官网能被 AI 读取，再把可核对的资料写成可引用内容，最后用固定问题按月复测。本文不涉及百度、豆包等国内平台。',
     body: `## 先分清三件事：被提到、被引用、被推荐
 
 - **被提到**：AI 的回答里出现了你的品牌名；
@@ -119,12 +119,12 @@ export const aiSearchOptimizationGuide: Insight = {
     ],
   },
   en: {
-    title: 'AI search optimization: a six-step self-check for manufacturers',
-    seoTitle: 'AI search optimization: a six-step self-check',
+    title: 'How exporters get found in ChatGPT and Gemini: a six-step check',
+    seoTitle: 'How exporters get found in ChatGPT and Gemini',
     description:
-      'AI search optimization is the work of being mentioned, cited and described correctly inside AI answers. This guide gives a six-step self-check, common practices, limits and a priority order for manufacturers.',
+      'When overseas buyers ask ChatGPT or Gemini for suppliers, are you mentioned? A six-step check for exporters, with what works, the limits and what manufacturers should do first.',
     answer:
-      'AI search optimization is the work of being mentioned, cited and described correctly inside AI answers: first make sure AI can read your website, then turn verifiable material into citable content, and finally re-test a fixed question set monthly. It is not advertising, and it is not a one-off title change.',
+      'For exporters, AI search optimization means being mentioned, cited and described correctly when overseas buyers ask ChatGPT, Gemini or Perplexity for suppliers. First make sure AI can read your website, then turn verifiable material into citable content, and finally re-test a fixed question set monthly. This guide does not cover Baidu, Doubao or marketing to buyers inside China.',
     body: `## Three different goals: mentioned, cited, recommended
 
 - **Mentioned**: your brand name appears in an AI answer;
@@ -179,7 +179,7 @@ Use the same question set on the same platforms monthly, recording changes in me
 - One test cannot be described as "consistently stable";
 - Buying rankings, links or traffic does not solve recommendation and carries risk.
 
-## Priority order for manufacturers
+## Priority order for exporting manufacturers
 
 1. Turn product parameters, certificates and test reports into citable tables;
 2. Build industry pages answering "what evidence should companies like us prepare";
