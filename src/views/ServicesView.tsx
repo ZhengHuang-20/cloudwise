@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight, Check, ChevronRight } from 'lucide-react';
 import { CiteStats, SourceNotes } from '../components/CaseData';
+import { PlannerLink } from '../components/PlannerLink';
 import { PageHeader } from '../components/ui/PageHeader';
 import { SectionRow } from '../components/ui/SectionRow';
 import { SERVICE_IDENTITY } from '../components/ui/serviceIdentity';
@@ -11,7 +12,6 @@ import { findService, solutionSlug } from '../site/links';
 import { useLang } from '../context/LanguageContext';
 import { SERVICES } from '../data/servicesData';
 import { solutionList } from '../data/caseStudiesData';
-import { useSite } from '../site/SiteContext';
 
 /** 买家找供应商的四个卡点，按发生的先后排列：先要搜得到，再看得懂、信得过，最后有人接 */
 const FRICTION_ORDER = ['seo', 'website', 'geo', 'ai-customer-service'];
@@ -22,7 +22,6 @@ const FRICTION_ORDER = ['seo', 'website', 'geo', 'ai-customer-service'];
  */
 export const ServicesView: React.FC = () => {
   const { t, tb, lang, path } = useLang();
-  const { goToConfigurator } = useSite();
   const solutions = solutionList(lang);
   const ordered = FRICTION_ORDER.map((slug) => findService(slug)!);
   const seo = findService('seo')!;
@@ -186,13 +185,9 @@ export const ServicesView: React.FC = () => {
             </p>
           </div>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:mt-0 lg:shrink-0">
-            <button
-              type="button"
-              onClick={() => goToConfigurator({ packageType: 'package-acquisition' })}
-              className="btn btn-primary"
-            >
+            <PlannerLink prefill={{ packageType: 'package-acquisition' }} className="btn btn-primary">
               {t('配置获客组合', 'Plan the package')}
-            </button>
+            </PlannerLink>
             <Link href={path('/audit')} className="btn btn-secondary">
               {t('申请免费测评', 'Get a free audit')}
             </Link>

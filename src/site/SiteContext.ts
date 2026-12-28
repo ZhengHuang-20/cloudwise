@@ -11,8 +11,10 @@ export interface SiteActions {
   openMySpace: () => void;
   /** 打开 AI 可见性测评页 */
   goToAudit: () => void;
-  /** 带初始参数打开方案规划 */
+  /** 带初始参数打开方案规划（按钮等程序化跳转用；正文入口用 PlannerLink，渲染成真实的 <a href>） */
   goToConfigurator: (prefill?: Record<string, unknown>) => void;
+  /** 只写入方案规划的初始参数，不导航：配合 next/link 使用，让入口既是可爬取的链接，又保留预填 */
+  prefillConfigurator: (prefill?: Record<string, unknown>) => void;
   /** 方案规划的初始参数（跳转前设置，进入页面后读取） */
   configuratorPrefill: Record<string, unknown> | null;
   /** 课程「下一步」与配套工具按目标分流（方案规划 / 预约 / 测评） */

@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { Check, ChevronDown, ChevronRight } from 'lucide-react';
 import { PageHeader, breakAfterColon } from '../components/ui/PageHeader';
+import { PlannerLink } from '../components/PlannerLink';
 import { SectionRow } from '../components/ui/SectionRow';
 import { SERVICE_IDENTITY } from '../components/ui/serviceIdentity';
 import { ServiceHeroFact } from '../components/ServiceHeroFact';
@@ -27,7 +28,7 @@ const asStatement = (text: string) => ((text.match(/[。！？.!?]/g) ?? []).len
  */
 export const ServiceDetailView: React.FC<{ slug: string; insights?: InsightSummary[] }> = ({ slug, insights = [] }) => {
   const { t, tb, lang, path } = useLang();
-  const { openBooking, goToConfigurator } = useSite();
+  const { openBooking } = useSite();
   const svc = findService(slug)!;
   const identity = SERVICE_IDENTITY[svc.key];
   const Icon = identity.icon;
@@ -235,13 +236,9 @@ export const ServiceDetailView: React.FC<{ slug: string; insights?: InsightSumma
             <button type="button" onClick={openBooking} className="btn btn-primary">
               {t('预约诊断会', 'Book a call')}
             </button>
-            <button
-              type="button"
-              onClick={() => goToConfigurator({ packageType: 'package-acquisition' })}
-              className="btn btn-secondary"
-            >
+            <PlannerLink prefill={{ packageType: 'package-acquisition' }} className="btn btn-secondary">
               {t('打开方案规划', 'Open the planner')}
-            </button>
+            </PlannerLink>
           </div>
         </section>
       </div>

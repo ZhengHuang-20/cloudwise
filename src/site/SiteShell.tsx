@@ -72,6 +72,7 @@ function Chrome({ children }: { children: React.ReactNode }) {
         setConfiguratorPrefill(prefill ?? null);
         navigate('/configurator');
       },
+      prefillConfigurator: (prefill) => setConfiguratorPrefill(prefill ?? null),
       configuratorPrefill,
       goToCourseTarget: (targetId) => {
         if (targetId === 'configurator') navigate('/configurator');
