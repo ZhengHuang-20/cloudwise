@@ -38,7 +38,7 @@ export const PROVIDERS_PAGE: ProvidersPageContent = {
   guide: {
     zh: `## 先分清「能做什么」和「承诺了什么」
 
-GEO 的效果取决于 AI 能检索到的公开来源，没有人能保证某个品牌一定被推荐或排名第一。把「提高被检索、被引用和被正确描述的机会」讲清楚、并愿意每月复测汇报的服务商，比给出绝对承诺的更可信。
+GEO 的效果取决于 AI 能检索到的公开来源，没有人能保证某个品牌一定被推荐或排名第一。把「提高被检索、被引用和被正确描述的机会」讲清楚、并愿意定期复测汇报的服务商，比给出绝对承诺的更可信。
 
 ## 六条判断标准
 
@@ -60,7 +60,7 @@ GEO 靠的是可查证的资料：专利、认证与检测报告、参数与公�
 
 ### 5. 是否先给出可复测的基线
 
-靠谱的做法是先做一次基线测评：用固定的买家问题在 ChatGPT、Perplexity、Gemini 等平台提问，记录提及、引用与 URL，再每月用同一组问题复测。没有基线，就无法判断是否真的变好。
+靠谱的做法是先做一次基线测评：用固定的买家问题在 ChatGPT、Perplexity、Gemini 等平台提问，记录提及、引用与 URL，再按约定的频率用同一组问题复测（我们是每个季度一次）。没有基线，就无法判断是否真的变好。
 
 ### 6. 有没有可公开核对的第三方来源
 
@@ -91,7 +91,7 @@ AI 更愿意引用独立来源：行业目录、协会、认证机构数据库�
 先看清基线，再决定要不要请服务商，判断会更稳。`,
     en: `## Separate "what it can do" from "what it promises"
 
-GEO results depend on the public sources AI can retrieve. Nobody can guarantee that a brand will be recommended or rank first. An agency that explains "raising the chance of being retrieved, cited and described correctly" and is willing to re-test and report monthly is more credible than one making absolute promises.
+GEO results depend on the public sources AI can retrieve. Nobody can guarantee that a brand will be recommended or rank first. An agency that explains "raising the chance of being retrieved, cited and described correctly" and is willing to re-test and report regularly is more credible than one making absolute promises.
 
 ## Six criteria
 
@@ -113,7 +113,7 @@ The contract should state that content, data, the website and accounts belong to
 
 ### 5. Does it start with a re-testable baseline?
 
-A credible approach starts with a baseline: ask a fixed set of buyer questions on ChatGPT, Perplexity, Gemini and other platforms, record mentions, citations and URLs, then re-test the same set monthly. Without a baseline, you cannot tell whether anything improved.
+A credible approach starts with a baseline: ask a fixed set of buyer questions on ChatGPT, Perplexity, Gemini and other platforms, record mentions, citations and URLs, then re-test the same set at an agreed frequency (ours is once a quarter). Without a baseline, you cannot tell whether anything improved.
 
 ### 6. Are there third-party sources you can check?
 

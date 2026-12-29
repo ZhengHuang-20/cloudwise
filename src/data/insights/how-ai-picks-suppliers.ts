@@ -5,7 +5,7 @@ export const howAiPicksSuppliers: Insight = {
   topic: 'geo',
   author: 'founder',
   publishedAt: '2026-11-20',
-  updatedAt: '2026-11-20',
+  updatedAt: '2026-12-29',
   keywords: {
     zh: ['ChatGPT 怎么推荐供应商', 'AI 怎么选供应商', 'Gemini 推荐供应商依据', '工业企业 GEO', 'AI 推荐供应商'],
     en: ['how does ChatGPT recommend suppliers', 'how AI chooses suppliers', 'Gemini supplier recommendations', 'GEO for manufacturers'],
@@ -93,7 +93,7 @@ AI 倾向于引用能互相印证的来源。扣分项集中在三处：
 2. 同一个问题，在不同时间、地区、账号下回答会变；
 3. Google 在[聘请 SEO 的官方指南](https://developers.google.com/search/docs/fundamentals/do-i-need-seo)里也写明，没有人能保证排名第一，并提醒警惕做出这种保证的服务商。
 
-我们能承诺的是过程：做哪些事、怎么复测、如实汇报，包括没有改善的月份。怎么判断服务商靠不靠谱，见[GEO 服务商怎么选](/insights/geo-agency-selection)。我们的[出海 GEO 服务](/services/geo)就按这四个环节展开；想先知道自己卡在哪一环，可以[申请一次免费测评](/audit)，或读术语 [GEO](/glossary/geo)。`,
+我们能承诺的是过程：做哪些事、怎么复测、如实汇报，包括没有改善的指标。怎么判断服务商靠不靠谱，见[GEO 服务商怎么选](/insights/geo-agency-selection)。我们的[出海 GEO 服务](/services/geo)就按这四个环节展开；想先知道自己卡在哪一环，可以[申请一次免费测评](/audit)，或读术语 [GEO](/glossary/geo)。`,
     faqs: [
       {
         q: 'ChatGPT 推荐供应商的依据是什么？',
@@ -192,7 +192,7 @@ We do not promise "guaranteed #1" or "guaranteed AI recommendation", for three r
 2. The same question gets a different answer at a different time, in a different region, or on a different account.
 3. Google’s [guidance on hiring an SEO](https://developers.google.com/search/docs/fundamentals/do-i-need-seo) also says no one can guarantee a #1 ranking and warns against anyone who claims otherwise.
 
-What we can promise is process: what we do, how we re-test, and honest reporting, including the months with no improvement. For how to judge any agency, see [how to choose a GEO agency](/insights/geo-agency-selection). Our [export GEO service](/services/geo) follows these four stages. To find out which stage you are stuck at, [apply for a free audit](/audit), or read the glossary entry on [GEO](/glossary/geo).`,
+What we can promise is process: what we do, how we re-test, and honest reporting, including what did not improve. For how to judge any agency, see [how to choose a GEO agency](/insights/geo-agency-selection). Our [export GEO service](/services/geo) follows these four stages. To find out which stage you are stuck at, [apply for a free audit](/audit), or read the glossary entry on [GEO](/glossary/geo).`,
     faqs: [
       {
         q: 'What does ChatGPT base supplier recommendations on?',

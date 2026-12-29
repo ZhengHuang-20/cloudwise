@@ -157,8 +157,8 @@ export const AboutView: React.FC = () => {
             <li>
               <span className="font-semibold text-label">{t('不承诺 AI 一定推荐。', 'No promise that AI will recommend you. ')}</span>
               {t(
-                '我们提高被引用的机会，并每月用同一组问题复测、如实汇报。',
-                'We raise the chance of being cited, then re-test every month with the same questions and report honestly.'
+                '我们提高被引用的机会，并每个季度用同一组问题复测、如实汇报。',
+                'We raise the chance of being cited, then re-test every quarter with the same questions and report honestly.'
               )}
             </li>
             <li>

@@ -25,8 +25,8 @@ export const HOME_FAQS: { q: Bi; a: Bi }[] = [
   {
     q: { zh: 'GEO 和 SEO 有什么区别，需要都做吗？', en: 'How do GEO and SEO differ, and do we need both?' },
     a: {
-      zh: 'SEO 让你的页面出现在 Google、Bing 的搜索结果里，争的是排名与点击；GEO 让 AI 在回答买家问题时引用并提到你，争的是答案里的推荐位。两者共用同一套基础：能被抓取的官网、清楚的内容和可查证的资料。通常先把独立站与 SEO 的基础做好，再做 GEO 的第三方资料建设与每月复测。',
-      en: 'SEO gets your pages into Google and Bing results, competing on ranking and clicks. GEO gets AI to cite and name you when it answers a buyer’s question, competing for the recommendation slot inside the answer. Both rest on the same foundation: a crawlable website, clear content and verifiable material. The usual order is to get the website and SEO foundation right first, then build sources for GEO and re-test every month.',
+      zh: 'SEO 让你的页面出现在 Google、Bing 的搜索结果里，争的是排名与点击；GEO 让 AI 在回答买家问题时引用并提到你，争的是答案里的推荐位。两者共用同一套基础：能被抓取的官网、清楚的内容和可查证的资料。通常先把独立站与 SEO 的基础做好，再做 GEO 的第三方资料建设与季度复测。',
+      en: 'SEO gets your pages into Google and Bing results, competing on ranking and clicks. GEO gets AI to cite and name you when it answers a buyer’s question, competing for the recommendation slot inside the answer. Both rest on the same foundation: a crawlable website, clear content and verifiable material. The usual order is to get the website and SEO foundation right first, then build sources for GEO and re-test every quarter.',
     },
   },
   {

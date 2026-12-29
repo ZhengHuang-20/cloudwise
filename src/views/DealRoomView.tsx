@@ -45,7 +45,7 @@ const INITIAL_ACTIONS: { id: number; title: Bi; owner: Bi; due: Bi; completed: b
   },
   {
     id: 5,
-    title: { zh: '全站上线发布并开展首期 AI 可见性月度探针监测', en: 'Full-site launch, and the first monthly AI visibility probe monitoring' },
+    title: { zh: '全站上线发布并开展首次 AI 可见性复测', en: 'Full-site launch, and the first AI visibility re-test' },
     owner: { zh: '云端智荐算法组', en: 'ChinGEO algorithm team' },
     due: { zh: '第 8 周', en: 'Week 8' },
     completed: false,

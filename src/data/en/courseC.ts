@@ -17,7 +17,7 @@ export const courseC: CourseEn = {
     },
     3: {
       name: 'M3 Closed loop: ChinGEO’s six-step GEO method',
-      description: 'Diagnose, model, create content, build sources, manage reputation and monitor, iterated monthly',
+      description: 'Diagnose, model, create content, build sources, manage reputation and monitor, repeated in a loop',
     },
     10: {
       name: 'M10 For decision-makers: investment, timeline and acceptance',
@@ -83,7 +83,7 @@ SEO is the water channel; GEO is the knowledge that flows together into the sea.
 3. Content: create the high-value technical white papers, compliance comparison guides and numerical definitions that AI is most willing to cite.
 4. Sources: centred on the independent site, build authoritative external links across academic platforms, overseas trade media and LinkedIn.
 5. Reputation: organise third-party endorsements, engineering cases and anti-counterfeit certifications, and correct negative information.
-6. Monitoring: run an automated evaluation set every month, track the visibility curve and plan the next month’s actions.`,
+6. Monitoring: re-test a fixed question set every quarter, track how visibility changes and adjust the next quarter’s actions.`,
       misconceptions: [
         'Running a one-off push and assuming the job is finished. The knowledge bases and web indexes behind large models are updated every month.',
       ],

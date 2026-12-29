@@ -5,7 +5,7 @@ export const geoServiceContract: Insight = {
   topic: 'geo',
   author: 'founder',
   publishedAt: '2026-11-29',
-  updatedAt: '2026-12-03',
+  updatedAt: '2026-12-29',
   keywords: {
     zh: ['GEO 服务合同', 'GEO 服务协议 要点', 'GEO 外包 合同', 'GEO 服务商 合同 注意', 'AI 搜索优化 合同'],
     en: ['GEO agency contract', 'GEO service agreement checklist', 'what to include in a GEO contract', 'AI search optimization contract'],
@@ -36,7 +36,7 @@ GEO 的结果不是确定性的：AI 回答会变、检索结果会变、平台�
 - 买家问题簇清单（经客户确认后固定）；
 - 内容与页面改动清单（写清由谁出稿、谁审核）；
 - 第三方来源登记表（网址、日期、对应问题）；
-- 月度复测报告（口径见下文）。
+- 复测报告（频率写进合同，口径见下文）。
 
 ### 2. 验收口径
 
@@ -82,7 +82,7 @@ GEO 的结果不是确定性的：AI 回答会变、检索结果会变、平台�
 |---|---|---|
 | 第 1 周 | 基线报告 | 双方确认问题集与报告格式 |
 | 第 2 周 | 问题簇清单 | 客户书面确认 |
-| 每月 | 复测报告 | 固定问题集 + 平台 + 采样，附原始回答与引用 URL |
+| 按约定频率（如每季度） | 复测报告 | 固定问题集 + 平台 + 采样，附原始回答与引用 URL |
 | 每季度 | 阶段复盘 | 与基线对比，说明未达标项 |
 
 ## 和选型标准的关系
@@ -136,7 +136,7 @@ List what is delivered, for example:
 - Buyer question cluster list (fixed once the client confirms);
 - Content and page change list (who drafts, who reviews);
 - Third-party source register (URL, date, question served);
-- Monthly re-test report (see acceptance below).
+- Re-test reports (state the frequency in the contract; see acceptance below).
 
 ### 2. Acceptance criteria
 
@@ -182,7 +182,7 @@ Amounts are agreed between the parties; the contract should state payment milest
 |---|---|---|
 | Week 1 | Baseline report | Both parties confirm question set and report format |
 | Week 2 | Question cluster list | Client confirms in writing |
-| Monthly | Re-test report | Fixed questions + platforms + sampling, with raw answers and cited URLs |
+| At the agreed frequency (e.g. quarterly) | Re-test report | Fixed questions + platforms + sampling, with raw answers and cited URLs |
 | Quarterly | Phase review | Compared with the baseline, including items that missed target |
 
 ## Relation to provider selection

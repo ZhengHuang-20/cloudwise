@@ -821,7 +821,7 @@ function finishReport(rep: AuditReport, unbrandedAnswers: number) {
       '先把官网改造成 AI 读得懂的样子：放开 AI 爬虫、服务端输出英文正文、补齐结构化数据；再做 GEO 信源建设，提高被 AI 推荐的机会。';
   } else if (rep.mode !== 'site_only' && m.mentionRate < 30) {
     rep.recommendation =
-      '官网基础尚可，但 AI 推荐供应商时很少提到你。建议从 GEO 优化入手：围绕买家问题发布英文技术资料，并在行业媒体与目录建立第三方信源，每月复测。';
+      '官网基础尚可，但 AI 推荐供应商时很少提到你。建议从 GEO 优化入手：围绕买家问题发布英文技术资料，并在行业媒体与目录建立第三方信源，定期复测。';
   } else if (rep.mode !== 'site_only' && m.citationRate < 20) {
     rep.recommendation =
       'AI 已经知道你，但很少引用官网。建议补充可被引用的英文技术页面（参数表、认证、应用案例），让 AI 的回答以官网为依据。';

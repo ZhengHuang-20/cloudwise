@@ -4,6 +4,7 @@ import { CheckCircle2, ChevronRight, Globe, Info, Loader2 } from 'lucide-react';
 import { useLang } from '../../context/LanguageContext';
 import { ApiError } from '../../lib/api';
 import { applyForAudit, parseAuditInput } from '../../lib/audit';
+import { AUDIT_PLATFORMS, type AuditPlatform } from '../../lib/auditPlatforms';
 import { CONTACT_NAME_MAX, contactNameError, contactPhoneError, parseContact } from '../../lib/contact';
 
 const NOTE_MAX = 500;
@@ -36,6 +37,7 @@ export const VisibilityAudit: React.FC<VisibilityAuditProps> = ({
   const [contactName, setContactName] = useState('');
   const [contactPhone, setContactPhone] = useState('');
   const [contactErrors, setContactErrors] = useState<{ name: string; phone: string }>({ name: '', phone: '' });
+  const [platforms, setPlatforms] = useState<AuditPlatform[]>([]);
   const [note, setNote] = useState('');
   const [submitError, setSubmitError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -66,6 +68,7 @@ export const VisibilityAudit: React.FC<VisibilityAuditProps> = ({
     setInput('');
     setContactName('');
     setContactPhone('');
+    setPlatforms([]);
     setNote('');
     setInputError('');
     setContactErrors({ name: '', phone: '' });
@@ -96,6 +99,7 @@ export const VisibilityAudit: React.FC<VisibilityAuditProps> = ({
         target,
         contactName: contact.name,
         contactPhone: contact.phone,
+        platforms: platforms.length > 0 ? platforms : undefined,
         note: note.trim() || undefined,
       });
       if (!alive.current) return;
@@ -282,6 +286,30 @@ export const VisibilityAudit: React.FC<VisibilityAuditProps> = ({
                 </p>
               )}
             </div>
+          </div>
+
+          <div role="group" aria-labelledby="audit-platforms-label" aria-describedby="audit-platforms-hint">
+            <div id="audit-platforms-label" className="field-label">
+              {t('最关注哪些 AI 平台（选填，可多选）', 'Which AI platforms matter most to you (optional, choose any)')}
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {AUDIT_PLATFORMS.map((p) => (
+                <button
+                  key={p}
+                  type="button"
+                  className="chip"
+                  aria-pressed={platforms.includes(p)}
+                  onClick={() =>
+                    setPlatforms((prev) => (prev.includes(p) ? prev.filter((x) => x !== p) : [...prev, p]))
+                  }
+                >
+                  {p}
+                </button>
+              ))}
+            </div>
+            <p id="audit-platforms-hint" className="mt-2 text-caption text-label-secondary">
+              {t('三个平台都会测，你的选择帮顾问确定讲解重点。', 'All three are tested; your choice tells the adviser what to focus on.')}
+            </p>
           </div>
 
           <div>

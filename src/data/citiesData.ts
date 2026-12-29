@@ -66,7 +66,7 @@ AI 依据的是它能检索到的公开资料。如果官网的资料 AI 读不�
 
 1. 先申请[免费的 AI 可见性测评](/audit)，拿到基线：品牌在 ChatGPT、Perplexity、Gemini 里有没有被提到、引用了哪些网页；
 2. 预约诊断会，确认目标市场、产品线与资料情况；
-3. 按[90 天 GEO 试点](/insights/geo-90-day-pilot)推进，每月用同一组问题复测并汇报变化；
+3. 按[90 天 GEO 试点](/insights/geo-90-day-pilot)推进，每个季度用同一组问题复测并汇报变化；
 4. 需要同时修官网的，按[外贸独立站](/services/website)与[谷歌 SEO](/services/seo)的方式一起做。
 
 ## 区域与市场覆盖
@@ -97,7 +97,7 @@ AI works from public material it can retrieve. If your website cannot be read by
 
 1. Apply for the [free AI visibility audit](/audit) for a baseline: is the brand mentioned by ChatGPT, Perplexity and Gemini, and which pages are cited;
 2. Book a diagnosis call to confirm target markets, product lines and available material;
-3. Run a [90-day GEO pilot](/insights/geo-90-day-pilot), re-testing the same question set monthly and reporting changes;
+3. Run a [90-day GEO pilot](/insights/geo-90-day-pilot), re-testing the same question set each quarter and reporting changes;
 4. If the website also needs work, combine it with our [export website](/services/website) and [Google SEO](/services/seo) work.
 
 ## Service area and markets

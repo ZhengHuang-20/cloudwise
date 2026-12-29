@@ -135,7 +135,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
         shareId: 'ak-med-draft-2026',
         details: {
           packageType: 'package-acquisition',
-          deliverables: [t('独立站', 'Website'), t('60组核心词库', '60 core keyword groups'), t('年度技术内容规划', 'Annual technical content plan'), t('月度AI探针监测', 'Monthly AI probe monitoring')],
+          deliverables: [t('独立站', 'Website'), t('60组核心词库', '60 core keyword groups'), t('年度技术内容规划', 'Annual technical content plan'), t('季度 AI 可见性复测', 'Quarterly AI visibility re-test')],
         },
       },
     ]);

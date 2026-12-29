@@ -72,6 +72,7 @@ bun run audit-stats [--since YYYY-MM-DD --until YYYY-MM-DD --min 5 --out 文件]
 - **每个 AI 接口都有确定性 fallback**：文本模型与 Gemini 的 key 都缺失（或仍为占位值 `MY_GEMINI_API_KEY`）、调用报错或 JSON 解析失败时，返回关键词匹配（chat）的结果。因此不配 key 应用也能完整运行。
 - 修改 chat 响应字段时需同步三处：`src/server/routes/ai.ts` 里提示词的 JSON 模板、`chatFallback`、前端消费方（`src/components/AiConsultantModal.tsx` 的 `ChatMessage`）。
 - `src/server/knowledge.ts` 的 `systemKnowledge` 是 AI 顾问的「知识库」（服务、案例、报价规则、话术规则）。同样的业务事实还散落在 fallback 文案、`src/data/servicePackages.ts`、`src/data/caseStudiesData.ts` 和各 view 的文案中——改服务或案例时要一并更新。
+- **GEO 服务的范围与频率**（用户 2026-12-29 确认，登记在 `docs/fact-check.md`）：官网、社媒、期刊三方面信源建设；服务开始时定 50–100 个问题，每个季度复测 1 次（不要写成每月）；内容数量按与客户商定的 GEO 策略执行，不写每月固定篇数；最短一个季度；不含独立站建设、谷歌 SEO 与 AI 客服。
 - **站点不展示任何价格**：服务、套餐、方案空间、课程与 AI 顾问都不出现金额、预算区间、折扣或付款比例；知识库要求模型不报价，问到费用时引导到方案规划与诊断会。新增内容也不要写价格。可以写的是付费方式：GEO 有「按服务付费」与「按线索付费」两种，客户任选其一，线索按全站统计、有效线索口径与 KPI 都在合作前与客户商定（`servicesData.ts` 里 GEO 的 `engagement`，同步到首页 FAQ、知识库与 chat fallback）；不写单价、比例和未达成 KPI 的处理办法，也不把按线索付费写成保证线索数量。
 
 ### 账号与客户后台
@@ -89,7 +90,7 @@ bun run audit-stats [--since YYYY-MM-DD --until YYYY-MM-DD --min 5 --out 文件]
 
 ### AI 可见性测评（申请制：`src/server/routes/audits.ts`、`adminAuditRequests.ts`、`auditRequests.ts`、`audit.ts`，迁移 `003_audits.sql`、`013_audit_requests.sql`）
 
-- **公开流程是申请，不是即时测评**：`POST /api/public/audits {target, contactName, contactPhone, note?}` 只写入 `audit_requests` 与官网线索 `leads`（`leads.audit_request_id`），不发起测评、不返回报告；公开的 `GET /api/public/audits/{id}` 已删除。前端表单 `src/views/home/VisibilityAudit.tsx`（只在独立页 `/audit`；2026-12 首页改版后首页只放按钮）提交后只显示「申请已提交」，由顾问在后台手动发起测评并联系交付。联系人姓名与 11 位手机号必填（`src/lib/contact.ts` 前后端共用校验）；同一手机号 24 小时内对同一目标还有未交付申请时返回已有申请（`duplicate: true`），不重复建线索、不重复发短信。
+- **公开流程是申请，不是即时测评**：`POST /api/public/audits {target, contactName, contactPhone, platforms?, note?}` 只写入 `audit_requests` 与官网线索 `leads`（`leads.audit_request_id`），不发起测评、不返回报告；公开的 `GET /api/public/audits/{id}` 已删除。前端表单 `src/views/home/VisibilityAudit.tsx`（只在独立页 `/audit`；2026-12 首页改版后首页只放按钮）提交后只显示「申请已提交」，由顾问在后台手动发起测评并联系交付。联系人姓名与 11 位手机号必填（`src/lib/contact.ts` 前后端共用校验）；「关注哪些 AI 平台」多选、选填（名单在 `src/lib/auditPlatforms.ts`，只列测评实际会测的平台，迁移 `014_audit_request_platforms.sql`），只给顾问参考，不改变测评范围；同一手机号 24 小时内对同一目标还有未交付申请时返回已有申请（`duplicate: true`），不重复建线索、不重复发短信。
 - **防滥用**：申请按 IP 每小时 4 次（`src/server/ratelimit.ts`），并在 `src/server/auditGuards.ts` 限制同一手机号 24 小时 2 次、同一 IP 24 小时 5 次；每次提交都写 `audit_submissions`。管理员可在「测评记录」页右上角「限制名单」封禁手机号 / IP / 域名（`audit_blocks` 表），最近 7 天提交最多的来源在同一个抽屉里可见；接口 `/api/admin/audits/blocks`（GET/POST）与 `/api/admin/audits/blocks/{id}`（DELETE）。
 - **后台发起与交付**：管理员在 `/console/requests`（`src/views/console/admin/AuditRequestsPanel.tsx`）看到 `pending` 待测评、`running` 测评中、`done` 待交付、`failed` 失败、`delivered` 已交付、`cancelled` 已取消。`POST /api/admin/audit-requests/{id}/run` 创建（或复用同目标进行中的）任务、写 `audits` 表，并用 Next 的 `after()` 执行 `runAudit`；`PATCH /api/admin/audit-requests/{id}` 更新内部备注与交付状态（`delivered` / `cancelled` / 恢复 `pending`）。`listAuditRequests` 每次读取时调用 `syncAuditRequests()`，把已结束的 `audits` 状态同步回申请，并把超过 6 分钟没有进度更新的任务按失败处理。报告沿用既有 `GET /api/admin/audits/{id}/download` 下载 PDF / Markdown / JSON；后台「测评记录」`/console/audits` 仍列出全部测评任务（含定时自测）。
 - **线索**：申请写入官网站点（`ANALYTICS_SITE_KEY` 对应的站点）的 `leads`，`message` 为「AI 可见性测评：<目标>」，客户备注存 `leads.extra`；发起点「开始测评」后把 `leads.audit_id` 指向任务，线索详情「查看测评报告」经 `GET /api/sites/{id}/leads/{leadId}/audit` 读取（报告生成前显示「测评申请已提交」）。新线索短信仍由 `notifyNewLead` 在入库后用 `after()` 发送。

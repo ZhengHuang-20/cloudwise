@@ -5,7 +5,7 @@ export const chingeoAssetOwnership: Insight = {
   topic: 'geo',
   author: 'founder',
   publishedAt: '2026-11-20',
-  updatedAt: '2026-11-20',
+  updatedAt: '2026-12-29',
   keywords: {
     zh: ['和云端智荐合作网站归谁', 'GEO 服务资产归属', '网站源码归谁', 'GEO 白帽', '合作结束交接'],
     en: ['who owns the website and content with ChinGEO', 'GEO service asset ownership', 'website source code ownership', 'white-hat GEO'],
@@ -26,7 +26,7 @@ export const chingeoAssetOwnership: Insight = {
 |---|---|---|
 | 源码 | 客户 | 交付独立站时，网站源码与部署配置交给你 |
 | 内容 | 客户 | 页面、文章、产品资料的中英文原稿与已发布版本 |
-| 数据 | 客户 | 访问与线索数据、测评与复测的原始记录、月报 |
+| 数据 | 客户 | 访问与线索数据、测评与复测的原始记录、复测报告 |
 | 知识库 | 客户 | 为 AI 客服整理的企业知识库与问答素材 |
 | 账号 | 客户 | 用客户的企业主体和邮箱注册，管理员权限在你手里 |
 
@@ -50,7 +50,7 @@ export const chingeoAssetOwnership: Insight = {
 - 域名、DNS 与托管账号的管理权限；
 - 网站源码、部署配置与说明文档；
 - 全部内容的原稿与已发布版本；
-- 问题集与历次测评、复测的原始记录和月报；
+- 问题集与历次测评、复测的原始记录和报告；
 - 访问统计、Search Console 等工具的所有者权限；
 - 第三方平台账号清单与管理员权限；
 - 企业知识库（如有 AI 客服）；
@@ -107,7 +107,7 @@ GEO 做的是让 AI 找到真实、可查证的资料，所以我们不做这些
 |---|---|---|
 | Source code | Client | When we deliver a website, the source and deployment configuration are handed to you |
 | Content | Client | Chinese and English drafts and published versions of pages, articles and product material |
-| Data | Client | Visit and lead data, raw records of audits and re-tests, monthly reports |
+| Data | Client | Visit and lead data, raw records of audits and re-tests, re-test reports |
 | Knowledge base | Client | The company knowledge base and Q&A material prepared for AI customer service |
 | Accounts | Client | Registered under the client’s company and email; admin rights sit with you |
 
@@ -131,7 +131,7 @@ When the engagement ends we provide a handover checklist and go through it item 
 - admin rights for the domain, DNS and hosting accounts;
 - the website source, deployment configuration and documentation;
 - the drafts and published versions of all content;
-- the question set, raw records of every audit and re-test, and the monthly reports;
+- the question set, raw records of every audit and re-test, and the re-test reports;
 - owner rights on analytics tools such as Search Console;
 - a list of third-party platform accounts and their admin rights;
 - the company knowledge base (where there is AI customer service);

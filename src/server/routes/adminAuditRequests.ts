@@ -33,6 +33,7 @@ const requestJSON = (r: AuditRequestRow) => ({
   contactName: r.contact_name,
   contactPhone: r.contact_phone,
   customerNote: r.customer_note,
+  platforms: r.platforms,
   adminNote: r.admin_note,
   status: r.status,
   auditId: r.audit_id,
