@@ -10,6 +10,7 @@ import type { AuditJob } from '../auditStore';
 import { apiError, clientIP, clip, json, readJSON, route, str, userAgent } from '../http';
 import { db, queryOne, tx } from '../db';
 import { parseContact } from '../../lib/contact';
+import { parseAuditPlatforms } from '../../lib/auditPlatforms';
 import { AUDIT_LIMITS, findAuditBlock, recentSubmissions, recordSubmission } from '../auditGuards';
 import { ANALYTICS_SITE_KEY } from '../../lib/site';
 import { findOpenAuditRequest } from '../auditRequests';
@@ -73,6 +74,7 @@ export const createAudit = route(async (req) => {
 
   const target = clip(str(body.target), 255) || domain || brand;
   const customerNote = clip(str(body.note), CUSTOMER_NOTE_MAX);
+  const platforms = parseAuditPlatforms(body.platforms).join('、');
   const sourcePage = sourcePageOf(req);
   const official = await queryOne<{ id: number }>(`SELECT id FROM sites WHERE site_key = $1`, [ANALYTICS_SITE_KEY]);
 
@@ -81,10 +83,10 @@ export const createAudit = route(async (req) => {
   await tx(async (client) => {
     const request = await client.query<{ id: number }>(
       `INSERT INTO audit_requests
-         (target_key, target, domain, brand, contact_name, contact_phone, customer_note, ip, source_page)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+         (target_key, target, domain, brand, contact_name, contact_phone, customer_note, ip, source_page, platforms)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
        RETURNING id`,
-      [targetKey, target, domain || '', brand || '', contact.name, contact.phone, customerNote, clip(ip, 64), sourcePage],
+      [targetKey, target, domain || '', brand || '', contact.name, contact.phone, customerNote, clip(ip, 64), sourcePage, platforms],
     );
     requestId = request.rows[0].id;
     // 同时进入官网的线索管理。官网站点未登记时不写入（申请照常进后台）
@@ -103,7 +105,10 @@ export const createAudit = route(async (req) => {
           clip(ip, 64),
           clip(userAgent(req), 255),
           requestId,
-          JSON.stringify(customerNote ? { 客户备注: customerNote } : {}),
+          JSON.stringify({
+            ...(platforms ? { 关注平台: platforms } : {}),
+            ...(customerNote ? { 客户备注: customerNote } : {}),
+          }),
         ],
       );
       leadId = lead.rows[0].id;

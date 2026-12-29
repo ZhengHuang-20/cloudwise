@@ -125,7 +125,7 @@ function chatFallback(r: ChatRequest) {
     intentReason = '主动索要联系方式，希望与人工售前沟通';
     next = '发邮件给我们，或预约 30 分钟线上诊断会。';
   } else if (has('多少钱', '价格', '费用', '预算', '报价', '收费', '付费', '按效果', 'kpi')) {
-    answer = `我们不在线上提供统一报价。GEO、独立站、SEO、AI 客服的投入取决于产品 SKU 规模、目标市场与语种数量、年度内容量以及需要打通的企业系统，每家企业差异很大。\n\nGEO 服务有两种付费方式，任选其一：按服务周期和交付内容付费，或按官网收到的有效线索付费（线索按全站统计，什么算有效线索在合作开始前双方约定）。无论选哪种，衡量效果的 KPI 都由双方商定，先用测评做基线，之后每月复测汇报。按线索付费不代表保证线索数量。\n\n建议分两步：先用站内“方案规划”组合服务，查看交付周期、阶段排期与交付物清单；再预约 30 分钟诊断会，由架构师结合实测结果出具定制方案。`;
+    answer = `我们不在线上提供统一报价。GEO、独立站、SEO、AI 客服的投入取决于产品 SKU 规模、目标市场与语种数量、年度内容量以及需要打通的企业系统，每家企业差异很大。\n\nGEO 服务有两种付费方式，任选其一：按服务周期和交付内容付费，或按官网收到的有效线索付费（线索按全站统计，什么算有效线索在合作开始前双方约定）。无论选哪种，衡量效果的 KPI 都由双方商定，先用测评做基线，之后每个季度复测汇报。按线索付费不代表保证线索数量。\n\n建议分两步：先用站内“方案规划”组合服务，查看交付周期、阶段排期与交付物清单；再预约 30 分钟诊断会，由架构师结合实测结果出具定制方案。`;
     intent = 'HIGH';
     intentReason = '询问合作费用，进入高意向商务评估阶段';
     services.push(`整体服务组合（${SERVICE_COUNT_CN}项全做）`);
@@ -156,7 +156,7 @@ function chatFallback(r: ChatRequest) {
     citations.push(`行业方案（${ZH}/solutions）`);
   } else if (has('检测', '测评', '监测', '检查', 'audit', '基线')) {
     answer =
-      '免费的 AI 可见性测评会做两件事：① 以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，统计品牌被提及、被引用的次数与引用页面；② 检查官网能否被 AI 读取（AI 爬虫、正文、结构化数据、sitemap）。提交申请后由我们完成测评并联系你交付报告，页面不会即时出结果。结果可以作为后续按月复测的基线。\n\n注意：AI 回答有随机性，单次检测不代表长期结果，我们也不承诺排名或「保证 AI 推荐」。';
+      '免费的 AI 可见性测评会做两件事：① 以海外买家身份向 ChatGPT、Perplexity、Gemini 提问，统计品牌被提及、被引用的次数与引用页面；② 检查官网能否被 AI 读取（AI 爬虫、正文、结构化数据、sitemap）。提交申请后由我们完成测评并联系你交付报告，页面不会即时出结果。结果可以作为后续复测的基线。\n\n注意：AI 回答有随机性，单次检测不代表长期结果，我们也不承诺排名或「保证 AI 推荐」。';
     intent = 'MEDIUM';
     intentReason = '关注 AI 可见性测评与基线，处于问题确认阶段';
     services.push('AI 可见性测评');
@@ -164,7 +164,7 @@ function chatFallback(r: ChatRequest) {
     citations.push(`AI 可见性测评（${ZH}/audit）`);
   } else if (has('geo', 'chatgpt', 'ai推荐', '可见性')) {
     answer =
-      'GEO（生成式引擎优化）是我们的重点服务，也包含海外社媒运营。不同于传统 SEO 仅在搜索结果列表排位，GEO 的核心是提高 ChatGPT、Perplexity、Gemini 等主流 AI 在向海外采购商推荐供应商时提到并引用您的品牌的机会；AI 的回答没有人能保证，所以我们每月用固定问题复测并汇报。\n\n我们通过六步闭环（诊断、建模、内容、第三方资料、社媒与更正、监测）建立权威证据链。以爱康医疗为例，我们新建的海外官网在 Google 搜索近 3 个月有 272 次点击（Search Console 数据，点击最多的是品牌词）。AI 平台的引荐访问以客户后台记录为准，对话里不承诺具体数字。\n\n如果希望费用和效果挂钩，GEO 可以选择按线索付费，KPI 也由双方商定。';
+      'GEO（生成式引擎优化）是我们的重点服务，也包含海外社媒运营。不同于传统 SEO 仅在搜索结果列表排位，GEO 的核心是提高 ChatGPT、Perplexity、Gemini 等主流 AI 在向海外采购商推荐供应商时提到并引用您的品牌的机会；AI 的回答没有人能保证，所以我们每个季度用固定问题复测并汇报。\n\n我们通过六步闭环（诊断、建模、内容、第三方资料、社媒与更正、监测）建立权威证据链。以爱康医疗为例，我们新建的海外官网在 Google 搜索近 3 个月有 272 次点击（Search Console 数据，点击最多的是品牌词）。AI 平台的引荐访问以客户后台记录为准，对话里不承诺具体数字。\n\n如果希望费用和效果挂钩，GEO 可以选择按线索付费，KPI 也由双方商定。';
     intent = 'HIGH';
     intentReason = '主动咨询 GEO 服务，具备获客升级意向';
     services.push('GEO 优化', '谷歌 SEO');
@@ -220,7 +220,7 @@ function chatFallbackEn(r: ChatRequest) {
     intentReason = 'Asked for contact details and wants to speak to a person';
     next = 'Email us, or book a 30-minute online diagnosis call.';
   } else if (has('price', 'cost', 'budget', 'quote', 'how much', 'fee', 'pricing', 'pay per', 'per lead', 'kpi')) {
-    answer = `We do not publish a standard price online. The investment for GEO, websites, SEO and AI customer service depends on the number of products, target markets and languages, the annual content volume and the company systems to be integrated, and it varies widely from company to company.\n\nGEO can be paid for in either of two ways: for an agreed service period and deliverables, or per valid lead received by your website (leads are counted across the whole site, and what counts as a valid lead is agreed before the work starts). Either way, the KPIs are agreed between us: we set a baseline with the audit and re-test monthly. Paying per lead is not a guarantee of a number of leads.\n\nTwo steps: use the Project planner on this site to combine services and review timelines and deliverables, then book a 30-minute diagnosis call so an architect can prepare a tailored plan based on real test results.`;
+    answer = `We do not publish a standard price online. The investment for GEO, websites, SEO and AI customer service depends on the number of products, target markets and languages, the annual content volume and the company systems to be integrated, and it varies widely from company to company.\n\nGEO can be paid for in either of two ways: for an agreed service period and deliverables, or per valid lead received by your website (leads are counted across the whole site, and what counts as a valid lead is agreed before the work starts). Either way, the KPIs are agreed between us: we set a baseline with the audit and re-test every quarter. Paying per lead is not a guarantee of a number of leads.\n\nTwo steps: use the Project planner on this site to combine services and review timelines and deliverables, then book a 30-minute diagnosis call so an architect can prepare a tailored plan based on real test results.`;
     intent = 'HIGH';
     intentReason = 'Asked about cost, so the conversation has moved into a high-intent commercial assessment';
     services.push(`Full package (all ${SERVICE_COUNT_EN.toLowerCase()} services)`);
@@ -251,7 +251,7 @@ function chatFallbackEn(r: ChatRequest) {
     citations.push(`Industry plans (${EN}/solutions)`);
   } else if (has('audit', 'check', 'monitor', 'baseline', 'test', 'visibility check')) {
     answer =
-      'The free AI visibility audit does two things: (1) asks ChatGPT, Perplexity and Gemini questions as an overseas buyer would, scoring mentions, citations and cited pages; (2) checks whether AI can read your website (AI crawlers, body text, structured data, sitemap). After you apply, our team runs the audit and contacts you with the report; results are not shown instantly on the page. The report works as a baseline for monthly re-tests.\n\nNote: AI answers vary, so one check is not a long-term result, and we do not promise rankings or guaranteed recommendations.';
+      'The free AI visibility audit does two things: (1) asks ChatGPT, Perplexity and Gemini questions as an overseas buyer would, scoring mentions, citations and cited pages; (2) checks whether AI can read your website (AI crawlers, body text, structured data, sitemap). After you apply, our team runs the audit and contacts you with the report; results are not shown instantly on the page. The report works as a baseline for later re-tests.\n\nNote: AI answers vary, so one check is not a long-term result, and we do not promise rankings or guaranteed recommendations.';
     intent = 'MEDIUM';
     intentReason = 'Asking about AI visibility checks and baselines';
     services.push('AI visibility audit');
@@ -259,7 +259,7 @@ function chatFallbackEn(r: ChatRequest) {
     citations.push(`AI visibility audit (${EN}/audit)`);
   } else if (has('geo', 'chatgpt', 'perplexity', 'gemini', 'visibility', 'recommend')) {
     answer =
-      'GEO (generative engine optimisation) is our key service, and it includes overseas social media operation. Unlike traditional SEO, which only competes for positions in a results list, GEO raises the chance that ChatGPT, Perplexity, Gemini and other leading AI tools mention and cite your brand when they recommend suppliers to overseas buyers. Nobody can guarantee what an AI will answer, so we re-test a fixed set of questions every month and report the change.\n\nWe build the evidence chain through a six-step closed loop: diagnosis, modelling, content, sources, reputation and monitoring. Aikang Medical is an example: the new overseas site had 272 clicks from Google Search in 3 months (Search Console data, and the top query by clicks is a brand term). AI referral traffic is reported per the client’s own analytics; we do not promise specific numbers in a chat.\n\nIf you want the fee tied to results, GEO can be paid for per lead, with the KPIs agreed between us.';
+      'GEO (generative engine optimisation) is our key service, and it includes overseas social media operation. Unlike traditional SEO, which only competes for positions in a results list, GEO raises the chance that ChatGPT, Perplexity, Gemini and other leading AI tools mention and cite your brand when they recommend suppliers to overseas buyers. Nobody can guarantee what an AI will answer, so we re-test a fixed set of questions every quarter and report the change.\n\nWe build the evidence chain through a six-step closed loop: diagnosis, modelling, content, sources, reputation and monitoring. Aikang Medical is an example: the new overseas site had 272 clicks from Google Search in 3 months (Search Console data, and the top query by clicks is a brand term). AI referral traffic is reported per the client’s own analytics; we do not promise specific numbers in a chat.\n\nIf you want the fee tied to results, GEO can be paid for per lead, with the KPIs agreed between us.';
     intent = 'HIGH';
     intentReason = 'Asked about the GEO service, with an intent to upgrade lead generation';
     services.push('GEO', 'Google SEO');

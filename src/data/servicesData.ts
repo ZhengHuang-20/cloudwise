@@ -87,33 +87,33 @@ export const SERVICES: Service[] = [
       en: 'We help Chinese manufacturers and exporters turn patents, certifications and engineering cases into public material that AI can verify and cite, so overseas buyers are more likely to find you when they ask ChatGPT, Gemini or Perplexity.',
     },
     desc: {
-      zh: '海外买家向 ChatGPT、Perplexity 或 Google AI 概览询问推荐供应商时，AI 会引用它能查到的公开资料。我们通过第三方学术索引、认证与评测机构、真实工程案例整理能查到出处的资料，并运营海外社媒账号，提高被引用的机会。我们无法保证 AI 一定推荐你，所以每月用同一组问题复测并汇报。',
-      en: 'When overseas buyers ask ChatGPT, Perplexity or Google AI Overviews to recommend suppliers, the AI cites public material it can find. We gather checkable material from third-party academic indexes, certification and testing bodies, and real engineering cases, and run your overseas social media accounts, which raises the chance of being cited. We cannot guarantee that AI will recommend you, so we re-test with the same question set every month and report back.',
+      zh: '海外买家向 ChatGPT、Perplexity 或 Google AI 概览询问推荐供应商时，AI 会引用它能查到的公开资料。我们通过第三方学术索引、认证与评测机构、真实工程案例整理能查到出处的资料，并运营海外社媒账号，提高被引用的机会。我们无法保证 AI 一定推荐你，所以服务开始时定好一组问题，每个季度用同一组问题复测并汇报。',
+      en: 'When overseas buyers ask ChatGPT, Perplexity or Google AI Overviews to recommend suppliers, the AI cites public material it can find. We gather checkable material from third-party academic indexes, certification and testing bodies, and real engineering cases, and run your overseas social media accounts, which raises the chance of being cited. We cannot guarantee that AI will recommend you, so we fix a question set at the start, re-test with it once a quarter and report back.',
     },
     deliverables: [
       { zh: '整理海外决策者会问 AI 的问题（买家问题清单）', en: 'Map the questions overseas decision-makers ask AI' },
       { zh: '全年技术资料与第三方资料规划', en: 'Annual technical content and third-party endorsement plan' },
-      { zh: '在行业媒体与评测报告中建立可被引用的公开来源', en: 'Citable public sources built in trade media and test reports' },
-      { zh: '社媒运营：在海外社交媒体上持续发布产品、认证与案例内容', en: 'Social media operation: regular posts of product, certification and case content on overseas social media' },
-      { zh: '每月用固定问题集测试主流 AI 平台，并与竞品对比的月报', en: 'Monthly report testing major AI platforms with a fixed question set, compared against competitors' },
+      { zh: '期刊信源：在期刊、行业媒体与评测报告中建立可被引用的公开来源', en: 'Journal sources: citable public sources in journals, trade media and test reports' },
+      { zh: '社媒信源：运营海外社媒账号，在海外社交媒体上持续发布产品、认证与案例内容', en: 'Social media sources: regular posts of product, certification and case content on overseas social media' },
+      { zh: '服务开始时定 50–100 个买家问题，每个季度用同一组问题复测一次，并与基线和竞品对比', en: 'A set of 50–100 buyer questions fixed at the start, re-tested once a quarter and compared with the baseline and competitors' },
     ],
     courseId: 'C',
     seo: {
       title: { zh: '出海 GEO 服务商：面向制造企业的外贸 GEO 优化服务', en: 'GEO agency for Chinese manufacturers and exporters' },
-      description: { zh: '面向中国制造企业与外贸公司的 GEO 服务：把专利、认证与工程案例整理成 AI 能查证、愿意引用的公开资料，提高海外买家问 AI 时你被推荐的机会，并每月复测。', en: 'GEO for Chinese exporters: we turn patents, certifications and cases into material AI can verify and cite, so buyers find you when they ask ChatGPT or Gemini.' },
+      description: { zh: '面向中国制造企业与外贸公司的 GEO 服务：把专利、认证与工程案例整理成 AI 能查证、愿意引用的公开资料，提高海外买家问 AI 时你被推荐的机会，并每季度复测。', en: 'GEO for Chinese exporters: we turn patents, certifications and cases into material AI can verify and cite, so buyers find you when they ask ChatGPT or Gemini.' },
     },
     faqs: [
       {
         q: { zh: 'GEO 能保证 AI 一定推荐我们吗？', en: 'Can GEO guarantee that AI will recommend us?' },
-        a: { zh: '不能。AI 的回答取决于它能查到的公开来源，任何人都无法保证结果。我们能做的是积累能查到出处的资料、提高被引用的机会，并每月用同一组问题在主流 AI 平台复测，把变化如实汇报给你。如果希望费用和效果挂钩，可以选择按线索付费，KPI 也由双方商定。', en: 'No. AI answers depend on the public sources it can find, and nobody can guarantee the outcome. What we do is build a verifiable evidence chain that raises the chance of being cited, then re-test every month with the same question set on the major AI platforms and report the changes honestly. If you want the fee tied to results, you can choose to pay per lead, and the KPIs are agreed between us.' },
+        a: { zh: '不能。AI 的回答取决于它能查到的公开来源，任何人都无法保证结果。我们能做的是积累能查到出处的资料、提高被引用的机会，并每个季度用同一组问题在主流 AI 平台复测，把变化如实汇报给你。如果希望费用和效果挂钩，可以选择按线索付费，KPI 也由双方商定。', en: 'No. AI answers depend on the public sources it can find, and nobody can guarantee the outcome. What we do is build a verifiable evidence chain that raises the chance of being cited, then re-test every quarter with the same question set on the major AI platforms and report the changes honestly. If you want the fee tied to results, you can choose to pay per lead, and the KPIs are agreed between us.' },
       },
       {
         q: { zh: 'GEO 优化有用吗？哪些企业值得做？', en: 'Does GEO actually work, and which companies should do it?' },
-        a: { zh: '对面向海外 B2B 买家、又有可公开核对资料（认证、检测报告、参数、工程案例）的企业，GEO 能提高被 AI 找到和引用的机会；有没有用，要先做基线、再按月用同一组问题复测来判断，而不是凭感觉。没有可核对的资料、官网无法修改或只想做一次性投放的，建议先做别的，见本页「什么情况下不建议做 GEO」。', en: 'For companies that sell to overseas B2B buyers and have publishable, checkable material (certifications, test reports, parameters, engineering cases), GEO raises the chance of being found and cited by AI. Whether it works for you is judged by setting a baseline and re-testing the same questions every month, not by feel. If you have no checkable material, cannot change your website or only want a one-off campaign, start with something else; see "When we do not recommend GEO" on this page.' },
+        a: { zh: '对面向海外 B2B 买家、又有可公开核对资料（认证、检测报告、参数、工程案例）的企业，GEO 能提高被 AI 找到和引用的机会；有没有用，要先做基线、再定期用同一组问题复测来判断（我们每个季度复测一次），而不是凭感觉。没有可核对的资料、官网无法修改或只想做一次性投放的，建议先做别的，见本页「什么情况下不建议做 GEO」。', en: 'For companies that sell to overseas B2B buyers and have publishable, checkable material (certifications, test reports, parameters, engineering cases), GEO raises the chance of being found and cited by AI. Whether it works for you is judged by setting a baseline and re-testing the same questions regularly (we do it once a quarter), not by feel. If you have no checkable material, cannot change your website or only want a one-off campaign, start with something else; see "When we do not recommend GEO" on this page.' },
       },
       {
         q: { zh: 'GEO 可以按线索付费吗？', en: 'Can we pay for GEO per lead?' },
-        a: { zh: '可以。GEO 有两种付费方式，任选其一：按服务周期和交付内容付费，或按官网收到的有效线索付费。按线索付费时，线索按全站统计，什么算有效线索在合作开始前双方约定。无论选哪种，KPI 都由双方商定，每月复测汇报。按线索付费不代表保证线索数量。', en: 'Yes. GEO can be paid for in either of two ways: for an agreed service period and deliverables, or per valid lead received by your website. With pay per lead, leads are counted across the whole site, and what counts as a valid lead is agreed before the work starts. Either way, the KPIs are agreed between us and re-tested monthly. Paying per lead is not a guarantee of a number of leads.' },
+        a: { zh: '可以。GEO 有两种付费方式，任选其一：按服务周期和交付内容付费，或按官网收到的有效线索付费。按线索付费时，线索按全站统计，什么算有效线索在合作开始前双方约定。无论选哪种，KPI 都由双方商定，每个季度复测汇报。按线索付费不代表保证线索数量。', en: 'Yes. GEO can be paid for in either of two ways: for an agreed service period and deliverables, or per valid lead received by your website. With pay per lead, leads are counted across the whole site, and what counts as a valid lead is agreed before the work starts. Either way, the KPIs are agreed between us and re-tested every quarter. Paying per lead is not a guarantee of a number of leads.' },
       },
       {
         q: { zh: '做 GEO 需要企业提供哪些资料？', en: 'What material does a company need to provide for GEO?' },
@@ -158,8 +158,8 @@ export const SERVICES: Service[] = [
       kpi: {
         title: { zh: 'KPI 怎么商定', en: 'How the KPIs are agreed' },
         desc: {
-          zh: '先用 AI 可见性测评做出基线，再一起选定要看的指标，例如品牌在 AI 回答里被提及的比例与排位、AI 对品牌信息回答的准确率、来自 AI 平台的访问、官网线索数量。之后每月用同一组问题复测，按约定的指标汇报，没有达到的也如实写。',
-          en: 'We first set a baseline with the AI visibility audit, then choose the metrics together, for example how often and how high the brand is mentioned in AI answers, how accurately AI answers questions about the brand, visits from AI platforms, and website leads. After that we re-test monthly with the same question set and report against the agreed metrics, including any that fall short.',
+          zh: '先用 AI 可见性测评做出基线，再一起选定要看的指标，例如品牌在 AI 回答里被提及的比例与排位、AI 对品牌信息回答的准确率、来自 AI 平台的访问、官网线索数量。之后每个季度用同一组问题复测一次，按约定的指标汇报，没有达到的也如实写。',
+          en: 'We first set a baseline with the AI visibility audit, then choose the metrics together, for example how often and how high the brand is mentioned in AI answers, how accurately AI answers questions about the brand, visits from AI platforms, and website leads. After that we re-test once a quarter with the same question set and report against the agreed metrics, including any that fall short.',
         },
       },
       note: {
@@ -195,7 +195,7 @@ GEO（Generative Engine Optimization，生成式引擎优化）是让海外买�
 
 ## GEO 服务的周期与验收
 
-GEO 不是一次性交付。典型节奏是：第 1 周做基线测评、确认问题清单；第 2–4 周把官网与可公开的资料改成 AI 能读、能引用的形式；第 5–8 周建设第三方来源、统一各处的公司信息；从第 2 个月起每月用同一组问题复测并汇报变化，90 天做一次阶段复盘。验收看的是「约定的动作有没有完成、复测数据有没有变化」，不是承诺某个排名。完整排期见[90 天 GEO 试点交付什么](/insights/geo-90-day-pilot)。
+GEO 不是一次性交付。典型节奏是：第 1 周做基线测评、确认问题清单；第 2–4 周把官网与可公开的资料改成 AI 能读、能引用的形式；第 5–8 周建设第三方来源、统一各处的公司信息；每个季度末用同一组问题复测一次，汇报变化并做阶段复盘。合作周期最短一个季度。验收看的是「约定的动作有没有完成、复测数据有没有变化」，不是承诺某个排名。完整排期见[90 天 GEO 试点交付什么](/insights/geo-90-day-pilot)。
 
 ## 怎么判断一家 GEO 服务商是否靠谱
 
@@ -219,7 +219,7 @@ GEO 不是一次性交付。典型节奏是：第 1 周做基线测评、确认�
 | 3. 内容 | 把参数、认证、案例写成 AI 能直接引用的页面与技术文章 | 已发布的页面，参数为 HTML 表格，数字带出处 |
 | 4. 第三方资料 | 在行业媒体、展会名录、认证机构数据库、协会目录建立可查证的第三方来源 | 第三方来源登记表（网址、日期、对应问题） |
 | 5. 社媒与更正 | 运营海外社媒账号，统一各平台的公司信息，整理客户评价与工程案例，纠正错误信息 | 社媒发布记录与实体信息统一记录 |
-| 6. 监测 | 每月用同一组问题复测，与基线和竞品对比 | 月度复测报告，没有改善的指标也如实写 |
+| 6. 监测 | 每个季度用同一组问题复测一次，与基线和竞品对比 | 季度复测报告，没有改善的指标也如实写 |
 
 完整的 90 天排期与验收方式见[90 天 GEO 试点交付什么](/insights/geo-90-day-pilot)，指标定义见[GEO 效果怎么衡量](/insights/how-to-measure-geo-results)。
 
@@ -236,7 +236,7 @@ GEO 不是一次性交付。典型节奏是：第 1 周做基线测评、确认�
 
 ## 和 SEO、独立站的关系
 
-AI 联网回答时，常常先检索搜索引擎的结果，所以页面要先能被收录、被读懂。官网如果是只在浏览器里渲染的单页应用，或者参数都在 PDF 和图片里，GEO 的第一步就是修这些。属于[外贸独立站](/services/website)或[谷歌 SEO](/services/seo)范围的修复，我们可以一并完成；两者的区别见[GEO 和 SEO 有什么区别](/insights/geo-vs-seo)。
+AI 联网回答时，常常先检索搜索引擎的结果，所以页面要先能被收录、被读懂。官网如果是只在浏览器里渲染的单页应用，或者参数都在 PDF 和图片里，要先修好这些，AI 才读得到内容。属于[外贸独立站](/services/website)或[谷歌 SEO](/services/seo)范围的工作不含在 GEO 服务里，需要时可以另外委托我们，或由你的技术团队按清单修；两者的区别见[GEO 和 SEO 有什么区别](/insights/geo-vs-seo)。
 
 ## 什么情况下不建议做 GEO
 
@@ -273,7 +273,7 @@ We are headquartered in Luohu, Shenzhen, and work online with manufacturers and 
 
 ## How long a GEO engagement takes
 
-GEO is not a one-off deliverable. A typical schedule: week 1 sets the baseline and confirms the question clusters; weeks 2–4 turn the website and publishable material into a form AI can read and cite; weeks 5–8 build third-party sources and align entity details; from month 2 we re-test the same question set monthly and report the change, with a review at 90 days. Acceptance looks at whether the agreed actions were completed and whether the re-test data moved, not at a promised ranking. The full schedule is in [what a 90-day GEO pilot delivers](/insights/geo-90-day-pilot).
+GEO is not a one-off deliverable. A typical schedule: week 1 sets the baseline and confirms the question clusters; weeks 2–4 turn the website and publishable material into a form AI can read and cite; weeks 5–8 build third-party sources and align entity details; at the end of each quarter we re-test the same question set, report the change and review the work. The minimum term is one quarter. Acceptance looks at whether the agreed actions were completed and whether the re-test data moved, not at a promised ranking. The full schedule is in [what a 90-day GEO pilot delivers](/insights/geo-90-day-pilot).
 
 ## How to tell whether a GEO agency is credible
 
@@ -297,7 +297,7 @@ Our own answers are in [how to choose a GEO agency](/geo-providers); a fuller qu
 | 3. Content | Turn parameters, certifications and cases into pages and technical articles AI can cite directly | Published pages with HTML parameter tables and sourced figures |
 | 4. Sources | Build verifiable third-party sources in trade media, trade-fair listings, certification databases and association directories | A third-party source register (URL, date, question served) |
 | 5. Reputation | Run your overseas social media accounts, align company details across platforms, gather customer reviews and engineering cases, correct wrong information | A posting log and a record of aligned entity details |
-| 6. Monitoring | Re-test monthly with the same questions against the baseline and competitors | A monthly re-test report, including metrics that did not improve |
+| 6. Monitoring | Re-test once a quarter with the same questions against the baseline and competitors | A quarterly re-test report, including metrics that did not improve |
 
 The full 90-day schedule and acceptance method are in [what a 90-day GEO pilot delivers](/insights/geo-90-day-pilot), and the metrics in [how to measure GEO results](/insights/how-to-measure-geo-results).
 
@@ -314,7 +314,7 @@ Buyers in different industries ask different questions and check different evide
 
 ## How it relates to SEO and your website
 
-When AI answers with live search, it often retrieves search engine results first, so pages must be indexable and readable. If your site is a single-page app that only renders in the browser, or the parameters live in PDFs and images, fixing that is the first step of GEO. Fixes within an [export website](/services/website) or [Google SEO](/services/seo) project can be done as part of the work; the difference between the two is in [GEO vs SEO](/insights/geo-vs-seo).
+When AI answers with live search, it often retrieves search engine results first, so pages must be indexable and readable. If your site is a single-page app that only renders in the browser, or the parameters live in PDFs and images, that needs fixing first so that AI can read the content. Work that belongs to an [export website](/services/website) or [Google SEO](/services/seo) project is not part of the GEO service: you can commission it from us separately, or your own team can work through the checklist; the difference between the two is in [GEO vs SEO](/insights/geo-vs-seo).
 
 ## When we do not recommend GEO
 

@@ -71,7 +71,7 @@ export const SERVICE_PACKAGES: ServicePackage[] = [
       { zh: '给买家、Google 和 AI 看的海外独立站（含多语种与 CDN 加速）', en: 'Overseas website for buyers, Google and AI (multilingual, with CDN acceleration)' },
       { zh: '60 组 Google 英文核心词库与对应内容', en: '60 English Google core keyword groups, with matching content' },
       { zh: '海外决策者研究、年度技术白皮书与第三方来源规划', en: 'Research on overseas decision-makers, an annual technical white paper and a third-party source plan' },
-      { zh: '每月 AI 可见性复测报告，并据此调整', en: 'Monthly AI visibility re-test reports, with adjustments based on them' },
+      { zh: '每季度一次 AI 可见性复测报告，并据此调整', en: 'Quarterly AI visibility re-test reports, with adjustments based on them' },
     ],
     teamComposition: [
       { zh: '出海解决方案架构师 1 人', en: '1 export solutions architect' },
@@ -191,7 +191,7 @@ export const buildProposalPlan = (input: ConfiguratorInput, lang: 'zh' | 'en' = 
         `针对 ${input.geoDecisionPersonas} 类海外决策者的研究，与 ${input.geoAnnualContentCount} 篇全年内容`,
         `Research on ${input.geoDecisionPersonas} types of overseas decision-makers, with a ${input.geoAnnualContentCount}-piece annual content plan`
       ),
-      tx('在多个平台积累第三方资料，每月出 AI 复测报告', 'Multi-platform third-party listings and a monthly AI visibility re-test report')
+      tx('在多个平台积累第三方资料，每季度出 AI 复测报告', 'Multi-platform third-party listings and a quarterly AI visibility re-test report')
     );
 
     milestones.push(
@@ -212,8 +212,8 @@ export const buildProposalPlan = (input: ConfiguratorInput, lang: 'zh' | 'en' = 
       },
       {
         week: tx(`第 11-${maxWeeks} 周`, `Weeks 11–${maxWeeks}`),
-        title: tx('上线部署与月度 GEO 监测', 'Launch and monthly GEO monitoring'),
-        task: tx('全站上线，开始每月 AI 可见性复测并出具首期月报', 'Launch the full site, begin monthly AI visibility re-tests and issue the first monthly report'),
+        title: tx('上线部署与 GEO 复测', 'Launch and GEO re-test'),
+        task: tx('全站上线，用同一组问题做 AI 可见性复测并出具首份季度报告', 'Launch the full site, re-test AI visibility with the same question set and issue the first quarterly report'),
       }
     );
   } else if (input.packageType === 'package-full') {

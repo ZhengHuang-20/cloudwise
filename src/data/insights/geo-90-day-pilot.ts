@@ -5,7 +5,7 @@ export const geo90DayPilot: Insight = {
   topic: 'geo',
   author: 'founder',
   publishedAt: '2026-11-20',
-  updatedAt: '2026-12-03',
+  updatedAt: '2026-12-29',
   keywords: {
     zh: ['GEO 试点', '90 天 GEO', 'GEO 交付物', 'GEO 怎么验收', 'GEO 项目周期'],
     en: ['GEO pilot', '90-day GEO', 'GEO deliverables', 'how to accept a GEO project', 'GEO project timeline'],
@@ -17,12 +17,12 @@ export const geo90DayPilot: Insight = {
   zh: {
     title: '2026 年 90 天 GEO 试点交付什么？怎么验收',
     description:
-      '90 天 GEO 试点按周写清时间线与交付物：先测基线，再修技术、写内容、建第三方来源，三次复测后交接。验收分交付物与效果指标，并列出企业需配合的事项。',
+      '90 天 GEO 试点按周写清时间线与交付物：先测基线，再查技术、写内容、建第三方来源，季度末复测后交接。验收分交付物与效果指标，并列出企业需配合的事项。',
     answer:
-      '90 天 GEO 试点分三段：第 1～2 周测基线，第 3～12 周规划、修技术、写内容、建第三方来源并每月复测，第 13 周总结交接。验收分两部分：交付物按清单逐项核对，效果指标与基线对比并如实汇报，不承诺 AI 一定推荐。',
+      '90 天 GEO 试点分三段：第 1～2 周测基线，第 3～12 周规划、写内容、建第三方来源，第 12 周末用同一组问题复测，第 13 周交接。验收分两部分：交付物按清单逐项核对，效果指标与基线对比并如实汇报，不承诺 AI 一定推荐。',
     body: `## 试点的目标：用 90 天证明方向对不对
 
-试点要回答一个问题：按这套方法做，买家问 AI 时，你的品牌有没有出现得更多、被引用得更准。90 天够做完一轮“测基线、改资料、建来源、复测”，也够得到三次对照数据。它不是完整项目，也不替代长期积累。
+试点要回答一个问题：按这套方法做，买家问 AI 时，你的品牌有没有出现得更多、被引用得更准。90 天够做完一轮“测基线、改资料、建来源、复测”，得到一次与基线的完整对比。它不是完整项目，也不替代长期积累。
 
 下面是典型安排。具体排期按官网现状、产品线数量与目标市场，在方案规划里确定。
 
@@ -30,13 +30,13 @@ export const geo90DayPilot: Insight = {
 
 | 周 | 做什么 | 交付物 |
 |---|---|---|
-| 第 1～2 周 | **基线与诊断**：用固定问题集在 ChatGPT、Perplexity、Gemini 上测试；检查官网的技术底座（AI 爬虫权限、服务端正文、结构化数据、实体信息）；盘点可公开的资料 | 基线报告（含各平台原始回答）、技术检查清单、经你确认的问题集 |
-| 第 3～4 周 | **规划**：整理买家的问题簇，定重点产品线，规划内容与第三方来源，启动技术修复；第 4 周末第一次复测 | 内容与来源计划（含排期）、第一次复测报告 |
-| 第 5～8 周 | **内容与技术**：改写核心产品页与技术文章，补结构化数据，统一各平台的公司信息；第 8 周末第二次复测 | 已发布的页面与文章、实体信息统一记录、第二次复测报告 |
-| 第 9～12 周 | **第三方来源与迭代**：在行业媒体、行业目录、认证机构数据库等建立可查证的公开来源，并根据复测结果调整；第 12 周末第三次复测 | 第三方来源登记表（网址、日期、对应问题簇）、第三次复测报告 |
+| 第 1～2 周 | **基线与诊断**：用固定问题集在 ChatGPT、Perplexity、Gemini 上测试；检查官网的技术底座（AI 爬虫权限、服务端正文、结构化数据、实体信息）；盘点可公开的资料 | 基线报告（含各平台原始回答）、技术检查清单、经你确认的问题集（50–100 个） |
+| 第 3～4 周 | **规划**：整理买家的问题簇，定重点产品线，规划内容与第三方来源 | 双方确认的 GEO 策略、内容与来源计划（含排期） |
+| 第 5～8 周 | **官网与社媒内容**：按策略在官网发布 AI 能引用的内容，运营海外社媒，统一各平台的公司信息 | 已发布的内容、社媒发布记录、实体信息统一记录 |
+| 第 9～12 周 | **第三方来源与迭代**：在期刊、行业媒体、行业目录等建立可查证的公开来源；第 12 周末用同一组问题复测 | 第三方来源登记表（网址、日期、对应问题簇）、季度复测报告 |
 | 第 13 周 | **总结与交接**：汇总 90 天数据，交接资产，提出下一阶段建议 | 90 天总报告、资产交接清单、下一阶段建议 |
 
-官网的技术修复由谁做，要在启动时说清：属于网站或 SEO 服务范围的，我们一并完成；不属于的，我们给出逐项清单，由你的技术团队或其他服务商按清单修复。
+官网的技术修复由谁做，要在启动时说清：建站与技术 SEO 不含在 GEO 服务里。我们给出逐项清单，由你的技术团队按清单修复，也可以另外委托我们做。
 
 ## 验收一：交付物（按清单核对）
 
@@ -49,7 +49,7 @@ export const geo90DayPilot: Insight = {
 | 技术检查清单 | 逐项标明通过或不通过及原因 |
 | 页面与文章 | 已发布、能在公网访问；英文经审校，技术参数经你的工程师确认 |
 | 第三方来源登记表 | 每条有网址、发布日期、对应的问题簇 |
-| 三次复测报告 | 同一问题集、同一口径、保留原始回答 |
+| 季度复测报告 | 同一问题集、同一口径、保留原始回答 |
 | 资产交接清单 | 内容见[网站、内容、数据和账号归谁](/insights/chingeo-asset-ownership) |
 
 ## 验收二：效果指标（与基线对比，不设保证值）
@@ -79,7 +79,7 @@ GEO 靠的是你的真实资料，企业配合得越到位，结果越可靠。
 
 ## 90 天之后
 
-试点结束时，你手里有一份基线、三次复测、一批已发布的内容与第三方来源，以及所有资产。是继续做、扩到更多产品线或市场，还是停下来自己维护，由你决定。
+试点结束时，你手里有一份基线、一次复测对比、一批已发布的内容与第三方来源，以及所有资产。是继续做、扩到更多产品线或市场，还是停下来自己维护，由你决定。
 
 想先知道基线，可以直接[申请一次免费测评](/audit)；我们的[出海 GEO 服务](/services/geo)就按这套流程交付。关于怎么评估一家 GEO 服务商，见[8 个评估问题](/insights/geo-agency-selection)；想先理解概念，读术语 [GEO](/glossary/geo)。
 
@@ -91,7 +91,7 @@ GEO 靠的是你的真实资料，企业配合得越到位，结果越可靠。
     faqs: [
       {
         q: '为什么试点是 90 天？',
-        a: '90 天够完成一轮测基线、改资料、建来源，并有三次复测对照；更短的周期看不出趋势。AI 的回答有波动，需要多次测量才能判断方向。',
+        a: '90 天是一个季度，够完成一轮测基线、改资料、建来源，并用同一组问题复测一次。AI 的回答有波动，一次对比只能看方向；要看趋势，需要连续几个季度的复测。',
       },
       {
         q: '90 天内能保证被 ChatGPT 推荐吗？',
@@ -103,7 +103,7 @@ GEO 靠的是你的真实资料，企业配合得越到位，结果越可靠。
       },
       {
         q: '官网本身有技术问题，试点还能做吗？',
-        a: '可以，但要先修技术底座。属于网站或 SEO 服务范围的我们一并修复，否则给出逐项清单，由你的技术团队按清单处理。',
+        a: '可以，但要先修技术底座。建站与技术 SEO 不含在 GEO 服务里：我们给出逐项清单，由你的技术团队处理，也可以另外委托我们。',
       },
     ],
   },
@@ -111,12 +111,12 @@ GEO 靠的是你的真实资料，企业配合得越到位，结果越可靠。
     title: 'What does a 90-day GEO pilot deliver in 2026, and how is it accepted?',
     seoTitle: 'A 90-day GEO pilot in 2026: deliverables and acceptance',
     description:
-      'A week-by-week 90-day GEO pilot plan: baseline, technical fixes, content, third-party sources and three re-tests. Acceptance covers deliverables and metrics.',
+      'A week-by-week 90-day GEO pilot plan: baseline, technical checklist, content, third-party sources and a re-test at quarter end. Acceptance covers deliverables and metrics.',
     answer:
-      'A 90-day GEO pilot runs in three parts: weeks 1 to 2 set the baseline; weeks 3 to 12 plan, fix the site, write content, build third-party sources and re-test monthly; week 13 wraps up and hands over. Acceptance has two parts: deliverables checked against a list, and metrics compared with the baseline and reported honestly, with no promise that AI will recommend you.',
+      'A 90-day GEO pilot runs in three parts: weeks 1 to 2 set the baseline; weeks 3 to 12 plan, write content and build third-party sources, with a re-test on the same questions at the end of week 12; week 13 wraps up and hands over. Acceptance has two parts: deliverables checked against a list, and metrics compared with the baseline and reported honestly, with no promise that AI will recommend you.',
     body: `## What the pilot is for: proving the direction in 90 days
 
-The pilot answers one question: if we follow this method, does your brand appear more often, and get cited more accurately, when buyers ask AI? Ninety days is enough for one round of "measure the baseline, fix the material, build sources, re-test", and enough for three comparison points. It is not a full programme and does not replace long-term accumulation.
+The pilot answers one question: if we follow this method, does your brand appear more often, and get cited more accurately, when buyers ask AI? Ninety days is enough for one round of "measure the baseline, fix the material, build sources, re-test", and gives one full comparison with the baseline. It is not a full programme and does not replace long-term accumulation.
 
 What follows is a typical schedule. The actual plan depends on the state of your site, the number of product lines and your target markets, and is set during planning.
 
@@ -124,13 +124,13 @@ What follows is a typical schedule. The actual plan depends on the state of your
 
 | Week | What happens | Deliverables |
 |---|---|---|
-| 1 to 2 | **Baseline and diagnosis**: test a fixed question set on ChatGPT, Perplexity and Gemini; check the site’s technical foundation (AI crawler access, server-rendered text, structured data, entity details); take stock of material that can be made public | Baseline report with raw answers per platform, technical checklist, a question set you have confirmed |
-| 3 to 4 | **Planning**: map buyer question clusters, pick priority product lines, plan content and third-party sources, start technical fixes; first re-test at the end of week 4 | Content and source plan with a schedule, first re-test report |
-| 5 to 8 | **Content and technical work**: rewrite core product pages and technical articles, add structured data, align company details across platforms; second re-test at the end of week 8 | Published pages and articles, a record of aligned entity details, second re-test report |
-| 9 to 12 | **Third-party sources and iteration**: build verifiable public sources in trade media, directories and certification databases, and adjust based on re-test results; third re-test at the end of week 12 | Third-party source register (URL, date, question cluster), third re-test report |
+| 1 to 2 | **Baseline and diagnosis**: test a fixed question set on ChatGPT, Perplexity and Gemini; check the site’s technical foundation (AI crawler access, server-rendered text, structured data, entity details); take stock of material that can be made public | Baseline report with raw answers per platform, technical checklist, a question set you have confirmed (50–100 questions) |
+| 3 to 4 | **Planning**: map buyer question clusters, pick priority product lines, plan content and third-party sources | The GEO strategy we have agreed, content and source plan with a schedule |
+| 5 to 8 | **Website and social media content**: publish content AI can cite on your website, run overseas social media, align company details across platforms, all following the strategy | Published content, a posting log, a record of aligned entity details |
+| 9 to 12 | **Third-party sources and iteration**: build verifiable public sources in journals, trade media and directories; re-test with the same questions at the end of week 12 | Third-party source register (URL, date, question cluster), quarterly re-test report |
 | 13 | **Wrap-up and handover**: consolidate 90 days of data, hand over assets, recommend next steps | 90-day report, asset handover list, next-step recommendations |
 
-Who fixes the site’s technical problems needs to be stated at kick-off. If it falls within a website or SEO service, we do it as part of the work; if not, we give you an itemised list for your own team or another vendor to work through.
+Who fixes the site’s technical problems needs to be stated at kick-off. Website builds and technical SEO are not part of the GEO service. We give you an itemised list for your own team to work through, or you can commission us separately.
 
 ## Acceptance, part one: deliverables (checked against a list)
 
@@ -143,7 +143,7 @@ Deliverable acceptance asks "does it exist, and can it be checked", not "how doe
 | Technical checklist | Each item marked pass or fail, with the reason |
 | Pages and articles | Published and publicly reachable; English reviewed, technical parameters confirmed by your engineers |
 | Third-party source register | Each entry has a URL, a publication date and the question cluster it serves |
-| Three re-test reports | Same question set, same definitions, raw answers kept |
+| Quarterly re-test report | Same question set, same definitions, raw answers kept |
 | Asset handover list | Contents described in [who owns the website, content, data and accounts](/insights/chingeo-asset-ownership) |
 
 ## Acceptance, part two: metrics (compared with the baseline, no guaranteed values)
@@ -173,7 +173,7 @@ GEO runs on your real material, and the more fully you take part, the more relia
 
 ## After the 90 days
 
-At the end you hold a baseline, three re-tests, a set of published content and third-party sources, and every asset. Whether to continue, extend to more product lines or markets, or stop and maintain it yourself is your decision.
+At the end you hold a baseline, one re-test to compare with it, a set of published content and third-party sources, and every asset. Whether to continue, extend to more product lines or markets, or stop and maintain it yourself is your decision.
 
 To see your baseline first, [apply for a free audit](/audit). Our [export GEO service](/services/geo) is delivered on this process. For how to evaluate any GEO provider, see [8 questions to ask](/insights/geo-agency-selection), and for the concept, the glossary entry on [GEO](/glossary/geo).
 
@@ -185,7 +185,7 @@ To see your baseline first, [apply for a free audit](/audit). Our [export GEO se
     faqs: [
       {
         q: 'Why is the pilot 90 days?',
-        a: 'Ninety days covers one round of baseline, material fixes and source building, with three re-tests to compare. A shorter period shows no trend. AI answers fluctuate, so you need several measurements to see a direction.',
+        a: 'Ninety days is one quarter: enough for one round of baseline, material fixes and source building, and one re-test with the same questions. AI answers fluctuate, so one comparison shows direction only; a trend takes re-tests over several quarters.',
       },
       {
         q: 'Can you guarantee ChatGPT will recommend us within 90 days?',
@@ -197,7 +197,7 @@ To see your baseline first, [apply for a free audit](/audit). Our [export GEO se
       },
       {
         q: 'Can the pilot go ahead if our website has technical problems?',
-        a: 'Yes, but the technical foundation has to be fixed first. If it falls within a website or SEO service we fix it as part of the work; otherwise we give you an itemised list for your own team to work through.',
+        a: 'Yes, but the technical foundation has to be fixed first. Website builds and technical SEO are not part of the GEO service: we give you an itemised list for your own team, or you can commission us separately.',
       },
     ],
   },

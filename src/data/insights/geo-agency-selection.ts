@@ -11,7 +11,7 @@ export const geoAgencySelection: Insight = {
   topic: 'geo',
   author: 'founder',
   publishedAt: '2026-11-10',
-  updatedAt: '2026-11-22',
+  updatedAt: '2026-12-29',
   keywords: {
     zh: ['GEO 服务商怎么选', 'GEO 服务商', 'B2B 出海 GEO', 'AI 搜索收录规则', 'GEO 未来趋势', '选 GEO 公司要问什么'],
     en: ['how to choose a GEO agency', 'GEO agency for B2B exporters', 'future of AI search for B2B', 'AI search inclusion rules', 'questions to ask a GEO agency'],
@@ -152,7 +152,7 @@ Bing Webmaster Tools 的 AI Performance 是目前少数直接给出“被 AI 引
 |---|---|---|
 | 1. 报方案前会先测现状吗 | 用固定问题集分平台测，给出可复核的基线报告 | 不测就报方案，或只给几张截图 |
 | 2. 效果怎么衡量 | 提及率、排位、引用来源，结合平台报表与 AI 引荐询盘，口径写进合同 | 只说“曝光量提升”“AI 流量翻倍” |
-| 3. 能保证结果吗 | 不能保证，按月复测并如实汇报 | 保证排名第一、保证 AI 推荐 |
+| 3. 能保证结果吗 | 不能保证，按约定的频率复测并如实汇报 | 保证排名第一、保证 AI 推荐 |
 | 4. 具体做哪些事 | 交付物清单和排期；内容按海外买家的问法用目标市场语言写 | “独家算法”“专门让 AI 收录的标记”，或中文稿机翻 |
 | 5. 第三方信源怎么建 | 行业媒体、认证与检测机构记录、真实案例 | 批量发稿、买链接、刷问答 |
 | 6. 能把资料做成机器可读的吗 | 参数表、认证编号、公司实体信息用结构化数据标注，按平台开放情况认领企业资料、提交 feed | 只写文章，不碰数据 |
@@ -213,7 +213,7 @@ AI 更愿意引用独立来源，这是 GEO 的核心工作，也容易出问题
 2. **把 8 个问题发给候选服务商**：要求书面回答，重点比较第 1、2、6、8 题。
 3. **看样例报告**：请对方提供脱敏的测评或月报样例，看口径是否一致、能否复核。
 
-我们的[出海 GEO 服务](/services/geo)按这些问题写明了做法：先测评再规划，每月用同一组问题复测并如实汇报，不承诺 AI 一定推荐。想先理解概念，可以从术语 [GEO](/glossary/geo) 读起。`,
+我们的[出海 GEO 服务](/services/geo)按这些问题写明了做法：先测评再规划，每个季度用同一组问题复测并如实汇报，不承诺 AI 一定推荐。想先理解概念，可以从术语 [GEO](/glossary/geo) 读起。`,
     faqs: [
       {
         q: 'AI 会越来越聪明，未来还需要 GEO 服务商吗？',
@@ -371,7 +371,7 @@ We suggest interviewing against the asset-building standard. The eight questions
 |---|---|---|
 | 1. Will you measure us first? | A checkable baseline per platform using a fixed question set | A proposal with no measurement, or a few screenshots |
 | 2. How will you measure results? | Mention rate, position and cited sources, plus platform reports and AI-referred enquiries, defined in the contract | "More exposure" or "double your AI traffic" |
-| 3. Can you guarantee results? | No; monthly re-tests reported as they are | Guaranteed #1 rankings or AI recommendations |
+| 3. Can you guarantee results? | No; re-tests at an agreed frequency, reported as they are | Guaranteed #1 rankings or AI recommendations |
 | 4. What exactly will you do? | Deliverables with a schedule; content written in the buyer's language, the way buyers ask | A "proprietary algorithm", "special AI tags" or machine-translated copy |
 | 5. How will you build third-party sources? | Trade media, certification and testing records, real case studies | Mass press releases, paid links, seeded Q&A |
 | 6. Can you make our information machine-readable? | Specs, certificate numbers and entity details in structured data; profiles and feeds claimed where platforms allow | Articles only, no data work |
@@ -432,7 +432,7 @@ Whichever happens, the work in the first two phases of the roadmap is not wasted
 2. **Send the eight questions to each candidate**: ask for written answers and compare questions 1, 2, 6 and 8 most closely.
 3. **Ask for a sample report**: an anonymised audit or monthly report shows whether the definitions are consistent and the results can be checked.
 
-Our [export GEO service](/services/geo) answers these questions the same way: audit first, then plan, re-test monthly with the same questions and report honestly, with no promise that AI will recommend you. For the concept itself, start with the glossary entry on [GEO](/glossary/geo).`,
+Our [export GEO service](/services/geo) answers these questions the same way: audit first, then plan, re-test every quarter with the same questions and report honestly, with no promise that AI will recommend you. For the concept itself, start with the glossary entry on [GEO](/glossary/geo).`,
     faqs: [
       {
         q: 'As AI gets smarter, will we still need a GEO agency?',

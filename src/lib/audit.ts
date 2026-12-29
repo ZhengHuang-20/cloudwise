@@ -3,6 +3,7 @@
  * 公开流程只有 applyForAudit：客户提交申请，后台顾问手动发起测评后再联系交付。
  */
 import { api } from './api';
+import type { AuditPlatform } from './auditPlatforms';
 
 export interface WebSource {
   title: string;
@@ -165,6 +166,8 @@ export interface AuditRequest {
   contactName: string;
   contactPhone: string;
   customerNote: string;
+  /** 客户关注的 AI 平台，顿号分隔；空串表示没有选 */
+  platforms: string;
   adminNote: string;
   status: 'pending' | 'running' | 'done' | 'failed' | 'delivered' | 'cancelled';
   auditId: string | null;
@@ -188,6 +191,7 @@ export const applyForAudit = (input: {
   target: string;
   contactName: string;
   contactPhone: string;
+  platforms?: AuditPlatform[];
   note?: string;
 }) =>
   api<{ id: number; duplicate?: boolean }>('/api/public/audits', {

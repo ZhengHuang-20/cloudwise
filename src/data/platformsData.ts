@@ -110,7 +110,7 @@ Anthropic 把训练（ClaudeBot）、搜索索引（Claude-SearchBot）和用户
 
 ## 我们怎么做
 
-我们的[出海 GEO 服务](/services/geo)按这套基础展开：先用固定问题集做基线，再修官网的技术基础、整理可核对的资料、补第三方来源，每月分平台复测并如实汇报，包括没有改善的月份。按行业怎么做，见[行业方案](/solutions)；怎么判断服务商，见 [GEO 服务商怎么选](/geo-providers)。
+我们的[出海 GEO 服务](/services/geo)按这套基础展开：先用固定问题集做基线，再整理可核对的资料，建设官网、社媒与期刊信源，每个季度分平台复测并如实汇报，包括没有改善的平台。官网的技术修复属于独立站或 SEO 工作，另外约定。按行业怎么做，见[行业方案](/solutions)；怎么判断服务商，见 [GEO 服务商怎么选](/geo-providers)。
 
 ## 参考资料
 
@@ -193,7 +193,7 @@ The free audit asks through each platform’s web-enabled API (web search for Ch
 
 ## How we work
 
-Our [export GEO service](/services/geo) follows this foundation: a baseline from a fixed question set, then fixing the website’s technical foundation, organising checkable material and building third-party sources, with monthly re-tests per platform reported honestly, including months with no improvement. For industry-specific plans see [industry plans](/solutions); for how to judge an agency see [how to choose a GEO agency](/geo-providers).
+Our [export GEO service](/services/geo) follows this foundation: a baseline from a fixed question set, then organising checkable material and building website, social media and journal sources, with quarterly re-tests per platform reported honestly, including platforms with no improvement. Technical fixes to the website are website or SEO work and are scoped separately. For industry-specific plans see [industry plans](/solutions); for how to judge an agency see [how to choose a GEO agency](/geo-providers).
 
 ## References
 

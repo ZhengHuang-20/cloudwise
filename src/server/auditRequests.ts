@@ -26,6 +26,7 @@ export interface AuditRequestRow {
   contact_name: string;
   contact_phone: string;
   customer_note: string;
+  platforms: string;
   admin_note: string;
   status: AuditRequestStatus;
   audit_id: string | null;
@@ -60,7 +61,7 @@ export async function syncAuditRequests(): Promise<void> {
 
 const SELECT = `
   SELECT r.id, r.target_key, r.target, r.domain, r.brand, r.contact_name, r.contact_phone,
-         r.customer_note, r.admin_note, r.status, r.audit_id, r.lead_id,
+         r.customer_note, r.platforms, r.admin_note, r.status, r.audit_id, r.lead_id,
          r.created_at, r.updated_at, r.delivered_at,
          a.status AS audit_status, a.mode AS audit_mode, a.total_score, a.error AS audit_error,
          a.report->'entity'->>'brand' AS report_brand, a.report->>'level' AS level

@@ -256,6 +256,9 @@ export const AuditRequestsPanel: React.FC = () => {
                   <div className="mt-1 text-caption tabular-nums">
                     {r.contactName} · {r.contactPhone}
                   </div>
+                  {r.platforms && (
+                    <div className="mt-1 text-caption text-label-secondary">关注平台：{r.platforms}</div>
+                  )}
                   {r.customerNote && (
                     <div className="mt-1 line-clamp-2 text-caption text-label-secondary">客户备注：{r.customerNote}</div>
                   )}

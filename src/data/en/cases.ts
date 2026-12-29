@@ -268,7 +268,7 @@ AI may repeat these claims in its answers, and a buyer who finds one that does n
 1. Map the questions physicians, procurement teams and distributors ask in each target market;
 2. Turn registrations, intended purpose and test data into citable tables and passages, reviewed by your regulatory team;
 3. Build third-party sources in academic indexes, trade-fair listings and registration databases;
-4. Re-test the same question set monthly and record changes in mentions and citations.
+4. Re-test the same question set every quarter and record changes in mentions and citations.
 
 ## Case: Aikang Medical
 
@@ -377,7 +377,7 @@ Procurement managers and engineers now ask AI directly: "Is this Chinese factory
 1. Map the buyers' question clusters and choose which to own;
 2. Rewrite the website material into passages and tables AI can quote directly;
 3. Build third-party sources in industry directories, associations, trade-fair listings and certification databases;
-4. Re-test with the same question set every month and record changes in mentions and citations.
+4. Re-test with the same question set every quarter and record changes in mentions and citations.
 
 ## Common mistakes
 
@@ -398,7 +398,7 @@ See where you stand with a [free AI visibility audit](/audit); more detail by in
       },
       {
         q: 'How long does it take to see a change?',
-        a: 'We do not promise a timeline. We start with a baseline audit, then re-test the same question set monthly and record changes in mentions and citations, alongside visits and enquiries from AI platforms.',
+        a: 'We do not promise a timeline. We start with a baseline audit, then re-test the same question set every quarter and record changes in mentions and citations, alongside visits and enquiries from AI platforms.',
       },
     ],
     overseasDecisionMakers: [
@@ -445,7 +445,7 @@ Project developers, EPC procurement and O&M engineers ask AI: "Which grid certif
 1. Map certification and grid requirements for the target markets, then the question clusters;
 2. Turn certifications, parameters and warranty terms into citable tables and passages;
 3. Build third-party sources in certification databases, trade media and association directories;
-4. Re-test the same question set monthly and record mentions and citations per market.
+4. Re-test the same question set every quarter and record mentions and citations per market.
 
 ## Common mistakes
 
@@ -466,7 +466,7 @@ Apply for a [free AI visibility audit](/audit); more detail in [GEO for solar mo
       },
       {
         q: 'Can GEO guarantee that AI recommends us?',
-        a: 'No. AI answers depend on the public sources it can find. We work to raise the chance of being retrieved, cited and described correctly, and we re-test monthly and report the change.',
+        a: 'No. AI answers depend on the public sources it can find. We work to raise the chance of being retrieved, cited and described correctly, and we re-test every quarter and report the change.',
       },
     ],
     overseasDecisionMakers: [
@@ -513,7 +513,7 @@ Storage integrators, EPCs and utility procurement teams ask AI: "Which safety te
 1. Map safety, transport and regulatory requirements for the target markets;
 2. Turn test reports, parameters and warranty terms into structured tables;
 3. Build third-party sources in certification and testing databases, industry associations and trade-fair listings;
-4. Re-test the same question set monthly and record changes in mentions and citations.
+4. Re-test the same question set every quarter and record changes in mentions and citations.
 
 ## Common mistakes
 
@@ -534,7 +534,7 @@ Apply for a [free AI visibility audit](/audit); more detail in [GEO for energy s
       },
       {
         q: 'How is GEO related to product page optimisation?',
-        a: 'Product pages are the main GEO carrier: turn parameters, test reports and warranty into tables and passages AI can quote, then add third-party sources and monthly re-testing.',
+        a: 'Product pages are the main GEO carrier: turn parameters, test reports and warranty into tables and passages AI can quote, then add third-party sources and quarterly re-testing.',
       },
     ],
     overseasDecisionMakers: [
@@ -581,7 +581,7 @@ Equipment buyers, selection engineers and overseas distributors ask AI: "How is 
 1. Map regulations and buyer questions for the target markets;
 2. Turn accuracy, configuration and service information into citable tables and passages;
 3. Build third-party sources in industry associations, trade-fair listings and testing databases;
-4. Re-test the same question set monthly and record changes in mentions and citations.
+4. Re-test the same question set every quarter and record changes in mentions and citations.
 
 ## Common mistakes
 
@@ -649,7 +649,7 @@ Overseas distributors, repair-chain buyers and Tier 1 quality engineers ask AI: 
 1. Map buyer questions and certification requirements for the target markets;
 2. Turn OE cross references, fitment and certification into citable tables;
 3. Build checkable sources in industry directories, associations and data providers;
-4. Re-test the same question set monthly and record changes in mentions and citations.
+4. Re-test the same question set every quarter and record changes in mentions and citations.
 
 ## Common mistakes
 
@@ -717,7 +717,7 @@ Hardware engineers, EMS buyers and quality engineers ask AI: "How many layers an
 1. Map buyer questions and requirements for the target industries;
 2. Turn process capability and certifications into citable tables;
 3. Build third-party sources in certification databases, industry associations and directories;
-4. Re-test the same question set monthly and record changes in mentions and citations.
+4. Re-test the same question set every quarter and record changes in mentions and citations.
 
 ## Common mistakes
 
@@ -790,7 +790,7 @@ If the target is overseas integrators, start with the product line that is most 
 1. Map buyer questions by target market and product line;
 2. Turn coverage, certifications, interfaces and project evidence into tables and citable paragraphs;
 3. Build third-party sources in industry associations, trade-fair directories, certification databases and partner pages;
-4. Re-test the same question set monthly and record mentions, citations and accuracy.
+4. Re-test the same question set every quarter and record mentions, citations and accuracy.
 
 ## Common mistakes
 
@@ -811,7 +811,7 @@ Start with a [free AI visibility audit](/audit); see [GEO services](/services/ge
       },
       {
         q: 'Can GEO guarantee an AI recommendation?',
-        a: 'No. AI answers change. We improve the chance of being retrieved, cited and described accurately, then re-test the same question set monthly.',
+        a: 'No. AI answers change. We improve the chance of being retrieved, cited and described accurately, then re-test the same question set every quarter.',
       },
     ],
     overseasDecisionMakers: [
@@ -864,7 +864,7 @@ If overseas engineers are the main buyers, start with series pages and single-pa
 1. Map questions by product line and buyer role;
 2. Turn series, part numbers, specifications and test conditions into tables and downloadable datasheets;
 3. Build checkable third-party information in industry directories, distributor pages and standards or certification sources;
-4. Re-test the same question set monthly to see whether AI finds the right model and states the right parameters.
+4. Re-test the same question set every quarter to see whether AI finds the right model and states the right parameters.
 
 ## Common mistakes
 
@@ -942,7 +942,7 @@ Start with the business line whose technical material can be standardized most e
 1. Map the procurement and verification path of overseas owners and EPCs;
 2. Turn products, standards, projects and qualifications into English evidence pages;
 3. Build third-party mentions in trade fairs, associations, standards and certification sources and partner material;
-4. Re-test the same question set monthly to check whether AI states the capability, market and cases correctly.
+4. Re-test the same question set every quarter to check whether AI states the capability, market and cases correctly.
 
 ## Common mistakes
 
