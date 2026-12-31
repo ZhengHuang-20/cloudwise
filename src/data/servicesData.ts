@@ -191,6 +191,8 @@ GEO（Generative Engine Optimization，生成式引擎优化）是让海外买�
 
 ## 服务区域
 
+我们服务中国的出海制造企业和 B2B 贸易公司，帮它们让海外买家在 Google 和海外 AI 里找到；不做豆包、DeepSeek 等中国境内 AI 平台的优化。
+
 总部在深圳罗湖，珠三角与全国各地的制造企业、外贸公司都可以线上合作；深圳本地的说明见[深圳 GEO 优化公司](/geo/shenzhen)。
 
 ## GEO 服务的周期与验收
@@ -269,7 +271,9 @@ If a product has no overseas certifications or cases yet, build that material fi
 
 ## Service area
 
-We are headquartered in Luohu, Shenzhen, and work online with manufacturers and trading companies across the Pearl River Delta and the rest of China; the local page is [GEO agency in Shenzhen](/geo/shenzhen).
+ChinGEO is a GEO agency in China, headquartered in Luohu, Shenzhen. Our clients are Chinese export manufacturers and B2B trading companies that want overseas buyers to find them on Google and in AI answers. We do not work on AI platforms in mainland China, such as Doubao and DeepSeek.
+
+We work online with manufacturers and trading companies across the Pearl River Delta and the rest of China; the local page is [GEO agency in Shenzhen](/geo/shenzhen).
 
 ## How long a GEO engagement takes
 
