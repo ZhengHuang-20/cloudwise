@@ -192,6 +192,7 @@ export async function resolveDomain(brand: string, signal: AbortSignal): Promise
   const g = gemini();
   if (!g) return '';
   const prompt = `What is the official company website of the brand or company "${brand}"? It is most likely a Chinese manufacturer or exporter.
+Search for the name exactly as written. Do not translate or romanize it, and do not return the website of a company with a merely similar or translated name.
 Answer with the bare domain only (for example example.com). If you cannot identify the official website with confidence, answer NONE.
 Do not answer with marketplaces, directories, social media or news sites.`;
   let text: string;
@@ -207,6 +208,43 @@ Do not answer with marketplaces, directories, social media or news sites.`;
     if (d && !NOT_OFFICIAL.some((s) => d.includes(s))) return d;
   }
   return '';
+}
+
+/**
+ * 读不到官网时，联网查这家企业公开资料里写明的业务。查不到返回空：
+ * 不能让模型按品牌名的字面意思猜行业，否则买家问题和结论都是针对另一种业务的。
+ */
+export async function lookupBusiness(
+  ask: (prompt: string, signal: AbortSignal) => Promise<{ text: string; sources: unknown[] }>,
+  brand: string,
+  domain: string,
+  signal: AbortSignal,
+): Promise<string> {
+  const who = [brand && `named "${brand}"`, domain && `whose website is ${domain}`].filter(Boolean).join(' and ');
+  const prompt = `Search the web for the company ${who}. What does it make or sell, and which markets does it serve?
+Rules:
+- Use only pages about this exact company. Do not translate or romanize its name, and ignore companies with a similar or translated name.
+- Never infer the business from the meaning of the name.
+- If no page states what this exact company does, answer NONE.`;
+  try {
+    const { text, sources } = await ask(prompt, AbortSignal.any([signal, AbortSignal.timeout(45_000)]));
+    // 没有来源的回答是模型自己编的，不采用
+    return sources.length === 0 || /^\W*NONE\b/i.test(text) ? '' : text.trim();
+  } catch (err) {
+    console.warn('测评查找企业业务失败:', err);
+    return '';
+  }
+}
+
+const normName = (s: string) =>
+  s.normalize('NFKC').toLowerCase().replace(/[\s\-_.·•]+/g, ' ').trim();
+
+/** 名称是否原样出现在官网内容里（忽略大小写、空格与连字符；英文按整词匹配，Rec 不算出现在 record 里） */
+export function nameAppears(name: string, evidence: string): boolean {
+  const n = normName(name);
+  if (!n) return false;
+  const esc = n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?<![a-z0-9])${esc}(?![a-z0-9])`).test(normName(evidence));
 }
 
 // ---------- 官网检查 ----------
@@ -356,8 +394,8 @@ function siteErrText(err: unknown): string {
   return '无法访问';
 }
 
-/** 抓取官网首页、robots.txt、sitemap.xml、llms.txt，并按固定规则打分（满分 100）。text 是交给模型识别品牌用的正文节选。 */
-export async function checkSite(domain: string, signal: AbortSignal): Promise<{ site: SiteCheck; text: string }> {
+/** 抓取官网首页、robots.txt、sitemap.xml、llms.txt，并按固定规则打分（满分 100）。text 是交给模型识别品牌用的正文节选，evidence 是核对品牌写法用的完整文字（含标题、描述与 JSON-LD）。 */
+export async function checkSite(domain: string, signal: AbortSignal): Promise<{ site: SiteCheck; text: string; evidence: string }> {
   const sc: SiteCheck = {
     reachable: false,
     finalUrl: '',
@@ -393,7 +431,7 @@ export async function checkSite(domain: string, signal: AbortSignal): Promise<{ 
   }
   if (!page) {
     sc.error = siteErrText(lastErr);
-    return { site: sc, text: '' };
+    return { site: sc, text: '', evidence: '' };
   }
   sc.reachable = true;
   sc.finalUrl = page.finalURL.toString();
@@ -414,9 +452,12 @@ export async function checkSite(domain: string, signal: AbortSignal): Promise<{ 
   }
   sc.hreflangs = (body.match(RE_HREFLANG) ?? []).length;
   const seen = new Set<string>();
+  let jsonLd = '';
   for (const m of body.matchAll(RE_JSONLD)) {
     try {
-      collectSchemaTypes(JSON.parse(m[1].trim()), seen);
+      const data = JSON.parse(m[1].trim());
+      collectSchemaTypes(data, seen);
+      jsonLd += '\n' + JSON.stringify(data);
     } catch {
       // 忽略无效的 JSON-LD
     }
@@ -456,7 +497,7 @@ export async function checkSite(domain: string, signal: AbortSignal): Promise<{ 
   }
 
   sc.score = scoreSite(sc);
-  return { site: sc, text: clip(text, 4000) };
+  return { site: sc, text: clip(text, 4000), evidence: [sc.title, sc.description, text, jsonLd].join('\n') };
 }
 
 /** AI 可读取性评分。权重按对 AI 检索影响的大小分配，合计 100。 */

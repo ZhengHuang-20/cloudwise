@@ -40,7 +40,7 @@ const MODE: Record<string, string> = { live: '真实探测', sample: '示例（�
 const SENTIMENT: Record<string, string> = { positive: '正面', neutral: '中性', negative: '负面' };
 
 export function auditPdfName(report: AuditReport, id: string): string {
-  const base = (report.domain || report.entity?.brand || report.target || 'report').replace(/[^\w.-]+/g, '_').slice(0, 60);
+  const base = (report.domain || report.entity?.brand || report.target || 'report').replace(/[^\w.-]+/g, '_').slice(0, 60).replace(/^_+$/, 'report');
   return `ai-visibility-audit-${base}-${id.slice(0, 8)}.pdf`;
 }
 
