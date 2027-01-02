@@ -5,10 +5,10 @@
  * 一次测评要调用几十次模型，所以做成异步任务：POST 创建（after() 在响应后继续执行），GET 轮询进度与结果。
  */
 import { config } from './config';
-import { asciiRatio, checkSite, resolveDomain, type SiteCheck } from './auditSite';
+import { asciiRatio, checkSite, lookupBusiness, nameAppears, resolveDomain, type SiteCheck } from './auditSite';
 import { auditStore } from './auditStore';
 import { engineSignature, type ProbeEngine } from './engines';
-import { parseModelJSON, type WebSource } from './gemini';
+import { gemini, parseModelJSON, type WebSource } from './gemini';
 import { clip } from './http';
 import { textModel } from './llm';
 
@@ -139,12 +139,28 @@ export async function runAudit(id: string, domainIn: string, brand: string, engi
     }
     let site: SiteCheck | null = null;
     let siteText = '';
-    if (domain) ({ site, text: siteText } = await checkSite(domain, jobSignal));
+    let evidence = '';
+    if (domain) ({ site, text: siteText, evidence } = await checkSite(domain, jobSignal));
 
     // ② 识别品牌、行业与市场
     stage = '品牌识别';
     await store.setStep(id, 2);
-    const entity = await identifyEntity(domain, brand, site, siteText, jobSignal);
+    let material = siteText;
+    if (!site?.reachable && engines.length > 0) {
+      const g = gemini();
+      material = await lookupBusiness(g ? (p, s) => g.askWithSearch(p, s) : (p, s) => engines[0].ask(p, s), brand, domain, jobSignal);
+    }
+    const entity = await identifyEntity(domain, brand, site, material, evidence, jobSignal);
+    if (!entity) {
+      // 不知道做什么业务就出不了买家问题，宁可不出报告，也不拿猜的行业去测
+      await store.fail(
+        id,
+        domain
+          ? '官网无法访问，也没有查到这家企业的公开业务资料，无法生成准确的买家问题；请确认官网域名后重新提交申请'
+          : '没有找到官网，也没有查到这家企业的公开业务资料，无法生成准确的买家问题；请用官网域名重新提交申请',
+      );
+      return;
+    }
 
     const names = engines.map((e) => e.name);
     const rep: AuditReport = {
@@ -283,32 +299,43 @@ function cleanList(input: unknown, max: number, n: number): string[] {
 
 const timeout = (signal: AbortSignal, ms: number) => AbortSignal.any([signal, AbortSignal.timeout(ms)]);
 
+/**
+ * 识别品牌与业务。品牌名只用真实存在的写法：用户输入的原样使用；模型给出的品牌名与别名，
+ * 必须在官网内容（evidence）里原样出现才采用，不接受翻译、拼音或推测的名字。
+ * 读不到官网、公开资料也没写明业务时返回 null。
+ */
 async function identifyEntity(
   domain: string,
   brand: string,
   site: SiteCheck | null,
-  siteText: string,
+  material: string,
+  evidence: string,
   signal: AbortSignal,
-): Promise<AuditEntity> {
+): Promise<AuditEntity | null> {
   const fb = heuristicEntity(domain, brand, site);
   const m = textModel();
   if (!m) return fb;
+  const reachable = Boolean(site?.reachable);
+  if (!reachable && !material) return null;
   const info: string[] = [];
   if (brand) info.push('用户输入的品牌名：' + brand);
+  if (domain) info.push('域名：' + domain);
   if (site?.reachable) {
-    info.push('域名：' + domain, `标题：${site.title}\n描述：${site.description}\n正文节选：${clip(siteText, 3000)}`);
-  } else if (domain) {
-    info.push('域名：' + domain, '（官网无法访问，只能根据域名判断）');
+    info.push(`标题：${site.title}\n描述：${site.description}\n正文节选：${clip(material, 3000)}`);
   } else {
-    info.push('（没有找到官网，请根据品牌名与你掌握的公开信息判断）');
+    info.push('（没有读到官网，以下是联网查到的公开资料）', clip(material, 3000));
   }
   const prompt = `你是 B2B 出海行业分析师。根据下面的信息，识别企业品牌与业务。
 ${info.join('\n')}
 
+要求：
+- 只依据上面的信息，不要根据品牌名的字面意思推测业务；信息里没有写明的字段返回空字符串或空数组。
+- 品牌名与别名只能照抄信息里出现过的写法，不要翻译、不要转成拼音、不要自造英文名。
+
 只返回 JSON：
 {
-  "brand": "官网上使用的品牌名（优先英文）",
-  "aliases": ["其他写法、中文名、缩写，最多 4 个，不含与 brand 相同的写法"],
+  "brand": "信息里出现的品牌名原文（同时有中英文写法时用英文写法）",
+  "aliases": ["信息里出现过的其他写法，最多 4 个，不含与 brand 相同的写法；没有就留空"],
   "industry": "所属行业（简体中文，10 字以内）",
   "categoryEn": "主营品类的英文说法，海外采购商会这样称呼（2~6 个词）",
   "products": ["核心产品的英文名，最多 4 个"],
@@ -324,20 +351,18 @@ ${info.join('\n')}
     console.warn('测评品牌识别失败:', err);
   }
   const s = (v: unknown) => (typeof v === 'string' ? v : '');
-  if (!e || !s(e.brand).trim() || !s(e.categoryEn).trim()) return fb;
+  if (!e || !s(e.categoryEn).trim()) return reachable ? fb : null;
+  const names = cleanList([e.brand, ...(Array.isArray(e.aliases) ? e.aliases : [])], 5, 60).filter((n) => nameAppears(n, evidence));
+  const main = brand || names[0] || fb.brand;
   const out: AuditEntity = {
-    brand: clip(s(e.brand), 60),
+    brand: main,
     industry: orDefault(clip(s(e.industry), 30), fb.industry),
     categoryEn: clip(s(e.categoryEn), 80),
     market: orDefault(clip(s(e.market), 30), fb.market),
     marketEn: orDefault(clip(s(e.marketEn), 40), fb.marketEn),
-    aliases: cleanList(e.aliases, 4, 60),
+    aliases: names.filter((n, i) => n.toLowerCase() !== main.toLowerCase() && names.findIndex((x) => x.toLowerCase() === n.toLowerCase()) === i).slice(0, 4),
     products: cleanList(e.products, 4, 80),
   };
-  // 用户输入的品牌名（常是中文名）也要能在回答里匹配到
-  if (brand && brand.toLowerCase() !== out.brand.toLowerCase() && !out.aliases.some((a) => a.toLowerCase() === brand.toLowerCase())) {
-    out.aliases.unshift(brand);
-  }
   return out;
 }
 
@@ -531,7 +556,8 @@ async function extractFacts(
   }
   if (!sb) return out;
   const prompt = `You are auditing how AI assistants talk about a company.
-Target company: ${e.brand} (website ${domain}; other names: ${e.aliases.join(', ')})
+Target company: ${e.brand} (website: ${domain || 'unknown'}; other names: ${e.aliases.join(', ') || 'none'}; business: ${[e.categoryEn, ...e.products].join(', ')})
+A different company, product or project that merely shares the name or has a similar name is NOT the target company: treat it as not mentioned, position 0, knowsBrand false.
 
 For every answer below, extract facts. Return JSON only:
 {"results": [{"i": <answer number>, "mentioned": <true if the target company is mentioned>, "position": <1-based position of the target company among the companies the answer recommends or lists, 0 if not listed>, "sentiment": "positive|neutral|negative (how the answer describes the target company; neutral if not mentioned)", "knowsBrand": <true only if the answer gives specific, concrete information about the target company itself rather than saying it has no information or talking generically>, "brands": ["company or brand names the answer recommends or lists, in order, at most 10; exclude marketplaces, directories and media such as Alibaba, Made-in-China, Thomasnet, Wikipedia"]}]}
@@ -595,7 +621,9 @@ async function analyze(
     }
     const f = facts.get(i);
     const analyzed = f !== undefined;
-    const mentioned = containsAnyFold(ans.text, terms) || Boolean(f?.mentioned);
+    // 带品牌名的问题里，回答总会复述名字：以模型判断为准，同名的其他公司不算提到
+    const mentioned =
+      ans.q.branded && typeof f?.mentioned === 'boolean' ? f.mentioned : containsAnyFold(ans.text, terms) || Boolean(f?.mentioned);
     let ownCited = false;
     const sources: WebSource[] = [];
     const seenSrc = new Set<string>();
@@ -815,7 +843,7 @@ function finishReport(rep: AuditReport, unbrandedAnswers: number) {
     rep.recommendation = '建议补充官网域名后重新测评，同时检查官网能否被 AI 读取。';
   } else if (!site) {
     rep.recommendation =
-      'AI 没能找到你的官网，这本身就是问题：海外买家向 AI 提问时，AI 也很难把你和官网对应起来。建议先建设或完善英文官网，再做 GEO 信源建设。';
+      'AI 联网搜索没有把这个品牌名和官网对应起来。如果已有官网，请用官网域名重新测评；还没有的话，建议先建设或完善英文官网，再做 GEO 信源建设。';
   } else if (!site.reachable || site.score < 50) {
     rep.recommendation =
       '先把官网改造成 AI 读得懂的样子：放开 AI 爬虫、服务端输出英文正文、补齐结构化数据；再做 GEO 信源建设，提高被 AI 推荐的机会。';
